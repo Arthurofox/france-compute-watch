@@ -1,0 +1,361 @@
+version: 1
+updated_at: 2026-07-15
+scope: "Discovery of material French data-center and AI-compute infrastructure changes."
+sources:
+  - id: mrae-ile-de-france-2026
+    name: "MRAe Île-de-France project opinions — 2026"
+    publisher: "MRAe Île-de-France"
+    source_type: planning_document
+    authority_score: 95
+    is_primary: true
+    collection_method: webpage
+    url: "https://www.mrae.developpement-durable.gouv.fr/avis-rendus-sur-projets-de-la-mrae-ile-de-france-a1529.html"
+    cadence: weekly
+    priority: 5
+    enabled: true
+    country: "France"
+    languages: ["fr"]
+    search_terms: ["data center", "datacenter", "centre de données", "centre de calcul"]
+    watch_for: [new_project, new_phase, capacity_change, permit_event, location_change]
+    review_after: 2027-01-15
+    notes: "Replace with the next annual index when the 2027 page is published."
+
+  - id: mrae-auvergne-rhone-alpes-2026
+    name: "MRAe Auvergne-Rhône-Alpes project opinions — 2026"
+    publisher: "MRAe Auvergne-Rhône-Alpes"
+    source_type: planning_document
+    authority_score: 95
+    is_primary: true
+    collection_method: webpage
+    url: "https://www.mrae.developpement-durable.gouv.fr/avis-rendus-sur-projets-de-la-mrae-auvergne-rhone-a1504.html"
+    cadence: weekly
+    priority: 5
+    enabled: true
+    country: "France"
+    languages: ["fr"]
+    search_terms: ["data center", "datacenter", "centre de données", "centre de calcul"]
+    watch_for: [new_project, new_phase, capacity_change, permit_event, location_change]
+    review_after: 2027-01-15
+    notes: "Replace with the next annual index when the 2027 page is published."
+
+  - id: rte-press-room
+    name: "RTE press room and regional news"
+    publisher: "RTE"
+    source_type: regulator_or_grid
+    authority_score: 95
+    is_primary: true
+    collection_method: webpage
+    url: "https://www.rte-france.com/presse"
+    cadence: weekly
+    priority: 5
+    enabled: true
+    country: "France"
+    languages: ["fr"]
+    search_terms: ["data center", "datacenter", "numérique", "raccordement", "MW"]
+    watch_for: [new_project, capacity_change, grid_event, location_change]
+    notes: "Grid capacity must never be converted to IT capacity."
+
+  - id: rte-data-center-overview
+    name: "RTE data-center indicators"
+    publisher: "RTE"
+    source_type: regulator_or_grid
+    authority_score: 95
+    is_primary: true
+    collection_method: webpage
+    url: "https://www.rte-france.com/bases-electricite/consommation-electricite/essor-data-centers-france"
+    cadence: monthly
+    priority: 4
+    enabled: true
+    country: "France"
+    languages: ["fr"]
+    search_terms: ["MW", "GW", "projets", "raccordement", "site"]
+    watch_for: [capacity_change, grid_event, investment_change]
+    notes: "Use for programme and market context unless an individual physical site is named."
+
+  - id: microsoft-france-datacenters
+    name: "Microsoft France datacenter news"
+    publisher: "Microsoft France"
+    source_type: operator_press_release
+    authority_score: 85
+    is_primary: true
+    collection_method: webpage
+    url: "https://news.microsoft.com/fr-fr/tag/datacenters/"
+    cadence: daily
+    priority: 5
+    enabled: true
+    country: "France"
+    languages: ["fr"]
+    operators: ["Microsoft"]
+    search_terms: ["France", "datacenter", "data center", "région cloud", "extension"]
+    watch_for: [new_project, new_phase, capacity_change, status_change, investment_change]
+
+  - id: aws-france-blog
+    name: "AWS France blog"
+    publisher: "Amazon Web Services"
+    source_type: operator_press_release
+    authority_score: 85
+    is_primary: true
+    collection_method: webpage
+    url: "https://aws.amazon.com/fr/blogs/france/"
+    cadence: daily
+    priority: 5
+    enabled: true
+    country: "France"
+    languages: ["fr"]
+    operators: ["Amazon Web Services", "Amazon Data Services France"]
+    search_terms: ["infrastructure", "région", "zone de disponibilité", "investissement", "France"]
+    watch_for: [new_project, new_phase, capacity_change, status_change, investment_change]
+
+  - id: google-france-blog
+    name: "Google France blog"
+    publisher: "Google"
+    source_type: operator_press_release
+    authority_score: 85
+    is_primary: true
+    collection_method: webpage
+    url: "https://blog.google/intl/fr-fr/"
+    cadence: daily
+    priority: 5
+    enabled: true
+    country: "France"
+    languages: ["fr"]
+    operators: ["Google"]
+    search_terms: ["data center", "centre de données", "cloud", "infrastructure", "France"]
+    watch_for: [new_project, new_phase, capacity_change, status_change, investment_change]
+
+  - id: meta-data-centers
+    name: "Meta data-center newsroom tag"
+    publisher: "Meta"
+    source_type: operator_press_release
+    authority_score: 85
+    is_primary: true
+    collection_method: webpage
+    url: "https://about.fb.com/news/tag/data-centers/"
+    cadence: daily
+    priority: 4
+    enabled: true
+    country: "France"
+    languages: ["en"]
+    operators: ["Meta"]
+    search_terms: ["France", "French", "Europe"]
+    watch_for: [new_project, new_phase, capacity_change, status_change, investment_change]
+
+  - id: data4-news
+    name: "DATA4 news"
+    publisher: "DATA4"
+    source_type: operator_press_release
+    authority_score: 85
+    is_primary: true
+    collection_method: webpage
+    url: "https://www.data4group.com/en/news-data4/"
+    cadence: daily
+    priority: 5
+    enabled: true
+    country: "France"
+    languages: ["en", "fr"]
+    operators: ["DATA4"]
+    search_terms: ["France", "Paris", "Nozay", "Escaudain", "campus", "MW"]
+    watch_for: [new_project, new_phase, capacity_change, status_change, investment_change]
+
+  - id: equinix-france-press
+    name: "Equinix France press releases"
+    publisher: "Equinix"
+    source_type: operator_press_release
+    authority_score: 85
+    is_primary: true
+    collection_method: webpage
+    url: "https://newsroom.equinix.com/press-releases-france"
+    cadence: daily
+    priority: 5
+    enabled: true
+    country: "France"
+    languages: ["fr", "en"]
+    operators: ["Equinix"]
+    search_terms: ["France", "Paris", "Bordeaux", "PA", "BX", "data center", "MW"]
+    watch_for: [new_project, new_phase, capacity_change, status_change, investment_change]
+
+  - id: digital-realty-press
+    name: "Digital Realty press releases"
+    publisher: "Digital Realty"
+    source_type: operator_press_release
+    authority_score: 85
+    is_primary: true
+    collection_method: webpage
+    url: "https://www.digitalrealty.com/about/newsroom/press-releases"
+    cadence: daily
+    priority: 5
+    enabled: true
+    country: "France"
+    languages: ["en"]
+    operators: ["Digital Realty", "Interxion"]
+    search_terms: ["France", "Paris", "Marseille", "PAR", "MRS", "campus", "MW"]
+    watch_for: [new_project, new_phase, capacity_change, status_change, investment_change]
+
+  - id: vantage-news
+    name: "Vantage Data Centers news and events"
+    publisher: "Vantage Data Centers"
+    source_type: operator_press_release
+    authority_score: 85
+    is_primary: true
+    collection_method: webpage
+    url: "https://vantage-dc.com/company/news-events/"
+    cadence: daily
+    priority: 4
+    enabled: true
+    country: "France"
+    languages: ["en"]
+    operators: ["Vantage Data Centers"]
+    search_terms: ["France", "Bordeaux", "Europe", "campus", "MW"]
+    watch_for: [new_project, new_phase, capacity_change, status_change, investment_change]
+
+  - id: telehouse-france-news
+    name: "Telehouse France news"
+    publisher: "Telehouse France"
+    source_type: operator_press_release
+    authority_score: 85
+    is_primary: true
+    collection_method: webpage
+    url: "https://www.telehouse.fr/category/actualites/"
+    cadence: daily
+    priority: 4
+    enabled: true
+    country: "France"
+    languages: ["fr", "en"]
+    operators: ["Telehouse"]
+    search_terms: ["Paris", "Marseille", "Magny", "Voltaire", "extension", "MW"]
+    watch_for: [new_project, new_phase, capacity_change, status_change]
+
+  - id: ntt-global-data-centers-news
+    name: "NTT Global Data Centers newsroom"
+    publisher: "NTT DATA"
+    source_type: operator_press_release
+    authority_score: 85
+    is_primary: true
+    collection_method: webpage
+    url: "https://services.global.ntt/en-us/newsroom"
+    cadence: daily
+    priority: 4
+    enabled: true
+    country: "France"
+    languages: ["en"]
+    operators: ["NTT Global Data Centers", "NTT DATA"]
+    search_terms: ["France", "Paris", "data center", "campus", "MW"]
+    watch_for: [new_project, new_phase, capacity_change, status_change, investment_change]
+
+  - id: softbank-news
+    name: "SoftBank Group news"
+    publisher: "SoftBank Group"
+    source_type: company_document
+    authority_score: 85
+    is_primary: true
+    collection_method: webpage
+    url: "https://group.softbank/en/news"
+    cadence: daily
+    priority: 5
+    enabled: true
+    country: "France"
+    languages: ["en"]
+    operators: ["SoftBank Group", "Sesterce"]
+    search_terms: ["France", "Loon-Plage", "Bosquel", "Bouchain", "data center", "AI"]
+    watch_for: [new_project, new_phase, capacity_change, status_change, investment_change]
+
+  - id: mistral-ai-news
+    name: "Mistral AI news"
+    publisher: "Mistral AI"
+    source_type: company_document
+    authority_score: 85
+    is_primary: true
+    collection_method: webpage
+    url: "https://mistral.ai/news"
+    cadence: daily
+    priority: 5
+    enabled: true
+    country: "France"
+    languages: ["en", "fr"]
+    operators: ["Mistral AI", "Campus AI"]
+    search_terms: ["France", "Fouju", "Bruyères-le-Châtel", "compute", "campus", "MW", "GW"]
+    watch_for: [new_project, new_phase, capacity_change, status_change, investment_change]
+
+  - id: dcd-france-search
+    name: "Data Center Dynamics France search"
+    publisher: "Data Center Dynamics"
+    source_type: trade_press
+    authority_score: 65
+    is_primary: false
+    collection_method: search_query
+    url: "https://www.datacenterdynamics.com/en/search/"
+    cadence: daily
+    priority: 4
+    enabled: false
+    country: "France"
+    languages: ["en"]
+    search_terms: ["France data center", "France datacenter", "Paris campus", "Marseille data center"]
+    watch_for: [new_project, new_phase, capacity_change, status_change, permit_event, grid_event, investment_change, delay, pause_or_cancellation]
+    notes: "Direct automated requests returned HTTP 403 on 2026-07-15. Enable only with a compliant browser/search connector; follow cited primary sources whenever available."
+
+  - id: capacity-media-data-centers
+    name: "Capacity Media data-center coverage"
+    publisher: "Capacity Media"
+    source_type: trade_press
+    authority_score: 60
+    is_primary: false
+    collection_method: search_query
+    url: "https://capacityglobal.com/"
+    cadence: daily
+    priority: 3
+    enabled: true
+    country: "France"
+    languages: ["en"]
+    search_terms: ["France data center", "Paris data center", "Marseille data center", "French AI infrastructure"]
+    watch_for: [new_project, new_phase, capacity_change, status_change, investment_change]
+
+  - id: data-centre-magazine-france
+    name: "Data Centre Magazine France search"
+    publisher: "Data Centre Magazine"
+    source_type: trade_press
+    authority_score: 55
+    is_primary: false
+    collection_method: search_query
+    url: "https://datacentremagazine.com/"
+    cadence: daily
+    priority: 3
+    enabled: true
+    country: "France"
+    languages: ["en"]
+    search_terms: ["France", "French data center", "Paris", "Marseille", "AI infrastructure"]
+    watch_for: [new_project, new_phase, capacity_change, status_change, investment_change]
+
+  - id: google-news-france-data-centers
+    name: "Google News RSS — French data centers"
+    publisher: "Google News"
+    source_type: general_press
+    authority_score: 35
+    is_primary: false
+    collection_method: rss
+    url: "https://news.google.com/rss/search?q=%28%22data+center%22+OR+datacenter+OR+%22centre+de+donn%C3%A9es%22%29+France&hl=fr&gl=FR&ceid=FR%3Afr"
+    cadence: daily
+    priority: 3
+    enabled: true
+    country: "France"
+    languages: ["fr", "en"]
+    search_terms: ["data center", "datacenter", "centre de données", "centre de calcul"]
+    watch_for: [new_project, new_phase, capacity_change, status_change, permit_event, grid_event, investment_change, delay, pause_or_cancellation]
+    notes: "The feed is a lead generator. Score and verify the original publisher, not Google News."
+
+  - id: google-news-priority-operators
+    name: "Google News RSS — priority operators"
+    publisher: "Google News"
+    source_type: general_press
+    authority_score: 35
+    is_primary: false
+    collection_method: rss
+    url: "https://news.google.com/rss/search?q=%28Microsoft+OR+AWS+OR+Google+OR+Meta+OR+DATA4+OR+Equinix+OR+%22Digital+Realty%22+OR+CloudHQ+OR+SoftBank+OR+Sesterce+OR+%22Campus+AI%22%29+%28datacenter+OR+%22data+center%22%29+France&hl=fr&gl=FR&ceid=FR%3Afr"
+    cadence: daily
+    priority: 4
+    enabled: true
+    country: "France"
+    languages: ["fr", "en"]
+    operators: ["Microsoft", "Amazon Web Services", "Google", "Meta", "DATA4", "Equinix", "Digital Realty", "CloudHQ", "SoftBank Group", "Sesterce", "Campus AI"]
+    search_terms: ["operator name", "data center", "datacenter", "France"]
+    watch_for: [new_project, new_phase, capacity_change, status_change, permit_event, grid_event, investment_change, delay, pause_or_cancellation]
+    notes: "The feed is a lead generator. Resolve each item to the original publisher URL."

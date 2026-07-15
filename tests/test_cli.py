@@ -1,0 +1,60 @@
+"""Offline command-line smoke tests."""
+
+from pathlib import Path
+
+from typer.testing import CliRunner
+
+from france_compute_watch.cli import app
+
+runner = CliRunner()
+
+
+def test_cli_init_import_list_show_export_and_report(
+    tmp_path: Path, fictional_csv_path: Path, monkeypatch
+) -> None:
+    database_path = tmp_path / "state" / "watch.db"
+    monkeypatch.setenv("FCW_DB_PATH", str(database_path))
+
+    init_result = runner.invoke(app, ["init"])
+    assert init_result.exit_code == 0, init_result.output
+    assert database_path.exists()
+
+    dry_run_result = runner.invoke(app, ["import-projects", str(fictional_csv_path), "--dry-run"])
+    assert dry_run_result.exit_code == 0, dry_run_result.output
+    assert "no changes were saved" in dry_run_result.output
+
+    import_result = runner.invoke(app, ["import-projects", str(fictional_csv_path)])
+    assert import_result.exit_code == 0, import_result.output
+    assert "Claims created" in import_result.output
+
+    list_result = runner.invoke(app, ["list-projects"])
+    assert list_result.exit_code == 0, list_result.output
+    assert "Example" in list_result.output
+
+    project_prefix = _extract_project_prefix(database_path)
+    show_result = runner.invoke(app, ["show", project_prefix])
+    assert show_result.exit_code == 0, show_result.output
+    assert "Resolved claims" in show_result.output
+    assert "Sources" in show_result.output
+
+    export_path = tmp_path / "exports" / "projects.json"
+    export_result = runner.invoke(app, ["export", "--format", "json", "--output", str(export_path)])
+    assert export_result.exit_code == 0, export_result.output
+    assert '"has_conflict": false' in export_path.read_text(encoding="utf-8")
+
+    report_path = tmp_path / "reports" / "portfolio.md"
+    report_result = runner.invoke(app, ["report", "--output", str(report_path)])
+    assert report_result.exit_code == 0, report_result.output
+    assert "Total projects: 1" in report_path.read_text(encoding="utf-8")
+
+
+def _extract_project_prefix(database_path: Path) -> str:
+    from sqlalchemy import create_engine, select
+    from sqlalchemy.orm import Session
+
+    from france_compute_watch.models import Project
+
+    with Session(create_engine(f"sqlite:///{database_path}")) as session:
+        project_id = session.scalar(select(Project.id))
+    assert project_id is not None
+    return project_id[:8]

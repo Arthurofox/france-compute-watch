@@ -1,0 +1,167 @@
+# France Compute Watch
+
+France Compute Watch is an evidence-first local database for major data center and compute
+infrastructure projects in France. It preserves source documents and every extracted claim,
+including claims that contradict one another. A deterministic scoring system proposes reference
+values without deleting competing evidence.
+
+This MVP can initialize a local SQLite database, validate and import CSV evidence, identify
+possible duplicates for review, inspect project provenance, export resolved records, and generate
+a Markdown portfolio report. It also includes a validated discovery source registry and a
+quarantined Hermes research contract. It does not yet include a crawler, automatic canonical
+imports, frontend, API, authentication, satellite processing, or cloud deployment.
+
+Real-world data always requires human verification. An imported row is evidence submitted for
+review, not proof that a project or value is correct.
+
+## Quickstart
+
+Install [uv](https://docs.astral.sh/uv/) and run:
+
+```bash
+uv sync
+uv run fcw init
+uv run fcw sources validate
+uv run fcw sources list --enabled-only
+uv run fcw import-projects data/inbox/projects.csv --dry-run
+uv run fcw import-projects data/inbox/projects.csv
+uv run fcw list-projects
+uv run fcw report
+uv run pytest
+uv run ruff check .
+```
+
+The default database is `data/processed/france_compute_watch.db`. Override it for any command:
+
+```bash
+FCW_DB_PATH=/absolute/path/watch.db uv run fcw init
+```
+
+## Discovery source registry
+
+The executable source registry is stored in `data/config/source_registry.yaml`. Validate and
+inspect the exact sources that a scheduled discovery worker may receive:
+
+```bash
+uv run fcw sources validate
+uv run fcw sources list --enabled-only
+uv run fcw sources list --enabled-only --format json
+uv run fcw sources list --source-type planning_document
+```
+
+Hermes deployment, quarantine directories, run manifests, scheduling guidance, and the security
+boundary are documented in [`docs/DISCOVERY_ENGINE.md`](docs/DISCOVERY_ENGINE.md). The reusable
+prompt is [`research/prompts/HERMES_DISCOVERY_PROMPT.md`](research/prompts/HERMES_DISCOVERY_PROMPT.md),
+and all candidate output must validate against
+[`research/schemas/discovery_candidate.schema.json`](research/schemas/discovery_candidate.schema.json).
+
+## Importing evidence
+
+`data/inbox/projects.csv` contains the supported headers and intentionally contains no project
+rows. Add one row per source-backed project assertion. At minimum, provide `canonical_name`,
+`source_publisher`, and `source_title`. Factual dates and numeric values also require either
+`source_url` or `quoted_evidence`.
+
+Optional `claimed_municipality`, `project_aliases`, and `alias_type` columns preserve source-level
+location conflicts and semicolon-separated alternate names without changing project identity.
+
+Power fields are intentionally distinct:
+
+- `announced_it_mw` is an explicit IT-load announcement.
+- `announced_total_mw` is an explicit total electrical capacity.
+- `estimated_it_mw` is an analytical IT-load estimate.
+
+The importer never converts total power to IT power. It continues after invalid rows unless
+`--strict` is passed. `--dry-run` performs validation and database operations inside a rolled-back
+transaction. Re-importing the same evidence ignores exact duplicate claims.
+
+```bash
+uv run fcw import-projects path/to/evidence.csv --dry-run
+uv run fcw import-projects path/to/evidence.csv --strict
+```
+
+Approximate matches are only reported as potential duplicates; they are never merged
+automatically.
+
+### Microsoft France seed dataset
+
+The first real-data test corpus is stored in
+`reports/Microsoft France Seed Projects.csv`. It contains five physical project records represented
+by ten evidence rows. Import it reproducibly with:
+
+```bash
+uv run fcw init
+uv run fcw import-projects "reports/Microsoft France Seed Projects.csv" --dry-run --strict
+uv run fcw import-projects "reports/Microsoft France Seed Projects.csv" --strict
+```
+
+The accompanying `reports/Microsoft France Seed Checklist.md` documents unresolved manual research
+tasks. Import success does not mean that external facts, parcels, coordinates, or documents have
+been independently verified.
+
+Additional hyperscaler sweep datasets can be imported with:
+
+```bash
+uv run fcw import-projects "reports/Microsoft France Expansion Sweep.csv" --strict
+uv run fcw import-projects "reports/AWS France Seed Projects.csv" --strict
+uv run fcw import-projects "reports/SoftBank and Campus AI Deep Sweep Projects.csv" --strict
+uv run fcw import-projects "reports/France Operator Infrastructure Sweep Projects.csv" --strict
+uv run fcw import-projects "reports/France Additional Operator Projects 2026-07.csv" --strict
+uv run fcw import-projects "reports/France AI Compute Deep Sweep Projects 2026-07.csv" --strict
+```
+
+Their matching Markdown checklists document excluded leads, programme-level caveats, known AWS
+locations that lack construction evidence, and required follow-up research.
+
+The two highest-priority strategic dossiers are maintained in
+[`reports/SoftBank France Strategic Programme.md`](reports/SoftBank%20France%20Strategic%20Programme.md)
+and [`reports/Campus AI Fouju Strategic Dossier.md`](reports/Campus%20AI%20Fouju%20Strategic%20Dossier.md).
+Their status-changing triggers and review cadence are consolidated in
+[`reports/PRIORITY_MONITORING.md`](reports/PRIORITY_MONITORING.md).
+
+The repeatable source-search, project-decomposition, power-normalization, and coverage-scoring
+workflow is documented in [`docs/RESEARCH_METHODOLOGY.md`](docs/RESEARCH_METHODOLOGY.md). The dated
+operator-by-operator completeness assessment is maintained in
+[`reports/RESEARCH_COVERAGE.md`](reports/RESEARCH_COVERAGE.md).
+
+## Querying and inspecting
+
+```bash
+uv run fcw list-projects --status under_construction --limit 50
+uv run fcw list-projects --operator "Microsoft"
+uv run fcw list-projects --municipality "Petit-Landau"
+uv run fcw show PROJECT_ID_OR_UNIQUE_PREFIX
+```
+
+`show` displays selected values, scores, competing claims, sources, and observations. A selected
+value is a deterministic proposal, not a replacement for the stored claims.
+
+## Exporting and reporting
+
+```bash
+uv run fcw export --format json --output reports/projects.json
+uv run fcw export --format csv --output reports/projects.csv
+uv run fcw report --output reports/france_compute_watch.md
+```
+
+Exports contain resolved power fields and conflict flags. Reports sum one resolved value per
+project and never treat unknown power as zero. Campus and phase modeling still depends on correct
+editorial scoping; the MVP cannot infer that two separately entered projects share one capacity.
+
+## Development
+
+```bash
+uv run pytest
+uv run ruff format --check .
+uv run ruff check .
+```
+
+Tests use temporary SQLite databases and fictional evidence. They require no network access.
+
+To delete a development database safely, confirm the resolved `FCW_DB_PATH`, stop any active
+commands, and remove only the SQLite file plus its optional `-wal` and `-shm` files. Then run
+`uv run fcw init` to recreate an empty schema. Never delete a database containing unexported
+research.
+
+See [`docs/SCOPE.md`](docs/SCOPE.md) for editorial rules and
+[`docs/DATA_MODEL.md`](docs/DATA_MODEL.md) for persistence and resolution details.
