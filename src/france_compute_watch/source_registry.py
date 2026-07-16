@@ -20,6 +20,7 @@ class CollectionMethod(StrEnum):
     """Supported discovery collection strategies."""
 
     WEBPAGE = "webpage"
+    API = "api"
     RSS = "rss"
     SEARCH_QUERY = "search_query"
 

@@ -81,6 +81,16 @@ class ObservationType(StrEnum):
     OTHER = "other"
 
 
+class CandidateReviewStatus(StrEnum):
+    """Human-review state for quarantined discovery records."""
+
+    NEW = "new"
+    PROBABLE_DUPLICATE = "probable_duplicate"
+    NEEDS_RESEARCH = "needs_research"
+    VALIDATED = "validated"
+    REJECTED = "rejected"
+
+
 enum_options = {"native_enum": False, "validate_strings": True}
 
 
@@ -224,3 +234,65 @@ class Observation(Base):
 
     project: Mapped[Project] = relationship(back_populates="observations")
     source_document: Mapped[SourceDocument | None] = relationship(back_populates="observations")
+
+
+class DiscoveryCandidate(Base):
+    """A source-specific site lead kept outside the canonical project register."""
+
+    __tablename__ = "discovery_candidates"
+    __table_args__ = (
+        UniqueConstraint("source_name", "source_external_id", name="uq_candidate_source_record"),
+        CheckConstraint(
+            "dedupe_score IS NULL OR (dedupe_score >= 0 AND dedupe_score <= 100)",
+            name="ck_candidate_dedupe_score",
+        ),
+    )
+
+    id: Mapped[str] = mapped_column(String(36), primary_key=True, default=new_uuid)
+    raw_name: Mapped[str] = mapped_column(String(500), index=True)
+    raw_operator: Mapped[str | None] = mapped_column(String(300), index=True)
+    raw_address: Mapped[str | None] = mapped_column(Text)
+    raw_city: Mapped[str | None] = mapped_column(String(200), index=True)
+    postal_code: Mapped[str | None] = mapped_column(String(30), index=True)
+    latitude: Mapped[float | None] = mapped_column(Float)
+    longitude: Mapped[float | None] = mapped_column(Float)
+    source_name: Mapped[str] = mapped_column(String(100), index=True)
+    source_external_id: Mapped[str] = mapped_column(String(200))
+    source_url: Mapped[str] = mapped_column(Text)
+    source_record_status: Mapped[str | None] = mapped_column(String(100))
+    source_updated_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True))
+    discovered_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=utc_now)
+    last_seen_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=utc_now)
+    review_status: Mapped[CandidateReviewStatus] = mapped_column(
+        Enum(CandidateReviewStatus, **enum_options),
+        default=CandidateReviewStatus.NEW,
+        index=True,
+    )
+    possible_match_project_id: Mapped[str | None] = mapped_column(
+        ForeignKey("projects.id"), index=True
+    )
+    dedupe_score: Mapped[float | None] = mapped_column(Float)
+    review_notes: Mapped[str | None] = mapped_column(Text)
+
+    possible_match_project: Mapped[Project | None] = relationship()
+    snapshots: Mapped[list[CandidateSnapshot]] = relationship(
+        back_populates="candidate", cascade="all, delete-orphan"
+    )
+
+
+class CandidateSnapshot(Base):
+    """Immutable raw-payload history for a discovery candidate."""
+
+    __tablename__ = "candidate_snapshots"
+    __table_args__ = (
+        UniqueConstraint("candidate_id", "content_hash", name="uq_candidate_snapshot_hash"),
+    )
+
+    id: Mapped[str] = mapped_column(String(36), primary_key=True, default=new_uuid)
+    candidate_id: Mapped[str] = mapped_column(ForeignKey("discovery_candidates.id"), index=True)
+    retrieved_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=utc_now)
+    content_hash: Mapped[str] = mapped_column(String(64), index=True)
+    raw_file_path: Mapped[str | None] = mapped_column(Text)
+    snapshot_json: Mapped[str] = mapped_column(Text)
+
+    candidate: Mapped[DiscoveryCandidate] = relationship(back_populates="snapshots")

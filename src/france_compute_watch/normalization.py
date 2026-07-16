@@ -26,6 +26,18 @@ COMPANY_SUFFIXES = {
 TRACKING_QUERY_PREFIXES = ("utm_",)
 TRACKING_QUERY_KEYS = {"fbclid", "gclid"}
 
+# Historical and successor brands are an identity signal only. Callers must not use this
+# normalization by itself to merge projects or discovery records.
+OPERATOR_FAMILY_ALIASES = {
+    "digital realty": "digital realty",
+    "euclyde": "nlighten",
+    "interxion": "digital realty",
+    "nlighten": "nlighten",
+    "op core": "opcore",
+    "opcore": "opcore",
+    "scaleway": "opcore",
+}
+
 
 def normalize_text(value: str | None) -> str:
     """Normalize accents, punctuation, case, and whitespace for comparisons."""
@@ -58,6 +70,18 @@ def normalize_company_name(value: str | None) -> str:
         if not dotted_suffix_removed:
             break
     return " ".join(tokens)
+
+
+def normalize_operator_family(value: str | None) -> str:
+    """Resolve a small, explicit set of historical operator brands for review scoring."""
+    normalized = normalize_company_name(value)
+    direct = OPERATOR_FAMILY_ALIASES.get(normalized)
+    if direct:
+        return direct
+    for alias, family in OPERATOR_FAMILY_ALIASES.items():
+        if normalized.startswith(f"{alias} "):
+            return family
+    return normalized
 
 
 def normalize_municipality(value: str | None) -> str:

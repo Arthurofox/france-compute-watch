@@ -19,6 +19,31 @@ def test_cli_init_import_list_show_export_and_report(
     assert init_result.exit_code == 0, init_result.output
     assert database_path.exists()
 
+    candidate_export_path = tmp_path / "exports" / "candidates.csv"
+    candidate_export_result = runner.invoke(
+        app,
+        ["export-candidates", "--output", str(candidate_export_path)],
+    )
+    assert candidate_export_result.exit_code == 0, candidate_export_result.output
+    assert "source_external_id" in candidate_export_path.read_text(encoding="utf-8")
+
+    cluster_export_path = tmp_path / "exports" / "clusters.json"
+    cluster_result = runner.invoke(
+        app,
+        [
+            "cluster-candidates",
+            "--output",
+            str(cluster_export_path),
+            "--as-of",
+            "2026-07-16T19:00:00Z",
+        ],
+    )
+    assert cluster_result.exit_code == 0, cluster_result.output
+    assert '"automatic_merge": false' in cluster_export_path.read_text(encoding="utf-8")
+    assert '"generated_at": "2026-07-16T19:00:00+00:00"' in cluster_export_path.read_text(
+        encoding="utf-8"
+    )
+
     dry_run_result = runner.invoke(app, ["import-projects", str(fictional_csv_path), "--dry-run"])
     assert dry_run_result.exit_code == 0, dry_run_result.output
     assert "no changes were saved" in dry_run_result.output

@@ -27,6 +27,110 @@ The registry contains discovery endpoints, not proof that every endpoint current
 relevant project. A Google News item is only a lead; the original publisher must be preserved and
 scored independently.
 
+## Public site inventory sweep
+
+PeeringDB and OpenStreetMap have deterministic collectors for broad site discovery. They run
+without credentials, enforce bounded response sizes and redirect host allowlists, and always write
+the source response before the normalized candidate file:
+
+```bash
+uv run fcw discover peeringdb
+uv run fcw discover osm
+uv run fcw discover operators
+uv run fcw discover ovh --evidence-pack data/config/ovhcloud_evidence_pack.json
+# Or run all three sequentially; Overpass requests must not be parallelized.
+uv run fcw discover all
+
+uv run fcw import-candidates data/discovery/inbox/FILE.json --dry-run
+uv run fcw import-candidates data/discovery/inbox/FILE.json
+uv run fcw duplicates --threshold 45
+uv run fcw cluster-candidates --output reports/france_data_center_cluster_review.json
+uv run fcw review-candidates
+uv run fcw export-candidates --output reports/france_data_center_candidates.csv
+```
+
+PeeringDB records are interconnection facilities, not an exhaustive operational registry.
+OpenStreetMap objects are community-maintained and may represent a building, a campus outline, or
+a point. The OSM collector excludes objects with explicit proposed, construction, disused,
+abandoned, or demolished lifecycle tags. Remaining objects are still candidates, not proof that a
+site is active. Source-specific identifiers and URLs are retained for every row.
+
+OVHcloud is intentionally handled through an offline evidence pack because its registered source
+is not authorized for automated crawling. The pack contains manually compiled facility-code leads,
+official source URLs, bounded locators, and source dates. Current product-location codes and
+historical datacenter codes retain different statuses; neither establishes a physical building or
+current operation. These rows use the separate `manual_operator_evidence` source family and cannot
+promote status. `discover ovh` archives the exact pack bytes and performs no network request.
+
+`import-candidates` writes only to `discovery_candidates` and `candidate_snapshots`. It never
+creates a `Project`, `SourceDocument`, or `Claim`. New collector envelopes bind the raw snapshot
+with SHA-256; import rejects missing, unsafe, or changed snapshots and deterministically reproduces
+collector-managed candidate rows from the verified raw bytes. Repeated collection refreshes the
+candidate's current source view and preserves every changed raw payload snapshot. Older envelopes
+cannot overwrite newer stored candidate state. Validated requested and final response URLs are
+retained in envelope retrieval metadata.
+
+`cluster-candidates` is also non-canonical. It creates nested 50/150/500 metre proximity proposals
+and a configurable site priority queue in JSON. Only geocoded candidates create physical building,
+site, or campus proposals. Records without coordinates remain under `unlocated_leads` and may link
+to a geocoded proposal through an explicit facility-code identity signal. Every proposal requires
+human review. Semantic matches that cross a spatial boundary are exported as links rather than
+silently merged. A current official-operator record must be no more than 180 days old and be
+accompanied by PeeringDB or OSM to support `operational_probable`; inventory records cannot support
+`operational_confirmed` until stronger evidence is collected.
+The optional `--as-of` timestamp makes status ageing explicit; when omitted, the inventory uses the
+newest included candidate observation, so identical database state produces identical output.
+
+Administrative spatial enrichment is a separate quarantine stage:
+
+```bash
+uv run fcw admin collect-carto \
+  --inventory reports/france_data_center_cluster_review.json \
+  --layers cadastre_parcelle,gpu_zone_urba \
+  --limit 50
+```
+
+The collector queries distinct candidate coordinates rather than a derived centroid, because a
+campus centroid can fall between buildings or outside the relevant parcel. Every raw GeoJSON
+response is written before its normalized feature summary. Partial failures remain in the manifest
+and do not erase successful responses.
+
+The next two administrative passes consume the same 50-site queue:
+
+```bash
+uv run fcw admin collect-icpe --limit 50
+uv run fcw admin collect-sitadel \
+  --carto-manifest data/administrative/inbox/api-carto-TIMESTAMP.json \
+  --limit 50
+```
+
+ICPE performs a local proximity and identity match against a versioned national CSV snapshot.
+SITADEL verifies the API Carto inventory hash, extracts cadastral commune and parcel identifiers,
+then requests a versioned Dido CSV filtered to those communes. A commune is only a query boundary;
+it contributes no match score. The SITADEL review threshold requires an exact parcel or a
+combination of applicant identity and terrain address. Both collectors keep their source-specific
+status fields in quarantine and set `status_claims_created` to zero.
+
+After all three snapshots are available, build the unified review queue with explicit inputs:
+
+```bash
+uv run fcw admin build-casefiles \
+  --inventory reports/france_data_center_cluster_review.json \
+  --carto-manifest data/administrative/inbox/api-carto-TIMESTAMP.json \
+  --icpe-manifest data/administrative/inbox/georisques-icpe-TIMESTAMP.json \
+  --sitadel-manifest data/administrative/inbox/sitadel-TIMESTAMP.json \
+  --output reports/france_data_center_administrative_casefiles.json
+
+uv run fcw admin report-casefiles \
+  reports/france_data_center_administrative_casefiles.json \
+  --output reports/ADMINISTRATIVE_EVIDENCE_CASEFILES.md
+```
+
+The builder never selects a latest manifest implicitly. All inputs must reference the same hashed
+inventory and identical ordered site coverage. It also validates aggregate counts, verifies raw
+snapshot hashes, deduplicates evidence by stable source keys, and records multi-site associations
+as scope ambiguities rather than merge instructions.
+
 ## Quarantine contract
 
 Scheduled research writes only to:
@@ -94,7 +198,7 @@ Each execution should record:
 ```json
 {
   "run_id": "2026-07-15T05:15:00Z-official",
-  "registry_version": 1,
+  "registry_version": 2,
   "job_family": "official",
   "started_at": "2026-07-15T05:15:00Z",
   "completed_at": "2026-07-15T05:22:00Z",

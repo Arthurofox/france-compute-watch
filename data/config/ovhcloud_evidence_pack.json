@@ -1,0 +1,138 @@
+{
+  "schema_version": 1,
+  "publisher": "OVHcloud",
+  "compiled_at": "2026-07-16T18:00:00+02:00",
+  "sources": [
+    {
+      "id": "current-product-availability",
+      "title": "Disponibilité des produits Public Cloud",
+      "url": "https://www.ovhcloud.com/fr/public-cloud/regions-availability/",
+      "source_date": "2026-07-16",
+      "locator": "France availability tables and SBG/GRA code footnotes"
+    },
+    {
+      "id": "current-regions-and-availability-zones",
+      "title": "Régions et zones de disponibilité OVHcloud",
+      "url": "https://www.ovhcloud.com/fr/about-us/global-infrastructure/expansion-regions-az/",
+      "source_date": "2026-07-16",
+      "locator": "Available regions table"
+    },
+    {
+      "id": "historical-registration-document-2023",
+      "title": "OVHcloud Universal Registration Document 2023",
+      "url": "https://corporate.ovhcloud.com/sites/default/files/2024-01/2023-11-20-ovh-groupe-urd-fy23-vdef.pdf",
+      "source_date": "2023-11-20",
+      "locator": "Page 68, historical Roubaix datacenters paragraph"
+    }
+  ],
+  "facilities": [
+    {
+      "code": "GRA1",
+      "city": "Gravelines",
+      "evidence_scope": "service_location_code",
+      "source_record_status": "official_product_location_current",
+      "status_as_of": "2026-07-16",
+      "source_ids": ["current-product-availability"],
+      "notes": "Currently listed for OVHcloud Public Cloud products; physical-building and operating scope require independent review."
+    },
+    {
+      "code": "GRA3",
+      "city": "Gravelines",
+      "evidence_scope": "service_location_code",
+      "source_record_status": "official_product_location_current",
+      "status_as_of": "2026-07-16",
+      "source_ids": ["current-product-availability"],
+      "notes": "Currently listed for OVHcloud Public Cloud products; physical-building and operating scope require independent review."
+    },
+    {
+      "code": "GRA5",
+      "city": "Gravelines",
+      "evidence_scope": "service_location_code",
+      "source_record_status": "official_product_location_current",
+      "status_as_of": "2026-07-16",
+      "source_ids": ["current-product-availability"],
+      "notes": "Currently listed for OVHcloud Public Cloud products; physical-building and operating scope require independent review."
+    },
+    {
+      "code": "GRA7",
+      "city": "Gravelines",
+      "evidence_scope": "service_location_code",
+      "source_record_status": "official_product_location_current",
+      "status_as_of": "2026-07-16",
+      "source_ids": ["current-product-availability"],
+      "notes": "Currently listed for OVHcloud Public Cloud products; physical-building and operating scope require independent review."
+    },
+    {
+      "code": "GRA9",
+      "city": "Gravelines",
+      "evidence_scope": "service_location_code",
+      "source_record_status": "official_product_location_current",
+      "status_as_of": "2026-07-16",
+      "source_ids": ["current-product-availability"],
+      "notes": "Currently listed for OVHcloud Public Cloud products; physical-building and operating scope require independent review."
+    },
+    {
+      "code": "GRA11",
+      "city": "Gravelines",
+      "evidence_scope": "service_location_code",
+      "source_record_status": "official_product_location_current",
+      "status_as_of": "2026-07-16",
+      "source_ids": ["current-product-availability"],
+      "notes": "Currently listed for OVHcloud Public Cloud products; physical-building and operating scope require independent review."
+    },
+    {
+      "code": "SBG5",
+      "city": "Strasbourg",
+      "evidence_scope": "service_location_code",
+      "source_record_status": "official_product_location_current",
+      "status_as_of": "2026-07-16",
+      "source_ids": ["current-product-availability"],
+      "notes": "Currently listed for OVHcloud Public Cloud products; physical-building and operating scope require independent review."
+    },
+    {
+      "code": "SBG7",
+      "city": "Strasbourg",
+      "evidence_scope": "service_location_code",
+      "source_record_status": "official_product_location_current",
+      "status_as_of": "2026-07-16",
+      "source_ids": ["current-product-availability"],
+      "notes": "Currently listed for OVHcloud Public Cloud products; physical-building and operating scope require independent review."
+    },
+    {
+      "code": "RBX1",
+      "city": "Roubaix",
+      "evidence_scope": "datacenter_code",
+      "source_record_status": "official_datacenter_historical",
+      "status_as_of": "2023-11-20",
+      "source_ids": ["historical-registration-document-2023"],
+      "notes": "Explicitly identified as a historical Roubaix datacenter; current operating status remains unproven."
+    },
+    {
+      "code": "RBX2",
+      "city": "Roubaix",
+      "evidence_scope": "datacenter_code",
+      "source_record_status": "official_datacenter_historical",
+      "status_as_of": "2023-11-20",
+      "source_ids": ["historical-registration-document-2023"],
+      "notes": "Explicitly identified as a historical Roubaix datacenter; current operating status remains unproven."
+    },
+    {
+      "code": "RBX3",
+      "city": "Roubaix",
+      "evidence_scope": "datacenter_code",
+      "source_record_status": "official_datacenter_historical",
+      "status_as_of": "2023-11-20",
+      "source_ids": ["historical-registration-document-2023"],
+      "notes": "Explicitly identified as a historical Roubaix datacenter; current operating status remains unproven."
+    },
+    {
+      "code": "RBX4",
+      "city": "Roubaix",
+      "evidence_scope": "datacenter_code",
+      "source_record_status": "official_datacenter_historical",
+      "status_as_of": "2023-11-20",
+      "source_ids": ["historical-registration-document-2023"],
+      "notes": "Explicitly identified as a historical Roubaix datacenter; current operating status remains unproven."
+    }
+  ]
+}

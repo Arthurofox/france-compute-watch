@@ -1,0 +1,69 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://france-compute-watch.local/schemas/administrative-enrichment.json",
+  "title": "France Compute Watch administrative enrichment manifest",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "run_id",
+    "source_name",
+    "source_documentation_urls",
+    "retrieved_at",
+    "cluster_inventory_path",
+    "cluster_inventory_hash",
+    "requested_layers",
+    "cluster_count",
+    "query_count",
+    "successful_query_count",
+    "failed_query_count",
+    "feature_count",
+    "status_claims_created",
+    "clusters"
+  ],
+  "properties": {
+    "schema_version": {"const": 1},
+    "run_id": {"type": "string", "minLength": 1},
+    "source_name": {"const": "api-carto-ign"},
+    "source_documentation_urls": {
+      "type": "array",
+      "items": {"type": "string", "format": "uri"}
+    },
+    "retrieved_at": {"type": "string", "format": "date-time"},
+    "cluster_inventory_path": {"type": "string", "minLength": 1},
+    "cluster_inventory_hash": {"type": "string", "pattern": "^[0-9a-f]{64}$"},
+    "requested_layers": {"type": "array", "items": {"type": "string"}},
+    "cluster_count": {"type": "integer", "minimum": 0},
+    "query_count": {"type": "integer", "minimum": 0},
+    "successful_query_count": {"type": "integer", "minimum": 0},
+    "failed_query_count": {"type": "integer", "minimum": 0},
+    "feature_count": {"type": "integer", "minimum": 0},
+    "status_claims_created": {"const": 0},
+    "clusters": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "site_id",
+          "campus_id",
+          "priority_score",
+          "candidate_source_urls",
+          "skipped_reason",
+          "queries"
+        ],
+        "properties": {
+          "site_id": {"type": "string", "minLength": 1},
+          "campus_id": {"type": ["string", "null"]},
+          "priority_score": {"type": "integer", "minimum": 0, "maximum": 100},
+          "candidate_source_urls": {
+            "type": "array",
+            "items": {"type": "string", "format": "uri"}
+          },
+          "skipped_reason": {"type": ["string", "null"]},
+          "queries": {"type": "array", "items": {"type": "object"}}
+        }
+      }
+    }
+  }
+}

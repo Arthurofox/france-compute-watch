@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import csv
 import json
+from datetime import UTC, datetime
 from pathlib import Path
 from typing import Annotated
 
@@ -11,15 +12,55 @@ import typer
 from rich.console import Console
 from rich.panel import Panel
 from rich.table import Table
+from sqlalchemy import select
 
+from france_compute_watch.administrative.carto import (
+    AdministrativeCollectionError,
+    collect_api_carto,
+)
+from france_compute_watch.administrative.casefile_reporting import (
+    CasefileReportError,
+    write_casefile_report,
+)
+from france_compute_watch.administrative.casefiles import CasefileBuildError, build_casefiles
+from france_compute_watch.administrative.icpe import IcpeCollectionError, collect_icpe
+from france_compute_watch.administrative.reporting import (
+    AdministrativeReportError,
+    write_administrative_report,
+    write_icpe_report,
+    write_sitadel_report,
+)
+from france_compute_watch.administrative.sitadel import (
+    SitadelCollectionError,
+    collect_sitadel,
+)
 from france_compute_watch.config import get_database_path
 from france_compute_watch.database import create_database_engine, initialize_database, session_scope
+from france_compute_watch.discovery.candidate_importer import (
+    CandidateImportError,
+    CandidateImportSummary,
+    import_candidates,
+)
+from france_compute_watch.discovery.clustering import build_cluster_inventory
+from france_compute_watch.discovery.collectors import (
+    CollectionError,
+    CollectionResult,
+    collect_official_operators,
+    collect_osm,
+    collect_peeringdb,
+)
+from france_compute_watch.discovery.matching import candidate_pairs, refresh_project_matches
+from france_compute_watch.discovery.ovh import (
+    DEFAULT_OVH_EVIDENCE_PACK,
+    OvhEvidenceError,
+    collect_ovh_evidence_pack,
+)
 from france_compute_watch.importers.csv_importer import (
     CsvImportError,
     ImportSummary,
     import_projects_csv,
 )
-from france_compute_watch.models import Project
+from france_compute_watch.models import CandidateReviewStatus, DiscoveryCandidate, Project
 from france_compute_watch.reporting import write_markdown_report
 from france_compute_watch.repositories import (
     AmbiguousProjectIdError,
@@ -44,7 +85,15 @@ app = typer.Typer(
 console = Console()
 error_console = Console(stderr=True)
 sources_app = typer.Typer(help="Validate and inspect discovery sources.", no_args_is_help=True)
+discover_app = typer.Typer(
+    help="Collect public site inventories into quarantine.", no_args_is_help=True
+)
+admin_app = typer.Typer(
+    help="Collect administrative evidence into quarantine.", no_args_is_help=True
+)
 app.add_typer(sources_app, name="sources")
+app.add_typer(discover_app, name="discover")
+app.add_typer(admin_app, name="admin")
 
 
 def _engine_with_schema():
@@ -95,6 +144,635 @@ def _load_source_registry_or_exit(path: Path):
     except SourceRegistryError as error:
         error_console.print(str(error))
         raise typer.Exit(code=1) from error
+
+
+def _display_collection_result(result: CollectionResult) -> None:
+    console.print(
+        f"{result.source_name}: {result.candidates} candidates, "
+        f"{result.excluded_inactive} explicitly inactive records excluded."
+    )
+    console.print(f"Raw snapshot: {result.raw_path.resolve()}")
+    console.print(f"Candidate file: {result.candidate_path.resolve()}")
+
+
+@admin_app.command("collect-carto")
+def collect_carto_command(
+    inventory: Annotated[
+        Path, typer.Option("--inventory", help="Campus-aware cluster review JSON.")
+    ] = Path("reports/france_data_center_cluster_review.json"),
+    output_root: Annotated[
+        Path, typer.Option(help="Administrative root containing raw/ and inbox/ directories.")
+    ] = Path("data/administrative"),
+    layers: Annotated[
+        str,
+        typer.Option(
+            help=(
+                "Comma-separated API Carto layers: cadastre_parcelle, gpu_zone_urba, "
+                "gpu_prescription_surf, gpu_info_surf, gpu_assiette_sup_s."
+            )
+        ),
+    ] = "cadastre_parcelle,gpu_zone_urba",
+    limit: Annotated[int, typer.Option(min=1, max=1000)] = 50,
+) -> None:
+    """Archive parcel and planning features for priority site proposals."""
+    selected_layers = tuple(item.strip() for item in layers.split(",") if item.strip())
+    try:
+        result = collect_api_carto(
+            inventory,
+            output_root,
+            layers=selected_layers,
+            limit=limit,
+        )
+    except AdministrativeCollectionError as error:
+        error_console.print(str(error))
+        raise typer.Exit(code=1) from error
+    console.print(
+        f"API Carto: {result.clusters} clusters, {result.queries} queries, "
+        f"{result.successful_queries} successful, {result.failed_queries} failed, "
+        f"{result.features} features."
+    )
+    console.print(f"Administrative manifest: {result.manifest_path.resolve()}")
+    console.print("No canonical projects, claims, or operational statuses were changed.")
+
+
+@admin_app.command("report")
+def administrative_report_command(
+    manifest: Annotated[Path, typer.Argument(help="Administrative enrichment manifest JSON.")],
+    output: Annotated[Path, typer.Option("--output", help="Destination Markdown report.")] = Path(
+        "reports/api_carto_administrative_enrichment.md"
+    ),
+) -> None:
+    """Write a review report without promoting administrative features to claims."""
+    try:
+        write_administrative_report(manifest, output)
+    except AdministrativeReportError as error:
+        error_console.print(str(error))
+        raise typer.Exit(code=1) from error
+    console.print(f"Administrative review report written to {output.resolve()}")
+
+
+@admin_app.command("collect-icpe")
+def collect_icpe_command(
+    inventory: Annotated[
+        Path, typer.Option("--inventory", help="Campus-aware cluster review JSON.")
+    ] = Path("reports/france_data_center_cluster_review.json"),
+    output_root: Annotated[
+        Path, typer.Option(help="Administrative root containing raw/ and inbox/ directories.")
+    ] = Path("data/administrative"),
+    limit: Annotated[int, typer.Option(min=1, max=1000)] = 50,
+    threshold: Annotated[
+        int, typer.Option(min=0, max=100, help="Minimum explainable ICPE review score.")
+    ] = 45,
+    maximum_distance_m: Annotated[
+        float, typer.Option(min=1, max=10000, help="Maximum distance to a site evidence point.")
+    ] = 1000,
+) -> None:
+    """Snapshot the public ICPE CSV and retain nearby review matches."""
+    try:
+        result = collect_icpe(
+            inventory,
+            output_root,
+            limit=limit,
+            match_threshold=threshold,
+            maximum_distance_m=maximum_distance_m,
+        )
+    except IcpeCollectionError as error:
+        error_console.print(str(error))
+        raise typer.Exit(code=1) from error
+    console.print(
+        f"Géorisques ICPE: {result.rows} rows, {result.matches} review matches across "
+        f"{result.matched_clusters} clusters."
+    )
+    console.print(f"Raw ICPE snapshot: {result.raw_path.resolve()}")
+    console.print(f"ICPE review manifest: {result.manifest_path.resolve()}")
+    console.print("No data-center operational-status claims were created.")
+
+
+@admin_app.command("report-icpe")
+def icpe_report_command(
+    manifest: Annotated[Path, typer.Argument(help="Géorisques ICPE review manifest JSON.")],
+    output: Annotated[Path, typer.Option("--output", help="Destination Markdown report.")] = Path(
+        "reports/georisques_icpe_administrative_enrichment.md"
+    ),
+) -> None:
+    """Write an ICPE review report with explicit status boundaries."""
+    try:
+        write_icpe_report(manifest, output)
+    except AdministrativeReportError as error:
+        error_console.print(str(error))
+        raise typer.Exit(code=1) from error
+    console.print(f"ICPE review report written to {output.resolve()}")
+
+
+@admin_app.command("collect-sitadel")
+def collect_sitadel_command(
+    carto_manifest: Annotated[
+        Path,
+        typer.Option(
+            "--carto-manifest",
+            help="API Carto manifest providing cadastral commune and parcel context.",
+        ),
+    ],
+    inventory: Annotated[
+        Path, typer.Option("--inventory", help="Campus-aware cluster review JSON.")
+    ] = Path("reports/france_data_center_cluster_review.json"),
+    output_root: Annotated[
+        Path, typer.Option(help="Administrative root containing raw/ and inbox/ directories.")
+    ] = Path("data/administrative"),
+    limit: Annotated[int, typer.Option(min=1, max=1000)] = 50,
+    threshold: Annotated[
+        int, typer.Option(min=0, max=100, help="Minimum explainable SITADEL review score.")
+    ] = 45,
+) -> None:
+    """Snapshot commune-filtered SITADEL authorizations and retain review matches."""
+    try:
+        result = collect_sitadel(
+            inventory,
+            carto_manifest,
+            output_root,
+            limit=limit,
+            match_threshold=threshold,
+        )
+    except SitadelCollectionError as error:
+        error_console.print(str(error))
+        raise typer.Exit(code=1) from error
+    console.print(
+        f"SITADEL {result.millesime}: {result.filtered_rows} commune-filtered rows, "
+        f"{result.matches} review matches across {result.matched_clusters} clusters."
+    )
+    console.print(f"Raw SITADEL snapshot: {result.raw_csv_path.resolve()}")
+    console.print(f"SITADEL review manifest: {result.manifest_path.resolve()}")
+    console.print("No construction, completion, or operational-status claims were created.")
+
+
+@admin_app.command("report-sitadel")
+def sitadel_report_command(
+    manifest: Annotated[Path, typer.Argument(help="SITADEL review manifest JSON.")],
+    output: Annotated[Path, typer.Option("--output", help="Destination Markdown report.")] = Path(
+        "reports/sitadel_administrative_enrichment.md"
+    ),
+) -> None:
+    """Write a SITADEL review report with explicit lifecycle-event boundaries."""
+    try:
+        write_sitadel_report(manifest, output)
+    except AdministrativeReportError as error:
+        error_console.print(str(error))
+        raise typer.Exit(code=1) from error
+    console.print(f"SITADEL review report written to {output.resolve()}")
+
+
+@admin_app.command("build-casefiles")
+def build_casefiles_command(
+    carto_manifest: Annotated[
+        Path, typer.Option("--carto-manifest", help="Validated API Carto manifest JSON.")
+    ],
+    icpe_manifest: Annotated[
+        Path, typer.Option("--icpe-manifest", help="Validated Géorisques ICPE manifest JSON.")
+    ],
+    sitadel_manifest: Annotated[
+        Path, typer.Option("--sitadel-manifest", help="Validated SITADEL manifest JSON.")
+    ],
+    inventory: Annotated[
+        Path, typer.Option("--inventory", help="Campus-aware cluster review JSON.")
+    ] = Path("reports/france_data_center_cluster_review.json"),
+    output: Annotated[
+        Path, typer.Option("--output", help="Destination casefile manifest JSON.")
+    ] = Path("reports/france_data_center_administrative_casefiles.json"),
+) -> None:
+    """Join coherent administrative snapshots into non-canonical site casefiles."""
+    try:
+        result = build_casefiles(
+            inventory,
+            carto_manifest,
+            icpe_manifest,
+            sitadel_manifest,
+            output,
+        )
+    except CasefileBuildError as error:
+        error_console.print(str(error))
+        raise typer.Exit(code=1) from error
+    console.print(
+        f"Administrative casefiles: {result.casefiles} casefiles, "
+        f"{result.evidence_records} deduplicated evidence records, "
+        f"{result.shared_records} shared administrative records."
+    )
+    console.print(f"Casefile manifest: {result.manifest_path.resolve()}")
+    console.print("No canonical claims or automatic site merges were created.")
+
+
+@admin_app.command("report-casefiles")
+def report_casefiles_command(
+    manifest: Annotated[Path, typer.Argument(help="Administrative casefile manifest JSON.")],
+    output: Annotated[Path, typer.Option("--output", help="Destination Markdown report.")] = Path(
+        "reports/ADMINISTRATIVE_EVIDENCE_CASEFILES.md"
+    ),
+) -> None:
+    """Write a hash-verified casefile review report."""
+    try:
+        write_casefile_report(manifest, output)
+    except CasefileReportError as error:
+        error_console.print(str(error))
+        raise typer.Exit(code=1) from error
+    console.print(f"Administrative casefile report written to {output.resolve()}")
+
+
+def _run_collector(collector, output_root: Path) -> None:
+    try:
+        result = collector(output_root)
+    except CollectionError as error:
+        error_console.print(str(error))
+        raise typer.Exit(code=1) from error
+    _display_collection_result(result)
+
+
+@discover_app.command("peeringdb")
+def discover_peeringdb(
+    output_root: Annotated[
+        Path, typer.Option(help="Discovery root containing raw/ and inbox/ directories.")
+    ] = Path("data/discovery"),
+) -> None:
+    """Collect French PeeringDB facilities into quarantine."""
+    _run_collector(collect_peeringdb, output_root)
+
+
+@discover_app.command("osm")
+def discover_osm(
+    output_root: Annotated[
+        Path, typer.Option(help="Discovery root containing raw/ and inbox/ directories.")
+    ] = Path("data/discovery"),
+) -> None:
+    """Collect active-tagged French OSM data-center objects into quarantine."""
+    _run_collector(collect_osm, output_root)
+
+
+@discover_app.command("all")
+def discover_all(
+    output_root: Annotated[
+        Path, typer.Option(help="Discovery root containing raw/ and inbox/ directories.")
+    ] = Path("data/discovery"),
+) -> None:
+    """Collect PeeringDB, OSM, then priority operator pages sequentially."""
+    for collector in (collect_peeringdb, collect_osm, collect_official_operators):
+        _run_collector(collector, output_root)
+
+
+@discover_app.command("operators")
+def discover_operators(
+    output_root: Annotated[
+        Path, typer.Option(help="Discovery root containing raw/ and inbox/ directories.")
+    ] = Path("data/discovery"),
+) -> None:
+    """Collect five priority official operator portfolios into quarantine."""
+    _run_collector(collect_official_operators, output_root)
+
+
+@discover_app.command("ovh")
+def discover_ovh(
+    evidence_pack: Annotated[
+        Path,
+        typer.Option(
+            "--evidence-pack",
+            help="Manually sourced OVHcloud facility-code evidence JSON.",
+        ),
+    ] = DEFAULT_OVH_EVIDENCE_PACK,
+    output_root: Annotated[
+        Path, typer.Option(help="Discovery root containing raw/ and inbox/ directories.")
+    ] = Path("data/discovery"),
+) -> None:
+    """Normalize an offline OVHcloud evidence pack without scraping its website."""
+    try:
+        result = collect_ovh_evidence_pack(evidence_pack, output_root)
+    except OvhEvidenceError as error:
+        error_console.print(str(error))
+        raise typer.Exit(code=1) from error
+    _display_collection_result(result)
+    console.print(
+        "No OVHcloud website was scraped. Facility codes remain review leads, not "
+        "operational claims."
+    )
+
+
+def _display_candidate_import_summary(summary: CandidateImportSummary) -> None:
+    table = Table(title="Candidate import summary")
+    table.add_column("Metric")
+    table.add_column("Count", justify="right")
+    for label, value in (
+        ("Rows read", summary.rows_read),
+        ("Candidates created", summary.candidates_created),
+        ("Candidates refreshed", summary.candidates_updated),
+        ("Snapshots created", summary.snapshots_created),
+        ("Unchanged snapshots", summary.snapshots_unchanged),
+    ):
+        table.add_row(label, str(value))
+    console.print(table)
+    if summary.dry_run:
+        console.print("Dry run complete; no changes were saved.")
+
+
+@app.command("import-candidates")
+def import_candidates_command(
+    path: Annotated[Path, typer.Argument(help="Normalized candidate JSON file.")],
+    dry_run: Annotated[bool, typer.Option("--dry-run", help="Validate without saving.")] = False,
+) -> None:
+    """Import quarantined source records without creating canonical projects."""
+    engine = _engine_with_schema()
+    try:
+        with session_scope(engine) as session:
+            summary = import_candidates(session, path, dry_run=dry_run)
+    except CandidateImportError as error:
+        error_console.print(str(error))
+        raise typer.Exit(code=1) from error
+    _display_candidate_import_summary(summary)
+
+
+@app.command("duplicates")
+def duplicates_command(
+    threshold: Annotated[float, typer.Option(min=0, max=100, help="Minimum review score.")] = 45,
+    limit: Annotated[int, typer.Option(min=1, max=10000)] = 200,
+    output_format: Annotated[
+        str, typer.Option("--format", help="Output format: table or json.")
+    ] = "table",
+) -> None:
+    """Score cross-source candidate pairs and hints against existing projects."""
+    normalized_format = output_format.casefold()
+    if normalized_format not in {"table", "json"}:
+        error_console.print("Duplicate output format must be 'table' or 'json'.")
+        raise typer.Exit(code=2)
+    engine = _engine_with_schema()
+    with session_scope(engine) as session:
+        project_match_count = refresh_project_matches(session)
+        pairs = candidate_pairs(session, threshold=threshold)[:limit]
+        if normalized_format == "json":
+            console.print_json(
+                data={
+                    "threshold": threshold,
+                    "project_match_hints": project_match_count,
+                    "pair_count": len(pairs),
+                    "pairs": [
+                        {
+                            "score": pair.match.score,
+                            "left": {
+                                "id": pair.left.id,
+                                "source": pair.left.source_name,
+                                "external_id": pair.left.source_external_id,
+                                "name": pair.left.raw_name,
+                            },
+                            "right": {
+                                "id": pair.right.id,
+                                "source": pair.right.source_name,
+                                "external_id": pair.right.source_external_id,
+                                "name": pair.right.raw_name,
+                            },
+                            "explanation": pair.match.explanation,
+                        }
+                        for pair in pairs
+                    ],
+                }
+            )
+            return
+        table = Table(title="Cross-source duplicate candidates")
+        table.add_column("Score", justify="right")
+        table.add_column("Left")
+        table.add_column("Right")
+        table.add_column("Signals", overflow="fold")
+        for pair in pairs:
+            table.add_row(
+                f"{pair.match.score:.0f}",
+                f"{pair.left.source_name}: {pair.left.raw_name}",
+                f"{pair.right.source_name}: {pair.right.raw_name}",
+                pair.match.explanation,
+            )
+        console.print(table)
+        console.print(
+            f"{len(pairs)} pairs shown; {project_match_count} candidates have an existing-project "
+            "match hint. No records were merged."
+        )
+
+
+@app.command("cluster-candidates")
+def cluster_candidates_command(
+    output: Annotated[
+        Path, typer.Option("--output", help="Destination JSON review inventory.")
+    ] = Path("reports/france_data_center_cluster_review.json"),
+    priority_limit: Annotated[
+        int, typer.Option(min=1, max=10000, help="Number of priority site proposals to retain.")
+    ] = 50,
+    include_rejected: Annotated[
+        bool, typer.Option("--include-rejected", help="Include rejected source records.")
+    ] = False,
+    as_of: Annotated[
+        str | None,
+        typer.Option(
+            "--as-of",
+            help="Assessment timestamp; defaults to the newest candidate observation.",
+        ),
+    ] = None,
+) -> None:
+    """Build review-only Campus -> Site -> Building proximity proposals."""
+    try:
+        parsed_as_of = datetime.fromisoformat(as_of.replace("Z", "+00:00")) if as_of else None
+    except ValueError as error:
+        raise typer.BadParameter("must be an ISO 8601 date-time", param_hint="--as-of") from error
+    engine = _engine_with_schema()
+    with session_scope(engine) as session:
+        refresh_project_matches(session)
+        statement = select(DiscoveryCandidate).order_by(
+            DiscoveryCandidate.source_name,
+            DiscoveryCandidate.source_external_id,
+        )
+        if not include_rejected:
+            statement = statement.where(
+                DiscoveryCandidate.review_status != CandidateReviewStatus.REJECTED
+            )
+        candidates = list(session.scalars(statement).all())
+        inventory_as_of = parsed_as_of or max(
+            (candidate.last_seen_at for candidate in candidates),
+            default=datetime(1970, 1, 1, tzinfo=UTC),
+        )
+        inventory = build_cluster_inventory(candidates, now=inventory_as_of)
+        inventory["priority_sites"] = inventory["priority_sites"][:priority_limit]
+        inventory["summary"]["priority_site_count"] = len(inventory["priority_sites"])
+
+    output.parent.mkdir(parents=True, exist_ok=True)
+    output.write_text(
+        json.dumps(inventory, indent=2, ensure_ascii=False) + "\n",
+        encoding="utf-8",
+    )
+    summary = inventory["summary"]
+    console.print(
+        f"Built {summary['campus_proposal_count']} campus, "
+        f"{summary['site_proposal_count']} site, and "
+        f"{summary['building_proposal_count']} building proximity proposals from "
+        f"{summary['candidate_count']} candidates."
+    )
+    console.print(
+        f"Wrote {summary['priority_site_count']} priority site proposals to {output.resolve()}. "
+        "No candidates or canonical projects were merged."
+    )
+
+
+@app.command("export-candidates")
+def export_candidates_command(
+    output_format: Annotated[
+        str, typer.Option("--format", help="Export format: csv or json.")
+    ] = "csv",
+    output: Annotated[Path, typer.Option("--output", help="Destination file.")] = Path(
+        "reports/france_data_center_candidates.csv"
+    ),
+) -> None:
+    """Export the source-specific review queue with provenance and match hints."""
+    normalized_format = output_format.casefold()
+    if normalized_format not in {"csv", "json"}:
+        error_console.print("Candidate export format must be 'csv' or 'json'.")
+        raise typer.Exit(code=2)
+    engine = _engine_with_schema()
+    with session_scope(engine) as session:
+        refresh_project_matches(session)
+        candidates = list(
+            session.scalars(
+                select(DiscoveryCandidate).order_by(
+                    DiscoveryCandidate.source_name,
+                    DiscoveryCandidate.source_external_id,
+                )
+            ).all()
+        )
+        records = [
+            {
+                "id": candidate.id,
+                "raw_name": candidate.raw_name,
+                "raw_operator": candidate.raw_operator,
+                "raw_address": candidate.raw_address,
+                "raw_city": candidate.raw_city,
+                "postal_code": candidate.postal_code,
+                "latitude": candidate.latitude,
+                "longitude": candidate.longitude,
+                "source_name": candidate.source_name,
+                "source_external_id": candidate.source_external_id,
+                "source_url": candidate.source_url,
+                "source_record_status": candidate.source_record_status,
+                "source_updated_at": candidate.source_updated_at.isoformat()
+                if candidate.source_updated_at
+                else None,
+                "discovered_at": candidate.discovered_at.isoformat(),
+                "last_seen_at": candidate.last_seen_at.isoformat(),
+                "review_status": candidate.review_status.value,
+                "possible_match_project_id": candidate.possible_match_project_id,
+                "possible_match_project_name": candidate.possible_match_project.canonical_name
+                if candidate.possible_match_project
+                else None,
+                "dedupe_score": candidate.dedupe_score,
+                "snapshot_count": len(candidate.snapshots),
+                "review_notes": candidate.review_notes,
+            }
+            for candidate in candidates
+        ]
+    output.parent.mkdir(parents=True, exist_ok=True)
+    if normalized_format == "json":
+        output.write_text(
+            json.dumps(records, indent=2, ensure_ascii=False) + "\n", encoding="utf-8"
+        )
+    else:
+        fieldnames = (
+            list(records[0])
+            if records
+            else [
+                "id",
+                "raw_name",
+                "raw_operator",
+                "raw_address",
+                "raw_city",
+                "postal_code",
+                "latitude",
+                "longitude",
+                "source_name",
+                "source_external_id",
+                "source_url",
+                "source_record_status",
+                "source_updated_at",
+                "discovered_at",
+                "last_seen_at",
+                "review_status",
+                "possible_match_project_id",
+                "possible_match_project_name",
+                "dedupe_score",
+                "snapshot_count",
+                "review_notes",
+            ]
+        )
+        with output.open("w", encoding="utf-8", newline="") as handle:
+            writer = csv.DictWriter(handle, fieldnames=fieldnames)
+            writer.writeheader()
+            writer.writerows(records)
+    console.print(f"Exported {len(records)} candidates to {output.resolve()}")
+
+
+@app.command("review-candidates")
+def review_candidates(
+    status: Annotated[
+        str, typer.Option(help="Review status to display.")
+    ] = CandidateReviewStatus.NEW.value,
+    limit: Annotated[int, typer.Option(min=1, max=1000)] = 100,
+) -> None:
+    """Review candidate leads interactively without automatic canonical imports."""
+    try:
+        selected_status = CandidateReviewStatus(status)
+    except ValueError as error:
+        error_console.print(f"Unknown candidate review status: {status}")
+        raise typer.Exit(code=2) from error
+    engine = _engine_with_schema()
+    with session_scope(engine) as session:
+        refresh_project_matches(session)
+        candidates = list(
+            session.scalars(
+                select(DiscoveryCandidate)
+                .where(DiscoveryCandidate.review_status == selected_status)
+                .order_by(
+                    DiscoveryCandidate.dedupe_score.desc().nullslast(),
+                    DiscoveryCandidate.source_name,
+                    DiscoveryCandidate.raw_name,
+                )
+                .limit(limit)
+            ).all()
+        )
+        if not candidates:
+            console.print(f"No candidates with status {selected_status.value!r}.")
+            return
+        for candidate in candidates:
+            match = candidate.possible_match_project
+            console.print(
+                Panel(
+                    "\n".join(
+                        (
+                            f"Operator: {candidate.raw_operator or 'Unknown'}",
+                            f"Address: {candidate.raw_address or 'Unknown'}",
+                            f"City/postal: {candidate.raw_city or 'Unknown'} / "
+                            f"{candidate.postal_code or 'Unknown'}",
+                            f"Coordinates: {candidate.latitude}, {candidate.longitude}",
+                            f"Source: {candidate.source_name} — {candidate.source_url}",
+                            f"Potential match: "
+                            f"{match.canonical_name if match else 'None'} "
+                            f"({candidate.dedupe_score or 0:.0f}%)",
+                        )
+                    ),
+                    title=candidate.raw_name,
+                )
+            )
+            action = (
+                typer.prompt("[V] Validate [M] Mark duplicate [R] Reject [S] Skip").strip().lower()
+            )
+            if action == "v":
+                candidate.review_status = CandidateReviewStatus.VALIDATED
+            elif action == "m":
+                candidate.review_status = (
+                    CandidateReviewStatus.PROBABLE_DUPLICATE
+                    if match
+                    else CandidateReviewStatus.NEEDS_RESEARCH
+                )
+            elif action == "r":
+                candidate.review_status = CandidateReviewStatus.REJECTED
+            elif action != "s":
+                console.print("Unknown action; candidate skipped.")
+        session.flush()
 
 
 @sources_app.command("validate")

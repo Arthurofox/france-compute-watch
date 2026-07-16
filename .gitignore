@@ -17,5 +17,11 @@ data/discovery/state/*
 !data/discovery/inbox/.gitkeep
 !data/discovery/raw/.gitkeep
 !data/discovery/state/.gitkeep
+data/administrative/inbox/*
+data/administrative/raw/*
+data/administrative/state/*
+!data/administrative/inbox/.gitkeep
+!data/administrative/raw/.gitkeep
+!data/administrative/state/.gitkeep
 reports/france_compute_watch.md
 !reports/.gitkeep

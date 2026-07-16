@@ -7,9 +7,10 @@ values without deleting competing evidence.
 
 This MVP can initialize a local SQLite database, validate and import CSV evidence, identify
 possible duplicates for review, inspect project provenance, export resolved records, and generate
-a Markdown portfolio report. It also includes a validated discovery source registry and a
-quarantined Hermes research contract. It does not yet include a crawler, automatic canonical
-imports, frontend, API, authentication, satellite processing, or cloud deployment.
+a Markdown portfolio report. It also includes public PeeringDB and OpenStreetMap inventory
+collectors, a persistent human-review candidate queue, a validated discovery source registry, and a
+quarantined Hermes research contract. It does not include automatic canonical imports, frontend,
+API, authentication, satellite processing, or cloud deployment.
 
 Real-world data always requires human verification. An imported row is evidence submitted for
 review, not proof that a project or value is correct.
@@ -23,6 +24,7 @@ uv sync
 uv run fcw init
 uv run fcw sources validate
 uv run fcw sources list --enabled-only
+uv run fcw discover all
 uv run fcw import-projects data/inbox/projects.csv --dry-run
 uv run fcw import-projects data/inbox/projects.csv
 uv run fcw list-projects
@@ -54,6 +56,61 @@ boundary are documented in [`docs/DISCOVERY_ENGINE.md`](docs/DISCOVERY_ENGINE.md
 prompt is [`research/prompts/HERMES_DISCOVERY_PROMPT.md`](research/prompts/HERMES_DISCOVERY_PROMPT.md),
 and all candidate output must validate against
 [`research/schemas/discovery_candidate.schema.json`](research/schemas/discovery_candidate.schema.json).
+
+### Mass site discovery
+
+Collect broad public inventories into quarantine, then import and score them for review:
+
+```bash
+uv run fcw discover peeringdb
+uv run fcw discover osm
+uv run fcw discover operators
+uv run fcw discover ovh --evidence-pack data/config/ovhcloud_evidence_pack.json
+uv run fcw import-candidates data/discovery/inbox/peeringdb-TIMESTAMP.json
+uv run fcw import-candidates data/discovery/inbox/openstreetmap-TIMESTAMP.json
+uv run fcw import-candidates data/discovery/inbox/official-operator-portfolios-TIMESTAMP.json
+uv run fcw duplicates --threshold 45
+uv run fcw cluster-candidates --output reports/france_data_center_cluster_review.json
+uv run fcw admin collect-carto --limit 50
+uv run fcw admin collect-icpe --limit 50
+uv run fcw admin collect-sitadel \
+  --carto-manifest data/administrative/inbox/api-carto-TIMESTAMP.json \
+  --limit 50
+uv run fcw admin build-casefiles \
+  --carto-manifest data/administrative/inbox/api-carto-TIMESTAMP.json \
+  --icpe-manifest data/administrative/inbox/georisques-icpe-TIMESTAMP.json \
+  --sitadel-manifest data/administrative/inbox/sitadel-TIMESTAMP.json
+uv run fcw review-candidates --limit 100
+uv run fcw export-candidates --output reports/france_data_center_candidates.csv
+```
+
+Raw responses and normalized inbox files remain under `data/discovery/` and are ignored by Git.
+PeeringDB and OSM results are source records, not automatically verified operational sites. The
+review workflow never merges records or writes canonical claims automatically.
+
+The cluster review command groups geocoded records into nested 50 m building, 150 m site, and
+500 m campus proximity proposals. Ungeocoded records remain explicit leads and cannot inflate the
+physical-site count. The command exports semantic links, provenance, conflicts, preliminary status
+assessments, and a configurable number of priority proposals. These labels remain review bands,
+not verified physical entities. The OVHcloud command is offline: it archives a manually compiled
+evidence pack and never scrapes the operator website. Manual OVHcloud rows remain a separate
+`manual_operator_evidence` family until their referenced artifacts have been independently
+archived and verified; they cannot promote a site's operating status.
+
+Administrative enrichment uses public IGN API Carto, Géorisques ICPE, and SITADEL Dido data.
+Collectors archive raw responses under `data/administrative/raw/` and write validated review
+manifests under `data/administrative/inbox/`. API Carto supplies parcel and planning context; ICPE
+retains nearby regulated-installation leads; SITADEL downloads only the cadastral communes present
+in the Carto snapshot and scores permit links by parcel, applicant, and address. None of these
+collectors creates a canonical status claim. See
+[`docs/ADMINISTRATIVE_ENRICHMENT.md`](docs/ADMINISTRATIVE_ENRICHMENT.md).
+
+`admin build-casefiles` accepts explicit snapshots only. It rechecks the cluster inventory,
+manifest, and referenced raw-snapshot hashes; reproduces Carto, ICPE, and SITADEL evidence from raw
+data; rejects inconsistent counts or site coverage; and creates five independent review axes for
+each proposal: location, existence, construction, completion, and operation. Report generation
+rebuilds the derivation before rendering. Shared permits and AIOTs become review links and never
+merge sites.
 
 ## Importing evidence
 

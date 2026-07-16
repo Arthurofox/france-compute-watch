@@ -1,0 +1,1 @@
+"""Quarantined administrative enrichment collectors."""

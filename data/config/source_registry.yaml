@@ -1,7 +1,146 @@
-version: 1
-updated_at: 2026-07-15
+version: 2
+updated_at: 2026-07-16
 scope: "Discovery of material French data-center and AI-compute infrastructure changes."
 sources:
+  - id: peeringdb-france-facilities
+    name: "PeeringDB facilities — France"
+    publisher: "PeeringDB"
+    source_type: other
+    authority_score: 75
+    is_primary: false
+    collection_method: api
+    url: "https://www.peeringdb.com/api/fac?country=FR&limit=1000&depth=1"
+    cadence: monthly
+    priority: 5
+    enabled: true
+    country: "France"
+    languages: ["en", "fr"]
+    search_terms: ["country=FR", "facility"]
+    watch_for: [new_project, status_change, location_change]
+    notes: "Discovery inventory, not proof of operational status. Cache each response and retain facility-level provenance."
+
+  - id: openstreetmap-france-data-centers
+    name: "OpenStreetMap data-center objects — France"
+    publisher: "OpenStreetMap contributors"
+    source_type: other
+    authority_score: 55
+    is_primary: false
+    collection_method: api
+    url: "https://overpass-api.de/api/interpreter"
+    cadence: monthly
+    priority: 4
+    enabled: true
+    country: "France"
+    languages: ["fr", "en"]
+    search_terms: ["telecom=data_center", "building=data_center", "building=data_centre"]
+    watch_for: [new_project, status_change, location_change]
+    notes: "Community discovery source. Explicit lifecycle-tagged inactive objects are excluded, and every remaining object still requires review."
+
+  - id: equinix-france-locations
+    name: "Equinix data centers — France"
+    publisher: "Equinix"
+    source_type: company_document
+    authority_score: 90
+    is_primary: true
+    collection_method: webpage
+    url: "https://www.equinix.com/fr/fr/data-centers/europe-colocation/france-colocation"
+    cadence: monthly
+    priority: 5
+    enabled: true
+    country: "France"
+    languages: ["fr"]
+    operators: ["Equinix"]
+    search_terms: ["Paris", "Bordeaux", "PA", "BX"]
+    watch_for: [new_project, status_change, location_change]
+
+  - id: digital-realty-france-locations
+    name: "Digital Realty data centers — France"
+    publisher: "Digital Realty"
+    source_type: company_document
+    authority_score: 90
+    is_primary: true
+    collection_method: webpage
+    url: "https://www.digitalrealty.com/fr/data-centers/emea"
+    cadence: monthly
+    priority: 5
+    enabled: true
+    country: "France"
+    languages: ["fr"]
+    operators: ["Digital Realty", "Interxion"]
+    search_terms: ["Paris", "Marseille", "PAR", "MRS"]
+    watch_for: [new_project, status_change, location_change]
+
+  - id: data4-france-locations
+    name: "DATA4 data centers — France"
+    publisher: "DATA4"
+    source_type: company_document
+    authority_score: 90
+    is_primary: true
+    collection_method: webpage
+    url: "https://www.data4group.com/en/data-center-in-paris-france/"
+    cadence: monthly
+    priority: 5
+    enabled: true
+    country: "France"
+    languages: ["en"]
+    operators: ["DATA4"]
+    search_terms: ["PAR01", "PAR02", "PAR03", "Marcoussis", "Nozay"]
+    watch_for: [new_project, status_change, location_change]
+
+  - id: ovhcloud-infrastructure-locations
+    name: "OVHcloud infrastructure locations"
+    publisher: "OVHcloud"
+    source_type: company_document
+    authority_score: 90
+    is_primary: true
+    collection_method: webpage
+    url: "https://us.ovhcloud.com/about/global-infrastructure/locations/"
+    cadence: monthly
+    priority: 5
+    enabled: false
+    country: "France"
+    languages: ["en"]
+    operators: ["OVHcloud"]
+    search_terms: ["France", "Region location", "Number of DC"]
+    watch_for: [new_project, status_change, location_change]
+    notes: "Manual/API-access review only. The current robots.txt explicitly disallows OpenAI agents; do not automate this source without permission. Use `fcw discover ovh` with the versioned offline evidence pack."
+
+  - id: scaleway-product-locations
+    name: "Scaleway product availability by data center"
+    publisher: "Scaleway"
+    source_type: company_document
+    authority_score: 85
+    is_primary: true
+    collection_method: webpage
+    url: "https://www.scaleway.com/en/product-availability-by-region/"
+    cadence: monthly
+    priority: 4
+    enabled: true
+    country: "France"
+    languages: ["en"]
+    operators: ["Scaleway", "OpCore"]
+    search_terms: ["Paris", "DC1", "DC2", "DC3", "DC5"]
+    watch_for: [new_project, status_change, location_change]
+    notes: "Product availability is a current operational signal, not proof of asset ownership or a complete physical-site list."
+
+  - id: telehouse-france-locations
+    name: "Telehouse data centers — France"
+    publisher: "Telehouse France"
+    source_type: company_document
+    authority_score: 90
+    is_primary: true
+    collection_method: webpage
+    url: "https://www.telehouse.fr/connectivite-data-center-telehouse/france/"
+    cadence: monthly
+    priority: 5
+    enabled: true
+    country: "France"
+    languages: ["fr"]
+    operators: ["Telehouse"]
+    search_terms: ["Jeûneurs", "TH2", "TH3", "THM1", "Marseille"]
+    watch_for: [new_project, status_change, location_change]
+    notes: "Portfolio pages explicitly name the Paris and Marseille facilities."
+
   - id: mrae-ile-de-france-2026
     name: "MRAe Île-de-France project opinions — 2026"
     publisher: "MRAe Île-de-France"

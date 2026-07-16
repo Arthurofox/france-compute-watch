@@ -253,7 +253,7 @@
     "owner_name": null,
     "developer_name": "CloudHQ",
     "scope_type": "new_campus",
-    "current_status": "permitted",
+    "current_status": "under_construction",
     "last_verified_at": "2026-07-14T17:35:54.413132",
     "announced_it_mw": 150.0,
     "announced_total_mw": null,
@@ -1213,7 +1213,7 @@
     "owner_name": null,
     "developer_name": "NTT Global Data Centers",
     "scope_type": "new_campus",
-    "current_status": "planning",
+    "current_status": "under_construction",
     "last_verified_at": "2026-07-14T17:35:54.408872",
     "announced_it_mw": 84.0,
     "announced_total_mw": null,
@@ -1221,7 +1221,7 @@
     "announced_it_mw_conflict": false,
     "announced_total_mw_conflict": false,
     "estimated_it_mw_conflict": false,
-    "has_conflict": false
+    "has_conflict": true
   },
   {
     "id": "26d9b02d-49b3-4b27-8e74-343ff2bbc188",
@@ -1605,7 +1605,7 @@
     "announced_it_mw_conflict": false,
     "announced_total_mw_conflict": false,
     "estimated_it_mw_conflict": false,
-    "has_conflict": false
+    "has_conflict": true
   },
   {
     "id": "87ce7771-ace1-4b81-a175-426b500e6b82",
