@@ -9,6 +9,94 @@ verified identity, scope, and evidentiary meaning.
 The three initial source families have different access patterns and must not be treated as one
 generic API.
 
+### Whole-inventory RNB and cadastre pass
+
+The all-candidate pass is separate from the priority-site casefile workflow. It consumes the
+complete, content-hashed cluster inventory and gives every candidate an explicit disposition:
+
+- candidates with coordinates share deduplicated seven-decimal point queries to the RNB closest-
+  building endpoint and API Carto cadastre;
+- candidates without coordinates but with a street address share RNB address queries, for which
+  the RNB invokes BAN geocoding and returns its score and interoperability key;
+- candidates with neither coordinates nor a street address remain explicit skipped records.
+
+Run the current national inventory with:
+
+```bash
+uv run fcw admin enrich-candidates \
+  --inventory reports/france_data_center_cluster_review_with_public_inventories.json \
+  --output-root data/administrative
+
+uv run fcw admin report-candidate-enrichment \
+  data/administrative/inbox/candidate-enrichment-TIMESTAMP.json \
+  --output reports/CANDIDATE_ENRICHMENT_REVIEW.md
+```
+
+The default 0.2-second interval remains below the RNB's published maximum of 20 requests per
+second. The manifest is checkpointed every 25 requests. If a process stops or a public endpoint
+fails, rerun only unfinished or failed requests with:
+
+```bash
+uv run fcw admin enrich-candidates \
+  --inventory reports/france_data_center_cluster_review_with_public_inventories.json \
+  --resume-manifest data/administrative/inbox/candidate-enrichment-TIMESTAMP.json
+```
+
+Successful raw responses are hashed and verified before a resume skips them. RNB response shapes
+are retained in raw quarantine; the manifest stores stable building IDs, distances, addresses,
+external IDs, points, and geometry hashes. Multiple buildings and parcels remain multiple review
+possibilities. An RNB building status describes the building, not data-center operation. BAN score
+describes address-geocoding quality, not facility identity. The pass never replaces discovery
+coordinates, selects a canonical building, merges candidates, or creates a claim.
+
+Official references:
+
+- <https://rnb-fr.gitbook.io/documentation/api-et-outils/api-batiments/rechercher-un-batiment>
+- <https://rnb-fr.gitbook.io/documentation/guides/faire-et-refaire-un-rapprochement-avec-le-rnb>
+- <https://apicarto.ign.fr/api/doc/cadastre>
+
+### Residual candidate pass
+
+`refine-candidate-gaps` consumes a completed whole-inventory manifest and covers exactly the
+candidates for which that pass retained no RNB result. Both the frozen inventory and parent
+manifest are SHA-256 bound and the parent raw snapshots are reparsed before any new request.
+
+The second pass uses four bounded strategies:
+
+- a cleaned address is searched through the official Géoplateforme geocoder; only a `housenumber`
+  point above the configured score and with a compatible postcode may drive an RNB BAN-key lookup
+  and one cadastral query;
+- an empty BAN-key lookup may trigger one closest-building fallback at the parent pass radius;
+- a located gap uses its parent cadastral parcel for an RNB plot lookup, then one 150-metre fallback
+  only when the parcel returns no building;
+- an unlocated alias with exactly one existing semantic site link may retain the RNB IDs of located
+  site members as site context. This never selects a building or coordinate for the alias.
+
+Street and locality centroids are preserved as suggestions but never used downstream. Run and
+report the pass with:
+
+```bash
+uv run fcw admin refine-candidate-gaps \
+  --inventory reports/france_data_center_cluster_review_with_public_inventories.json \
+  --base-manifest data/administrative/inbox/candidate-enrichment-TIMESTAMP.json \
+  --output-root data/administrative
+
+uv run fcw admin report-residual-enrichment \
+  data/administrative/inbox/residual-enrichment-TIMESTAMP.json \
+  --output reports/RESIDUAL_CANDIDATE_ENRICHMENT_REVIEW.md
+```
+
+The Géoplateforme source is the current official geocoder rather than the deprecated historical
+`api-adresse.data.gouv.fr` endpoint. Each new response is immutable and content-hashed. A precise
+BAN point, parcel, nearby building, or semantic-site context remains a review suggestion and never
+updates the discovery candidate or canonical database.
+
+Official references:
+
+- <https://cartes.gouv.fr/aide/fr/guides-utilisateur/utiliser-les-services-de-la-geoplateforme/geocodage/>
+- <https://adresse.data.gouv.fr/outils/api-doc/adresse>
+- <https://rnb-fr.gitbook.io/documentation/api-et-outils/api-batiments/rechercher-un-batiment>
+
 ### API Carto and Géoportail de l'Urbanisme
 
 The IGN API Carto modules accept point or surface GeoJSON in WGS84 and return GeoJSON feature
@@ -105,7 +193,8 @@ entity on the same campus.
 
 The API Carto JSON Schema is
 [`research/schemas/administrative_enrichment.schema.json`](../research/schemas/administrative_enrichment.schema.json).
-API Carto, ICPE, and SITADEL manifests are also validated by the strict Pydantic models in
+API Carto, RNB/cadastre candidate enrichment, residual enrichment, ICPE, and SITADEL manifests are
+also validated by the strict Pydantic models in
 `src/france_compute_watch/administrative/schemas.py` before they are written.
 
 ## Unified site casefiles

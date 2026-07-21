@@ -11,7 +11,7 @@ from enum import StrEnum
 from itertools import combinations
 from typing import Any
 
-from france_compute_watch.discovery.matching import candidate_pair_score
+from france_compute_watch.discovery.matching import candidate_pair_score, site_code_conflict
 from france_compute_watch.models import DiscoveryCandidate
 from france_compute_watch.normalization import (
     normalize_municipality,
@@ -34,6 +34,8 @@ CLUSTER_RADII_M = {
     ClusterLevel.CAMPUS: 500,
 }
 SOURCE_FAMILIES = {
+    "cerema-enrezo": "public_consolidated_inventory",
+    "drieat-idf-datacenters": "government_regional_inventory",
     "official-operator-portfolios": "official_operator",
     "ovhcloud-manual-evidence": "manual_operator_evidence",
     "openstreetmap": "openstreetmap",
@@ -299,6 +301,23 @@ def _review_link_type(
     match = candidate_pair_score(left, right)
     if same_site:
         return "same_site_proximity", True
+    left_postal_codes = _postal_codes(left)
+    right_postal_codes = _postal_codes(right)
+    if (
+        left_postal_codes
+        and right_postal_codes
+        and left_postal_codes.isdisjoint(right_postal_codes)
+    ):
+        if match.site_code_match:
+            return "facility_code_identity_with_postal_conflict", True
+        return "postal_code_conflict", False
+    if site_code_conflict(
+        left.raw_name,
+        left.raw_operator,
+        right.raw_name,
+        right.raw_operator,
+    ):
+        return "facility_code_conflict", False
     left_municipality = normalize_municipality(left.raw_city)
     right_municipality = normalize_municipality(right.raw_city)
     if left_municipality and right_municipality and left_municipality != right_municipality:

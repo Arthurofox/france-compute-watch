@@ -29,16 +29,22 @@ scored independently.
 
 ## Public site inventory sweep
 
-PeeringDB and OpenStreetMap have deterministic collectors for broad site discovery. They run
-without credentials, enforce bounded response sizes and redirect host allowlists, and always write
-the source response before the normalized candidate file:
+PeeringDB, OpenStreetMap, Cerema EnRezo, and the DRIEAT Île-de-France inventory have deterministic
+collectors for broad site discovery. They run without credentials, enforce bounded response sizes
+and redirect host allowlists, and always write the source response before the normalized candidate
+file:
 
 ```bash
 uv run fcw discover peeringdb
 uv run fcw discover osm
 uv run fcw discover operators
 uv run fcw discover ovh --evidence-pack data/config/ovhcloud_evidence_pack.json
-# Or run all three sequentially; Overpass requests must not be parallelized.
+uv run fcw discover enrezo
+uv run fcw discover drieat-idf
+uv run fcw discover datagouv-catalog
+# Or collect the two public inventories and catalog metadata in one bounded run.
+uv run fcw discover national
+# `all` also includes these sources; Overpass requests must not be parallelized.
 uv run fcw discover all
 
 uv run fcw import-candidates data/discovery/inbox/FILE.json --dry-run
@@ -48,6 +54,45 @@ uv run fcw cluster-candidates --output reports/france_data_center_cluster_review
 uv run fcw review-candidates
 uv run fcw export-candidates --output reports/france_data_center_candidates.csv
 ```
+
+EnRezo is a national consolidated lead inventory. Its upstream `source` and `confiance` fields are
+preserved in each raw candidate payload, but the layer may include community maps, directories,
+and web research. It uses the `public_consolidated_inventory` source family and cannot promote an
+operational status. DRIEAT is a regional government inventory whose lifecycle, MW band, and ICPE
+fields remain source-scoped review evidence. It uses `government_regional_inventory` and likewise
+creates no canonical status claim.
+
+The data.gouv collector monitors catalog metadata rather than physical sites. It queries the public
+REST API directly, archives every search page, deduplicates datasets by stable ID, and optionally
+compares with an explicit previous manifest:
+
+```bash
+uv run fcw discover datagouv-catalog \
+  --previous-manifest data/discovery/state/datagouv-datacenter-catalog-PREVIOUS.json
+```
+
+The manifest reports new, changed, and missing dataset IDs. Missing records are never deleted.
+The official data.gouv MCP remains useful for interactive exploration, but it is not a runtime
+dependency because scheduled collection must be replayable from fixed HTTP requests and snapshots.
+
+Build the national coverage queue before importing the new reference candidates. The frozen
+baseline and every collector envelope are explicit inputs:
+
+```bash
+uv run fcw build-national-gap-queue \
+  --inventory reports/france_data_center_cluster_review_national.json \
+  --candidate-file data/discovery/inbox/cerema-enrezo-TIMESTAMP.json \
+  --candidate-file data/discovery/inbox/drieat-idf-datacenters-TIMESTAMP.json \
+  --output reports/france_data_center_national_gap_queue.json \
+  --as-of 2026-07-21T00:00:00Z
+```
+
+The command verifies each raw snapshot hash and deterministically reproduces its normalized rows.
+It compares reference records only with candidates already present in the baseline, never with the
+other new reference source. `review_queue` includes records beyond the 150-metre site band;
+`gap_queue` is the stricter subset beyond 500 metres. Records without baseline coordinates remain
+explicit unlocated tasks. Queue length is a count of source records, not distinct physical
+datacenters.
 
 PeeringDB records are interconnection facilities, not an exhaustive operational registry.
 OpenStreetMap objects are community-maintained and may represent a building, a campus outline, or
@@ -84,11 +129,28 @@ newest included candidate observation, so identical database state produces iden
 Administrative spatial enrichment is a separate quarantine stage:
 
 ```bash
+uv run fcw admin enrich-candidates \
+  --inventory reports/france_data_center_cluster_review_with_public_inventories.json
+
+uv run fcw admin refine-candidate-gaps \
+  --inventory reports/france_data_center_cluster_review_with_public_inventories.json \
+  --base-manifest data/administrative/inbox/candidate-enrichment-TIMESTAMP.json
+
 uv run fcw admin collect-carto \
   --inventory reports/france_data_center_cluster_review.json \
   --layers cadastre_parcelle,gpu_zone_urba \
   --limit 50
 ```
+
+`enrich-candidates` covers the complete candidate list rather than a limited priority queue. It
+deduplicates RNB building and cadastral-parcel requests for located candidates, uses the RNB's BAN-
+backed address endpoint for precise unlocated addresses, and records an explicit skip for records
+without enough location detail. Its resumable manifest never changes stored candidate coordinates.
+`refine-candidate-gaps` then covers exactly the unresolved subset with cleaned official geocoding,
+RNB parcel/BAN-key queries, one bounded nearest-building fallback, and explicit semantic-site
+context. It also remains non-canonical and leaves every residual candidate with a review outcome.
+The existing `collect-carto` path remains site-aligned because SITADEL and unified casefiles depend
+on its priority-site coverage semantics.
 
 The collector queries distinct candidate coordinates rather than a derived centroid, because a
 campus centroid can fall between buildings or outside the relevant parcel. Every raw GeoJSON

@@ -1,10 +1,14 @@
 """Offline command-line smoke tests."""
 
+import json
 from pathlib import Path
 
+from sqlalchemy.orm import Session
 from typer.testing import CliRunner
 
 from france_compute_watch.cli import app
+from france_compute_watch.database import create_database_engine, initialize_database
+from france_compute_watch.models import DiscoveryCandidate
 
 runner = CliRunner()
 
@@ -83,3 +87,40 @@ def _extract_project_prefix(database_path: Path) -> str:
         project_id = session.scalar(select(Project.id))
     assert project_id is not None
     return project_id[:8]
+
+
+def test_duplicates_json_exposes_negative_match_signals(tmp_path: Path, monkeypatch) -> None:
+    database_path = tmp_path / "watch.db"
+    monkeypatch.setenv("FCW_DB_PATH", str(database_path))
+    engine = create_database_engine(database_path)
+    initialize_database(engine)
+    with Session(engine) as session:
+        session.add_all(
+            (
+                DiscoveryCandidate(
+                    raw_name="Fictional Marseille Primary",
+                    raw_operator="Fictional Compute",
+                    raw_city="Marseille",
+                    postal_code="13015",
+                    source_name="fictional-a",
+                    source_external_id="primary-a",
+                    source_url="https://example.invalid/a",
+                ),
+                DiscoveryCandidate(
+                    raw_name="Fictional Marseille Primary",
+                    raw_operator="Fictional Compute",
+                    raw_city="Marseille",
+                    postal_code="93200",
+                    source_name="fictional-b",
+                    source_external_id="primary-b",
+                    source_url="https://example.invalid/b",
+                ),
+            )
+        )
+        session.commit()
+
+    result = runner.invoke(app, ["duplicates", "--format", "json"])
+
+    assert result.exit_code == 0, result.output
+    payload = json.loads(result.output)
+    assert payload["pairs"][0]["conflicts"] == ["postal_code_conflict"]

@@ -19,9 +19,9 @@
     "building_proposal_count": 462,
     "site_proposal_count": 386,
     "campus_proposal_count": 330,
-    "review_pair_count": 313,
+    "review_pair_count": 319,
     "high_score_pair_count": 48,
-    "existing_project_match_count": 28,
+    "existing_project_match_count": 10,
     "triple_source_site_proposal_count": 16,
     "operational_probable_site_proposal_count": 22,
     "priority_site_count": 386
@@ -107,12 +107,7 @@
       "source_record_status": "officially_listed",
       "last_seen_at": "2026-07-16T16:11:34.708301",
       "review_status": "new",
-      "possible_match_project": {
-        "id": "05f82b12-af14-4e26-a563-0325c0b527d0",
-        "name": "Digital Realty MRS5",
-        "status": "planning",
-        "score": 45.0
-      }
+      "possible_match_project": null
     },
     {
       "id": "e088179d-4a28-4459-a203-dd1c5f7315e9",
@@ -130,12 +125,7 @@
       "source_record_status": "officially_listed",
       "last_seen_at": "2026-07-16T16:11:34.708301",
       "review_status": "new",
-      "possible_match_project": {
-        "id": "05f82b12-af14-4e26-a563-0325c0b527d0",
-        "name": "Digital Realty MRS5",
-        "status": "planning",
-        "score": 60.0
-      }
+      "possible_match_project": null
     },
     {
       "id": "3652fbff-87c7-4b37-8f9d-8803e82992e1",
@@ -153,12 +143,7 @@
       "source_record_status": "officially_listed",
       "last_seen_at": "2026-07-16T16:11:34.708301",
       "review_status": "new",
-      "possible_match_project": {
-        "id": "05f82b12-af14-4e26-a563-0325c0b527d0",
-        "name": "Digital Realty MRS5",
-        "status": "planning",
-        "score": 60.0
-      }
+      "possible_match_project": null
     },
     {
       "id": "382f2ffc-1a19-4776-82be-2c054cb9eddf",
@@ -176,12 +161,7 @@
       "source_record_status": "officially_listed",
       "last_seen_at": "2026-07-16T16:11:34.708301",
       "review_status": "new",
-      "possible_match_project": {
-        "id": "05f82b12-af14-4e26-a563-0325c0b527d0",
-        "name": "Digital Realty MRS5",
-        "status": "planning",
-        "score": 60.0
-      }
+      "possible_match_project": null
     },
     {
       "id": "34fc41d9-7f01-408c-9803-1ede6d7280a6",
@@ -371,12 +351,7 @@
       "source_record_status": "officially_listed",
       "last_seen_at": "2026-07-16T16:11:34.708301",
       "review_status": "new",
-      "possible_match_project": {
-        "id": "05f82b12-af14-4e26-a563-0325c0b527d0",
-        "name": "Digital Realty MRS5",
-        "status": "planning",
-        "score": 45.0
-      }
+      "possible_match_project": null
     },
     {
       "id": "c1fa4da4-e76a-41f3-ade1-d708346736f9",
@@ -394,12 +369,7 @@
       "source_record_status": "officially_listed",
       "last_seen_at": "2026-07-16T16:11:34.708301",
       "review_status": "new",
-      "possible_match_project": {
-        "id": "7144093b-1c99-4d09-8a91-c9b7711f16a5",
-        "name": "Digital Realty MRS6",
-        "status": "planning",
-        "score": 45.0
-      }
+      "possible_match_project": null
     },
     {
       "id": "940bd86c-471c-415b-b16b-d734bfddfc1b",
@@ -489,12 +459,7 @@
       "source_record_status": "officially_operated",
       "last_seen_at": "2026-07-16T16:11:34.708301",
       "review_status": "new",
-      "possible_match_project": {
-        "id": "b71ff6d8-9283-4962-9ff7-e167cf16c511",
-        "name": "Equinix PA12x",
-        "status": "under_construction",
-        "score": 45.0
-      }
+      "possible_match_project": null
     },
     {
       "id": "db02f415-b0c0-48d5-ba8b-c33771ddbf19",
@@ -513,9 +478,9 @@
       "last_seen_at": "2026-07-16T16:11:34.708301",
       "review_status": "new",
       "possible_match_project": {
-        "id": "b71ff6d8-9283-4962-9ff7-e167cf16c511",
-        "name": "Equinix PA12x",
-        "status": "under_construction",
+        "id": "8d51ef52-dd78-42c5-a042-51f7e127da2c",
+        "name": "Equinix PA13x Meudon",
+        "status": "operational",
         "score": 45.0
       }
     },
@@ -535,12 +500,7 @@
       "source_record_status": "officially_operated",
       "last_seen_at": "2026-07-16T16:11:34.708301",
       "review_status": "new",
-      "possible_match_project": {
-        "id": "b71ff6d8-9283-4962-9ff7-e167cf16c511",
-        "name": "Equinix PA12x",
-        "status": "under_construction",
-        "score": 45.0
-      }
+      "possible_match_project": null
     },
     {
       "id": "38a26729-02bb-4b51-aee7-e516039a1bbc",
@@ -648,12 +608,7 @@
       "source_record_status": "officially_operated",
       "last_seen_at": "2026-07-16T16:11:34.708301",
       "review_status": "new",
-      "possible_match_project": {
-        "id": "b71ff6d8-9283-4962-9ff7-e167cf16c511",
-        "name": "Equinix PA12x",
-        "status": "under_construction",
-        "score": 45.0
-      }
+      "possible_match_project": null
     },
     {
       "id": "56cd6c9b-2e85-48ab-9ac2-e70e82c1b46f",
@@ -671,12 +626,7 @@
       "source_record_status": "officially_operated",
       "last_seen_at": "2026-07-16T16:11:34.708301",
       "review_status": "new",
-      "possible_match_project": {
-        "id": "b71ff6d8-9283-4962-9ff7-e167cf16c511",
-        "name": "Equinix PA12x",
-        "status": "under_construction",
-        "score": 45.0
-      }
+      "possible_match_project": null
     },
     {
       "id": "ee53ea77-f22a-4168-b777-f35d068101c1",
@@ -3165,12 +3115,7 @@
       "source_record_status": "active_tagged",
       "last_seen_at": "2026-07-16T15:58:48.934934",
       "review_status": "new",
-      "possible_match_project": {
-        "id": "05f82b12-af14-4e26-a563-0325c0b527d0",
-        "name": "Digital Realty MRS5",
-        "status": "planning",
-        "score": 45.0
-      }
+      "possible_match_project": null
     },
     {
       "id": "4dc22794-fc9c-4864-a2ae-2668c4e0ac3b",
@@ -3206,12 +3151,7 @@
       "source_record_status": "active_tagged",
       "last_seen_at": "2026-07-16T15:58:48.934934",
       "review_status": "new",
-      "possible_match_project": {
-        "id": "b71ff6d8-9283-4962-9ff7-e167cf16c511",
-        "name": "Equinix PA12x",
-        "status": "under_construction",
-        "score": 45.0
-      }
+      "possible_match_project": null
     },
     {
       "id": "734a91bd-b265-4109-a434-dc204a80347f",
@@ -3229,12 +3169,7 @@
       "source_record_status": "active_tagged",
       "last_seen_at": "2026-07-16T15:58:48.934934",
       "review_status": "new",
-      "possible_match_project": {
-        "id": "b71ff6d8-9283-4962-9ff7-e167cf16c511",
-        "name": "Equinix PA12x",
-        "status": "under_construction",
-        "score": 45.0
-      }
+      "possible_match_project": null
     },
     {
       "id": "a2008218-ace1-4894-8a09-cc23767429ec",
@@ -4589,12 +4524,7 @@
       "source_record_status": "active_tagged",
       "last_seen_at": "2026-07-16T15:58:48.934934",
       "review_status": "new",
-      "possible_match_project": {
-        "id": "05f82b12-af14-4e26-a563-0325c0b527d0",
-        "name": "Digital Realty MRS5",
-        "status": "planning",
-        "score": 45.0
-      }
+      "possible_match_project": null
     },
     {
       "id": "2d49c3bd-5d70-42cb-9360-9ffdf99da519",
@@ -4612,12 +4542,7 @@
       "source_record_status": "active_tagged",
       "last_seen_at": "2026-07-16T15:58:48.934934",
       "review_status": "new",
-      "possible_match_project": {
-        "id": "05f82b12-af14-4e26-a563-0325c0b527d0",
-        "name": "Digital Realty MRS5",
-        "status": "planning",
-        "score": 45.0
-      }
+      "possible_match_project": null
     },
     {
       "id": "603649ee-7be4-4a8d-a7a1-1154a3896bab",
@@ -5121,12 +5046,7 @@
       "source_record_status": "active_tagged",
       "last_seen_at": "2026-07-16T15:58:48.934934",
       "review_status": "new",
-      "possible_match_project": {
-        "id": "b71ff6d8-9283-4962-9ff7-e167cf16c511",
-        "name": "Equinix PA12x",
-        "status": "under_construction",
-        "score": 45.0
-      }
+      "possible_match_project": null
     },
     {
       "id": "bfd23094-616e-4df8-8123-18e60f0930d4",
@@ -5846,12 +5766,7 @@
       "source_record_status": "active_tagged",
       "last_seen_at": "2026-07-16T15:58:48.934934",
       "review_status": "new",
-      "possible_match_project": {
-        "id": "05f82b12-af14-4e26-a563-0325c0b527d0",
-        "name": "Digital Realty MRS5",
-        "status": "planning",
-        "score": 45.0
-      }
+      "possible_match_project": null
     },
     {
       "id": "594b5d66-322b-4406-a983-aca7d141d909",
@@ -7004,9 +6919,9 @@
       "last_seen_at": "2026-07-16T15:58:48.934934",
       "review_status": "new",
       "possible_match_project": {
-        "id": "b71ff6d8-9283-4962-9ff7-e167cf16c511",
-        "name": "Equinix PA12x",
-        "status": "under_construction",
+        "id": "8d51ef52-dd78-42c5-a042-51f7e127da2c",
+        "name": "Equinix PA13x Meudon",
+        "status": "operational",
         "score": 45.0
       }
     },
@@ -7152,12 +7067,7 @@
       "source_record_status": "active_tagged",
       "last_seen_at": "2026-07-16T15:58:48.934934",
       "review_status": "new",
-      "possible_match_project": {
-        "id": "b71ff6d8-9283-4962-9ff7-e167cf16c511",
-        "name": "Equinix PA12x",
-        "status": "under_construction",
-        "score": 45.0
-      }
+      "possible_match_project": null
     },
     {
       "id": "75719632-9aa0-4180-8310-f5809adbfff5",
@@ -39174,7 +39084,7 @@
       "left_site_id": "site-4d82e9b4006e",
       "right_site_id": "site-6623aac9853c",
       "same_site_proposal": false,
-      "link_type": "municipality_conflict",
+      "link_type": "facility_code_conflict",
       "score": 80.0,
       "distance_m": 86.2,
       "explanation": "distance 86 m; operator matches; name similarity 50%; address/postal matches"
@@ -39812,7 +39722,7 @@
       "left_site_id": "site-f5f0a8ce3df0",
       "right_site_id": "site-d814911be06f",
       "same_site_proposal": false,
-      "link_type": "municipality_conflict",
+      "link_type": "facility_code_conflict",
       "score": 60.0,
       "distance_m": 265.5,
       "explanation": "distance 266 m; operator matches; name similarity 96%; address/postal matches"
@@ -40296,7 +40206,7 @@
       "left_site_id": "site-cf4578fbc34d",
       "right_site_id": null,
       "same_site_proposal": false,
-      "link_type": "weak_semantic_review",
+      "link_type": "facility_code_conflict",
       "score": 45.0,
       "distance_m": null,
       "explanation": "distance unknown; operator matches; name similarity 96%; address/postal differs/missing"
@@ -40340,7 +40250,7 @@
       "left_site_id": null,
       "right_site_id": "site-caa7f5993cbd",
       "same_site_proposal": false,
-      "link_type": "weak_semantic_review",
+      "link_type": "facility_code_conflict",
       "score": 45.0,
       "distance_m": null,
       "explanation": "distance unknown; operator matches; name similarity 91%; address/postal differs/missing"
@@ -40351,7 +40261,7 @@
       "left_site_id": null,
       "right_site_id": "site-4d82e9b4006e",
       "same_site_proposal": false,
-      "link_type": "municipality_conflict",
+      "link_type": "facility_code_conflict",
       "score": 45.0,
       "distance_m": null,
       "explanation": "distance unknown; operator matches; name similarity 91%; address/postal differs/missing"
@@ -40362,7 +40272,7 @@
       "left_site_id": null,
       "right_site_id": "site-6623aac9853c",
       "same_site_proposal": false,
-      "link_type": "municipality_conflict",
+      "link_type": "facility_code_conflict",
       "score": 45.0,
       "distance_m": null,
       "explanation": "distance unknown; operator matches; name similarity 87%; address/postal differs/missing"
@@ -40373,7 +40283,7 @@
       "left_site_id": null,
       "right_site_id": "site-28c13d081bcf",
       "same_site_proposal": false,
-      "link_type": "municipality_conflict",
+      "link_type": "facility_code_conflict",
       "score": 45.0,
       "distance_m": null,
       "explanation": "distance unknown; operator matches; name similarity 91%; address/postal differs/missing"
@@ -40384,7 +40294,7 @@
       "left_site_id": null,
       "right_site_id": "site-6623aac9853c",
       "same_site_proposal": false,
-      "link_type": "municipality_conflict",
+      "link_type": "facility_code_conflict",
       "score": 45.0,
       "distance_m": null,
       "explanation": "distance unknown; operator matches; name similarity 87%; address/postal differs/missing"
@@ -40395,7 +40305,7 @@
       "left_site_id": null,
       "right_site_id": "site-189a62d37229",
       "same_site_proposal": false,
-      "link_type": "municipality_conflict",
+      "link_type": "facility_code_conflict",
       "score": 45.0,
       "distance_m": null,
       "explanation": "distance unknown; operator matches; name similarity 91%; address/postal differs/missing"
@@ -40406,7 +40316,7 @@
       "left_site_id": null,
       "right_site_id": "site-28c13d081bcf",
       "same_site_proposal": false,
-      "link_type": "municipality_conflict",
+      "link_type": "facility_code_conflict",
       "score": 45.0,
       "distance_m": null,
       "explanation": "distance unknown; operator matches; name similarity 87%; address/postal differs/missing"
@@ -40417,7 +40327,7 @@
       "left_site_id": null,
       "right_site_id": "site-c306b590f41d",
       "same_site_proposal": false,
-      "link_type": "municipality_conflict",
+      "link_type": "facility_code_conflict",
       "score": 45.0,
       "distance_m": null,
       "explanation": "distance unknown; operator matches; name similarity 91%; address/postal differs/missing"
@@ -40439,7 +40349,7 @@
       "left_site_id": null,
       "right_site_id": "site-6623aac9853c",
       "same_site_proposal": false,
-      "link_type": "municipality_conflict",
+      "link_type": "facility_code_conflict",
       "score": 45.0,
       "distance_m": null,
       "explanation": "distance unknown; operator matches; name similarity 91%; address/postal differs/missing"
@@ -40450,7 +40360,7 @@
       "left_site_id": null,
       "right_site_id": "site-9f4bc0a3e319",
       "same_site_proposal": false,
-      "link_type": "weak_semantic_review",
+      "link_type": "facility_code_conflict",
       "score": 45.0,
       "distance_m": null,
       "explanation": "distance unknown; operator matches; name similarity 95%; address/postal differs/missing"
@@ -40461,7 +40371,7 @@
       "left_site_id": null,
       "right_site_id": "site-9f4bc0a3e319",
       "same_site_proposal": false,
-      "link_type": "weak_semantic_review",
+      "link_type": "facility_code_conflict",
       "score": 45.0,
       "distance_m": null,
       "explanation": "distance unknown; operator matches; name similarity 95%; address/postal differs/missing"
@@ -40483,7 +40393,7 @@
       "left_site_id": null,
       "right_site_id": "site-689285b2a41b",
       "same_site_proposal": false,
-      "link_type": "municipality_conflict",
+      "link_type": "postal_code_conflict",
       "score": 45.0,
       "distance_m": null,
       "explanation": "distance unknown; operator matches; name similarity 87%; address/postal differs/missing"
@@ -40494,10 +40404,21 @@
       "left_site_id": null,
       "right_site_id": "site-9f4bc0a3e319",
       "same_site_proposal": false,
-      "link_type": "weak_semantic_review",
+      "link_type": "facility_code_conflict",
       "score": 45.0,
       "distance_m": null,
       "explanation": "distance unknown; operator matches; name similarity 95%; address/postal differs/missing"
+    },
+    {
+      "left_candidate_id": "2d49c3bd-5d70-42cb-9360-9ffdf99da519",
+      "right_candidate_id": "6a71e16a-0b55-469a-ba24-ad3ccad4db4e",
+      "left_site_id": "site-9f4bc0a3e319",
+      "right_site_id": "site-1a6059d1149d",
+      "same_site_proposal": false,
+      "link_type": "coordinate_conflict",
+      "score": 45.0,
+      "distance_m": 3807.2,
+      "explanation": "distance 3807 m; operator matches; site code matches; address/postal differs/missing"
     },
     {
       "left_candidate_id": "34fc41d9-7f01-408c-9803-1ede6d7280a6",
@@ -40505,7 +40426,7 @@
       "left_site_id": null,
       "right_site_id": "site-9f4bc0a3e319",
       "same_site_proposal": false,
-      "link_type": "weak_semantic_review",
+      "link_type": "facility_code_conflict",
       "score": 45.0,
       "distance_m": null,
       "explanation": "distance unknown; operator matches; name similarity 95%; address/postal differs/missing"
@@ -40516,7 +40437,7 @@
       "left_site_id": null,
       "right_site_id": "site-9f4bc0a3e319",
       "same_site_proposal": false,
-      "link_type": "weak_semantic_review",
+      "link_type": "facility_code_conflict",
       "score": 45.0,
       "distance_m": null,
       "explanation": "distance unknown; operator matches; name similarity 95%; address/postal differs/missing"
@@ -40527,7 +40448,7 @@
       "left_site_id": null,
       "right_site_id": "site-1a6059d1149d",
       "same_site_proposal": false,
-      "link_type": "weak_semantic_review",
+      "link_type": "facility_code_conflict",
       "score": 45.0,
       "distance_m": null,
       "explanation": "distance unknown; operator matches; name similarity 95%; address/postal differs/missing"
@@ -40538,7 +40459,7 @@
       "left_site_id": null,
       "right_site_id": "site-9f4bc0a3e319",
       "same_site_proposal": false,
-      "link_type": "weak_semantic_review",
+      "link_type": "facility_code_conflict",
       "score": 45.0,
       "distance_m": null,
       "explanation": "distance unknown; operator matches; name similarity 95%; address/postal differs/missing"
@@ -40560,7 +40481,7 @@
       "left_site_id": null,
       "right_site_id": "site-9f4bc0a3e319",
       "same_site_proposal": false,
-      "link_type": "weak_semantic_review",
+      "link_type": "facility_code_conflict",
       "score": 45.0,
       "distance_m": null,
       "explanation": "distance unknown; operator matches; name similarity 95%; address/postal differs/missing"
@@ -40571,10 +40492,21 @@
       "left_site_id": null,
       "right_site_id": "site-1a6059d1149d",
       "same_site_proposal": false,
-      "link_type": "weak_semantic_review",
+      "link_type": "facility_code_conflict",
       "score": 45.0,
       "distance_m": null,
       "explanation": "distance unknown; operator matches; name similarity 95%; address/postal differs/missing"
+    },
+    {
+      "left_candidate_id": "3652fbff-87c7-4b37-8f9d-8803e82992e1",
+      "right_candidate_id": "6a71e16a-0b55-469a-ba24-ad3ccad4db4e",
+      "left_site_id": null,
+      "right_site_id": "site-1a6059d1149d",
+      "same_site_proposal": false,
+      "link_type": "semantic_identity_review",
+      "score": 45.0,
+      "distance_m": null,
+      "explanation": "distance unknown; operator matches; site code matches; address/postal differs/missing"
     },
     {
       "left_candidate_id": "3652fbff-87c7-4b37-8f9d-8803e82992e1",
@@ -40582,7 +40514,7 @@
       "left_site_id": null,
       "right_site_id": "site-9f4bc0a3e319",
       "same_site_proposal": false,
-      "link_type": "weak_semantic_review",
+      "link_type": "facility_code_conflict",
       "score": 45.0,
       "distance_m": null,
       "explanation": "distance unknown; operator matches; name similarity 95%; address/postal differs/missing"
@@ -40593,7 +40525,7 @@
       "left_site_id": null,
       "right_site_id": "site-1a6059d1149d",
       "same_site_proposal": false,
-      "link_type": "weak_semantic_review",
+      "link_type": "facility_code_conflict",
       "score": 45.0,
       "distance_m": null,
       "explanation": "distance unknown; operator matches; name similarity 89%; address/postal differs/missing"
@@ -40604,7 +40536,7 @@
       "left_site_id": null,
       "right_site_id": "site-689285b2a41b",
       "same_site_proposal": false,
-      "link_type": "municipality_conflict",
+      "link_type": "postal_code_conflict",
       "score": 45.0,
       "distance_m": null,
       "explanation": "distance unknown; operator matches; name similarity 97%; address/postal differs/missing"
@@ -40615,7 +40547,7 @@
       "left_site_id": null,
       "right_site_id": "site-189a62d37229",
       "same_site_proposal": false,
-      "link_type": "semantic_identity_review",
+      "link_type": "facility_code_identity_with_postal_conflict",
       "score": 45.0,
       "distance_m": null,
       "explanation": "distance unknown; operator matches; site code matches; address/postal differs/missing"
@@ -40626,7 +40558,7 @@
       "left_site_id": null,
       "right_site_id": "site-9f4bc0a3e319",
       "same_site_proposal": false,
-      "link_type": "weak_semantic_review",
+      "link_type": "facility_code_conflict",
       "score": 45.0,
       "distance_m": null,
       "explanation": "distance unknown; operator matches; name similarity 95%; address/postal differs/missing"
@@ -40648,10 +40580,21 @@
       "left_site_id": null,
       "right_site_id": "site-1a6059d1149d",
       "same_site_proposal": false,
-      "link_type": "weak_semantic_review",
+      "link_type": "facility_code_conflict",
       "score": 45.0,
       "distance_m": null,
       "explanation": "distance unknown; operator matches; name similarity 95%; address/postal differs/missing"
+    },
+    {
+      "left_candidate_id": "382f2ffc-1a19-4776-82be-2c054cb9eddf",
+      "right_candidate_id": "6a71e16a-0b55-469a-ba24-ad3ccad4db4e",
+      "left_site_id": null,
+      "right_site_id": "site-1a6059d1149d",
+      "same_site_proposal": false,
+      "link_type": "semantic_identity_review",
+      "score": 45.0,
+      "distance_m": null,
+      "explanation": "distance unknown; operator matches; site code matches; address/postal differs/missing"
     },
     {
       "left_candidate_id": "382f2ffc-1a19-4776-82be-2c054cb9eddf",
@@ -40659,7 +40602,7 @@
       "left_site_id": null,
       "right_site_id": "site-9f4bc0a3e319",
       "same_site_proposal": false,
-      "link_type": "weak_semantic_review",
+      "link_type": "facility_code_conflict",
       "score": 45.0,
       "distance_m": null,
       "explanation": "distance unknown; operator matches; name similarity 95%; address/postal differs/missing"
@@ -40670,7 +40613,7 @@
       "left_site_id": null,
       "right_site_id": "site-f5f0a8ce3df0",
       "same_site_proposal": false,
-      "link_type": "municipality_conflict",
+      "link_type": "facility_code_conflict",
       "score": 45.0,
       "distance_m": null,
       "explanation": "distance unknown; operator matches; name similarity 91%; address/postal differs/missing"
@@ -40681,7 +40624,7 @@
       "left_site_id": null,
       "right_site_id": "site-caa7f5993cbd",
       "same_site_proposal": false,
-      "link_type": "weak_semantic_review",
+      "link_type": "facility_code_conflict",
       "score": 45.0,
       "distance_m": null,
       "explanation": "distance unknown; operator matches; name similarity 91%; address/postal differs/missing"
@@ -40692,7 +40635,7 @@
       "left_site_id": null,
       "right_site_id": "site-4d82e9b4006e",
       "same_site_proposal": false,
-      "link_type": "municipality_conflict",
+      "link_type": "facility_code_conflict",
       "score": 45.0,
       "distance_m": null,
       "explanation": "distance unknown; operator matches; name similarity 91%; address/postal differs/missing"
@@ -40703,7 +40646,7 @@
       "left_site_id": null,
       "right_site_id": "site-1277b182dc91",
       "same_site_proposal": false,
-      "link_type": "weak_semantic_review",
+      "link_type": "facility_code_conflict",
       "score": 45.0,
       "distance_m": null,
       "explanation": "distance unknown; operator matches; name similarity 92%; address/postal differs/missing"
@@ -40714,7 +40657,7 @@
       "left_site_id": null,
       "right_site_id": "site-6623aac9853c",
       "same_site_proposal": false,
-      "link_type": "municipality_conflict",
+      "link_type": "facility_code_conflict",
       "score": 45.0,
       "distance_m": null,
       "explanation": "distance unknown; operator matches; name similarity 87%; address/postal differs/missing"
@@ -40725,7 +40668,7 @@
       "left_site_id": null,
       "right_site_id": "site-28c13d081bcf",
       "same_site_proposal": false,
-      "link_type": "municipality_conflict",
+      "link_type": "facility_code_conflict",
       "score": 45.0,
       "distance_m": null,
       "explanation": "distance unknown; operator matches; name similarity 91%; address/postal differs/missing"
@@ -40736,7 +40679,7 @@
       "left_site_id": null,
       "right_site_id": "site-6623aac9853c",
       "same_site_proposal": false,
-      "link_type": "municipality_conflict",
+      "link_type": "facility_code_conflict",
       "score": 45.0,
       "distance_m": null,
       "explanation": "distance unknown; operator matches; name similarity 87%; address/postal differs/missing"
@@ -40747,7 +40690,7 @@
       "left_site_id": null,
       "right_site_id": "site-189a62d37229",
       "same_site_proposal": false,
-      "link_type": "municipality_conflict",
+      "link_type": "facility_code_conflict",
       "score": 45.0,
       "distance_m": null,
       "explanation": "distance unknown; operator matches; name similarity 91%; address/postal differs/missing"
@@ -40758,7 +40701,7 @@
       "left_site_id": null,
       "right_site_id": "site-28c13d081bcf",
       "same_site_proposal": false,
-      "link_type": "municipality_conflict",
+      "link_type": "facility_code_conflict",
       "score": 45.0,
       "distance_m": null,
       "explanation": "distance unknown; operator matches; name similarity 87%; address/postal differs/missing"
@@ -40769,7 +40712,7 @@
       "left_site_id": null,
       "right_site_id": "site-c306b590f41d",
       "same_site_proposal": false,
-      "link_type": "municipality_conflict",
+      "link_type": "facility_code_conflict",
       "score": 45.0,
       "distance_m": null,
       "explanation": "distance unknown; operator matches; name similarity 91%; address/postal differs/missing"
@@ -40802,7 +40745,7 @@
       "left_site_id": null,
       "right_site_id": "site-f5f0a8ce3df0",
       "same_site_proposal": false,
-      "link_type": "municipality_conflict",
+      "link_type": "facility_code_conflict",
       "score": 45.0,
       "distance_m": null,
       "explanation": "distance unknown; operator matches; name similarity 91%; address/postal differs/missing"
@@ -40824,7 +40767,7 @@
       "left_site_id": null,
       "right_site_id": "site-4d82e9b4006e",
       "same_site_proposal": false,
-      "link_type": "municipality_conflict",
+      "link_type": "facility_code_conflict",
       "score": 45.0,
       "distance_m": null,
       "explanation": "distance unknown; operator matches; name similarity 91%; address/postal differs/missing"
@@ -40835,7 +40778,7 @@
       "left_site_id": null,
       "right_site_id": "site-6623aac9853c",
       "same_site_proposal": false,
-      "link_type": "municipality_conflict",
+      "link_type": "facility_code_conflict",
       "score": 45.0,
       "distance_m": null,
       "explanation": "distance unknown; operator matches; name similarity 87%; address/postal differs/missing"
@@ -40846,7 +40789,7 @@
       "left_site_id": null,
       "right_site_id": "site-28c13d081bcf",
       "same_site_proposal": false,
-      "link_type": "municipality_conflict",
+      "link_type": "facility_code_conflict",
       "score": 45.0,
       "distance_m": null,
       "explanation": "distance unknown; operator matches; name similarity 91%; address/postal differs/missing"
@@ -40868,7 +40811,7 @@
       "left_site_id": null,
       "right_site_id": "site-6623aac9853c",
       "same_site_proposal": false,
-      "link_type": "municipality_conflict",
+      "link_type": "facility_code_conflict",
       "score": 45.0,
       "distance_m": null,
       "explanation": "distance unknown; operator matches; name similarity 87%; address/postal differs/missing"
@@ -40879,7 +40822,7 @@
       "left_site_id": null,
       "right_site_id": "site-189a62d37229",
       "same_site_proposal": false,
-      "link_type": "municipality_conflict",
+      "link_type": "facility_code_conflict",
       "score": 45.0,
       "distance_m": null,
       "explanation": "distance unknown; operator matches; name similarity 91%; address/postal differs/missing"
@@ -40890,7 +40833,7 @@
       "left_site_id": null,
       "right_site_id": "site-28c13d081bcf",
       "same_site_proposal": false,
-      "link_type": "municipality_conflict",
+      "link_type": "facility_code_conflict",
       "score": 45.0,
       "distance_m": null,
       "explanation": "distance unknown; operator matches; name similarity 87%; address/postal differs/missing"
@@ -40901,7 +40844,7 @@
       "left_site_id": null,
       "right_site_id": "site-c306b590f41d",
       "same_site_proposal": false,
-      "link_type": "municipality_conflict",
+      "link_type": "facility_code_conflict",
       "score": 45.0,
       "distance_m": null,
       "explanation": "distance unknown; operator matches; name similarity 91%; address/postal differs/missing"
@@ -40912,10 +40855,21 @@
       "left_site_id": null,
       "right_site_id": "site-6623aac9853c",
       "same_site_proposal": false,
-      "link_type": "municipality_conflict",
+      "link_type": "facility_code_conflict",
       "score": 45.0,
       "distance_m": null,
       "explanation": "distance unknown; operator matches; name similarity 91%; address/postal differs/missing"
+    },
+    {
+      "left_candidate_id": "43dd35a4-b8ff-4e85-b3ee-86b28ea6e0a2",
+      "right_candidate_id": "6a71e16a-0b55-469a-ba24-ad3ccad4db4e",
+      "left_site_id": "site-9f4bc0a3e319",
+      "right_site_id": "site-1a6059d1149d",
+      "same_site_proposal": false,
+      "link_type": "coordinate_conflict",
+      "score": 45.0,
+      "distance_m": 3887.7,
+      "explanation": "distance 3888 m; operator matches; site code matches; address/postal differs/missing"
     },
     {
       "left_candidate_id": "50ea933d-f141-4474-a933-ac3e3a46d4ac",
@@ -40923,7 +40877,7 @@
       "left_site_id": null,
       "right_site_id": "site-1a6059d1149d",
       "same_site_proposal": false,
-      "link_type": "weak_semantic_review",
+      "link_type": "facility_code_conflict",
       "score": 45.0,
       "distance_m": null,
       "explanation": "distance unknown; operator matches; name similarity 87%; address/postal differs/missing"
@@ -40934,7 +40888,7 @@
       "left_site_id": null,
       "right_site_id": "site-689285b2a41b",
       "same_site_proposal": false,
-      "link_type": "municipality_conflict",
+      "link_type": "postal_code_conflict",
       "score": 45.0,
       "distance_m": null,
       "explanation": "distance unknown; operator matches; name similarity 95%; address/postal differs/missing"
@@ -40956,7 +40910,7 @@
       "left_site_id": null,
       "right_site_id": "site-f5f0a8ce3df0",
       "same_site_proposal": false,
-      "link_type": "municipality_conflict",
+      "link_type": "facility_code_conflict",
       "score": 45.0,
       "distance_m": null,
       "explanation": "distance unknown; operator matches; name similarity 87%; address/postal differs/missing"
@@ -40967,7 +40921,7 @@
       "left_site_id": null,
       "right_site_id": "site-caa7f5993cbd",
       "same_site_proposal": false,
-      "link_type": "weak_semantic_review",
+      "link_type": "facility_code_conflict",
       "score": 45.0,
       "distance_m": null,
       "explanation": "distance unknown; operator matches; name similarity 87%; address/postal differs/missing"
@@ -40978,7 +40932,7 @@
       "left_site_id": null,
       "right_site_id": "site-4d82e9b4006e",
       "same_site_proposal": false,
-      "link_type": "municipality_conflict",
+      "link_type": "facility_code_conflict",
       "score": 45.0,
       "distance_m": null,
       "explanation": "distance unknown; operator matches; name similarity 87%; address/postal differs/missing"
@@ -40989,7 +40943,7 @@
       "left_site_id": null,
       "right_site_id": "site-1277b182dc91",
       "same_site_proposal": false,
-      "link_type": "weak_semantic_review",
+      "link_type": "facility_code_conflict",
       "score": 45.0,
       "distance_m": null,
       "explanation": "distance unknown; operator matches; name similarity 88%; address/postal differs/missing"
@@ -41000,7 +40954,7 @@
       "left_site_id": null,
       "right_site_id": "site-28c13d081bcf",
       "same_site_proposal": false,
-      "link_type": "municipality_conflict",
+      "link_type": "facility_code_conflict",
       "score": 45.0,
       "distance_m": null,
       "explanation": "distance unknown; operator matches; name similarity 87%; address/postal differs/missing"
@@ -41022,7 +40976,7 @@
       "left_site_id": null,
       "right_site_id": "site-189a62d37229",
       "same_site_proposal": false,
-      "link_type": "municipality_conflict",
+      "link_type": "facility_code_conflict",
       "score": 45.0,
       "distance_m": null,
       "explanation": "distance unknown; operator matches; name similarity 87%; address/postal differs/missing"
@@ -41033,7 +40987,7 @@
       "left_site_id": null,
       "right_site_id": "site-28c13d081bcf",
       "same_site_proposal": false,
-      "link_type": "municipality_conflict",
+      "link_type": "facility_code_conflict",
       "score": 45.0,
       "distance_m": null,
       "explanation": "distance unknown; operator matches; name similarity 92%; address/postal differs/missing"
@@ -41044,7 +40998,7 @@
       "left_site_id": null,
       "right_site_id": "site-c306b590f41d",
       "same_site_proposal": false,
-      "link_type": "municipality_conflict",
+      "link_type": "facility_code_conflict",
       "score": 45.0,
       "distance_m": null,
       "explanation": "distance unknown; operator matches; name similarity 87%; address/postal differs/missing"
@@ -41055,7 +41009,7 @@
       "left_site_id": null,
       "right_site_id": "site-6623aac9853c",
       "same_site_proposal": false,
-      "link_type": "municipality_conflict",
+      "link_type": "facility_code_conflict",
       "score": 45.0,
       "distance_m": null,
       "explanation": "distance unknown; operator matches; name similarity 87%; address/postal differs/missing"
@@ -41066,7 +41020,7 @@
       "left_site_id": null,
       "right_site_id": "site-689285b2a41b",
       "same_site_proposal": false,
-      "link_type": "municipality_conflict",
+      "link_type": "postal_code_conflict",
       "score": 45.0,
       "distance_m": null,
       "explanation": "distance unknown; operator matches; name similarity 97%; address/postal differs/missing"
@@ -41077,7 +41031,7 @@
       "left_site_id": null,
       "right_site_id": "site-9f4bc0a3e319",
       "same_site_proposal": false,
-      "link_type": "municipality_conflict",
+      "link_type": "facility_code_conflict",
       "score": 45.0,
       "distance_m": null,
       "explanation": "distance unknown; operator matches; name similarity 89%; address/postal differs/missing"
@@ -41099,7 +41053,7 @@
       "left_site_id": null,
       "right_site_id": "site-689285b2a41b",
       "same_site_proposal": false,
-      "link_type": "municipality_conflict",
+      "link_type": "postal_code_conflict",
       "score": 45.0,
       "distance_m": null,
       "explanation": "distance unknown; operator matches; name similarity 92%; address/postal differs/missing"
@@ -41110,7 +41064,7 @@
       "left_site_id": null,
       "right_site_id": "site-9f4bc0a3e319",
       "same_site_proposal": false,
-      "link_type": "weak_semantic_review",
+      "link_type": "facility_code_conflict",
       "score": 45.0,
       "distance_m": null,
       "explanation": "distance unknown; operator matches; name similarity 89%; address/postal differs/missing"
@@ -41121,7 +41075,7 @@
       "left_site_id": null,
       "right_site_id": "site-689285b2a41b",
       "same_site_proposal": false,
-      "link_type": "municipality_conflict",
+      "link_type": "postal_code_conflict",
       "score": 45.0,
       "distance_m": null,
       "explanation": "distance unknown; operator matches; name similarity 92%; address/postal differs/missing"
@@ -41132,7 +41086,7 @@
       "left_site_id": null,
       "right_site_id": "site-1a6059d1149d",
       "same_site_proposal": false,
-      "link_type": "weak_semantic_review",
+      "link_type": "facility_code_conflict",
       "score": 45.0,
       "distance_m": null,
       "explanation": "distance unknown; operator matches; name similarity 87%; address/postal differs/missing"
@@ -41143,7 +41097,7 @@
       "left_site_id": null,
       "right_site_id": "site-689285b2a41b",
       "same_site_proposal": false,
-      "link_type": "municipality_conflict",
+      "link_type": "postal_code_conflict",
       "score": 45.0,
       "distance_m": null,
       "explanation": "distance unknown; operator matches; name similarity 95%; address/postal differs/missing"
@@ -41176,7 +41130,7 @@
       "left_site_id": null,
       "right_site_id": "site-f5f0a8ce3df0",
       "same_site_proposal": false,
-      "link_type": "municipality_conflict",
+      "link_type": "facility_code_conflict",
       "score": 45.0,
       "distance_m": null,
       "explanation": "distance unknown; operator matches; name similarity 87%; address/postal differs/missing"
@@ -41187,7 +41141,7 @@
       "left_site_id": null,
       "right_site_id": "site-caa7f5993cbd",
       "same_site_proposal": false,
-      "link_type": "weak_semantic_review",
+      "link_type": "facility_code_conflict",
       "score": 45.0,
       "distance_m": null,
       "explanation": "distance unknown; operator matches; name similarity 87%; address/postal differs/missing"
@@ -41198,7 +41152,7 @@
       "left_site_id": null,
       "right_site_id": "site-4d82e9b4006e",
       "same_site_proposal": false,
-      "link_type": "municipality_conflict",
+      "link_type": "facility_code_conflict",
       "score": 45.0,
       "distance_m": null,
       "explanation": "distance unknown; operator matches; name similarity 87%; address/postal differs/missing"
@@ -41209,7 +41163,7 @@
       "left_site_id": null,
       "right_site_id": "site-1277b182dc91",
       "same_site_proposal": false,
-      "link_type": "weak_semantic_review",
+      "link_type": "facility_code_conflict",
       "score": 45.0,
       "distance_m": null,
       "explanation": "distance unknown; operator matches; name similarity 88%; address/postal differs/missing"
@@ -41242,7 +41196,7 @@
       "left_site_id": null,
       "right_site_id": "site-28c13d081bcf",
       "same_site_proposal": false,
-      "link_type": "municipality_conflict",
+      "link_type": "facility_code_conflict",
       "score": 45.0,
       "distance_m": null,
       "explanation": "distance unknown; operator matches; name similarity 87%; address/postal differs/missing"
@@ -41253,7 +41207,7 @@
       "left_site_id": null,
       "right_site_id": "site-189a62d37229",
       "same_site_proposal": false,
-      "link_type": "municipality_conflict",
+      "link_type": "facility_code_conflict",
       "score": 45.0,
       "distance_m": null,
       "explanation": "distance unknown; operator matches; name similarity 87%; address/postal differs/missing"
@@ -41264,7 +41218,7 @@
       "left_site_id": null,
       "right_site_id": "site-c306b590f41d",
       "same_site_proposal": false,
-      "link_type": "municipality_conflict",
+      "link_type": "facility_code_conflict",
       "score": 45.0,
       "distance_m": null,
       "explanation": "distance unknown; operator matches; name similarity 87%; address/postal differs/missing"
@@ -41275,7 +41229,7 @@
       "left_site_id": null,
       "right_site_id": "site-6623aac9853c",
       "same_site_proposal": false,
-      "link_type": "municipality_conflict",
+      "link_type": "facility_code_conflict",
       "score": 45.0,
       "distance_m": null,
       "explanation": "distance unknown; operator matches; name similarity 87%; address/postal differs/missing"
@@ -41286,7 +41240,7 @@
       "left_site_id": "site-189a62d37229",
       "right_site_id": "site-c306b590f41d",
       "same_site_proposal": false,
-      "link_type": "municipality_conflict",
+      "link_type": "facility_code_identity_with_postal_conflict",
       "score": 45.0,
       "distance_m": 8069.5,
       "explanation": "distance 8069 m; operator matches; site code matches; address/postal differs/missing"
@@ -41341,7 +41295,7 @@
       "left_site_id": null,
       "right_site_id": "site-689285b2a41b",
       "same_site_proposal": false,
-      "link_type": "municipality_conflict",
+      "link_type": "postal_code_conflict",
       "score": 45.0,
       "distance_m": null,
       "explanation": "distance unknown; operator matches; name similarity 92%; address/postal differs/missing"
@@ -41352,7 +41306,7 @@
       "left_site_id": null,
       "right_site_id": "site-689285b2a41b",
       "same_site_proposal": false,
-      "link_type": "municipality_conflict",
+      "link_type": "postal_code_conflict",
       "score": 45.0,
       "distance_m": null,
       "explanation": "distance unknown; operator matches; name similarity 92%; address/postal differs/missing"
@@ -41385,7 +41339,7 @@
       "left_site_id": null,
       "right_site_id": "site-f5f0a8ce3df0",
       "same_site_proposal": false,
-      "link_type": "municipality_conflict",
+      "link_type": "facility_code_conflict",
       "score": 45.0,
       "distance_m": null,
       "explanation": "distance unknown; operator matches; name similarity 87%; address/postal differs/missing"
@@ -41396,7 +41350,7 @@
       "left_site_id": null,
       "right_site_id": "site-caa7f5993cbd",
       "same_site_proposal": false,
-      "link_type": "weak_semantic_review",
+      "link_type": "facility_code_conflict",
       "score": 45.0,
       "distance_m": null,
       "explanation": "distance unknown; operator matches; name similarity 87%; address/postal differs/missing"
@@ -41407,7 +41361,7 @@
       "left_site_id": null,
       "right_site_id": "site-4d82e9b4006e",
       "same_site_proposal": false,
-      "link_type": "municipality_conflict",
+      "link_type": "facility_code_conflict",
       "score": 45.0,
       "distance_m": null,
       "explanation": "distance unknown; operator matches; name similarity 87%; address/postal differs/missing"
@@ -41418,7 +41372,7 @@
       "left_site_id": null,
       "right_site_id": "site-1277b182dc91",
       "same_site_proposal": false,
-      "link_type": "weak_semantic_review",
+      "link_type": "facility_code_conflict",
       "score": 45.0,
       "distance_m": null,
       "explanation": "distance unknown; operator matches; name similarity 88%; address/postal differs/missing"
@@ -41429,7 +41383,7 @@
       "left_site_id": null,
       "right_site_id": "site-28c13d081bcf",
       "same_site_proposal": false,
-      "link_type": "municipality_conflict",
+      "link_type": "facility_code_conflict",
       "score": 45.0,
       "distance_m": null,
       "explanation": "distance unknown; operator matches; name similarity 87%; address/postal differs/missing"
@@ -41440,7 +41394,7 @@
       "left_site_id": null,
       "right_site_id": "site-6623aac9853c",
       "same_site_proposal": false,
-      "link_type": "municipality_conflict",
+      "link_type": "facility_code_conflict",
       "score": 45.0,
       "distance_m": null,
       "explanation": "distance unknown; operator matches; name similarity 92%; address/postal differs/missing"
@@ -41451,7 +41405,7 @@
       "left_site_id": null,
       "right_site_id": "site-189a62d37229",
       "same_site_proposal": false,
-      "link_type": "municipality_conflict",
+      "link_type": "facility_code_conflict",
       "score": 45.0,
       "distance_m": null,
       "explanation": "distance unknown; operator matches; name similarity 87%; address/postal differs/missing"
@@ -41473,7 +41427,7 @@
       "left_site_id": null,
       "right_site_id": "site-c306b590f41d",
       "same_site_proposal": false,
-      "link_type": "municipality_conflict",
+      "link_type": "facility_code_conflict",
       "score": 45.0,
       "distance_m": null,
       "explanation": "distance unknown; operator matches; name similarity 87%; address/postal differs/missing"
@@ -41484,7 +41438,7 @@
       "left_site_id": null,
       "right_site_id": "site-6623aac9853c",
       "same_site_proposal": false,
-      "link_type": "municipality_conflict",
+      "link_type": "facility_code_conflict",
       "score": 45.0,
       "distance_m": null,
       "explanation": "distance unknown; operator matches; name similarity 87%; address/postal differs/missing"
@@ -41495,7 +41449,7 @@
       "left_site_id": "site-8baecbfe687b",
       "right_site_id": "site-38f52e54a89e",
       "same_site_proposal": false,
-      "link_type": "coordinate_conflict",
+      "link_type": "facility_code_conflict",
       "score": 45.0,
       "distance_m": 11297.6,
       "explanation": "distance 11298 m; operator matches; name similarity 96%; address/postal differs/missing"
@@ -41506,7 +41460,7 @@
       "left_site_id": "site-8baecbfe687b",
       "right_site_id": null,
       "same_site_proposal": false,
-      "link_type": "weak_semantic_review",
+      "link_type": "facility_code_conflict",
       "score": 45.0,
       "distance_m": null,
       "explanation": "distance unknown; operator matches; name similarity 96%; address/postal differs/missing"
@@ -41517,7 +41471,7 @@
       "left_site_id": "site-8baecbfe687b",
       "right_site_id": "site-c94594c4a0fd",
       "same_site_proposal": false,
-      "link_type": "coordinate_conflict",
+      "link_type": "facility_code_conflict",
       "score": 45.0,
       "distance_m": 11995.9,
       "explanation": "distance 11996 m; operator matches; name similarity 96%; address/postal differs/missing"
@@ -41528,7 +41482,7 @@
       "left_site_id": "site-8baecbfe687b",
       "right_site_id": "site-3bdd02917283",
       "same_site_proposal": false,
-      "link_type": "coordinate_conflict",
+      "link_type": "facility_code_conflict",
       "score": 45.0,
       "distance_m": 21605.2,
       "explanation": "distance 21605 m; operator matches; name similarity 94%; address/postal differs/missing"
@@ -41550,7 +41504,7 @@
       "left_site_id": "site-8baecbfe687b",
       "right_site_id": "site-2ef42a5863f4",
       "same_site_proposal": false,
-      "link_type": "coordinate_conflict",
+      "link_type": "facility_code_conflict",
       "score": 45.0,
       "distance_m": 23246.7,
       "explanation": "distance 23247 m; operator matches; name similarity 94%; address/postal differs/missing"
@@ -41561,7 +41515,7 @@
       "left_site_id": "site-8baecbfe687b",
       "right_site_id": "site-38f52e54a89e",
       "same_site_proposal": false,
-      "link_type": "coordinate_conflict",
+      "link_type": "facility_code_conflict",
       "score": 45.0,
       "distance_m": 11239.5,
       "explanation": "distance 11240 m; operator matches; name similarity 96%; address/postal differs/missing"
@@ -41572,7 +41526,7 @@
       "left_site_id": "site-8baecbfe687b",
       "right_site_id": "site-d814911be06f",
       "same_site_proposal": false,
-      "link_type": "coordinate_conflict",
+      "link_type": "facility_code_conflict",
       "score": 45.0,
       "distance_m": 10274.4,
       "explanation": "distance 10274 m; operator matches; name similarity 96%; address/postal differs/missing"
@@ -41583,7 +41537,7 @@
       "left_site_id": "site-8baecbfe687b",
       "right_site_id": "site-4268a6a3f51c",
       "same_site_proposal": false,
-      "link_type": "coordinate_conflict",
+      "link_type": "facility_code_conflict",
       "score": 45.0,
       "distance_m": 12414.1,
       "explanation": "distance 12414 m; operator matches; name similarity 96%; address/postal differs/missing"
@@ -41594,7 +41548,7 @@
       "left_site_id": "site-8baecbfe687b",
       "right_site_id": "site-189a62d37229",
       "same_site_proposal": false,
-      "link_type": "coordinate_conflict",
+      "link_type": "facility_code_conflict",
       "score": 45.0,
       "distance_m": 9803.9,
       "explanation": "distance 9804 m; operator matches; name similarity 96%; address/postal differs/missing"
@@ -41605,7 +41559,7 @@
       "left_site_id": null,
       "right_site_id": "site-689285b2a41b",
       "same_site_proposal": false,
-      "link_type": "municipality_conflict",
+      "link_type": "postal_code_conflict",
       "score": 45.0,
       "distance_m": null,
       "explanation": "distance unknown; operator matches; name similarity 92%; address/postal differs/missing"
@@ -41616,10 +41570,21 @@
       "left_site_id": null,
       "right_site_id": "site-f5f0a8ce3df0",
       "same_site_proposal": false,
-      "link_type": "municipality_conflict",
+      "link_type": "facility_code_identity_with_postal_conflict",
       "score": 45.0,
       "distance_m": null,
       "explanation": "distance unknown; operator matches; site code matches; address/postal differs/missing"
+    },
+    {
+      "left_candidate_id": "ae549ee6-f2fa-4589-8df0-d354f6e27e60",
+      "right_candidate_id": "6a71e16a-0b55-469a-ba24-ad3ccad4db4e",
+      "left_site_id": "site-9f4bc0a3e319",
+      "right_site_id": "site-1a6059d1149d",
+      "same_site_proposal": false,
+      "link_type": "coordinate_conflict",
+      "score": 45.0,
+      "distance_m": 3775.4,
+      "explanation": "distance 3775 m; operator matches; site code matches; address/postal differs/missing"
     },
     {
       "left_candidate_id": "bd69c8cb-30bc-43d0-a0bb-8f26448d0658",
@@ -41638,7 +41603,7 @@
       "left_site_id": "site-f5f0a8ce3df0",
       "right_site_id": "site-38f52e54a89e",
       "same_site_proposal": false,
-      "link_type": "municipality_conflict",
+      "link_type": "postal_code_conflict",
       "score": 45.0,
       "distance_m": 1323.8,
       "explanation": "distance 1324 m; operator matches; name similarity 96%; address/postal differs/missing"
@@ -41649,7 +41614,7 @@
       "left_site_id": "site-f5f0a8ce3df0",
       "right_site_id": null,
       "same_site_proposal": false,
-      "link_type": "municipality_conflict",
+      "link_type": "postal_code_conflict",
       "score": 45.0,
       "distance_m": null,
       "explanation": "distance unknown; operator matches; name similarity 96%; address/postal differs/missing"
@@ -41660,7 +41625,7 @@
       "left_site_id": "site-f5f0a8ce3df0",
       "right_site_id": "site-c94594c4a0fd",
       "same_site_proposal": false,
-      "link_type": "municipality_conflict",
+      "link_type": "postal_code_conflict",
       "score": 45.0,
       "distance_m": 3274.2,
       "explanation": "distance 3274 m; operator matches; name similarity 96%; address/postal differs/missing"
@@ -41671,7 +41636,7 @@
       "left_site_id": "site-f5f0a8ce3df0",
       "right_site_id": "site-3bdd02917283",
       "same_site_proposal": false,
-      "link_type": "municipality_conflict",
+      "link_type": "postal_code_conflict",
       "score": 45.0,
       "distance_m": 28269.3,
       "explanation": "distance 28269 m; operator matches; name similarity 94%; address/postal differs/missing"
@@ -41682,7 +41647,7 @@
       "left_site_id": "site-f5f0a8ce3df0",
       "right_site_id": "site-ae5fb520ec32",
       "same_site_proposal": false,
-      "link_type": "municipality_conflict",
+      "link_type": "postal_code_conflict",
       "score": 45.0,
       "distance_m": 10165.3,
       "explanation": "distance 10165 m; operator matches; name similarity 96%; address/postal differs/missing"
@@ -41693,7 +41658,7 @@
       "left_site_id": "site-f5f0a8ce3df0",
       "right_site_id": "site-2ef42a5863f4",
       "same_site_proposal": false,
-      "link_type": "municipality_conflict",
+      "link_type": "postal_code_conflict",
       "score": 45.0,
       "distance_m": 27219.8,
       "explanation": "distance 27220 m; operator matches; name similarity 94%; address/postal differs/missing"
@@ -41704,7 +41669,7 @@
       "left_site_id": "site-f5f0a8ce3df0",
       "right_site_id": "site-38f52e54a89e",
       "same_site_proposal": false,
-      "link_type": "municipality_conflict",
+      "link_type": "facility_code_identity_with_postal_conflict",
       "score": 45.0,
       "distance_m": 1270.9,
       "explanation": "distance 1271 m; operator matches; site code matches; address/postal differs/missing"
@@ -41715,7 +41680,7 @@
       "left_site_id": "site-f5f0a8ce3df0",
       "right_site_id": "site-4268a6a3f51c",
       "same_site_proposal": false,
-      "link_type": "municipality_conflict",
+      "link_type": "postal_code_conflict",
       "score": 45.0,
       "distance_m": 3312.8,
       "explanation": "distance 3313 m; operator matches; name similarity 96%; address/postal differs/missing"
@@ -41726,7 +41691,7 @@
       "left_site_id": "site-f5f0a8ce3df0",
       "right_site_id": "site-189a62d37229",
       "same_site_proposal": false,
-      "link_type": "municipality_conflict",
+      "link_type": "postal_code_conflict",
       "score": 45.0,
       "distance_m": 267.9,
       "explanation": "distance 268 m; operator matches; name similarity 96%; address/postal differs/missing"
@@ -41737,7 +41702,7 @@
       "left_site_id": null,
       "right_site_id": "site-689285b2a41b",
       "same_site_proposal": false,
-      "link_type": "municipality_conflict",
+      "link_type": "postal_code_conflict",
       "score": 45.0,
       "distance_m": null,
       "explanation": "distance unknown; operator matches; name similarity 92%; address/postal differs/missing"
@@ -41759,7 +41724,7 @@
       "left_site_id": null,
       "right_site_id": "site-9f4bc0a3e319",
       "same_site_proposal": false,
-      "link_type": "weak_semantic_review",
+      "link_type": "facility_code_conflict",
       "score": 45.0,
       "distance_m": null,
       "explanation": "distance unknown; operator matches; name similarity 87%; address/postal differs/missing"
@@ -41770,7 +41735,7 @@
       "left_site_id": null,
       "right_site_id": "site-1a6059d1149d",
       "same_site_proposal": false,
-      "link_type": "weak_semantic_review",
+      "link_type": "facility_code_conflict",
       "score": 45.0,
       "distance_m": null,
       "explanation": "distance unknown; operator matches; name similarity 87%; address/postal differs/missing"
@@ -41781,7 +41746,7 @@
       "left_site_id": null,
       "right_site_id": "site-689285b2a41b",
       "same_site_proposal": false,
-      "link_type": "municipality_conflict",
+      "link_type": "postal_code_conflict",
       "score": 45.0,
       "distance_m": null,
       "explanation": "distance unknown; operator matches; name similarity 95%; address/postal differs/missing"
@@ -41803,7 +41768,7 @@
       "left_site_id": null,
       "right_site_id": "site-6623aac9853c",
       "same_site_proposal": false,
-      "link_type": "municipality_conflict",
+      "link_type": "facility_code_conflict",
       "score": 45.0,
       "distance_m": null,
       "explanation": "distance unknown; operator matches; name similarity 88%; address/postal differs/missing"
@@ -41814,7 +41779,7 @@
       "left_site_id": null,
       "right_site_id": "site-6623aac9853c",
       "same_site_proposal": false,
-      "link_type": "municipality_conflict",
+      "link_type": "facility_code_conflict",
       "score": 45.0,
       "distance_m": null,
       "explanation": "distance unknown; operator matches; name similarity 88%; address/postal differs/missing"
@@ -41825,7 +41790,7 @@
       "left_site_id": null,
       "right_site_id": "site-28c13d081bcf",
       "same_site_proposal": false,
-      "link_type": "municipality_conflict",
+      "link_type": "facility_code_conflict",
       "score": 45.0,
       "distance_m": null,
       "explanation": "distance unknown; operator matches; name similarity 88%; address/postal differs/missing"
@@ -41836,7 +41801,7 @@
       "left_site_id": null,
       "right_site_id": "site-6623aac9853c",
       "same_site_proposal": false,
-      "link_type": "municipality_conflict",
+      "link_type": "facility_code_conflict",
       "score": 45.0,
       "distance_m": null,
       "explanation": "distance unknown; operator matches; name similarity 92%; address/postal differs/missing"
@@ -41847,7 +41812,7 @@
       "left_site_id": null,
       "right_site_id": null,
       "same_site_proposal": false,
-      "link_type": "municipality_conflict",
+      "link_type": "facility_code_identity_with_postal_conflict",
       "score": 45.0,
       "distance_m": null,
       "explanation": "distance unknown; operator matches; site code matches; address/postal differs/missing"
@@ -41858,7 +41823,7 @@
       "left_site_id": null,
       "right_site_id": "site-9f4bc0a3e319",
       "same_site_proposal": false,
-      "link_type": "weak_semantic_review",
+      "link_type": "facility_code_conflict",
       "score": 45.0,
       "distance_m": null,
       "explanation": "distance unknown; operator matches; name similarity 95%; address/postal differs/missing"
@@ -41869,7 +41834,7 @@
       "left_site_id": null,
       "right_site_id": "site-9f4bc0a3e319",
       "same_site_proposal": false,
-      "link_type": "weak_semantic_review",
+      "link_type": "facility_code_conflict",
       "score": 45.0,
       "distance_m": null,
       "explanation": "distance unknown; operator matches; name similarity 95%; address/postal differs/missing"
@@ -41880,10 +41845,21 @@
       "left_site_id": null,
       "right_site_id": "site-1a6059d1149d",
       "same_site_proposal": false,
-      "link_type": "weak_semantic_review",
+      "link_type": "facility_code_conflict",
       "score": 45.0,
       "distance_m": null,
       "explanation": "distance unknown; operator matches; name similarity 95%; address/postal differs/missing"
+    },
+    {
+      "left_candidate_id": "e088179d-4a28-4459-a203-dd1c5f7315e9",
+      "right_candidate_id": "6a71e16a-0b55-469a-ba24-ad3ccad4db4e",
+      "left_site_id": null,
+      "right_site_id": "site-1a6059d1149d",
+      "same_site_proposal": false,
+      "link_type": "semantic_identity_review",
+      "score": 45.0,
+      "distance_m": null,
+      "explanation": "distance unknown; operator matches; site code matches; address/postal differs/missing"
     },
     {
       "left_candidate_id": "e088179d-4a28-4459-a203-dd1c5f7315e9",
@@ -41891,7 +41867,7 @@
       "left_site_id": null,
       "right_site_id": "site-689285b2a41b",
       "same_site_proposal": false,
-      "link_type": "municipality_conflict",
+      "link_type": "postal_code_conflict",
       "score": 45.0,
       "distance_m": null,
       "explanation": "distance unknown; operator matches; name similarity 87%; address/postal differs/missing"
@@ -41913,7 +41889,7 @@
       "left_site_id": null,
       "right_site_id": "site-f5f0a8ce3df0",
       "same_site_proposal": false,
-      "link_type": "municipality_conflict",
+      "link_type": "facility_code_conflict",
       "score": 45.0,
       "distance_m": null,
       "explanation": "distance unknown; operator matches; name similarity 91%; address/postal differs/missing"
@@ -41924,7 +41900,7 @@
       "left_site_id": null,
       "right_site_id": "site-caa7f5993cbd",
       "same_site_proposal": false,
-      "link_type": "weak_semantic_review",
+      "link_type": "facility_code_conflict",
       "score": 45.0,
       "distance_m": null,
       "explanation": "distance unknown; operator matches; name similarity 91%; address/postal differs/missing"
@@ -41935,7 +41911,7 @@
       "left_site_id": null,
       "right_site_id": "site-4d82e9b4006e",
       "same_site_proposal": false,
-      "link_type": "municipality_conflict",
+      "link_type": "facility_code_conflict",
       "score": 45.0,
       "distance_m": null,
       "explanation": "distance unknown; operator matches; name similarity 91%; address/postal differs/missing"
@@ -41946,7 +41922,7 @@
       "left_site_id": null,
       "right_site_id": "site-6623aac9853c",
       "same_site_proposal": false,
-      "link_type": "municipality_conflict",
+      "link_type": "facility_code_conflict",
       "score": 45.0,
       "distance_m": null,
       "explanation": "distance unknown; operator matches; name similarity 87%; address/postal differs/missing"
@@ -41968,7 +41944,7 @@
       "left_site_id": null,
       "right_site_id": "site-6623aac9853c",
       "same_site_proposal": false,
-      "link_type": "municipality_conflict",
+      "link_type": "facility_code_conflict",
       "score": 45.0,
       "distance_m": null,
       "explanation": "distance unknown; operator matches; name similarity 87%; address/postal differs/missing"
@@ -41979,7 +41955,7 @@
       "left_site_id": null,
       "right_site_id": "site-189a62d37229",
       "same_site_proposal": false,
-      "link_type": "municipality_conflict",
+      "link_type": "facility_code_conflict",
       "score": 45.0,
       "distance_m": null,
       "explanation": "distance unknown; operator matches; name similarity 91%; address/postal differs/missing"
@@ -42001,7 +41977,7 @@
       "left_site_id": null,
       "right_site_id": "site-28c13d081bcf",
       "same_site_proposal": false,
-      "link_type": "municipality_conflict",
+      "link_type": "facility_code_conflict",
       "score": 45.0,
       "distance_m": null,
       "explanation": "distance unknown; operator matches; name similarity 87%; address/postal differs/missing"
@@ -42012,7 +41988,7 @@
       "left_site_id": null,
       "right_site_id": "site-c306b590f41d",
       "same_site_proposal": false,
-      "link_type": "municipality_conflict",
+      "link_type": "facility_code_conflict",
       "score": 45.0,
       "distance_m": null,
       "explanation": "distance unknown; operator matches; name similarity 91%; address/postal differs/missing"
@@ -42023,7 +41999,7 @@
       "left_site_id": null,
       "right_site_id": "site-6623aac9853c",
       "same_site_proposal": false,
-      "link_type": "municipality_conflict",
+      "link_type": "facility_code_conflict",
       "score": 45.0,
       "distance_m": null,
       "explanation": "distance unknown; operator matches; name similarity 91%; address/postal differs/missing"
@@ -42056,7 +42032,7 @@
       "left_site_id": null,
       "right_site_id": "site-9f4bc0a3e319",
       "same_site_proposal": false,
-      "link_type": "weak_semantic_review",
+      "link_type": "facility_code_conflict",
       "score": 45.0,
       "distance_m": null,
       "explanation": "distance unknown; operator matches; name similarity 89%; address/postal differs/missing"
@@ -42067,7 +42043,7 @@
       "left_site_id": null,
       "right_site_id": "site-689285b2a41b",
       "same_site_proposal": false,
-      "link_type": "municipality_conflict",
+      "link_type": "postal_code_conflict",
       "score": 45.0,
       "distance_m": null,
       "explanation": "distance unknown; operator matches; name similarity 92%; address/postal differs/missing"
@@ -42078,7 +42054,7 @@
       "left_site_id": null,
       "right_site_id": "site-1a6059d1149d",
       "same_site_proposal": false,
-      "link_type": "weak_semantic_review",
+      "link_type": "facility_code_conflict",
       "score": 45.0,
       "distance_m": null,
       "explanation": "distance unknown; operator matches; name similarity 87%; address/postal differs/missing"
@@ -42089,7 +42065,7 @@
       "left_site_id": null,
       "right_site_id": "site-9f4bc0a3e319",
       "same_site_proposal": false,
-      "link_type": "municipality_conflict",
+      "link_type": "facility_code_conflict",
       "score": 45.0,
       "distance_m": null,
       "explanation": "distance unknown; operator matches; name similarity 87%; address/postal differs/missing"
@@ -42122,7 +42098,7 @@
       "left_site_id": null,
       "right_site_id": "site-f5f0a8ce3df0",
       "same_site_proposal": false,
-      "link_type": "municipality_conflict",
+      "link_type": "facility_code_conflict",
       "score": 45.0,
       "distance_m": null,
       "explanation": "distance unknown; operator matches; name similarity 91%; address/postal differs/missing"
@@ -42133,7 +42109,7 @@
       "left_site_id": null,
       "right_site_id": "site-caa7f5993cbd",
       "same_site_proposal": false,
-      "link_type": "weak_semantic_review",
+      "link_type": "facility_code_conflict",
       "score": 45.0,
       "distance_m": null,
       "explanation": "distance unknown; operator matches; name similarity 91%; address/postal differs/missing"
@@ -42155,7 +42131,7 @@
       "left_site_id": null,
       "right_site_id": "site-6623aac9853c",
       "same_site_proposal": false,
-      "link_type": "municipality_conflict",
+      "link_type": "facility_code_conflict",
       "score": 45.0,
       "distance_m": null,
       "explanation": "distance unknown; operator matches; name similarity 87%; address/postal differs/missing"
@@ -42166,7 +42142,7 @@
       "left_site_id": null,
       "right_site_id": "site-28c13d081bcf",
       "same_site_proposal": false,
-      "link_type": "municipality_conflict",
+      "link_type": "facility_code_conflict",
       "score": 45.0,
       "distance_m": null,
       "explanation": "distance unknown; operator matches; name similarity 91%; address/postal differs/missing"
@@ -42188,7 +42164,7 @@
       "left_site_id": null,
       "right_site_id": "site-6623aac9853c",
       "same_site_proposal": false,
-      "link_type": "municipality_conflict",
+      "link_type": "facility_code_conflict",
       "score": 45.0,
       "distance_m": null,
       "explanation": "distance unknown; operator matches; name similarity 87%; address/postal differs/missing"
@@ -42199,7 +42175,7 @@
       "left_site_id": null,
       "right_site_id": "site-189a62d37229",
       "same_site_proposal": false,
-      "link_type": "municipality_conflict",
+      "link_type": "facility_code_conflict",
       "score": 45.0,
       "distance_m": null,
       "explanation": "distance unknown; operator matches; name similarity 91%; address/postal differs/missing"
@@ -42210,7 +42186,7 @@
       "left_site_id": null,
       "right_site_id": "site-28c13d081bcf",
       "same_site_proposal": false,
-      "link_type": "municipality_conflict",
+      "link_type": "facility_code_conflict",
       "score": 45.0,
       "distance_m": null,
       "explanation": "distance unknown; operator matches; name similarity 87%; address/postal differs/missing"
@@ -42221,7 +42197,7 @@
       "left_site_id": null,
       "right_site_id": "site-c306b590f41d",
       "same_site_proposal": false,
-      "link_type": "municipality_conflict",
+      "link_type": "facility_code_conflict",
       "score": 45.0,
       "distance_m": null,
       "explanation": "distance unknown; operator matches; name similarity 91%; address/postal differs/missing"
@@ -42232,7 +42208,7 @@
       "left_site_id": null,
       "right_site_id": "site-6623aac9853c",
       "same_site_proposal": false,
-      "link_type": "municipality_conflict",
+      "link_type": "facility_code_conflict",
       "score": 45.0,
       "distance_m": null,
       "explanation": "distance unknown; operator matches; name similarity 91%; address/postal differs/missing"
@@ -42243,7 +42219,7 @@
       "left_site_id": null,
       "right_site_id": "site-f5f0a8ce3df0",
       "same_site_proposal": false,
-      "link_type": "municipality_conflict",
+      "link_type": "facility_code_conflict",
       "score": 45.0,
       "distance_m": null,
       "explanation": "distance unknown; operator matches; name similarity 91%; address/postal differs/missing"
@@ -42254,7 +42230,7 @@
       "left_site_id": null,
       "right_site_id": "site-caa7f5993cbd",
       "same_site_proposal": false,
-      "link_type": "weak_semantic_review",
+      "link_type": "facility_code_conflict",
       "score": 45.0,
       "distance_m": null,
       "explanation": "distance unknown; operator matches; name similarity 91%; address/postal differs/missing"
@@ -42265,7 +42241,7 @@
       "left_site_id": null,
       "right_site_id": "site-4d82e9b4006e",
       "same_site_proposal": false,
-      "link_type": "municipality_conflict",
+      "link_type": "facility_code_conflict",
       "score": 45.0,
       "distance_m": null,
       "explanation": "distance unknown; operator matches; name similarity 91%; address/postal differs/missing"
@@ -42276,7 +42252,7 @@
       "left_site_id": null,
       "right_site_id": "site-6623aac9853c",
       "same_site_proposal": false,
-      "link_type": "municipality_conflict",
+      "link_type": "facility_code_conflict",
       "score": 45.0,
       "distance_m": null,
       "explanation": "distance unknown; operator matches; name similarity 87%; address/postal differs/missing"
@@ -42298,7 +42274,7 @@
       "left_site_id": null,
       "right_site_id": "site-28c13d081bcf",
       "same_site_proposal": false,
-      "link_type": "municipality_conflict",
+      "link_type": "facility_code_conflict",
       "score": 45.0,
       "distance_m": null,
       "explanation": "distance unknown; operator matches; name similarity 91%; address/postal differs/missing"
@@ -42309,7 +42285,7 @@
       "left_site_id": null,
       "right_site_id": "site-6623aac9853c",
       "same_site_proposal": false,
-      "link_type": "municipality_conflict",
+      "link_type": "facility_code_conflict",
       "score": 45.0,
       "distance_m": null,
       "explanation": "distance unknown; operator matches; name similarity 87%; address/postal differs/missing"
@@ -42331,7 +42307,7 @@
       "left_site_id": null,
       "right_site_id": "site-28c13d081bcf",
       "same_site_proposal": false,
-      "link_type": "municipality_conflict",
+      "link_type": "facility_code_conflict",
       "score": 45.0,
       "distance_m": null,
       "explanation": "distance unknown; operator matches; name similarity 87%; address/postal differs/missing"
@@ -42353,7 +42329,7 @@
       "left_site_id": null,
       "right_site_id": "site-6623aac9853c",
       "same_site_proposal": false,
-      "link_type": "municipality_conflict",
+      "link_type": "facility_code_conflict",
       "score": 45.0,
       "distance_m": null,
       "explanation": "distance unknown; operator matches; name similarity 91%; address/postal differs/missing"
@@ -42456,12 +42432,7 @@
         "source_record_status": "officially_listed",
         "last_seen_at": "2026-07-16T16:11:34.708301",
         "review_status": "new",
-        "possible_match_project": {
-          "id": "05f82b12-af14-4e26-a563-0325c0b527d0",
-          "name": "Digital Realty MRS5",
-          "status": "planning",
-          "score": 45.0
-        }
+        "possible_match_project": null
       },
       "linked_site_ids": [
         "site-1a6059d1149d"
@@ -42485,14 +42456,10 @@
         "source_record_status": "officially_listed",
         "last_seen_at": "2026-07-16T16:11:34.708301",
         "review_status": "new",
-        "possible_match_project": {
-          "id": "05f82b12-af14-4e26-a563-0325c0b527d0",
-          "name": "Digital Realty MRS5",
-          "status": "planning",
-          "score": 60.0
-        }
+        "possible_match_project": null
       },
       "linked_site_ids": [
+        "site-1a6059d1149d",
         "site-9f4bc0a3e319"
       ],
       "requires_human_review": true
@@ -42514,14 +42481,10 @@
         "source_record_status": "officially_listed",
         "last_seen_at": "2026-07-16T16:11:34.708301",
         "review_status": "new",
-        "possible_match_project": {
-          "id": "05f82b12-af14-4e26-a563-0325c0b527d0",
-          "name": "Digital Realty MRS5",
-          "status": "planning",
-          "score": 60.0
-        }
+        "possible_match_project": null
       },
       "linked_site_ids": [
+        "site-1a6059d1149d",
         "site-9f4bc0a3e319"
       ],
       "requires_human_review": true
@@ -42543,14 +42506,10 @@
         "source_record_status": "officially_listed",
         "last_seen_at": "2026-07-16T16:11:34.708301",
         "review_status": "new",
-        "possible_match_project": {
-          "id": "05f82b12-af14-4e26-a563-0325c0b527d0",
-          "name": "Digital Realty MRS5",
-          "status": "planning",
-          "score": 60.0
-        }
+        "possible_match_project": null
       },
       "linked_site_ids": [
+        "site-1a6059d1149d",
         "site-9f4bc0a3e319"
       ],
       "requires_human_review": true
@@ -42786,15 +42745,11 @@
         "source_record_status": "officially_listed",
         "last_seen_at": "2026-07-16T16:11:34.708301",
         "review_status": "new",
-        "possible_match_project": {
-          "id": "05f82b12-af14-4e26-a563-0325c0b527d0",
-          "name": "Digital Realty MRS5",
-          "status": "planning",
-          "score": 45.0
-        }
+        "possible_match_project": null
       },
       "linked_site_ids": [
-        "site-38f52e54a89e"
+        "site-38f52e54a89e",
+        "site-f5f0a8ce3df0"
       ],
       "requires_human_review": true
     },
@@ -42815,12 +42770,7 @@
         "source_record_status": "officially_listed",
         "last_seen_at": "2026-07-16T16:11:34.708301",
         "review_status": "new",
-        "possible_match_project": {
-          "id": "7144093b-1c99-4d09-8a91-c9b7711f16a5",
-          "name": "Digital Realty MRS6",
-          "status": "planning",
-          "score": 45.0
-        }
+        "possible_match_project": null
       },
       "linked_site_ids": [
         "site-8baecbfe687b",
@@ -42939,12 +42889,7 @@
         "source_record_status": "officially_operated",
         "last_seen_at": "2026-07-16T16:11:34.708301",
         "review_status": "new",
-        "possible_match_project": {
-          "id": "b71ff6d8-9283-4962-9ff7-e167cf16c511",
-          "name": "Equinix PA12x",
-          "status": "under_construction",
-          "score": 45.0
-        }
+        "possible_match_project": null
       },
       "linked_site_ids": [
         "site-4d82e9b4006e"
@@ -42969,9 +42914,9 @@
         "last_seen_at": "2026-07-16T16:11:34.708301",
         "review_status": "new",
         "possible_match_project": {
-          "id": "b71ff6d8-9283-4962-9ff7-e167cf16c511",
-          "name": "Equinix PA12x",
-          "status": "under_construction",
+          "id": "8d51ef52-dd78-42c5-a042-51f7e127da2c",
+          "name": "Equinix PA13x Meudon",
+          "status": "operational",
           "score": 45.0
         }
       },
@@ -42997,12 +42942,7 @@
         "source_record_status": "officially_operated",
         "last_seen_at": "2026-07-16T16:11:34.708301",
         "review_status": "new",
-        "possible_match_project": {
-          "id": "b71ff6d8-9283-4962-9ff7-e167cf16c511",
-          "name": "Equinix PA12x",
-          "status": "under_construction",
-          "score": 45.0
-        }
+        "possible_match_project": null
       },
       "linked_site_ids": [
         "site-6623aac9853c"
@@ -43146,12 +43086,7 @@
         "source_record_status": "officially_operated",
         "last_seen_at": "2026-07-16T16:11:34.708301",
         "review_status": "new",
-        "possible_match_project": {
-          "id": "b71ff6d8-9283-4962-9ff7-e167cf16c511",
-          "name": "Equinix PA12x",
-          "status": "under_construction",
-          "score": 45.0
-        }
+        "possible_match_project": null
       },
       "linked_site_ids": [],
       "requires_human_review": true
@@ -43173,12 +43108,7 @@
         "source_record_status": "officially_operated",
         "last_seen_at": "2026-07-16T16:11:34.708301",
         "review_status": "new",
-        "possible_match_project": {
-          "id": "b71ff6d8-9283-4962-9ff7-e167cf16c511",
-          "name": "Equinix PA12x",
-          "status": "under_construction",
-          "score": 45.0
-        }
+        "possible_match_project": null
       },
       "linked_site_ids": [],
       "requires_human_review": true
@@ -44160,19 +44090,17 @@
   ],
   "priority_sites": [
     {
-      "site_id": "site-38f52e54a89e",
-      "campus_id": "campus-c7be4af92b4d",
+      "site_id": "site-1a6059d1149d",
+      "campus_id": "campus-a700b32ee1dd",
       "building_ids": [
-        "building-ad459566f54f",
-        "building-d8a7312f94d3"
+        "building-1a6059d1149d"
       ],
-      "priority_score": 100,
+      "priority_score": 80,
       "priority_eligible": true,
-      "geocoded_member_count": 4,
+      "geocoded_member_count": 2,
       "priority_reasons": [
         "official operator, PeeringDB, and OSM coverage",
         "at least one candidate pair scores 75 or above",
-        "linked to an existing evidence-backed project",
         "conflicting or scope-sensitive identity signals",
         "6 source records available for review"
       ],
@@ -44181,11 +44109,166 @@
         "rationale": "Current operator portfolio presence is accompanied by an independent public inventory signal; administrative or other operational proof is still missing."
       },
       "conflicts": [
-        "inventory suggests probable operation while linked project status is: planning"
+        "multiple postal codes: 13003, 13015"
       ],
       "research_gaps": [
         "cadastral parcel references not collected",
-        "one or more source records lack coordinates"
+        "one or more source records lack coordinates",
+        "no existing canonical project match"
+      ],
+      "source_families": [
+        "official_operator",
+        "openstreetmap",
+        "peeringdb"
+      ],
+      "member_candidate_ids": [
+        "5d093e44-dc66-422e-a666-72bc6b8cab9d",
+        "6a71e16a-0b55-469a-ba24-ad3ccad4db4e"
+      ],
+      "review_linked_candidate_ids": [
+        "22d0bd8e-901e-4799-b795-0a0f46e8e553",
+        "3652fbff-87c7-4b37-8f9d-8803e82992e1",
+        "382f2ffc-1a19-4776-82be-2c054cb9eddf",
+        "e088179d-4a28-4459-a203-dd1c5f7315e9"
+      ],
+      "evidence": [
+        {
+          "id": "22d0bd8e-901e-4799-b795-0a0f46e8e553",
+          "name": "Digital Realty MRS1",
+          "operator": "Digital Realty",
+          "address": "40 Avenue Roger Salengro, Marseille 13003, France",
+          "city": "Marseille",
+          "postal_code": "13003",
+          "latitude": null,
+          "longitude": null,
+          "source_name": "official-operator-portfolios",
+          "source_family": "official_operator",
+          "source_external_id": "digital-realty:mrs1",
+          "source_url": "https://www.digitalrealty.com/fr/data-centers/emea/marseille/mrs1",
+          "source_record_status": "officially_listed",
+          "last_seen_at": "2026-07-16T16:11:34.708301",
+          "review_status": "new",
+          "possible_match_project": null
+        },
+        {
+          "id": "e088179d-4a28-4459-a203-dd1c5f7315e9",
+          "name": "Digital Realty MRS2",
+          "operator": "Digital Realty",
+          "address": "Enceinte Portuaire, Porte 4, 13015 France",
+          "city": "Marseille",
+          "postal_code": "13015",
+          "latitude": null,
+          "longitude": null,
+          "source_name": "official-operator-portfolios",
+          "source_family": "official_operator",
+          "source_external_id": "digital-realty:mrs2",
+          "source_url": "https://www.digitalrealty.com/fr/data-centers/emea/marseille/mrs2",
+          "source_record_status": "officially_listed",
+          "last_seen_at": "2026-07-16T16:11:34.708301",
+          "review_status": "new",
+          "possible_match_project": null
+        },
+        {
+          "id": "3652fbff-87c7-4b37-8f9d-8803e82992e1",
+          "name": "Digital Realty MRS3",
+          "operator": "Digital Realty",
+          "address": "Enceinte Portuaire, Porte 4, 13015 France",
+          "city": "Marseille",
+          "postal_code": "13015",
+          "latitude": null,
+          "longitude": null,
+          "source_name": "official-operator-portfolios",
+          "source_family": "official_operator",
+          "source_external_id": "digital-realty:mrs3",
+          "source_url": "https://www.digitalrealty.com/fr/data-centers/emea/marseille/mrs3",
+          "source_record_status": "officially_listed",
+          "last_seen_at": "2026-07-16T16:11:34.708301",
+          "review_status": "new",
+          "possible_match_project": null
+        },
+        {
+          "id": "382f2ffc-1a19-4776-82be-2c054cb9eddf",
+          "name": "Digital Realty MRS4",
+          "operator": "Digital Realty",
+          "address": "Enceinte Portuaire, Porte 4, 13015 France",
+          "city": "Marseille",
+          "postal_code": "13015",
+          "latitude": null,
+          "longitude": null,
+          "source_name": "official-operator-portfolios",
+          "source_family": "official_operator",
+          "source_external_id": "digital-realty:mrs4",
+          "source_url": "https://www.digitalrealty.com/fr/data-centers/emea/marseille/mrs4",
+          "source_record_status": "officially_listed",
+          "last_seen_at": "2026-07-16T16:11:34.708301",
+          "review_status": "new",
+          "possible_match_project": null
+        },
+        {
+          "id": "5d093e44-dc66-422e-a666-72bc6b8cab9d",
+          "name": "Digital Realty MRS1",
+          "operator": "Digital Realty",
+          "address": null,
+          "city": null,
+          "postal_code": null,
+          "latitude": 43.3110164,
+          "longitude": 5.3739134,
+          "source_name": "openstreetmap",
+          "source_family": "openstreetmap",
+          "source_external_id": "way/68940404",
+          "source_url": "https://www.openstreetmap.org/way/68940404",
+          "source_record_status": "active_tagged",
+          "last_seen_at": "2026-07-16T15:58:48.934934",
+          "review_status": "new",
+          "possible_match_project": null
+        },
+        {
+          "id": "6a71e16a-0b55-469a-ba24-ad3ccad4db4e",
+          "name": "Digital Realty Marseille MRS1/2/3/4",
+          "operator": "Digital Realty",
+          "address": "MRS1: 40 Avenue Roger Salengro, MRS2/3: Port of Marseille, Gate 4; Chemin du Littoral",
+          "city": "Marseille",
+          "postal_code": "MRS1: 13003  MRS2/3: 13015",
+          "latitude": 43.310818,
+          "longitude": 5.373865,
+          "source_name": "peeringdb",
+          "source_family": "peeringdb",
+          "source_external_id": "226",
+          "source_url": "https://www.peeringdb.com/fac/226",
+          "source_record_status": "ok",
+          "last_seen_at": "2026-07-16T15:58:48.193336",
+          "review_status": "new",
+          "possible_match_project": null
+        }
+      ]
+    },
+    {
+      "site_id": "site-38f52e54a89e",
+      "campus_id": "campus-c7be4af92b4d",
+      "building_ids": [
+        "building-ad459566f54f",
+        "building-d8a7312f94d3"
+      ],
+      "priority_score": 80,
+      "priority_eligible": true,
+      "geocoded_member_count": 4,
+      "priority_reasons": [
+        "official operator, PeeringDB, and OSM coverage",
+        "at least one candidate pair scores 75 or above",
+        "conflicting or scope-sensitive identity signals",
+        "7 source records available for review"
+      ],
+      "status_assessment": {
+        "status": "operational_probable",
+        "rationale": "Current operator portfolio presence is accompanied by an independent public inventory signal; administrative or other operational proof is still missing."
+      },
+      "conflicts": [
+        "multiple postal codes: 93200, 93300"
+      ],
+      "research_gaps": [
+        "cadastral parcel references not collected",
+        "one or more source records lack coordinates",
+        "no existing canonical project match"
       ],
       "source_families": [
         "official_operator",
@@ -44200,7 +44283,8 @@
       ],
       "review_linked_candidate_ids": [
         "5bd245e8-a8e3-40c5-a9fd-78ea9888889d",
-        "aad3fdac-d009-4395-96f4-63b2c227c491"
+        "aad3fdac-d009-4395-96f4-63b2c227c491",
+        "bf9a81af-edac-4860-bd45-19152191951a"
       ],
       "evidence": [
         {
@@ -44237,12 +44321,7 @@
           "source_record_status": "officially_listed",
           "last_seen_at": "2026-07-16T16:11:34.708301",
           "review_status": "new",
-          "possible_match_project": {
-            "id": "05f82b12-af14-4e26-a563-0325c0b527d0",
-            "name": "Digital Realty MRS5",
-            "status": "planning",
-            "score": 45.0
-          }
+          "possible_match_project": null
         },
         {
           "id": "55b0ae96-3c3c-4b7e-92bd-5b351208ce87",
@@ -44275,6 +44354,24 @@
           "source_family": "openstreetmap",
           "source_external_id": "way/63983178",
           "source_url": "https://www.openstreetmap.org/way/63983178",
+          "source_record_status": "active_tagged",
+          "last_seen_at": "2026-07-16T15:58:48.934934",
+          "review_status": "new",
+          "possible_match_project": null
+        },
+        {
+          "id": "bf9a81af-edac-4860-bd45-19152191951a",
+          "name": "Digital Realty Paris PAR5",
+          "operator": "Digital Realty",
+          "address": "4 Rue du Sel",
+          "city": "Aubervilliers",
+          "postal_code": "93300",
+          "latitude": 48.9042654,
+          "longitude": 2.3710467,
+          "source_name": "openstreetmap",
+          "source_family": "openstreetmap",
+          "source_external_id": "way/72996440",
+          "source_url": "https://www.openstreetmap.org/way/72996440",
           "source_record_status": "active_tagged",
           "last_seen_at": "2026-07-16T15:58:48.934934",
           "review_status": "new",
@@ -44326,13 +44423,12 @@
         "building-d07a4964a6f0",
         "building-eeef013b1a33"
       ],
-      "priority_score": 100,
+      "priority_score": 80,
       "priority_eligible": true,
       "geocoded_member_count": 6,
       "priority_reasons": [
         "official operator, PeeringDB, and OSM coverage",
         "at least one candidate pair scores 75 or above",
-        "linked to an existing evidence-backed project",
         "conflicting or scope-sensitive identity signals",
         "8 source records available for review"
       ],
@@ -44341,12 +44437,12 @@
         "rationale": "Current operator portfolio presence is accompanied by an independent public inventory signal; administrative or other operational proof is still missing."
       },
       "conflicts": [
-        "multiple operator families: equinix, flag telecom",
-        "inventory suggests probable operation while linked project status is: under_construction"
+        "multiple operator families: equinix, flag telecom"
       ],
       "research_gaps": [
         "cadastral parcel references not collected",
-        "one or more source records lack coordinates"
+        "one or more source records lack coordinates",
+        "no existing canonical project match"
       ],
       "source_families": [
         "official_operator",
@@ -44382,12 +44478,7 @@
           "source_record_status": "officially_operated",
           "last_seen_at": "2026-07-16T16:11:34.708301",
           "review_status": "new",
-          "possible_match_project": {
-            "id": "b71ff6d8-9283-4962-9ff7-e167cf16c511",
-            "name": "Equinix PA12x",
-            "status": "under_construction",
-            "score": 45.0
-          }
+          "possible_match_project": null
         },
         {
           "id": "38a26729-02bb-4b51-aee7-e516039a1bbc",
@@ -44423,12 +44514,7 @@
           "source_record_status": "active_tagged",
           "last_seen_at": "2026-07-16T15:58:48.934934",
           "review_status": "new",
-          "possible_match_project": {
-            "id": "b71ff6d8-9283-4962-9ff7-e167cf16c511",
-            "name": "Equinix PA12x",
-            "status": "under_construction",
-            "score": 45.0
-          }
+          "possible_match_project": null
         },
         {
           "id": "734a91bd-b265-4109-a434-dc204a80347f",
@@ -44446,12 +44532,7 @@
           "source_record_status": "active_tagged",
           "last_seen_at": "2026-07-16T15:58:48.934934",
           "review_status": "new",
-          "possible_match_project": {
-            "id": "b71ff6d8-9283-4962-9ff7-e167cf16c511",
-            "name": "Equinix PA12x",
-            "status": "under_construction",
-            "score": 45.0
-          }
+          "possible_match_project": null
         },
         {
           "id": "eba40b91-0745-42a0-b059-f688cdcb6f17",
@@ -44528,645 +44609,6 @@
       ]
     },
     {
-      "site_id": "site-ae5fb520ec32",
-      "campus_id": "campus-72ddabb8862f",
-      "building_ids": [
-        "building-ae5fb520ec32"
-      ],
-      "priority_score": 98,
-      "priority_eligible": true,
-      "geocoded_member_count": 2,
-      "priority_reasons": [
-        "official operator, PeeringDB, and OSM coverage",
-        "at least one candidate pair scores 75 or above",
-        "linked to an existing evidence-backed project",
-        "conflicting or scope-sensitive identity signals",
-        "4 source records available for review"
-      ],
-      "status_assessment": {
-        "status": "operational_probable",
-        "rationale": "Current operator portfolio presence is accompanied by an independent public inventory signal; administrative or other operational proof is still missing."
-      },
-      "conflicts": [
-        "inventory suggests probable operation while linked project status is: planning"
-      ],
-      "research_gaps": [
-        "cadastral parcel references not collected",
-        "one or more source records lack coordinates"
-      ],
-      "source_families": [
-        "official_operator",
-        "openstreetmap",
-        "peeringdb"
-      ],
-      "member_candidate_ids": [
-        "dcfe5450-8814-4af5-95be-4eeb40e6e22f",
-        "9e0fc525-7e72-4713-b2da-6f67f919a7d0"
-      ],
-      "review_linked_candidate_ids": [
-        "a9842109-3409-473c-b366-2faee937a9ff",
-        "c1fa4da4-e76a-41f3-ade1-d708346736f9"
-      ],
-      "evidence": [
-        {
-          "id": "c1fa4da4-e76a-41f3-ade1-d708346736f9",
-          "name": "Digital Realty PAR6",
-          "operator": "Digital Realty",
-          "address": "11‑15 Rue Galilée, Ivry sur Seine 94200, France",
-          "city": "Paris",
-          "postal_code": "94200",
-          "latitude": null,
-          "longitude": null,
-          "source_name": "official-operator-portfolios",
-          "source_family": "official_operator",
-          "source_external_id": "digital-realty:par6",
-          "source_url": "https://www.digitalrealty.com/fr/data-centers/emea/paris/par6",
-          "source_record_status": "officially_listed",
-          "last_seen_at": "2026-07-16T16:11:34.708301",
-          "review_status": "new",
-          "possible_match_project": {
-            "id": "7144093b-1c99-4d09-8a91-c9b7711f16a5",
-            "name": "Digital Realty MRS6",
-            "status": "planning",
-            "score": 45.0
-          }
-        },
-        {
-          "id": "dcfe5450-8814-4af5-95be-4eeb40e6e22f",
-          "name": "Interxion PAR6",
-          "operator": "Digital Realty",
-          "address": "11;15 Rue Galilée",
-          "city": "Ivry-sur-Seine",
-          "postal_code": "94200",
-          "latitude": 48.8152095,
-          "longitude": 2.4030379,
-          "source_name": "openstreetmap",
-          "source_family": "openstreetmap",
-          "source_external_id": "node/6102606448",
-          "source_url": "https://www.openstreetmap.org/node/6102606448",
-          "source_record_status": "active_tagged",
-          "last_seen_at": "2026-07-16T15:58:48.934934",
-          "review_status": "new",
-          "possible_match_project": null
-        },
-        {
-          "id": "a9842109-3409-473c-b366-2faee937a9ff",
-          "name": "Digital Realty Paris PAR6",
-          "operator": "Digital Realty",
-          "address": null,
-          "city": null,
-          "postal_code": null,
-          "latitude": 48.817032,
-          "longitude": 2.4048225,
-          "source_name": "openstreetmap",
-          "source_family": "openstreetmap",
-          "source_external_id": "relation/1190245",
-          "source_url": "https://www.openstreetmap.org/relation/1190245",
-          "source_record_status": "active_tagged",
-          "last_seen_at": "2026-07-16T15:58:48.934934",
-          "review_status": "new",
-          "possible_match_project": null
-        },
-        {
-          "id": "9e0fc525-7e72-4713-b2da-6f67f919a7d0",
-          "name": "Digital Realty Paris PAR6",
-          "operator": "Digital Realty",
-          "address": "11-15 Rue Galliee, Ivry sur Seine",
-          "city": "Paris",
-          "postal_code": "94200",
-          "latitude": 48.815272,
-          "longitude": 2.402842,
-          "source_name": "peeringdb",
-          "source_family": "peeringdb",
-          "source_external_id": "715",
-          "source_url": "https://www.peeringdb.com/fac/715",
-          "source_record_status": "ok",
-          "last_seen_at": "2026-07-16T15:58:48.193336",
-          "review_status": "new",
-          "possible_match_project": null
-        }
-      ]
-    },
-    {
-      "site_id": "site-1a6059d1149d",
-      "campus_id": "campus-a700b32ee1dd",
-      "building_ids": [
-        "building-1a6059d1149d"
-      ],
-      "priority_score": 96,
-      "priority_eligible": true,
-      "geocoded_member_count": 2,
-      "priority_reasons": [
-        "official operator, PeeringDB, and OSM coverage",
-        "at least one candidate pair scores 75 or above",
-        "linked to an existing evidence-backed project",
-        "conflicting or scope-sensitive identity signals",
-        "3 source records available for review"
-      ],
-      "status_assessment": {
-        "status": "operational_probable",
-        "rationale": "Current operator portfolio presence is accompanied by an independent public inventory signal; administrative or other operational proof is still missing."
-      },
-      "conflicts": [
-        "multiple postal codes: 13003, 13015",
-        "inventory suggests probable operation while linked project status is: planning"
-      ],
-      "research_gaps": [
-        "cadastral parcel references not collected",
-        "one or more source records lack coordinates"
-      ],
-      "source_families": [
-        "official_operator",
-        "openstreetmap",
-        "peeringdb"
-      ],
-      "member_candidate_ids": [
-        "5d093e44-dc66-422e-a666-72bc6b8cab9d",
-        "6a71e16a-0b55-469a-ba24-ad3ccad4db4e"
-      ],
-      "review_linked_candidate_ids": [
-        "22d0bd8e-901e-4799-b795-0a0f46e8e553"
-      ],
-      "evidence": [
-        {
-          "id": "22d0bd8e-901e-4799-b795-0a0f46e8e553",
-          "name": "Digital Realty MRS1",
-          "operator": "Digital Realty",
-          "address": "40 Avenue Roger Salengro, Marseille 13003, France",
-          "city": "Marseille",
-          "postal_code": "13003",
-          "latitude": null,
-          "longitude": null,
-          "source_name": "official-operator-portfolios",
-          "source_family": "official_operator",
-          "source_external_id": "digital-realty:mrs1",
-          "source_url": "https://www.digitalrealty.com/fr/data-centers/emea/marseille/mrs1",
-          "source_record_status": "officially_listed",
-          "last_seen_at": "2026-07-16T16:11:34.708301",
-          "review_status": "new",
-          "possible_match_project": {
-            "id": "05f82b12-af14-4e26-a563-0325c0b527d0",
-            "name": "Digital Realty MRS5",
-            "status": "planning",
-            "score": 45.0
-          }
-        },
-        {
-          "id": "5d093e44-dc66-422e-a666-72bc6b8cab9d",
-          "name": "Digital Realty MRS1",
-          "operator": "Digital Realty",
-          "address": null,
-          "city": null,
-          "postal_code": null,
-          "latitude": 43.3110164,
-          "longitude": 5.3739134,
-          "source_name": "openstreetmap",
-          "source_family": "openstreetmap",
-          "source_external_id": "way/68940404",
-          "source_url": "https://www.openstreetmap.org/way/68940404",
-          "source_record_status": "active_tagged",
-          "last_seen_at": "2026-07-16T15:58:48.934934",
-          "review_status": "new",
-          "possible_match_project": {
-            "id": "05f82b12-af14-4e26-a563-0325c0b527d0",
-            "name": "Digital Realty MRS5",
-            "status": "planning",
-            "score": 45.0
-          }
-        },
-        {
-          "id": "6a71e16a-0b55-469a-ba24-ad3ccad4db4e",
-          "name": "Digital Realty Marseille MRS1/2/3/4",
-          "operator": "Digital Realty",
-          "address": "MRS1: 40 Avenue Roger Salengro, MRS2/3: Port of Marseille, Gate 4; Chemin du Littoral",
-          "city": "Marseille",
-          "postal_code": "MRS1: 13003  MRS2/3: 13015",
-          "latitude": 43.310818,
-          "longitude": 5.373865,
-          "source_name": "peeringdb",
-          "source_family": "peeringdb",
-          "source_external_id": "226",
-          "source_url": "https://www.peeringdb.com/fac/226",
-          "source_record_status": "ok",
-          "last_seen_at": "2026-07-16T15:58:48.193336",
-          "review_status": "new",
-          "possible_match_project": null
-        }
-      ]
-    },
-    {
-      "site_id": "site-4d82e9b4006e",
-      "campus_id": "campus-9ca391379453",
-      "building_ids": [
-        "building-a2898016d4e6",
-        "building-f78d8938076a"
-      ],
-      "priority_score": 96,
-      "priority_eligible": true,
-      "geocoded_member_count": 2,
-      "priority_reasons": [
-        "official operator, PeeringDB, and OSM coverage",
-        "at least one candidate pair scores 75 or above",
-        "linked to an existing evidence-backed project",
-        "conflicting or scope-sensitive identity signals",
-        "3 source records available for review"
-      ],
-      "status_assessment": {
-        "status": "operational_probable",
-        "rationale": "Current operator portfolio presence is accompanied by an independent public inventory signal; administrative or other operational proof is still missing."
-      },
-      "conflicts": [
-        "inventory suggests probable operation while linked project status is: under_construction"
-      ],
-      "research_gaps": [
-        "cadastral parcel references not collected",
-        "one or more source records lack coordinates"
-      ],
-      "source_families": [
-        "official_operator",
-        "openstreetmap",
-        "peeringdb"
-      ],
-      "member_candidate_ids": [
-        "0703f51f-2f95-4eea-ad1f-1db997510078",
-        "32c83e9d-2cbe-49ca-a527-afd017b84811"
-      ],
-      "review_linked_candidate_ids": [
-        "818ad697-880c-4e07-bd0a-e247568b6fec"
-      ],
-      "evidence": [
-        {
-          "id": "818ad697-880c-4e07-bd0a-e247568b6fec",
-          "name": "Equinix PA10",
-          "operator": "Equinix",
-          "address": null,
-          "city": "Paris",
-          "postal_code": null,
-          "latitude": null,
-          "longitude": null,
-          "source_name": "official-operator-portfolios",
-          "source_family": "official_operator",
-          "source_external_id": "equinix:pa10",
-          "source_url": "https://www.equinix.com/fr/fr/data-centers/europe-colocation/france-colocation/paris-data-centers/pa10",
-          "source_record_status": "officially_operated",
-          "last_seen_at": "2026-07-16T16:11:34.708301",
-          "review_status": "new",
-          "possible_match_project": {
-            "id": "b71ff6d8-9283-4962-9ff7-e167cf16c511",
-            "name": "Equinix PA12x",
-            "status": "under_construction",
-            "score": 45.0
-          }
-        },
-        {
-          "id": "0703f51f-2f95-4eea-ad1f-1db997510078",
-          "name": "Equinix PA2",
-          "operator": "Equinix",
-          "address": "114 Rue Ambroise Croizat",
-          "city": "Saint-Denis",
-          "postal_code": "93200",
-          "latitude": 48.9275923,
-          "longitude": 2.35165,
-          "source_name": "openstreetmap",
-          "source_family": "openstreetmap",
-          "source_external_id": "way/463443856",
-          "source_url": "https://www.openstreetmap.org/way/463443856",
-          "source_record_status": "active_tagged",
-          "last_seen_at": "2026-07-16T15:58:48.934934",
-          "review_status": "new",
-          "possible_match_project": {
-            "id": "b71ff6d8-9283-4962-9ff7-e167cf16c511",
-            "name": "Equinix PA12x",
-            "status": "under_construction",
-            "score": 45.0
-          }
-        },
-        {
-          "id": "32c83e9d-2cbe-49ca-a527-afd017b84811",
-          "name": "Equinix PA10 - Paris, Saint-Denis",
-          "operator": "Equinix, Inc.",
-          "address": "114 Rue Ambroise Croizat, Saint Denis",
-          "city": "Paris",
-          "postal_code": "93200",
-          "latitude": 48.92817,
-          "longitude": 2.352084,
-          "source_name": "peeringdb",
-          "source_family": "peeringdb",
-          "source_external_id": "14220",
-          "source_url": "https://www.peeringdb.com/fac/14220",
-          "source_record_status": "ok",
-          "last_seen_at": "2026-07-16T15:58:48.193336",
-          "review_status": "new",
-          "possible_match_project": null
-        }
-      ]
-    },
-    {
-      "site_id": "site-8baecbfe687b",
-      "campus_id": "campus-72ddabb8862f",
-      "building_ids": [
-        "building-8baecbfe687b"
-      ],
-      "priority_score": 86,
-      "priority_eligible": true,
-      "geocoded_member_count": 1,
-      "priority_reasons": [
-        "official operator, PeeringDB, and OSM coverage",
-        "at least one candidate pair needs identity review",
-        "linked to an existing evidence-backed project",
-        "conflicting or scope-sensitive identity signals",
-        "3 source records available for review"
-      ],
-      "status_assessment": {
-        "status": "operational_probable",
-        "rationale": "Current operator portfolio presence is accompanied by an independent public inventory signal; administrative or other operational proof is still missing."
-      },
-      "conflicts": [
-        "inventory suggests probable operation while linked project status is: planning"
-      ],
-      "research_gaps": [
-        "cadastral parcel references not collected",
-        "one or more source records lack coordinates"
-      ],
-      "source_families": [
-        "official_operator",
-        "openstreetmap",
-        "peeringdb"
-      ],
-      "member_candidate_ids": [
-        "a9842109-3409-473c-b366-2faee937a9ff"
-      ],
-      "review_linked_candidate_ids": [
-        "9e0fc525-7e72-4713-b2da-6f67f919a7d0",
-        "c1fa4da4-e76a-41f3-ade1-d708346736f9"
-      ],
-      "evidence": [
-        {
-          "id": "c1fa4da4-e76a-41f3-ade1-d708346736f9",
-          "name": "Digital Realty PAR6",
-          "operator": "Digital Realty",
-          "address": "11‑15 Rue Galilée, Ivry sur Seine 94200, France",
-          "city": "Paris",
-          "postal_code": "94200",
-          "latitude": null,
-          "longitude": null,
-          "source_name": "official-operator-portfolios",
-          "source_family": "official_operator",
-          "source_external_id": "digital-realty:par6",
-          "source_url": "https://www.digitalrealty.com/fr/data-centers/emea/paris/par6",
-          "source_record_status": "officially_listed",
-          "last_seen_at": "2026-07-16T16:11:34.708301",
-          "review_status": "new",
-          "possible_match_project": {
-            "id": "7144093b-1c99-4d09-8a91-c9b7711f16a5",
-            "name": "Digital Realty MRS6",
-            "status": "planning",
-            "score": 45.0
-          }
-        },
-        {
-          "id": "a9842109-3409-473c-b366-2faee937a9ff",
-          "name": "Digital Realty Paris PAR6",
-          "operator": "Digital Realty",
-          "address": null,
-          "city": null,
-          "postal_code": null,
-          "latitude": 48.817032,
-          "longitude": 2.4048225,
-          "source_name": "openstreetmap",
-          "source_family": "openstreetmap",
-          "source_external_id": "relation/1190245",
-          "source_url": "https://www.openstreetmap.org/relation/1190245",
-          "source_record_status": "active_tagged",
-          "last_seen_at": "2026-07-16T15:58:48.934934",
-          "review_status": "new",
-          "possible_match_project": null
-        },
-        {
-          "id": "9e0fc525-7e72-4713-b2da-6f67f919a7d0",
-          "name": "Digital Realty Paris PAR6",
-          "operator": "Digital Realty",
-          "address": "11-15 Rue Galliee, Ivry sur Seine",
-          "city": "Paris",
-          "postal_code": "94200",
-          "latitude": 48.815272,
-          "longitude": 2.402842,
-          "source_name": "peeringdb",
-          "source_family": "peeringdb",
-          "source_external_id": "715",
-          "source_url": "https://www.peeringdb.com/fac/715",
-          "source_record_status": "ok",
-          "last_seen_at": "2026-07-16T15:58:48.193336",
-          "review_status": "new",
-          "possible_match_project": null
-        }
-      ]
-    },
-    {
-      "site_id": "site-9f4bc0a3e319",
-      "campus_id": "campus-9f4bc0a3e319",
-      "building_ids": [
-        "building-2d8eda6a96ef",
-        "building-628c2d429ff2",
-        "building-c2e34eadaad4"
-      ],
-      "priority_score": 80,
-      "priority_eligible": true,
-      "geocoded_member_count": 4,
-      "priority_reasons": [
-        "official operator plus an independent inventory",
-        "at least one candidate pair needs identity review",
-        "linked to an existing evidence-backed project",
-        "conflicting or scope-sensitive identity signals",
-        "7 source records available for review"
-      ],
-      "status_assessment": {
-        "status": "operational_probable",
-        "rationale": "Current operator portfolio presence is accompanied by an independent public inventory signal; administrative or other operational proof is still missing."
-      },
-      "conflicts": [
-        "multiple operator families: digital realty, digitalrealty",
-        "inventory suggests probable operation while linked project status is: planning"
-      ],
-      "research_gaps": [
-        "cadastral parcel references not collected",
-        "one or more source records lack coordinates"
-      ],
-      "source_families": [
-        "official_operator",
-        "openstreetmap"
-      ],
-      "member_candidate_ids": [
-        "bf697776-dba5-4eb7-bbcf-25ff2c5b3776",
-        "43dd35a4-b8ff-4e85-b3ee-86b28ea6e0a2",
-        "ae549ee6-f2fa-4589-8df0-d354f6e27e60",
-        "2d49c3bd-5d70-42cb-9360-9ffdf99da519"
-      ],
-      "review_linked_candidate_ids": [
-        "3652fbff-87c7-4b37-8f9d-8803e82992e1",
-        "382f2ffc-1a19-4776-82be-2c054cb9eddf",
-        "e088179d-4a28-4459-a203-dd1c5f7315e9"
-      ],
-      "evidence": [
-        {
-          "id": "e088179d-4a28-4459-a203-dd1c5f7315e9",
-          "name": "Digital Realty MRS2",
-          "operator": "Digital Realty",
-          "address": "Enceinte Portuaire, Porte 4, 13015 France",
-          "city": "Marseille",
-          "postal_code": "13015",
-          "latitude": null,
-          "longitude": null,
-          "source_name": "official-operator-portfolios",
-          "source_family": "official_operator",
-          "source_external_id": "digital-realty:mrs2",
-          "source_url": "https://www.digitalrealty.com/fr/data-centers/emea/marseille/mrs2",
-          "source_record_status": "officially_listed",
-          "last_seen_at": "2026-07-16T16:11:34.708301",
-          "review_status": "new",
-          "possible_match_project": {
-            "id": "05f82b12-af14-4e26-a563-0325c0b527d0",
-            "name": "Digital Realty MRS5",
-            "status": "planning",
-            "score": 60.0
-          }
-        },
-        {
-          "id": "3652fbff-87c7-4b37-8f9d-8803e82992e1",
-          "name": "Digital Realty MRS3",
-          "operator": "Digital Realty",
-          "address": "Enceinte Portuaire, Porte 4, 13015 France",
-          "city": "Marseille",
-          "postal_code": "13015",
-          "latitude": null,
-          "longitude": null,
-          "source_name": "official-operator-portfolios",
-          "source_family": "official_operator",
-          "source_external_id": "digital-realty:mrs3",
-          "source_url": "https://www.digitalrealty.com/fr/data-centers/emea/marseille/mrs3",
-          "source_record_status": "officially_listed",
-          "last_seen_at": "2026-07-16T16:11:34.708301",
-          "review_status": "new",
-          "possible_match_project": {
-            "id": "05f82b12-af14-4e26-a563-0325c0b527d0",
-            "name": "Digital Realty MRS5",
-            "status": "planning",
-            "score": 60.0
-          }
-        },
-        {
-          "id": "382f2ffc-1a19-4776-82be-2c054cb9eddf",
-          "name": "Digital Realty MRS4",
-          "operator": "Digital Realty",
-          "address": "Enceinte Portuaire, Porte 4, 13015 France",
-          "city": "Marseille",
-          "postal_code": "13015",
-          "latitude": null,
-          "longitude": null,
-          "source_name": "official-operator-portfolios",
-          "source_family": "official_operator",
-          "source_external_id": "digital-realty:mrs4",
-          "source_url": "https://www.digitalrealty.com/fr/data-centers/emea/marseille/mrs4",
-          "source_record_status": "officially_listed",
-          "last_seen_at": "2026-07-16T16:11:34.708301",
-          "review_status": "new",
-          "possible_match_project": {
-            "id": "05f82b12-af14-4e26-a563-0325c0b527d0",
-            "name": "Digital Realty MRS5",
-            "status": "planning",
-            "score": 60.0
-          }
-        },
-        {
-          "id": "bf697776-dba5-4eb7-bbcf-25ff2c5b3776",
-          "name": "Datacenter Martha",
-          "operator": "digitalrealty",
-          "address": null,
-          "city": null,
-          "postal_code": null,
-          "latitude": 43.3384856,
-          "longitude": 5.3465722,
-          "source_name": "openstreetmap",
-          "source_family": "openstreetmap",
-          "source_external_id": "node/12097993555",
-          "source_url": "https://www.openstreetmap.org/node/12097993555",
-          "source_record_status": "active_tagged",
-          "last_seen_at": "2026-07-16T15:58:48.934934",
-          "review_status": "new",
-          "possible_match_project": null
-        },
-        {
-          "id": "43dd35a4-b8ff-4e85-b3ee-86b28ea6e0a2",
-          "name": "Digital Realty MRS4",
-          "operator": "Digital Realty",
-          "address": null,
-          "city": null,
-          "postal_code": null,
-          "latitude": 43.3396808,
-          "longitude": 5.3467418,
-          "source_name": "openstreetmap",
-          "source_family": "openstreetmap",
-          "source_external_id": "way/1117375128",
-          "source_url": "https://www.openstreetmap.org/way/1117375128",
-          "source_record_status": "active_tagged",
-          "last_seen_at": "2026-07-16T15:58:48.934934",
-          "review_status": "new",
-          "possible_match_project": {
-            "id": "05f82b12-af14-4e26-a563-0325c0b527d0",
-            "name": "Digital Realty MRS5",
-            "status": "planning",
-            "score": 45.0
-          }
-        },
-        {
-          "id": "ae549ee6-f2fa-4589-8df0-d354f6e27e60",
-          "name": "Digital Realty MRS2",
-          "operator": "Digital Realty",
-          "address": "Chemin du Littoral",
-          "city": "Marseille",
-          "postal_code": null,
-          "latitude": 43.338645,
-          "longitude": 5.3471225,
-          "source_name": "openstreetmap",
-          "source_family": "openstreetmap",
-          "source_external_id": "way/159862898",
-          "source_url": "https://www.openstreetmap.org/way/159862898",
-          "source_record_status": "active_tagged",
-          "last_seen_at": "2026-07-16T15:58:48.934934",
-          "review_status": "new",
-          "possible_match_project": {
-            "id": "05f82b12-af14-4e26-a563-0325c0b527d0",
-            "name": "Digital Realty MRS5",
-            "status": "planning",
-            "score": 45.0
-          }
-        },
-        {
-          "id": "2d49c3bd-5d70-42cb-9360-9ffdf99da519",
-          "name": "Digital Realty MRS3",
-          "operator": "Digital Realty",
-          "address": null,
-          "city": null,
-          "postal_code": null,
-          "latitude": 43.3386535,
-          "longitude": 5.346458,
-          "source_name": "openstreetmap",
-          "source_family": "openstreetmap",
-          "source_external_id": "way/159863825",
-          "source_url": "https://www.openstreetmap.org/way/159863825",
-          "source_record_status": "active_tagged",
-          "last_seen_at": "2026-07-16T15:58:48.934934",
-          "review_status": "new",
-          "possible_match_project": {
-            "id": "05f82b12-af14-4e26-a563-0325c0b527d0",
-            "name": "Digital Realty MRS5",
-            "status": "planning",
-            "score": 45.0
-          }
-        }
-      ]
-    },
-    {
       "site_id": "site-c306b590f41d",
       "campus_id": "campus-298a7cd98b69",
       "building_ids": [
@@ -45181,7 +44623,7 @@
         "official operator, PeeringDB, and OSM coverage",
         "at least one candidate pair scores 75 or above",
         "conflicting or scope-sensitive identity signals",
-        "5 source records available for review"
+        "6 source records available for review"
       ],
       "status_assessment": {
         "status": "operational_probable",
@@ -45189,7 +44631,7 @@
       },
       "conflicts": [
         "multiple operator families: equinix, telcocenter",
-        "multiple postal codes: 92400, 92413"
+        "multiple postal codes: 92400, 92413, 93300"
       ],
       "research_gaps": [
         "cadastral parcel references not collected",
@@ -45208,6 +44650,7 @@
         "29b90713-7906-42b9-86b7-39b3d8381086"
       ],
       "review_linked_candidate_ids": [
+        "8bfe0ab1-bd11-447c-9557-ae01d56af8db",
         "ffb8e1cf-f4c2-4883-978a-2b2221f11db9"
       ],
       "evidence": [
@@ -45226,6 +44669,24 @@
           "source_url": "https://www.equinix.com/fr/fr/data-centers/europe-colocation/france-colocation/paris-data-centers/pa7",
           "source_record_status": "officially_operated",
           "last_seen_at": "2026-07-16T16:11:34.708301",
+          "review_status": "new",
+          "possible_match_project": null
+        },
+        {
+          "id": "8bfe0ab1-bd11-447c-9557-ae01d56af8db",
+          "name": "Equinix PA7",
+          "operator": "Equinix",
+          "address": "45 Avenue Victor Hugo",
+          "city": "Aubervilliers",
+          "postal_code": "93300",
+          "latitude": 48.9022393,
+          "longitude": 2.3695304,
+          "source_name": "openstreetmap",
+          "source_family": "openstreetmap",
+          "source_external_id": "node/6174794770",
+          "source_url": "https://www.openstreetmap.org/node/6174794770",
+          "source_record_status": "active_tagged",
+          "last_seen_at": "2026-07-16T15:58:48.934934",
           "review_status": "new",
           "possible_match_project": null
         },
@@ -45311,14 +44772,14 @@
         "building-932aff65295b",
         "building-a5c1db2639c5"
       ],
-      "priority_score": 78,
+      "priority_score": 80,
       "priority_eligible": true,
       "geocoded_member_count": 3,
       "priority_reasons": [
         "official operator, PeeringDB, and OSM coverage",
         "at least one candidate pair scores 75 or above",
         "conflicting or scope-sensitive identity signals",
-        "4 source records available for review"
+        "6 source records available for review"
       ],
       "status_assessment": {
         "status": "operational_probable",
@@ -45326,7 +44787,7 @@
       },
       "conflicts": [
         "multiple operator families: digital realty, equinix",
-        "multiple postal codes: 93300, 93534"
+        "multiple postal codes: 93200, 93300, 93534"
       ],
       "research_gaps": [
         "cadastral parcel references not collected",
@@ -45344,9 +44805,29 @@
         "d4315344-8f24-464c-8567-73bf20e4ba0f"
       ],
       "review_linked_candidate_ids": [
-        "1f91f1f8-b296-445c-9dcc-669d23747e38"
+        "1f91f1f8-b296-445c-9dcc-669d23747e38",
+        "aad3fdac-d009-4395-96f4-63b2c227c491",
+        "ba762972-6cde-403e-afa5-3d6b86f78973"
       ],
       "evidence": [
+        {
+          "id": "aad3fdac-d009-4395-96f4-63b2c227c491",
+          "name": "Digital Realty PAR5",
+          "operator": "Digital Realty",
+          "address": "11‑13 Avenue des Arts et Métiers 93200 Saint Denis, France",
+          "city": "Paris",
+          "postal_code": "93200",
+          "latitude": null,
+          "longitude": null,
+          "source_name": "official-operator-portfolios",
+          "source_family": "official_operator",
+          "source_external_id": "digital-realty:par5",
+          "source_url": "https://www.digitalrealty.com/fr/data-centers/emea/paris/par5",
+          "source_record_status": "officially_listed",
+          "last_seen_at": "2026-07-16T16:11:34.708301",
+          "review_status": "new",
+          "possible_match_project": null
+        },
         {
           "id": "1f91f1f8-b296-445c-9dcc-669d23747e38",
           "name": "Equinix PA5",
@@ -45402,6 +44883,24 @@
           "possible_match_project": null
         },
         {
+          "id": "ba762972-6cde-403e-afa5-3d6b86f78973",
+          "name": "Digital Realty Paris PAR5",
+          "operator": "Digital Realty",
+          "address": "11-13 Avenue des Arts et Metiers, Saint Denis",
+          "city": "Paris",
+          "postal_code": "93200",
+          "latitude": 48.914183,
+          "longitude": 2.362402,
+          "source_name": "peeringdb",
+          "source_family": "peeringdb",
+          "source_external_id": "714",
+          "source_url": "https://www.peeringdb.com/fac/714",
+          "source_record_status": "ok",
+          "last_seen_at": "2026-07-16T15:58:48.193336",
+          "review_status": "new",
+          "possible_match_project": null
+        },
+        {
           "id": "d4315344-8f24-464c-8567-73bf20e4ba0f",
           "name": "Equinix PA5 - Paris, Victor Hugo",
           "operator": "Equinix, Inc.",
@@ -45422,105 +44921,19 @@
       ]
     },
     {
-      "site_id": "site-1277b182dc91",
-      "campus_id": "campus-a53978cdfc1c",
-      "building_ids": [
-        "building-1277b182dc91"
-      ],
-      "priority_score": 74,
-      "priority_eligible": true,
-      "geocoded_member_count": 1,
-      "priority_reasons": [
-        "official operator plus an independent inventory",
-        "at least one candidate pair needs identity review",
-        "linked to an existing evidence-backed project",
-        "conflicting or scope-sensitive identity signals",
-        "2 source records available for review"
-      ],
-      "status_assessment": {
-        "status": "operational_probable",
-        "rationale": "Current operator portfolio presence is accompanied by an independent public inventory signal; administrative or other operational proof is still missing."
-      },
-      "conflicts": [
-        "inventory suggests probable operation while linked project status is: under_construction"
-      ],
-      "research_gaps": [
-        "cadastral parcel references not collected",
-        "one or more source records lack coordinates"
-      ],
-      "source_families": [
-        "official_operator",
-        "openstreetmap"
-      ],
-      "member_candidate_ids": [
-        "1db65109-5adb-49fd-96fc-f75b317d00a3"
-      ],
-      "review_linked_candidate_ids": [
-        "db02f415-b0c0-48d5-ba8b-c33771ddbf19"
-      ],
-      "evidence": [
-        {
-          "id": "db02f415-b0c0-48d5-ba8b-c33771ddbf19",
-          "name": "Equinix PA13X",
-          "operator": "Equinix",
-          "address": null,
-          "city": "Paris",
-          "postal_code": null,
-          "latitude": null,
-          "longitude": null,
-          "source_name": "official-operator-portfolios",
-          "source_family": "official_operator",
-          "source_external_id": "equinix:pa13x",
-          "source_url": "https://www.equinix.com/fr/fr/data-centers/europe-colocation/france-colocation/paris-data-centers/pa13x",
-          "source_record_status": "officially_operated",
-          "last_seen_at": "2026-07-16T16:11:34.708301",
-          "review_status": "new",
-          "possible_match_project": {
-            "id": "b71ff6d8-9283-4962-9ff7-e167cf16c511",
-            "name": "Equinix PA12x",
-            "status": "under_construction",
-            "score": 45.0
-          }
-        },
-        {
-          "id": "1db65109-5adb-49fd-96fc-f75b317d00a3",
-          "name": "Equinix PA13X",
-          "operator": "Equinix",
-          "address": null,
-          "city": null,
-          "postal_code": null,
-          "latitude": 48.7891073,
-          "longitude": 2.2165885,
-          "source_name": "openstreetmap",
-          "source_family": "openstreetmap",
-          "source_external_id": "way/846772885",
-          "source_url": "https://www.openstreetmap.org/way/846772885",
-          "source_record_status": "active_tagged",
-          "last_seen_at": "2026-07-16T15:58:48.934934",
-          "review_status": "new",
-          "possible_match_project": {
-            "id": "b71ff6d8-9283-4962-9ff7-e167cf16c511",
-            "name": "Equinix PA12x",
-            "status": "under_construction",
-            "score": 45.0
-          }
-        }
-      ]
-    },
-    {
       "site_id": "site-189a62d37229",
       "campus_id": "campus-d82177a3713f",
       "building_ids": [
         "building-189a62d37229"
       ],
-      "priority_score": 66,
+      "priority_score": 68,
       "priority_eligible": true,
       "geocoded_member_count": 2,
       "priority_reasons": [
         "official operator, PeeringDB, and OSM coverage",
         "at least one candidate pair needs identity review",
         "conflicting or scope-sensitive identity signals",
-        "3 source records available for review"
+        "4 source records available for review"
       ],
       "status_assessment": {
         "status": "operational_probable",
@@ -45528,7 +44941,7 @@
       },
       "conflicts": [
         "multiple operator families: digital realty, equinix",
-        "multiple postal codes: 93300, 93534"
+        "multiple postal codes: 92413, 93300, 93534"
       ],
       "research_gaps": [
         "cadastral parcel references not collected",
@@ -45545,6 +44958,7 @@
         "db695497-c9cb-49ed-80c7-9fd482a86486"
       ],
       "review_linked_candidate_ids": [
+        "29b90713-7906-42b9-86b7-39b3d8381086",
         "36e87598-1d46-43e6-bb57-084f749afb1d"
       ],
       "evidence": [
@@ -45597,6 +45011,24 @@
           "source_family": "peeringdb",
           "source_external_id": "56",
           "source_url": "https://www.peeringdb.com/fac/56",
+          "source_record_status": "ok",
+          "last_seen_at": "2026-07-16T15:58:48.193336",
+          "review_status": "new",
+          "possible_match_project": null
+        },
+        {
+          "id": "29b90713-7906-42b9-86b7-39b3d8381086",
+          "name": "Equinix PA7 - Paris, Energy Park",
+          "operator": "Equinix, Inc.",
+          "address": "130-136 Boulevard de Verdun, Energy Park 9",
+          "city": "Paris",
+          "postal_code": "92413",
+          "latitude": 48.904891,
+          "longitude": 2.259202,
+          "source_name": "peeringdb",
+          "source_family": "peeringdb",
+          "source_external_id": "72",
+          "source_url": "https://www.peeringdb.com/fac/72",
           "source_record_status": "ok",
           "last_seen_at": "2026-07-16T15:58:48.193336",
           "review_status": "new",
@@ -45788,6 +45220,212 @@
           "source_family": "peeringdb",
           "source_external_id": "14445",
           "source_url": "https://www.peeringdb.com/fac/14445",
+          "source_record_status": "ok",
+          "last_seen_at": "2026-07-16T15:58:48.193336",
+          "review_status": "new",
+          "possible_match_project": null
+        }
+      ]
+    },
+    {
+      "site_id": "site-ae5fb520ec32",
+      "campus_id": "campus-72ddabb8862f",
+      "building_ids": [
+        "building-ae5fb520ec32"
+      ],
+      "priority_score": 63,
+      "priority_eligible": true,
+      "geocoded_member_count": 2,
+      "priority_reasons": [
+        "official operator, PeeringDB, and OSM coverage",
+        "at least one candidate pair scores 75 or above",
+        "4 source records available for review"
+      ],
+      "status_assessment": {
+        "status": "operational_probable",
+        "rationale": "Current operator portfolio presence is accompanied by an independent public inventory signal; administrative or other operational proof is still missing."
+      },
+      "conflicts": [],
+      "research_gaps": [
+        "cadastral parcel references not collected",
+        "one or more source records lack coordinates",
+        "no existing canonical project match"
+      ],
+      "source_families": [
+        "official_operator",
+        "openstreetmap",
+        "peeringdb"
+      ],
+      "member_candidate_ids": [
+        "dcfe5450-8814-4af5-95be-4eeb40e6e22f",
+        "9e0fc525-7e72-4713-b2da-6f67f919a7d0"
+      ],
+      "review_linked_candidate_ids": [
+        "a9842109-3409-473c-b366-2faee937a9ff",
+        "c1fa4da4-e76a-41f3-ade1-d708346736f9"
+      ],
+      "evidence": [
+        {
+          "id": "c1fa4da4-e76a-41f3-ade1-d708346736f9",
+          "name": "Digital Realty PAR6",
+          "operator": "Digital Realty",
+          "address": "11‑15 Rue Galilée, Ivry sur Seine 94200, France",
+          "city": "Paris",
+          "postal_code": "94200",
+          "latitude": null,
+          "longitude": null,
+          "source_name": "official-operator-portfolios",
+          "source_family": "official_operator",
+          "source_external_id": "digital-realty:par6",
+          "source_url": "https://www.digitalrealty.com/fr/data-centers/emea/paris/par6",
+          "source_record_status": "officially_listed",
+          "last_seen_at": "2026-07-16T16:11:34.708301",
+          "review_status": "new",
+          "possible_match_project": null
+        },
+        {
+          "id": "dcfe5450-8814-4af5-95be-4eeb40e6e22f",
+          "name": "Interxion PAR6",
+          "operator": "Digital Realty",
+          "address": "11;15 Rue Galilée",
+          "city": "Ivry-sur-Seine",
+          "postal_code": "94200",
+          "latitude": 48.8152095,
+          "longitude": 2.4030379,
+          "source_name": "openstreetmap",
+          "source_family": "openstreetmap",
+          "source_external_id": "node/6102606448",
+          "source_url": "https://www.openstreetmap.org/node/6102606448",
+          "source_record_status": "active_tagged",
+          "last_seen_at": "2026-07-16T15:58:48.934934",
+          "review_status": "new",
+          "possible_match_project": null
+        },
+        {
+          "id": "a9842109-3409-473c-b366-2faee937a9ff",
+          "name": "Digital Realty Paris PAR6",
+          "operator": "Digital Realty",
+          "address": null,
+          "city": null,
+          "postal_code": null,
+          "latitude": 48.817032,
+          "longitude": 2.4048225,
+          "source_name": "openstreetmap",
+          "source_family": "openstreetmap",
+          "source_external_id": "relation/1190245",
+          "source_url": "https://www.openstreetmap.org/relation/1190245",
+          "source_record_status": "active_tagged",
+          "last_seen_at": "2026-07-16T15:58:48.934934",
+          "review_status": "new",
+          "possible_match_project": null
+        },
+        {
+          "id": "9e0fc525-7e72-4713-b2da-6f67f919a7d0",
+          "name": "Digital Realty Paris PAR6",
+          "operator": "Digital Realty",
+          "address": "11-15 Rue Galliee, Ivry sur Seine",
+          "city": "Paris",
+          "postal_code": "94200",
+          "latitude": 48.815272,
+          "longitude": 2.402842,
+          "source_name": "peeringdb",
+          "source_family": "peeringdb",
+          "source_external_id": "715",
+          "source_url": "https://www.peeringdb.com/fac/715",
+          "source_record_status": "ok",
+          "last_seen_at": "2026-07-16T15:58:48.193336",
+          "review_status": "new",
+          "possible_match_project": null
+        }
+      ]
+    },
+    {
+      "site_id": "site-4d82e9b4006e",
+      "campus_id": "campus-9ca391379453",
+      "building_ids": [
+        "building-a2898016d4e6",
+        "building-f78d8938076a"
+      ],
+      "priority_score": 61,
+      "priority_eligible": true,
+      "geocoded_member_count": 2,
+      "priority_reasons": [
+        "official operator, PeeringDB, and OSM coverage",
+        "at least one candidate pair scores 75 or above",
+        "3 source records available for review"
+      ],
+      "status_assessment": {
+        "status": "operational_probable",
+        "rationale": "Current operator portfolio presence is accompanied by an independent public inventory signal; administrative or other operational proof is still missing."
+      },
+      "conflicts": [],
+      "research_gaps": [
+        "cadastral parcel references not collected",
+        "one or more source records lack coordinates",
+        "no existing canonical project match"
+      ],
+      "source_families": [
+        "official_operator",
+        "openstreetmap",
+        "peeringdb"
+      ],
+      "member_candidate_ids": [
+        "0703f51f-2f95-4eea-ad1f-1db997510078",
+        "32c83e9d-2cbe-49ca-a527-afd017b84811"
+      ],
+      "review_linked_candidate_ids": [
+        "818ad697-880c-4e07-bd0a-e247568b6fec"
+      ],
+      "evidence": [
+        {
+          "id": "818ad697-880c-4e07-bd0a-e247568b6fec",
+          "name": "Equinix PA10",
+          "operator": "Equinix",
+          "address": null,
+          "city": "Paris",
+          "postal_code": null,
+          "latitude": null,
+          "longitude": null,
+          "source_name": "official-operator-portfolios",
+          "source_family": "official_operator",
+          "source_external_id": "equinix:pa10",
+          "source_url": "https://www.equinix.com/fr/fr/data-centers/europe-colocation/france-colocation/paris-data-centers/pa10",
+          "source_record_status": "officially_operated",
+          "last_seen_at": "2026-07-16T16:11:34.708301",
+          "review_status": "new",
+          "possible_match_project": null
+        },
+        {
+          "id": "0703f51f-2f95-4eea-ad1f-1db997510078",
+          "name": "Equinix PA2",
+          "operator": "Equinix",
+          "address": "114 Rue Ambroise Croizat",
+          "city": "Saint-Denis",
+          "postal_code": "93200",
+          "latitude": 48.9275923,
+          "longitude": 2.35165,
+          "source_name": "openstreetmap",
+          "source_family": "openstreetmap",
+          "source_external_id": "way/463443856",
+          "source_url": "https://www.openstreetmap.org/way/463443856",
+          "source_record_status": "active_tagged",
+          "last_seen_at": "2026-07-16T15:58:48.934934",
+          "review_status": "new",
+          "possible_match_project": null
+        },
+        {
+          "id": "32c83e9d-2cbe-49ca-a527-afd017b84811",
+          "name": "Equinix PA10 - Paris, Saint-Denis",
+          "operator": "Equinix, Inc.",
+          "address": "114 Rue Ambroise Croizat, Saint Denis",
+          "city": "Paris",
+          "postal_code": "93200",
+          "latitude": 48.92817,
+          "longitude": 2.352084,
+          "source_name": "peeringdb",
+          "source_family": "peeringdb",
+          "source_external_id": "14220",
+          "source_url": "https://www.peeringdb.com/fac/14220",
           "source_record_status": "ok",
           "last_seen_at": "2026-07-16T15:58:48.193336",
           "review_status": "new",
@@ -46170,6 +45808,262 @@
       ]
     },
     {
+      "site_id": "site-9f4bc0a3e319",
+      "campus_id": "campus-9f4bc0a3e319",
+      "building_ids": [
+        "building-2d8eda6a96ef",
+        "building-628c2d429ff2",
+        "building-c2e34eadaad4"
+      ],
+      "priority_score": 60,
+      "priority_eligible": true,
+      "geocoded_member_count": 4,
+      "priority_reasons": [
+        "official operator plus an independent inventory",
+        "at least one candidate pair needs identity review",
+        "conflicting or scope-sensitive identity signals",
+        "7 source records available for review"
+      ],
+      "status_assessment": {
+        "status": "operational_probable",
+        "rationale": "Current operator portfolio presence is accompanied by an independent public inventory signal; administrative or other operational proof is still missing."
+      },
+      "conflicts": [
+        "multiple operator families: digital realty, digitalrealty"
+      ],
+      "research_gaps": [
+        "cadastral parcel references not collected",
+        "one or more source records lack coordinates",
+        "no existing canonical project match"
+      ],
+      "source_families": [
+        "official_operator",
+        "openstreetmap"
+      ],
+      "member_candidate_ids": [
+        "bf697776-dba5-4eb7-bbcf-25ff2c5b3776",
+        "43dd35a4-b8ff-4e85-b3ee-86b28ea6e0a2",
+        "ae549ee6-f2fa-4589-8df0-d354f6e27e60",
+        "2d49c3bd-5d70-42cb-9360-9ffdf99da519"
+      ],
+      "review_linked_candidate_ids": [
+        "3652fbff-87c7-4b37-8f9d-8803e82992e1",
+        "382f2ffc-1a19-4776-82be-2c054cb9eddf",
+        "e088179d-4a28-4459-a203-dd1c5f7315e9"
+      ],
+      "evidence": [
+        {
+          "id": "e088179d-4a28-4459-a203-dd1c5f7315e9",
+          "name": "Digital Realty MRS2",
+          "operator": "Digital Realty",
+          "address": "Enceinte Portuaire, Porte 4, 13015 France",
+          "city": "Marseille",
+          "postal_code": "13015",
+          "latitude": null,
+          "longitude": null,
+          "source_name": "official-operator-portfolios",
+          "source_family": "official_operator",
+          "source_external_id": "digital-realty:mrs2",
+          "source_url": "https://www.digitalrealty.com/fr/data-centers/emea/marseille/mrs2",
+          "source_record_status": "officially_listed",
+          "last_seen_at": "2026-07-16T16:11:34.708301",
+          "review_status": "new",
+          "possible_match_project": null
+        },
+        {
+          "id": "3652fbff-87c7-4b37-8f9d-8803e82992e1",
+          "name": "Digital Realty MRS3",
+          "operator": "Digital Realty",
+          "address": "Enceinte Portuaire, Porte 4, 13015 France",
+          "city": "Marseille",
+          "postal_code": "13015",
+          "latitude": null,
+          "longitude": null,
+          "source_name": "official-operator-portfolios",
+          "source_family": "official_operator",
+          "source_external_id": "digital-realty:mrs3",
+          "source_url": "https://www.digitalrealty.com/fr/data-centers/emea/marseille/mrs3",
+          "source_record_status": "officially_listed",
+          "last_seen_at": "2026-07-16T16:11:34.708301",
+          "review_status": "new",
+          "possible_match_project": null
+        },
+        {
+          "id": "382f2ffc-1a19-4776-82be-2c054cb9eddf",
+          "name": "Digital Realty MRS4",
+          "operator": "Digital Realty",
+          "address": "Enceinte Portuaire, Porte 4, 13015 France",
+          "city": "Marseille",
+          "postal_code": "13015",
+          "latitude": null,
+          "longitude": null,
+          "source_name": "official-operator-portfolios",
+          "source_family": "official_operator",
+          "source_external_id": "digital-realty:mrs4",
+          "source_url": "https://www.digitalrealty.com/fr/data-centers/emea/marseille/mrs4",
+          "source_record_status": "officially_listed",
+          "last_seen_at": "2026-07-16T16:11:34.708301",
+          "review_status": "new",
+          "possible_match_project": null
+        },
+        {
+          "id": "bf697776-dba5-4eb7-bbcf-25ff2c5b3776",
+          "name": "Datacenter Martha",
+          "operator": "digitalrealty",
+          "address": null,
+          "city": null,
+          "postal_code": null,
+          "latitude": 43.3384856,
+          "longitude": 5.3465722,
+          "source_name": "openstreetmap",
+          "source_family": "openstreetmap",
+          "source_external_id": "node/12097993555",
+          "source_url": "https://www.openstreetmap.org/node/12097993555",
+          "source_record_status": "active_tagged",
+          "last_seen_at": "2026-07-16T15:58:48.934934",
+          "review_status": "new",
+          "possible_match_project": null
+        },
+        {
+          "id": "43dd35a4-b8ff-4e85-b3ee-86b28ea6e0a2",
+          "name": "Digital Realty MRS4",
+          "operator": "Digital Realty",
+          "address": null,
+          "city": null,
+          "postal_code": null,
+          "latitude": 43.3396808,
+          "longitude": 5.3467418,
+          "source_name": "openstreetmap",
+          "source_family": "openstreetmap",
+          "source_external_id": "way/1117375128",
+          "source_url": "https://www.openstreetmap.org/way/1117375128",
+          "source_record_status": "active_tagged",
+          "last_seen_at": "2026-07-16T15:58:48.934934",
+          "review_status": "new",
+          "possible_match_project": null
+        },
+        {
+          "id": "ae549ee6-f2fa-4589-8df0-d354f6e27e60",
+          "name": "Digital Realty MRS2",
+          "operator": "Digital Realty",
+          "address": "Chemin du Littoral",
+          "city": "Marseille",
+          "postal_code": null,
+          "latitude": 43.338645,
+          "longitude": 5.3471225,
+          "source_name": "openstreetmap",
+          "source_family": "openstreetmap",
+          "source_external_id": "way/159862898",
+          "source_url": "https://www.openstreetmap.org/way/159862898",
+          "source_record_status": "active_tagged",
+          "last_seen_at": "2026-07-16T15:58:48.934934",
+          "review_status": "new",
+          "possible_match_project": null
+        },
+        {
+          "id": "2d49c3bd-5d70-42cb-9360-9ffdf99da519",
+          "name": "Digital Realty MRS3",
+          "operator": "Digital Realty",
+          "address": null,
+          "city": null,
+          "postal_code": null,
+          "latitude": 43.3386535,
+          "longitude": 5.346458,
+          "source_name": "openstreetmap",
+          "source_family": "openstreetmap",
+          "source_external_id": "way/159863825",
+          "source_url": "https://www.openstreetmap.org/way/159863825",
+          "source_record_status": "active_tagged",
+          "last_seen_at": "2026-07-16T15:58:48.934934",
+          "review_status": "new",
+          "possible_match_project": null
+        }
+      ]
+    },
+    {
+      "site_id": "site-1277b182dc91",
+      "campus_id": "campus-a53978cdfc1c",
+      "building_ids": [
+        "building-1277b182dc91"
+      ],
+      "priority_score": 59,
+      "priority_eligible": true,
+      "geocoded_member_count": 1,
+      "priority_reasons": [
+        "official operator plus an independent inventory",
+        "at least one candidate pair needs identity review",
+        "linked to an existing evidence-backed project",
+        "2 source records available for review"
+      ],
+      "status_assessment": {
+        "status": "operational_probable",
+        "rationale": "Current operator portfolio presence is accompanied by an independent public inventory signal; administrative or other operational proof is still missing."
+      },
+      "conflicts": [],
+      "research_gaps": [
+        "cadastral parcel references not collected",
+        "one or more source records lack coordinates"
+      ],
+      "source_families": [
+        "official_operator",
+        "openstreetmap"
+      ],
+      "member_candidate_ids": [
+        "1db65109-5adb-49fd-96fc-f75b317d00a3"
+      ],
+      "review_linked_candidate_ids": [
+        "db02f415-b0c0-48d5-ba8b-c33771ddbf19"
+      ],
+      "evidence": [
+        {
+          "id": "db02f415-b0c0-48d5-ba8b-c33771ddbf19",
+          "name": "Equinix PA13X",
+          "operator": "Equinix",
+          "address": null,
+          "city": "Paris",
+          "postal_code": null,
+          "latitude": null,
+          "longitude": null,
+          "source_name": "official-operator-portfolios",
+          "source_family": "official_operator",
+          "source_external_id": "equinix:pa13x",
+          "source_url": "https://www.equinix.com/fr/fr/data-centers/europe-colocation/france-colocation/paris-data-centers/pa13x",
+          "source_record_status": "officially_operated",
+          "last_seen_at": "2026-07-16T16:11:34.708301",
+          "review_status": "new",
+          "possible_match_project": {
+            "id": "8d51ef52-dd78-42c5-a042-51f7e127da2c",
+            "name": "Equinix PA13x Meudon",
+            "status": "operational",
+            "score": 45.0
+          }
+        },
+        {
+          "id": "1db65109-5adb-49fd-96fc-f75b317d00a3",
+          "name": "Equinix PA13X",
+          "operator": "Equinix",
+          "address": null,
+          "city": null,
+          "postal_code": null,
+          "latitude": 48.7891073,
+          "longitude": 2.2165885,
+          "source_name": "openstreetmap",
+          "source_family": "openstreetmap",
+          "source_external_id": "way/846772885",
+          "source_url": "https://www.openstreetmap.org/way/846772885",
+          "source_record_status": "active_tagged",
+          "last_seen_at": "2026-07-16T15:58:48.934934",
+          "review_status": "new",
+          "possible_match_project": {
+            "id": "8d51ef52-dd78-42c5-a042-51f7e127da2c",
+            "name": "Equinix PA13x Meudon",
+            "status": "operational",
+            "score": 45.0
+          }
+        }
+      ]
+    },
+    {
       "site_id": "site-7bc3686612e1",
       "campus_id": "campus-ee8a65103114",
       "building_ids": [
@@ -46350,6 +46244,99 @@
           "source_family": "peeringdb",
           "source_external_id": "10647",
           "source_url": "https://www.peeringdb.com/fac/10647",
+          "source_record_status": "ok",
+          "last_seen_at": "2026-07-16T15:58:48.193336",
+          "review_status": "new",
+          "possible_match_project": null
+        }
+      ]
+    },
+    {
+      "site_id": "site-8baecbfe687b",
+      "campus_id": "campus-72ddabb8862f",
+      "building_ids": [
+        "building-8baecbfe687b"
+      ],
+      "priority_score": 51,
+      "priority_eligible": true,
+      "geocoded_member_count": 1,
+      "priority_reasons": [
+        "official operator, PeeringDB, and OSM coverage",
+        "at least one candidate pair needs identity review",
+        "3 source records available for review"
+      ],
+      "status_assessment": {
+        "status": "operational_probable",
+        "rationale": "Current operator portfolio presence is accompanied by an independent public inventory signal; administrative or other operational proof is still missing."
+      },
+      "conflicts": [],
+      "research_gaps": [
+        "cadastral parcel references not collected",
+        "one or more source records lack coordinates",
+        "no existing canonical project match"
+      ],
+      "source_families": [
+        "official_operator",
+        "openstreetmap",
+        "peeringdb"
+      ],
+      "member_candidate_ids": [
+        "a9842109-3409-473c-b366-2faee937a9ff"
+      ],
+      "review_linked_candidate_ids": [
+        "9e0fc525-7e72-4713-b2da-6f67f919a7d0",
+        "c1fa4da4-e76a-41f3-ade1-d708346736f9"
+      ],
+      "evidence": [
+        {
+          "id": "c1fa4da4-e76a-41f3-ade1-d708346736f9",
+          "name": "Digital Realty PAR6",
+          "operator": "Digital Realty",
+          "address": "11‑15 Rue Galilée, Ivry sur Seine 94200, France",
+          "city": "Paris",
+          "postal_code": "94200",
+          "latitude": null,
+          "longitude": null,
+          "source_name": "official-operator-portfolios",
+          "source_family": "official_operator",
+          "source_external_id": "digital-realty:par6",
+          "source_url": "https://www.digitalrealty.com/fr/data-centers/emea/paris/par6",
+          "source_record_status": "officially_listed",
+          "last_seen_at": "2026-07-16T16:11:34.708301",
+          "review_status": "new",
+          "possible_match_project": null
+        },
+        {
+          "id": "a9842109-3409-473c-b366-2faee937a9ff",
+          "name": "Digital Realty Paris PAR6",
+          "operator": "Digital Realty",
+          "address": null,
+          "city": null,
+          "postal_code": null,
+          "latitude": 48.817032,
+          "longitude": 2.4048225,
+          "source_name": "openstreetmap",
+          "source_family": "openstreetmap",
+          "source_external_id": "relation/1190245",
+          "source_url": "https://www.openstreetmap.org/relation/1190245",
+          "source_record_status": "active_tagged",
+          "last_seen_at": "2026-07-16T15:58:48.934934",
+          "review_status": "new",
+          "possible_match_project": null
+        },
+        {
+          "id": "9e0fc525-7e72-4713-b2da-6f67f919a7d0",
+          "name": "Digital Realty Paris PAR6",
+          "operator": "Digital Realty",
+          "address": "11-15 Rue Galliee, Ivry sur Seine",
+          "city": "Paris",
+          "postal_code": "94200",
+          "latitude": 48.815272,
+          "longitude": 2.402842,
+          "source_name": "peeringdb",
+          "source_family": "peeringdb",
+          "source_external_id": "715",
+          "source_url": "https://www.peeringdb.com/fac/715",
           "source_record_status": "ok",
           "last_seen_at": "2026-07-16T15:58:48.193336",
           "review_status": "new",
@@ -46859,84 +46846,6 @@
           "last_seen_at": "2026-07-16T15:58:48.193336",
           "review_status": "new",
           "possible_match_project": null
-        }
-      ]
-    },
-    {
-      "site_id": "site-28c13d081bcf",
-      "campus_id": "campus-28c13d081bcf",
-      "building_ids": [
-        "building-28c13d081bcf"
-      ],
-      "priority_score": 39,
-      "priority_eligible": true,
-      "geocoded_member_count": 2,
-      "priority_reasons": [
-        "linked to an existing evidence-backed project",
-        "conflicting or scope-sensitive identity signals",
-        "2 source records available for review"
-      ],
-      "status_assessment": {
-        "status": "unknown",
-        "rationale": "Candidate inventory records alone do not establish current physical operation."
-      },
-      "conflicts": [
-        "multiple postal codes: 93300, 93500"
-      ],
-      "research_gaps": [
-        "cadastral parcel references not collected",
-        "no current official operator portfolio record",
-        "single source family only"
-      ],
-      "source_families": [
-        "openstreetmap"
-      ],
-      "member_candidate_ids": [
-        "50a42c47-7ef1-4e26-9495-16e56bf7af90",
-        "bbf198da-cc17-4790-99ed-96788d34d89d"
-      ],
-      "review_linked_candidate_ids": [],
-      "evidence": [
-        {
-          "id": "50a42c47-7ef1-4e26-9495-16e56bf7af90",
-          "name": "Equinix PA4",
-          "operator": "Equinix",
-          "address": "110 Bis avenue du General Leclerc",
-          "city": "Pantin",
-          "postal_code": "93500",
-          "latitude": 48.9003282,
-          "longitude": 2.4220276,
-          "source_name": "openstreetmap",
-          "source_family": "openstreetmap",
-          "source_external_id": "way/73120395",
-          "source_url": "https://www.openstreetmap.org/way/73120395",
-          "source_record_status": "active_tagged",
-          "last_seen_at": "2026-07-16T15:58:48.934934",
-          "review_status": "new",
-          "possible_match_project": null
-        },
-        {
-          "id": "bbf198da-cc17-4790-99ed-96788d34d89d",
-          "name": "Equinix PA8X",
-          "operator": "Equinix",
-          "address": "110 Bis avenue du General Leclerc",
-          "city": "Pantin",
-          "postal_code": "93300",
-          "latitude": 48.9007018,
-          "longitude": 2.4219855,
-          "source_name": "openstreetmap",
-          "source_family": "openstreetmap",
-          "source_external_id": "way/847461128",
-          "source_url": "https://www.openstreetmap.org/way/847461128",
-          "source_record_status": "active_tagged",
-          "last_seen_at": "2026-07-16T15:58:48.934934",
-          "review_status": "new",
-          "possible_match_project": {
-            "id": "b71ff6d8-9283-4962-9ff7-e167cf16c511",
-            "name": "Equinix PA12x",
-            "status": "under_construction",
-            "score": 45.0
-          }
         }
       ]
     },
@@ -51383,6 +51292,79 @@
           "source_url": "https://www.peeringdb.com/fac/6552",
           "source_record_status": "ok",
           "last_seen_at": "2026-07-16T15:58:48.193336",
+          "review_status": "new",
+          "possible_match_project": null
+        }
+      ]
+    },
+    {
+      "site_id": "site-28c13d081bcf",
+      "campus_id": "campus-28c13d081bcf",
+      "building_ids": [
+        "building-28c13d081bcf"
+      ],
+      "priority_score": 19,
+      "priority_eligible": true,
+      "geocoded_member_count": 2,
+      "priority_reasons": [
+        "conflicting or scope-sensitive identity signals",
+        "2 source records available for review"
+      ],
+      "status_assessment": {
+        "status": "unknown",
+        "rationale": "Candidate inventory records alone do not establish current physical operation."
+      },
+      "conflicts": [
+        "multiple postal codes: 93300, 93500"
+      ],
+      "research_gaps": [
+        "cadastral parcel references not collected",
+        "no current official operator portfolio record",
+        "single source family only",
+        "no existing canonical project match"
+      ],
+      "source_families": [
+        "openstreetmap"
+      ],
+      "member_candidate_ids": [
+        "50a42c47-7ef1-4e26-9495-16e56bf7af90",
+        "bbf198da-cc17-4790-99ed-96788d34d89d"
+      ],
+      "review_linked_candidate_ids": [],
+      "evidence": [
+        {
+          "id": "50a42c47-7ef1-4e26-9495-16e56bf7af90",
+          "name": "Equinix PA4",
+          "operator": "Equinix",
+          "address": "110 Bis avenue du General Leclerc",
+          "city": "Pantin",
+          "postal_code": "93500",
+          "latitude": 48.9003282,
+          "longitude": 2.4220276,
+          "source_name": "openstreetmap",
+          "source_family": "openstreetmap",
+          "source_external_id": "way/73120395",
+          "source_url": "https://www.openstreetmap.org/way/73120395",
+          "source_record_status": "active_tagged",
+          "last_seen_at": "2026-07-16T15:58:48.934934",
+          "review_status": "new",
+          "possible_match_project": null
+        },
+        {
+          "id": "bbf198da-cc17-4790-99ed-96788d34d89d",
+          "name": "Equinix PA8X",
+          "operator": "Equinix",
+          "address": "110 Bis avenue du General Leclerc",
+          "city": "Pantin",
+          "postal_code": "93300",
+          "latitude": 48.9007018,
+          "longitude": 2.4219855,
+          "source_name": "openstreetmap",
+          "source_family": "openstreetmap",
+          "source_external_id": "way/847461128",
+          "source_url": "https://www.openstreetmap.org/way/847461128",
+          "source_record_status": "active_tagged",
+          "last_seen_at": "2026-07-16T15:58:48.934934",
           "review_status": "new",
           "possible_match_project": null
         }

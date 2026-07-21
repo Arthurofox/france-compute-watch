@@ -16,7 +16,7 @@ runner = CliRunner()
 def test_repository_source_registry_is_valid_and_actionable() -> None:
     registry = load_source_registry(Path("data/config/source_registry.yaml"))
 
-    assert registry.version == 2
+    assert registry.version == 3
     assert len(registry.sources) >= 20
     assert all(source.watch_for for source in registry.sources)
     assert all(source.url.startswith("https://") for source in registry.sources)
@@ -27,7 +27,13 @@ def test_repository_source_registry_is_valid_and_actionable() -> None:
     )
     assert any(source.source_type is SourceType.TRADE_PRESS for source in registry.sources)
     assert {source.id for source in registry.sources}.issuperset(
-        {"peeringdb-france-facilities", "openstreetmap-france-data-centers"}
+        {
+            "peeringdb-france-facilities",
+            "openstreetmap-france-data-centers",
+            "cerema-enrezo-datacenters",
+            "drieat-idf-datacenters",
+            "datagouv-datacenter-catalog",
+        }
     )
 
 

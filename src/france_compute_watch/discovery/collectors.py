@@ -57,6 +57,10 @@ OFFICIAL_OPERATOR_URLS = (
 )
 ALLOWED_RESPONSE_HOSTS = {
     urlsplit(url).hostname for url in (PEERINGDB_URL, OVERPASS_URL, *OFFICIAL_OPERATOR_URLS)
+} | {
+    "cartagene.cerema.fr",
+    "ogc.geo-ide.developpement-durable.gouv.fr",
+    "www.data.gouv.fr",
 }
 MAX_HTTP_RESPONSE_BYTES = 128 * 1024 * 1024
 
@@ -143,11 +147,14 @@ def _write_collection(
     output_root: Path,
     retrieved_at: datetime,
     retrieval_metadata: dict[str, Any] | None = None,
+    raw_suffix: str = ".json",
 ) -> CollectionResult:
     stamp = retrieved_at.strftime("%Y%m%dT%H%M%SZ")
     raw_content_hash = hashlib.sha256(raw_bytes).hexdigest()
     artifact_stem = f"{source_name}-{stamp}-{raw_content_hash[:12]}"
-    raw_path = output_root / "raw" / f"{artifact_stem}.json"
+    if not re.fullmatch(r"\.[a-z0-9]+", raw_suffix):
+        raise CollectionError(f"Invalid raw artifact suffix: {raw_suffix}")
+    raw_path = output_root / "raw" / f"{artifact_stem}{raw_suffix}"
     candidate_path = output_root / "inbox" / f"{artifact_stem}.json"
     envelope = CandidateImportEnvelope.model_validate(
         {

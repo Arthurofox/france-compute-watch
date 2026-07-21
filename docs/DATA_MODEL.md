@@ -37,6 +37,18 @@ importer verifies against a bounded regular-file read before changing the databa
 are `new`, `probable_duplicate`, `needs_research`,
 `validated`, and `rejected`. Validation changes only the queue state; it does not create a project.
 
+Collector-managed EnRezo and DRIEAT candidates use separate evidence families:
+
+- `public_consolidated_inventory` for Cerema EnRezo, whose upstream source and geolocation
+  confidence remain embedded in the immutable candidate payload;
+- `government_regional_inventory` for the DRIEAT Île-de-France layer, whose lifecycle, power band,
+  and ICPE fields remain source-scoped review evidence.
+
+Neither family satisfies the independent-inventory condition used for `operational_probable`, and
+neither creates a canonical status claim. The only current independent public-inventory families
+for that assessment remain PeeringDB and OpenStreetMap, paired with sufficiently recent official
+operator evidence.
+
 SQLite stores UUIDs as 36-character strings. Enumerations are validated string columns. Foreign
 keys are enabled for every application connection.
 
@@ -106,6 +118,31 @@ Scores of 75 or more are probable duplicates, 45 through 74 require human review
 are weak match signals. The application records only the best canonical-project hint and computes
 cross-source candidate pairs on demand. Even a 100-point score never causes an automatic merge,
 because two buildings on one campus may legitimately share operator, address, and coordinates.
+When both a candidate and a canonical project expose different French postal codes, the project
+hint is rejected unless their coordinates independently place them within 150 metres or their
+names share the same explicit facility code. Candidate pairs with conflicting postal codes remain
+visible as review conflicts. They cannot augment a site proposal's evidence unless a shared
+facility code retains them as an explicit identity-with-postal-conflict review link.
+Explicit, normalized facility codes are also negative evidence: when both names contain different
+codes such as `MRS1` and `MRS5`, the records cannot create a canonical-project hint or augment a
+site proposal. Spatial clustering still takes precedence for already geocoded records, so nearby
+buildings with different codes can remain members of the same proximity proposal.
+Compact lists and ranges such as `MRS1/2/3/4`, `MRS1-4`, and `PA8X-PA12X` are expanded before this
+comparison.
+
+## National gap queue
+
+`build-national-gap-queue` consumes one frozen review-only cluster inventory and one or more
+hash-verified EnRezo or DRIEAT candidate envelopes. The baseline file hash, raw snapshot hashes,
+retrieval timestamps, source IDs, and candidate counts are retained in the output. New reference
+records are compared only with pre-existing baseline candidates; reference records never satisfy
+one another's baseline coverage.
+
+The output classifies the closest located baseline candidate into the existing 50-metre building,
+150-metre site, and 500-metre campus bands. Records beyond the site band enter `review_queue`;
+records beyond the configured gap radius, 500 metres by default, also enter `gap_queue`. Records
+without coordinates enter `unlocated_records`. Every row requires human review, `automatic_merge`
+is always false, and the number of rows must not be interpreted as a distinct-site count.
 
 ## Campus-aware proximity proposals
 
@@ -161,6 +198,36 @@ zone, prescription, information layer, or servitude does not by itself prove tha
 exists or operates. The manifest schema therefore requires `status_claims_created` to equal zero.
 Any later promotion to `location`, `existence`, `construction_status`, or `operational_status`
 requires source-specific human review and a canonical `SourceDocument` plus immutable `Claim`.
+
+The whole-inventory candidate enrichment manifest binds one frozen cluster inventory by path and
+SHA-256 hash. Every candidate appears exactly once in `candidate_bindings`, including records that
+cannot be queried. Seven-decimal coordinates and normalized street-address strings form
+deduplicated query groups whose results fan out to all contributing candidate IDs. Coordinate
+groups contain RNB closest-building and API Carto parcel requests; address groups contain an RNB
+address request and its BAN geocoding metadata. Each successful response retains its exact URL,
+retrieval time, raw path, response hash, result count, and a bounded summary. RNB building geometry
+is represented by a hash in the manifest while the full geometry remains in the raw snapshot.
+
+The manifest is resumable. Previously successful requests are skipped only after their raw files
+still match their recorded hashes; failed or pending requests are retried. `candidate_updates_created`
+and `status_claims_created` must equal zero, and `automatic_merge` must be false. A nearby RNB
+building, building lifecycle label, BAN score, or intersecting parcel is a review lead rather than
+proof of data-center identity, scope, construction state, or operation.
+
+The residual enrichment manifest is a separate immutable child of the whole-inventory pass. It
+hash-binds both the same candidate inventory and its completed parent manifest, then reproduces the
+exact set of candidates with no successful RNB result. Every residual candidate has one outcome:
+direct RNB suggestion, semantic-site evidence reuse, or manual review. Request records distinguish
+Géoplateforme address searches, RNB BAN-key searches, RNB parcel searches, the single allowed
+closest-building fallback, and API Carto parcel queries. Successful records require a raw path,
+retrieval timestamp, SHA-256 response hash, and reproducible derived summaries.
+
+A downstream geocode is accepted only for a point feature of type `housenumber`, above the explicit
+score threshold, with a compatible postcode and BAN interoperability ID. The accepted latitude and
+longitude remain `suggested_latitude` and `suggested_longitude`; the manifest requires
+`candidate_updates_created = 0`, `status_claims_created = 0`, and `automatic_merge = false`.
+Semantic-site evidence has a separate outcome and records the located member candidates from which
+the context came. It does not assert that any of those buildings belongs to the unlocated alias.
 
 The ICPE manifest stores the national snapshot hash, Lambert-93/WGS84 distance, a deterministic
 match score, and the signals contributing to that score. Proximity alone can create a review lead;

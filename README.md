@@ -71,6 +71,11 @@ uv run fcw import-candidates data/discovery/inbox/openstreetmap-TIMESTAMP.json
 uv run fcw import-candidates data/discovery/inbox/official-operator-portfolios-TIMESTAMP.json
 uv run fcw duplicates --threshold 45
 uv run fcw cluster-candidates --output reports/france_data_center_cluster_review.json
+uv run fcw admin enrich-candidates \
+  --inventory reports/france_data_center_cluster_review_with_public_inventories.json
+uv run fcw admin refine-candidate-gaps \
+  --inventory reports/france_data_center_cluster_review_with_public_inventories.json \
+  --base-manifest data/administrative/inbox/candidate-enrichment-TIMESTAMP.json
 uv run fcw admin collect-carto --limit 50
 uv run fcw admin collect-icpe --limit 50
 uv run fcw admin collect-sitadel \
@@ -97,7 +102,11 @@ evidence pack and never scrapes the operator website. Manual OVHcloud rows remai
 `manual_operator_evidence` family until their referenced artifacts have been independently
 archived and verified; they cannot promote a site's operating status.
 
-Administrative enrichment uses public IGN API Carto, Géorisques ICPE, and SITADEL Dido data.
+Administrative enrichment uses the public RNB, IGN API Carto, Géorisques ICPE, and SITADEL Dido
+data. `admin enrich-candidates` creates resumable RNB building and cadastral-parcel query groups for
+the full inventory. `admin refine-candidate-gaps` adds a hash-bound second pass for every unresolved
+candidate using the official Géoplateforme geocoder, RNB parcel/BAN-key lookups, and semantic-site
+context without changing candidate coordinates or canonical records.
 Collectors archive raw responses under `data/administrative/raw/` and write validated review
 manifests under `data/administrative/inbox/`. API Carto supplies parcel and planning context; ICPE
 retains nearby regulated-installation leads; SITADEL downloads only the cadastral communes present

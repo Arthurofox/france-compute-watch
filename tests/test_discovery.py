@@ -30,13 +30,19 @@ from france_compute_watch.discovery.collectors import (
     normalize_osm,
     normalize_peeringdb,
 )
-from france_compute_watch.discovery.matching import candidate_pair_score, site_match_score
+from france_compute_watch.discovery.matching import (
+    candidate_pair_score,
+    candidate_pairs,
+    refresh_project_matches,
+    site_code_conflict,
+    site_match_score,
+)
 from france_compute_watch.discovery.ovh import (
     OvhEvidenceError,
     collect_ovh_evidence_pack,
     normalize_ovh_evidence_pack,
 )
-from france_compute_watch.models import CandidateSnapshot, DiscoveryCandidate
+from france_compute_watch.models import CandidateSnapshot, DiscoveryCandidate, Project
 
 runner = CliRunner()
 
@@ -390,6 +396,83 @@ def test_matching_normalizes_leading_zeroes_in_site_codes() -> None:
     assert match.score == 45
 
 
+@pytest.mark.parametrize("included_code", ["MRS1", "MRS2", "MRS3", "MRS4"])
+def test_matching_expands_slash_listed_facility_codes(included_code: str) -> None:
+    match = site_match_score(
+        left_name="Digital Realty Marseille MRS1/2/3/4",
+        left_operator="Digital Realty",
+        left_address=None,
+        left_postal_code=None,
+        left_latitude=None,
+        left_longitude=None,
+        right_name=f"Digital Realty {included_code}",
+        right_operator="Digital Realty",
+        right_address=None,
+        right_postal_code=None,
+        right_latitude=None,
+        right_longitude=None,
+    )
+
+    assert match.site_code_match is True
+    assert (
+        site_code_conflict(
+            "Digital Realty Marseille MRS1/2/3/4",
+            "Digital Realty",
+            f"Digital Realty {included_code}",
+            "Digital Realty",
+        )
+        is False
+    )
+
+
+def test_matching_expands_compact_facility_code_ranges() -> None:
+    match = site_match_score(
+        left_name="Fictional Marseille MRS1-4",
+        left_operator="Fictional Compute",
+        left_address=None,
+        left_postal_code=None,
+        left_latitude=None,
+        left_longitude=None,
+        right_name="Fictional Marseille MRS3",
+        right_operator="Fictional Compute",
+        right_address=None,
+        right_postal_code=None,
+        right_latitude=None,
+        right_longitude=None,
+    )
+
+    assert match.site_code_match is True
+
+
+@pytest.mark.parametrize("included_code", ["PA8X", "PA9X", "PA10X", "PA11X", "PA12X"])
+def test_matching_expands_repeated_prefix_facility_code_ranges(included_code: str) -> None:
+    match = site_match_score(
+        left_name="Equinix PA8X-PA12X",
+        left_operator="Equinix",
+        left_address=None,
+        left_postal_code=None,
+        left_latitude=None,
+        left_longitude=None,
+        right_name=f"Equinix {included_code}",
+        right_operator="Equinix",
+        right_address=None,
+        right_postal_code=None,
+        right_latitude=None,
+        right_longitude=None,
+    )
+
+    assert match.site_code_match is True
+    assert (
+        site_code_conflict(
+            "Equinix PA8X-PA12X",
+            "Equinix",
+            f"Equinix {included_code}",
+            "Equinix",
+        )
+        is False
+    )
+
+
 def test_matching_reconciles_historical_operator_families() -> None:
     match = site_match_score(
         left_name="Example PAR1",
@@ -408,6 +491,184 @@ def test_matching_reconciles_historical_operator_families() -> None:
 
     assert match.operator_match is True
     assert match.score == 45
+
+
+def test_project_matching_rejects_conflicting_postal_codes(db_session: Session) -> None:
+    project = Project(
+        canonical_name="Digital Realty MRS5",
+        operator_name="Digital Realty",
+        municipality="Marseille",
+        address="Enceinte Portuaire, Porte 4, 13015 Marseille",
+    )
+    candidate = DiscoveryCandidate(
+        raw_name="Digital Realty PAR5",
+        raw_operator="Digital Realty",
+        raw_address="11-13 Avenue des Arts et Metiers, 93200 Saint-Denis",
+        raw_city="Paris",
+        postal_code="93200",
+        source_name="official-operator-portfolios",
+        source_external_id="digital-realty:par5",
+        source_url="https://example.invalid/par5",
+    )
+    db_session.add_all((project, candidate))
+    db_session.flush()
+
+    matched = refresh_project_matches(db_session)
+
+    assert matched == 0
+    assert candidate.possible_match_project_id is None
+    assert candidate.dedupe_score is None
+
+
+def test_project_matching_allows_shared_facility_code_despite_postal_conflict(
+    db_session: Session,
+) -> None:
+    project = Project(
+        canonical_name="Digital Realty PAR1",
+        operator_name="Digital Realty",
+        address="1 Fictional Avenue, 93534 Saint-Denis Cedex",
+    )
+    candidate = DiscoveryCandidate(
+        raw_name="Digital Realty Paris PAR1",
+        raw_operator="Digital Realty",
+        raw_address="1 Fictional Avenue, 93300 Aubervilliers",
+        postal_code="93300",
+        source_name="peeringdb",
+        source_external_id="par1",
+        source_url="https://example.invalid/par1",
+    )
+    db_session.add_all((project, candidate))
+    db_session.flush()
+
+    matched = refresh_project_matches(db_session)
+
+    assert matched == 1
+    assert candidate.possible_match_project_id == project.id
+    assert candidate.dedupe_score == 45
+
+
+def test_project_matching_rejects_conflicting_facility_codes(db_session: Session) -> None:
+    project = Project(
+        canonical_name="Digital Realty MRS5",
+        operator_name="Digital Realty",
+        municipality="Marseille",
+    )
+    candidate = DiscoveryCandidate(
+        raw_name="Digital Realty MRS1",
+        raw_operator="Digital Realty",
+        raw_city="Marseille",
+        latitude=43.311,
+        longitude=5.374,
+        source_name="openstreetmap",
+        source_external_id="way/mrs1",
+        source_url="https://example.invalid/mrs1",
+    )
+    db_session.add_all((project, candidate))
+    db_session.flush()
+
+    matched = refresh_project_matches(db_session)
+
+    assert matched == 0
+    assert candidate.possible_match_project_id is None
+    assert candidate.dedupe_score is None
+
+
+def test_cluster_inventory_preserves_postal_conflict_as_review_link(
+    db_session: Session,
+) -> None:
+    left = DiscoveryCandidate(
+        raw_name="Fictional Marseille Primary",
+        raw_operator="Fictional Compute",
+        raw_city="Saint-Denis",
+        postal_code="93200",
+        latitude=48.914,
+        longitude=2.362,
+        source_name="fictional-a",
+        source_external_id="primary",
+        source_url="https://example.invalid/par5",
+    )
+    right = DiscoveryCandidate(
+        raw_name="Fictional Marseille Primary",
+        raw_operator="Fictional Compute",
+        raw_city="Saint-Denis",
+        postal_code="13015",
+        source_name="fictional-b",
+        source_external_id="conflicting-primary",
+        source_url="https://example.invalid/conflicting-par5",
+    )
+    db_session.add_all((left, right))
+    db_session.flush()
+
+    inventory = build_cluster_inventory([left, right])
+    pairs = candidate_pairs(db_session)
+
+    assert inventory["review_pairs"][0]["link_type"] == "postal_code_conflict"
+    assert inventory["unlocated_leads"][0]["linked_site_ids"] == []
+    assert pairs[0].conflicts == ("postal_code_conflict",)
+
+
+def test_cluster_inventory_allows_facility_identity_with_postal_conflict(
+    db_session: Session,
+) -> None:
+    located = DiscoveryCandidate(
+        raw_name="Digital Realty PAR1",
+        raw_operator="Digital Realty",
+        raw_city="Saint-Denis",
+        postal_code="93534",
+        latitude=48.92,
+        longitude=2.36,
+        source_name="fictional-a",
+        source_external_id="par1",
+        source_url="https://example.invalid/par1",
+    )
+    unlocated = DiscoveryCandidate(
+        raw_name="Digital Realty Paris PAR1",
+        raw_operator="Digital Realty",
+        raw_city="Aubervilliers",
+        postal_code="93300",
+        source_name="fictional-b",
+        source_external_id="par1",
+        source_url="https://example.invalid/alternate-par1",
+    )
+    db_session.add_all((located, unlocated))
+    db_session.flush()
+
+    inventory = build_cluster_inventory([located, unlocated])
+
+    assert (
+        inventory["review_pairs"][0]["link_type"] == "facility_code_identity_with_postal_conflict"
+    )
+    assert inventory["unlocated_leads"][0]["linked_site_ids"] == [inventory["sites"][0]["id"]]
+
+
+def test_cluster_inventory_preserves_facility_code_conflict_as_review_link(
+    db_session: Session,
+) -> None:
+    left = DiscoveryCandidate(
+        raw_name="Fictional Compute MRS1",
+        raw_operator="Fictional Compute",
+        raw_city="Marseille",
+        latitude=43.311,
+        longitude=5.374,
+        source_name="fictional-a",
+        source_external_id="mrs1",
+        source_url="https://example.invalid/mrs1",
+    )
+    right = DiscoveryCandidate(
+        raw_name="Fictional Compute MRS5",
+        raw_operator="Fictional Compute",
+        raw_city="Marseille",
+        source_name="fictional-b",
+        source_external_id="mrs5",
+        source_url="https://example.invalid/mrs5",
+    )
+    db_session.add_all((left, right))
+    db_session.flush()
+
+    inventory = build_cluster_inventory([left, right])
+
+    assert inventory["review_pairs"][0]["link_type"] == "facility_code_conflict"
+    assert inventory["unlocated_leads"][0]["linked_site_ids"] == []
 
 
 def test_cluster_inventory_builds_nested_review_bands_without_semantic_merge(

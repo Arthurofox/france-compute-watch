@@ -18,6 +18,8 @@ from france_compute_watch.schemas import CandidateImportEnvelope, CandidateImpor
 MAX_CANDIDATE_FILE_BYTES = 100 * 1024 * 1024
 MAX_RAW_SNAPSHOT_BYTES = 250 * 1024 * 1024
 COLLECTOR_MANAGED_SOURCES = {
+    "cerema-enrezo",
+    "drieat-idf-datacenters",
     "official-operator-portfolios",
     "openstreetmap",
     "ovhcloud-manual-evidence",
@@ -93,14 +95,25 @@ def _derive_candidates(
                 normalize_osm,
                 normalize_peeringdb,
             )
+            from france_compute_watch.discovery.public_inventories import (
+                normalize_drieat,
+                normalize_enrezo,
+            )
 
-            payload = json.loads(raw_snapshot, object_pairs_hook=_reject_duplicate_keys)
             if source_name == "peeringdb":
+                payload = json.loads(raw_snapshot, object_pairs_hook=_reject_duplicate_keys)
                 rows, excluded = normalize_peeringdb(payload)
             elif source_name == "openstreetmap":
+                payload = json.loads(raw_snapshot, object_pairs_hook=_reject_duplicate_keys)
                 rows, excluded = normalize_osm(payload)
             elif source_name == "official-operator-portfolios":
+                payload = json.loads(raw_snapshot, object_pairs_hook=_reject_duplicate_keys)
                 rows, excluded = normalize_official_operator_pages(payload)
+            elif source_name == "cerema-enrezo":
+                payload = json.loads(raw_snapshot, object_pairs_hook=_reject_duplicate_keys)
+                rows, excluded = normalize_enrezo(payload)
+            elif source_name == "drieat-idf-datacenters":
+                rows, excluded = normalize_drieat(raw_snapshot)
             else:
                 raise CandidateImportError(
                     f"No deterministic normalizer is registered for source {source_name}"
@@ -134,10 +147,8 @@ def _verify_derivation(envelope: CandidateImportEnvelope, raw_snapshot: bytes | 
         )
 
 
-def import_candidates(
-    session: Session, path: Path, *, dry_run: bool = False
-) -> CandidateImportSummary:
-    """Upsert current candidate views while preserving every distinct raw payload snapshot."""
+def load_verified_candidate_envelope(path: Path) -> CandidateImportEnvelope:
+    """Read an envelope, verify its raw hash, and reproduce collector-managed rows."""
     envelope = _read_envelope(path)
     raw_snapshot: bytes | None = None
     if envelope.raw_content_hash is not None:
@@ -155,6 +166,14 @@ def import_candidates(
                 "Raw discovery snapshot hash does not match the candidate envelope"
             )
     _verify_derivation(envelope, raw_snapshot)
+    return envelope
+
+
+def import_candidates(
+    session: Session, path: Path, *, dry_run: bool = False
+) -> CandidateImportSummary:
+    """Upsert current candidate views while preserving every distinct raw payload snapshot."""
+    envelope = load_verified_candidate_envelope(path)
     summary = CandidateImportSummary(rows_read=len(envelope.candidates), dry_run=dry_run)
     for row in envelope.candidates:
         candidate = session.scalar(

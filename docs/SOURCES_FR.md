@@ -20,3 +20,21 @@ The source registry in `data/config/source_registry.yaml` is a discovery taxonom
 every listed category contains every project. Documents still require project-level review,
 citations, and collection dates.
 
+## National public-inventory layer
+
+The national coverage pass starts with three complementary government surfaces:
+
+- Cerema EnRezo provides consolidated geocoded leads across France. Its original source and
+  geolocation-confidence fields must be retained because the layer is not an operational register.
+- DRIEAT provides a more authoritative but regional Île-de-France layer with lifecycle, power-band,
+  and ICPE context.
+- data.gouv.fr is monitored as a catalog of possible new datasets and APIs. Catalog membership does
+  not establish that a dataset contains physical sites or that any site is active.
+
+Use the official data.gouv MCP for interactive source discovery when available. Use the stable
+data.gouv REST API in collectors so requests, pagination, raw bytes, and result hashes remain
+auditable without depending on an AI-tool session.
+
+Completeness is measured through explicit gap queues and cross-source review, never by declaring
+one directory exhaustive. Administrative sources such as MRAe opinions, ICPE, SITADEL, cadastral
+data, and planning documents remain necessary to validate projects and lifecycle claims.

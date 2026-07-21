@@ -14,6 +14,10 @@ from rich.panel import Panel
 from rich.table import Table
 from sqlalchemy import select
 
+from france_compute_watch.administrative.candidate_enrichment import (
+    CandidateEnrichmentError,
+    collect_candidate_enrichment,
+)
 from france_compute_watch.administrative.carto import (
     AdministrativeCollectionError,
     collect_api_carto,
@@ -27,8 +31,14 @@ from france_compute_watch.administrative.icpe import IcpeCollectionError, collec
 from france_compute_watch.administrative.reporting import (
     AdministrativeReportError,
     write_administrative_report,
+    write_candidate_enrichment_report,
     write_icpe_report,
+    write_residual_enrichment_report,
     write_sitadel_report,
+)
+from france_compute_watch.administrative.residual_enrichment import (
+    ResidualEnrichmentError,
+    collect_residual_enrichment,
 )
 from france_compute_watch.administrative.sitadel import (
     SitadelCollectionError,
@@ -49,11 +59,21 @@ from france_compute_watch.discovery.collectors import (
     collect_osm,
     collect_peeringdb,
 )
+from france_compute_watch.discovery.gap_queue import (
+    GapQueueError,
+    build_national_gap_queue_from_files,
+)
 from france_compute_watch.discovery.matching import candidate_pairs, refresh_project_matches
 from france_compute_watch.discovery.ovh import (
     DEFAULT_OVH_EVIDENCE_PACK,
     OvhEvidenceError,
     collect_ovh_evidence_pack,
+)
+from france_compute_watch.discovery.public_inventories import (
+    CatalogCollectionResult,
+    collect_datagouv_catalog,
+    collect_drieat,
+    collect_enrezo,
 )
 from france_compute_watch.importers.csv_importer import (
     CsvImportError,
@@ -149,10 +169,20 @@ def _load_source_registry_or_exit(path: Path):
 def _display_collection_result(result: CollectionResult) -> None:
     console.print(
         f"{result.source_name}: {result.candidates} candidates, "
-        f"{result.excluded_inactive} explicitly inactive records excluded."
+        f"{result.excluded_inactive} source records excluded."
     )
     console.print(f"Raw snapshot: {result.raw_path.resolve()}")
     console.print(f"Candidate file: {result.candidate_path.resolve()}")
+
+
+def _display_catalog_collection_result(result: CatalogCollectionResult) -> None:
+    console.print(
+        f"data.gouv catalog: {result.datasets} datasets across {result.queries} queries; "
+        f"{result.new_datasets} new, {result.changed_datasets} changed, "
+        f"{result.missing_datasets} missing since the previous manifest."
+    )
+    console.print(f"Raw snapshot: {result.raw_path.resolve()}")
+    console.print(f"Monitoring manifest: {result.manifest_path.resolve()}")
 
 
 @admin_app.command("collect-carto")
@@ -195,6 +225,85 @@ def collect_carto_command(
     console.print("No canonical projects, claims, or operational statuses were changed.")
 
 
+@admin_app.command("enrich-candidates")
+def enrich_candidates_command(
+    inventory: Annotated[
+        Path, typer.Option("--inventory", help="Complete candidate cluster inventory JSON.")
+    ] = Path("reports/france_data_center_cluster_review_with_public_inventories.json"),
+    output_root: Annotated[
+        Path, typer.Option(help="Administrative root containing raw/ and inbox/ directories.")
+    ] = Path("data/administrative"),
+    rnb_radius_m: Annotated[
+        int, typer.Option("--rnb-radius", min=0, max=1000, help="RNB point radius in metres.")
+    ] = 50,
+    rnb_min_address_score: Annotated[
+        float,
+        typer.Option(
+            "--min-address-score",
+            min=0,
+            max=1,
+            help="Minimum BAN score used by the RNB address endpoint.",
+        ),
+    ] = 0.8,
+    request_interval: Annotated[
+        float,
+        typer.Option(
+            "--request-interval",
+            min=0,
+            help="Minimum delay in seconds between public API requests.",
+        ),
+    ] = 0.2,
+    checkpoint_every: Annotated[
+        int,
+        typer.Option(
+            "--checkpoint-every",
+            min=1,
+            help="Persist the resumable manifest after this many requests.",
+        ),
+    ] = 25,
+    resume_manifest: Annotated[
+        Path | None,
+        typer.Option(
+            "--resume-manifest",
+            help="Existing candidate enrichment manifest; retries only unfinished requests.",
+        ),
+    ] = None,
+) -> None:
+    """Archive RNB building and cadastre parcel context for every candidate."""
+
+    def display_progress(done: int, total: int) -> None:
+        if done == total or done % 100 == 0:
+            console.print(f"Enrichment progress: {done}/{total} requests processed.")
+
+    try:
+        result = collect_candidate_enrichment(
+            inventory,
+            output_root,
+            rnb_radius_m=rnb_radius_m,
+            rnb_min_address_score=rnb_min_address_score,
+            request_interval=request_interval,
+            checkpoint_every=checkpoint_every,
+            resume_manifest=resume_manifest,
+            progress=display_progress,
+        )
+    except CandidateEnrichmentError as error:
+        error_console.print(str(error))
+        raise typer.Exit(code=1) from error
+    console.print(
+        f"Candidate enrichment: {result.candidates} candidates in "
+        f"{result.query_groups} deduplicated query groups; {result.successful_requests}/"
+        f"{result.requests} requests succeeded and {result.failed_requests} failed."
+    )
+    console.print(
+        f"RNB matches: {result.rnb_matched_candidates} candidates; "
+        f"parcel matches: {result.parcel_matched_candidates} candidates."
+    )
+    console.print(f"Candidate enrichment manifest: {result.manifest_path.resolve()}")
+    console.print(
+        "No candidate coordinates, canonical projects, claims, or statuses were changed."
+    )
+
+
 @admin_app.command("report")
 def administrative_report_command(
     manifest: Annotated[Path, typer.Argument(help="Administrative enrichment manifest JSON.")],
@@ -209,6 +318,115 @@ def administrative_report_command(
         error_console.print(str(error))
         raise typer.Exit(code=1) from error
     console.print(f"Administrative review report written to {output.resolve()}")
+
+
+@admin_app.command("report-candidate-enrichment")
+def candidate_enrichment_report_command(
+    manifest: Annotated[Path, typer.Argument(help="Candidate enrichment manifest JSON.")],
+    output: Annotated[
+        Path, typer.Option("--output", help="Destination Markdown report.")
+    ] = Path("reports/CANDIDATE_ENRICHMENT_REVIEW.md"),
+) -> None:
+    """Write a verified RNB and cadastre whole-inventory review report."""
+    try:
+        write_candidate_enrichment_report(manifest, output)
+    except AdministrativeReportError as error:
+        error_console.print(str(error))
+        raise typer.Exit(code=1) from error
+    console.print(f"Candidate enrichment review written to {output.resolve()}")
+
+
+@admin_app.command("refine-candidate-gaps")
+def refine_candidate_gaps_command(
+    inventory: Annotated[
+        Path, typer.Option("--inventory", help="Complete candidate cluster inventory JSON.")
+    ] = Path("reports/france_data_center_cluster_review_with_public_inventories.json"),
+    base_manifest: Annotated[
+        Path,
+        typer.Option(
+            "--base-manifest",
+            help="Completed whole-inventory candidate enrichment manifest.",
+        ),
+    ] = Path("data/administrative/inbox/candidate-enrichment.json"),
+    output_root: Annotated[
+        Path, typer.Option(help="Administrative root containing raw/ and inbox/ directories.")
+    ] = Path("data/administrative"),
+    expanded_rnb_radius_m: Annotated[
+        int,
+        typer.Option(
+            "--expanded-rnb-radius",
+            min=51,
+            max=1000,
+            help="Single fallback RNB radius for unresolved source coordinates.",
+        ),
+    ] = 150,
+    geocoder_minimum_score: Annotated[
+        float,
+        typer.Option(
+            "--geocoder-min-score",
+            min=0,
+            max=1,
+            help="Minimum precise housenumber score allowed to drive downstream lookups.",
+        ),
+    ] = 0.7,
+    request_interval: Annotated[
+        float,
+        typer.Option(
+            "--request-interval",
+            min=0,
+            help="Minimum delay in seconds between public API requests.",
+        ),
+    ] = 0.1,
+) -> None:
+    """Refine every unresolved candidate with free official public services."""
+
+    def display_progress(done: int) -> None:
+        if done % 25 == 0:
+            console.print(f"Residual enrichment progress: {done} requests processed.")
+
+    try:
+        result = collect_residual_enrichment(
+            inventory,
+            base_manifest,
+            output_root,
+            expanded_rnb_radius_m=expanded_rnb_radius_m,
+            geocoder_minimum_score=geocoder_minimum_score,
+            request_interval=request_interval,
+            progress=display_progress,
+        )
+    except ResidualEnrichmentError as error:
+        error_console.print(str(error))
+        raise typer.Exit(code=1) from error
+    console.print(
+        f"Residual enrichment: {result.unresolved_candidates} unresolved candidates; "
+        f"{result.recovered_rnb_candidates} direct RNB suggestions, "
+        f"{result.reused_site_candidates} semantic-site evidence reuses, and "
+        f"{result.manual_review_candidates} still manual."
+    )
+    console.print(
+        f"Requests: {result.successful_requests}/{result.requests} succeeded; "
+        f"{result.failed_requests} failed."
+    )
+    console.print(f"Residual enrichment manifest: {result.manifest_path.resolve()}")
+    console.print(
+        "No candidate coordinates, canonical projects, claims, or statuses were changed."
+    )
+
+
+@admin_app.command("report-residual-enrichment")
+def residual_enrichment_report_command(
+    manifest: Annotated[Path, typer.Argument(help="Residual enrichment manifest JSON.")],
+    output: Annotated[
+        Path, typer.Option("--output", help="Destination Markdown report.")
+    ] = Path("reports/RESIDUAL_CANDIDATE_ENRICHMENT_REVIEW.md"),
+) -> None:
+    """Write a verified review report for the complete residual pass."""
+    try:
+        write_residual_enrichment_report(manifest, output)
+    except AdministrativeReportError as error:
+        error_console.print(str(error))
+        raise typer.Exit(code=1) from error
+    console.print(f"Residual candidate review written to {output.resolve()}")
 
 
 @admin_app.command("collect-icpe")
@@ -405,15 +623,93 @@ def discover_osm(
     _run_collector(collect_osm, output_root)
 
 
+@discover_app.command("enrezo")
+def discover_enrezo(
+    output_root: Annotated[
+        Path, typer.Option(help="Discovery root containing raw/ and inbox/ directories.")
+    ] = Path("data/discovery"),
+) -> None:
+    """Collect the national Cerema EnRezo layer into quarantine."""
+    _run_collector(collect_enrezo, output_root)
+
+
+@discover_app.command("drieat-idf")
+def discover_drieat(
+    output_root: Annotated[
+        Path, typer.Option(help="Discovery root containing raw/ and inbox/ directories.")
+    ] = Path("data/discovery"),
+) -> None:
+    """Collect the DRIEAT Île-de-France data-center layer into quarantine."""
+    _run_collector(collect_drieat, output_root)
+
+
+@discover_app.command("datagouv-catalog")
+def discover_datagouv_catalog(
+    output_root: Annotated[
+        Path, typer.Option(help="Discovery root containing raw/ and state/ directories.")
+    ] = Path("data/discovery"),
+    previous_manifest: Annotated[
+        Path | None,
+        typer.Option(
+            "--previous-manifest",
+            help="Prior catalog manifest used to report new, changed, and missing datasets.",
+        ),
+    ] = None,
+) -> None:
+    """Archive data.gouv catalog searches without creating site candidates."""
+    try:
+        result = collect_datagouv_catalog(
+            output_root,
+            previous_manifest_path=previous_manifest,
+        )
+    except CollectionError as error:
+        error_console.print(str(error))
+        raise typer.Exit(code=1) from error
+    _display_catalog_collection_result(result)
+    console.print("Catalog metadata was monitored; no site candidates were created.")
+
+
+@discover_app.command("national")
+def discover_national(
+    output_root: Annotated[
+        Path,
+        typer.Option(help="Discovery root containing raw/, inbox/, and state/ directories."),
+    ] = Path("data/discovery"),
+) -> None:
+    """Collect EnRezo, DRIEAT, and the data.gouv catalog monitoring snapshot."""
+    _run_collector(collect_enrezo, output_root)
+    _run_collector(collect_drieat, output_root)
+    try:
+        catalog = collect_datagouv_catalog(output_root)
+    except CollectionError as error:
+        error_console.print(str(error))
+        raise typer.Exit(code=1) from error
+    _display_catalog_collection_result(catalog)
+    console.print("No canonical claims or automatic site merges were created.")
+
+
 @discover_app.command("all")
 def discover_all(
     output_root: Annotated[
         Path, typer.Option(help="Discovery root containing raw/ and inbox/ directories.")
     ] = Path("data/discovery"),
 ) -> None:
-    """Collect PeeringDB, OSM, then priority operator pages sequentially."""
-    for collector in (collect_peeringdb, collect_osm, collect_official_operators):
+    """Collect all built-in site inventories sequentially into quarantine."""
+    for collector in (
+        collect_peeringdb,
+        collect_osm,
+        collect_official_operators,
+        collect_enrezo,
+        collect_drieat,
+    ):
         _run_collector(collector, output_root)
+    try:
+        catalog = collect_datagouv_catalog(output_root)
+    except CollectionError as error:
+        error_console.print(str(error))
+        raise typer.Exit(code=1) from error
+    _display_catalog_collection_result(catalog)
+    console.print("No canonical claims or automatic site merges were created.")
 
 
 @discover_app.command("operators")
@@ -523,6 +819,7 @@ def duplicates_command(
                                 "external_id": pair.right.source_external_id,
                                 "name": pair.right.raw_name,
                             },
+                            "conflicts": list(pair.conflicts),
                             "explanation": pair.match.explanation,
                         }
                         for pair in pairs
@@ -530,7 +827,7 @@ def duplicates_command(
                 }
             )
             return
-        table = Table(title="Cross-source duplicate candidates")
+        table = Table(title="Cross-source candidate pairs")
         table.add_column("Score", justify="right")
         table.add_column("Left")
         table.add_column("Right")
@@ -540,7 +837,11 @@ def duplicates_command(
                 f"{pair.match.score:.0f}",
                 f"{pair.left.source_name}: {pair.left.raw_name}",
                 f"{pair.right.source_name}: {pair.right.raw_name}",
-                pair.match.explanation,
+                (
+                    f"conflicts: {', '.join(pair.conflicts)}; {pair.match.explanation}"
+                    if pair.conflicts
+                    else pair.match.explanation
+                ),
             )
         console.print(table)
         console.print(
@@ -609,6 +910,63 @@ def cluster_candidates_command(
         f"Wrote {summary['priority_site_count']} priority site proposals to {output.resolve()}. "
         "No candidates or canonical projects were merged."
     )
+
+
+@app.command("build-national-gap-queue")
+def build_national_gap_queue_command(
+    inventory: Annotated[
+        Path,
+        typer.Option("--inventory", help="Frozen pre-import cluster inventory JSON."),
+    ],
+    candidate_files: Annotated[
+        list[Path] | None,
+        typer.Option(
+            "--candidate-file",
+            help="Verified EnRezo or DRIEAT candidate envelope; repeat for each source.",
+        ),
+    ] = None,
+    output: Annotated[
+        Path, typer.Option("--output", help="Destination national gap queue JSON.")
+    ] = Path("reports/france_data_center_national_gap_queue.json"),
+    max_distance_m: Annotated[
+        float,
+        typer.Option(
+            "--max-distance-m",
+            min=1,
+            max=10000,
+            help="Maximum distance to pre-existing evidence before a row enters the gap queue.",
+        ),
+    ] = 500,
+    as_of: Annotated[
+        str | None,
+        typer.Option("--as-of", help="Deterministic report timestamp in ISO 8601 format."),
+    ] = None,
+) -> None:
+    """Compare new national reference records with an explicit pre-import baseline."""
+    try:
+        parsed_as_of = datetime.fromisoformat(as_of.replace("Z", "+00:00")) if as_of else None
+    except ValueError as error:
+        raise typer.BadParameter("must be an ISO 8601 date-time", param_hint="--as-of") from error
+    try:
+        report = build_national_gap_queue_from_files(
+            inventory,
+            candidate_files or [],
+            max_distance_m=max_distance_m,
+            now=parsed_as_of,
+        )
+    except GapQueueError as error:
+        error_console.print(str(error))
+        raise typer.Exit(code=1) from error
+    output.parent.mkdir(parents=True, exist_ok=True)
+    output.write_text(json.dumps(report, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+    summary = report["summary"]
+    console.print(
+        f"National review queue: {summary['review_queue_count']} source records beyond the "
+        f"150 m site band; {summary['gap_count']} are beyond {max_distance_m:g} m, "
+        f"{summary['unlocated_count']} are unlocated."
+    )
+    console.print(f"Gap queue written to {output.resolve()}")
+    console.print("No candidates, canonical claims, or site records were merged.")
 
 
 @app.command("export-candidates")

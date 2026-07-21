@@ -1,7 +1,58 @@
-version: 2
-updated_at: 2026-07-16
+version: 3
+updated_at: 2026-07-21
 scope: "Discovery of material French data-center and AI-compute infrastructure changes."
 sources:
+  - id: cerema-enrezo-datacenters
+    name: "Cerema EnRezo data-center heat sources — France"
+    publisher: "Cerema"
+    source_type: government_open_data
+    authority_score: 80
+    is_primary: false
+    collection_method: api
+    url: "https://cartagene.cerema.fr/server/rest/services/Hosted/enrezo_gisement_datacenter/MapServer/0"
+    cadence: monthly
+    priority: 5
+    enabled: true
+    country: "France"
+    languages: ["fr"]
+    search_terms: ["gisement datacenter", "nom_operateur", "confiance"]
+    watch_for: [new_project, status_change, location_change]
+    notes: "National consolidated lead inventory. Its upstream source and geolocation confidence remain source fields; a row is not proof of current operation."
+
+  - id: drieat-idf-datacenters
+    name: "DRIEAT data centers — Île-de-France"
+    publisher: "DRIEAT Île-de-France"
+    source_type: government_open_data
+    authority_score: 95
+    is_primary: true
+    collection_method: api
+    url: "https://www.data.gouv.fr/datasets/localisation-des-centres-de-donnees-data-centers-existants-en-projet-et-en-construction-en-ile-de-france"
+    cadence: monthly
+    priority: 5
+    enabled: true
+    country: "France"
+    languages: ["fr"]
+    search_terms: ["data center", "etat_av", "bornes_mw", "icpe"]
+    watch_for: [new_project, status_change, capacity_change, permit_event, location_change]
+    notes: "Regional government inventory delivered as WFS GML. Lifecycle, MW band, and ICPE fields remain review evidence and never create canonical claims automatically."
+
+  - id: datagouv-datacenter-catalog
+    name: "data.gouv.fr data-center catalog monitor"
+    publisher: "data.gouv.fr"
+    source_type: government_open_data
+    authority_score: 70
+    is_primary: false
+    collection_method: api
+    url: "https://www.data.gouv.fr/api/1/datasets/"
+    cadence: weekly
+    priority: 4
+    enabled: true
+    country: "France"
+    languages: ["fr", "en"]
+    search_terms: ["datacenter", "data center", "centre de données", "centre de donnees"]
+    watch_for: [new_project, status_change, location_change]
+    notes: "Catalog discovery only. Dataset metadata changes create a monitoring diff, not physical-site candidates; collectors use the REST API for replayability."
+
   - id: peeringdb-france-facilities
     name: "PeeringDB facilities — France"
     publisher: "PeeringDB"

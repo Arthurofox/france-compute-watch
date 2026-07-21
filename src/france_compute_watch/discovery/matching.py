@@ -12,6 +12,7 @@ from sqlalchemy.orm import Session
 
 from france_compute_watch.models import DiscoveryCandidate, Project
 from france_compute_watch.normalization import (
+    normalize_municipality,
     normalize_operator_family,
     normalize_text,
 )
@@ -37,6 +38,7 @@ class CandidatePair:
     left: DiscoveryCandidate
     right: DiscoveryCandidate
     match: SiteMatchScore
+    conflicts: tuple[str, ...]
 
 
 def _distance_m(
@@ -69,8 +71,49 @@ def _postal_code(value: str | None) -> str | None:
 
 def _site_codes(value: str) -> set[str]:
     """Extract operator-style facility codes without mistaking bare postal numbers."""
-    matches = re.findall(r"\b([A-Za-z]{2,5})[-_\s]?(\d{1,3})([A-Za-z]?)\b", value.upper())
-    return {f"{prefix}{int(number)}{suffix}" for prefix, number, suffix in matches}
+    normalized = value.upper()
+    direct_matches = re.findall(
+        r"\b([A-Z]{2,5})[-_\s]?(\d{1,3})([A-Z]?)\b",
+        normalized,
+    )
+    direct_codes = {f"{prefix}{int(number)}{suffix}" for prefix, number, suffix in direct_matches}
+    slash_matches = re.findall(
+        r"\b([A-Z]{2,5})[-_\s]?(\d{1,3}[A-Z]?(?:\s*/\s*\d{1,3}[A-Z]?)+)\b",
+        normalized,
+    )
+    slash_codes = {
+        f"{prefix}{int(number)}{suffix}"
+        for prefix, sequence in slash_matches
+        for token in re.split(r"\s*/\s*", sequence)
+        for number, suffix in [re.fullmatch(r"(\d{1,3})([A-Z]?)", token).groups()]
+    }
+    range_matches = re.findall(
+        r"\b([A-Z]{2,5})[-_\s]?(\d{1,3})([A-Z]?)\s*[-–]\s*"
+        r"(?:([A-Z]{2,5})[-_\s]?)?(\d{1,3})([A-Z]?)\b",
+        normalized,
+    )
+    range_codes = {
+        f"{prefix}{number}{start_suffix}"
+        for prefix, start, start_suffix, end_prefix, end, end_suffix in range_matches
+        if (not end_prefix or end_prefix == prefix)
+        and start_suffix == end_suffix
+        and 0 <= int(end) - int(start) <= 50
+        for number in range(int(start), int(end) + 1)
+    }
+    return direct_codes | slash_codes | range_codes
+
+
+def site_code_conflict(
+    left_name: str,
+    left_operator: str | None,
+    right_name: str,
+    right_operator: str | None,
+) -> bool:
+    """Return whether both names expose disjoint, non-operator facility codes."""
+    operator_codes = _site_codes(left_operator or "").union(_site_codes(right_operator or ""))
+    left_codes = _site_codes(left_name).difference(operator_codes)
+    right_codes = _site_codes(right_name).difference(operator_codes)
+    return bool(left_codes and right_codes and left_codes.isdisjoint(right_codes))
 
 
 def site_match_score(
@@ -184,14 +227,49 @@ def candidate_project_score(candidate: DiscoveryCandidate, project: Project) -> 
     )
 
 
+def _candidate_project_has_postal_conflict(
+    candidate: DiscoveryCandidate,
+    project: Project,
+    match: SiteMatchScore,
+) -> bool:
+    """Reject incompatible postal evidence unless close coordinates override it."""
+    candidate_postal = _postal_code(candidate.postal_code) or _postal_code(candidate.raw_address)
+    project_postal = _postal_code(project.address)
+    postal_conflict = bool(
+        candidate_postal and project_postal and candidate_postal != project_postal
+    )
+    has_close_coordinates = match.distance_m is not None and match.distance_m < 150
+    return postal_conflict and not has_close_coordinates and not match.site_code_match
+
+
+def _candidate_project_has_site_code_conflict(
+    candidate: DiscoveryCandidate,
+    project: Project,
+) -> bool:
+    return site_code_conflict(
+        candidate.raw_name,
+        candidate.raw_operator,
+        project.canonical_name,
+        project.operator_name,
+    )
+
+
 def refresh_project_matches(session: Session) -> int:
     """Store only the best project hint for each candidate; never merge automatically."""
     candidates = list(session.scalars(select(DiscoveryCandidate)).all())
     projects = list(session.scalars(select(Project)).all())
     matched = 0
     for candidate in candidates:
+        project_scores = (
+            (candidate_project_score(candidate, project), project) for project in projects
+        )
         scored = sorted(
-            ((candidate_project_score(candidate, project), project) for project in projects),
+            (
+                (match, project)
+                for match, project in project_scores
+                if not _candidate_project_has_postal_conflict(candidate, project, match)
+                and not _candidate_project_has_site_code_conflict(candidate, project)
+            ),
             key=lambda item: (-item[0].score, item[1].canonical_name),
         )
         best = scored[0] if scored else None
@@ -204,6 +282,32 @@ def refresh_project_matches(session: Session) -> int:
             candidate.possible_match_project_id = None
     session.flush()
     return matched
+
+
+def _candidate_pair_conflicts(
+    left: DiscoveryCandidate,
+    right: DiscoveryCandidate,
+    match: SiteMatchScore,
+) -> tuple[str, ...]:
+    conflicts: list[str] = []
+    left_postal = _postal_code(left.postal_code) or _postal_code(left.raw_address)
+    right_postal = _postal_code(right.postal_code) or _postal_code(right.raw_address)
+    if left_postal and right_postal and left_postal != right_postal:
+        conflicts.append("postal_code_conflict")
+    if site_code_conflict(
+        left.raw_name,
+        left.raw_operator,
+        right.raw_name,
+        right.raw_operator,
+    ):
+        conflicts.append("facility_code_conflict")
+    left_municipality = normalize_municipality(left.raw_city)
+    right_municipality = normalize_municipality(right.raw_city)
+    if left_municipality and right_municipality and left_municipality != right_municipality:
+        conflicts.append("municipality_conflict")
+    if match.distance_m is not None and match.distance_m > 500:
+        conflicts.append("coordinate_conflict")
+    return tuple(conflicts)
 
 
 def candidate_pairs(
@@ -225,7 +329,14 @@ def candidate_pairs(
                 continue
             match = candidate_pair_score(left, right)
             if match.score >= threshold:
-                pairs.append(CandidatePair(left=left, right=right, match=match))
+                pairs.append(
+                    CandidatePair(
+                        left=left,
+                        right=right,
+                        match=match,
+                        conflicts=_candidate_pair_conflicts(left, right, match),
+                    )
+                )
     return sorted(
         pairs,
         key=lambda pair: (
