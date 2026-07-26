@@ -9,6 +9,7 @@ from datetime import date
 from sqlalchemy import Select, select
 from sqlalchemy.orm import Session, selectinload
 
+from france_compute_watch.lifecycle import communication_stage
 from france_compute_watch.models import Claim, Project, SourceDocument
 from france_compute_watch.normalization import (
     candidate_deduplication_key,
@@ -160,6 +161,7 @@ def resolved_project_record(project: Project) -> dict[str, object]:
         "owner_name": project.owner_name,
         "developer_name": project.developer_name,
         "scope_type": project.scope_type.value,
+        "communication_stage": communication_stage(project.current_status).value,
         "current_status": project.current_status.value,
         "last_verified_at": project.last_verified_at.isoformat()
         if project.last_verified_at

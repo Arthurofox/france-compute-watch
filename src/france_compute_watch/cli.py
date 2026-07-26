@@ -85,6 +85,7 @@ from france_compute_watch.importers.csv_importer import (
     ImportSummary,
     import_projects_csv,
 )
+from france_compute_watch.lifecycle import communication_stage
 from france_compute_watch.models import CandidateReviewStatus, DiscoveryCandidate, Project
 from france_compute_watch.reporting import write_markdown_report
 from france_compute_watch.repositories import (
@@ -1315,6 +1316,7 @@ def list_projects_command(
         table.add_column("Name", min_width=14, overflow="fold")
         table.add_column("Operator", min_width=8, overflow="fold")
         table.add_column("Municipality", min_width=8, overflow="fold")
+        table.add_column("Stage", min_width=8, overflow="fold")
         table.add_column("Status", min_width=8, overflow="fold")
         table.add_column("IT MW", min_width=5, overflow="fold")
         table.add_column("Verified", min_width=8, overflow="fold")
@@ -1335,6 +1337,7 @@ def list_projects_command(
                 project.canonical_name,
                 project.operator_name or "—",
                 project.municipality or "—",
+                communication_stage(project.current_status).display_name,
                 project.current_status.value,
                 power,
                 project.last_verified_at.date().isoformat()
@@ -1373,6 +1376,8 @@ def show(
                         f"Owner: {project.owner_name or 'Unknown'}",
                         f"Municipality: {project.municipality or 'Unknown'}",
                         f"Scope: {project.scope_type.value}",
+                        "Communication stage: "
+                        f"{communication_stage(project.current_status).display_name}",
                         f"Status: {project.current_status.value}",
                         f"Last verified: {project.last_verified_at or 'Never'}",
                     )
@@ -1502,6 +1507,7 @@ def resolved_project_record_keys() -> tuple[str, ...]:
         "owner_name",
         "developer_name",
         "scope_type",
+        "communication_stage",
         "current_status",
         "last_verified_at",
         "announced_it_mw",

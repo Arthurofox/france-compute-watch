@@ -6,7 +6,8 @@ from collections import Counter
 from datetime import UTC, date, datetime, timedelta
 from pathlib import Path
 
-from france_compute_watch.models import Project, ProjectStatus
+from france_compute_watch.lifecycle import CommunicationStage, communication_stage
+from france_compute_watch.models import Project
 from france_compute_watch.resolution import resolve_claims
 
 
@@ -26,7 +27,9 @@ def build_markdown_report(projects: list[Project], *, generated_at: datetime | N
     estimated_total = 0.0
     unknown_power: list[Project] = []
     conflicts: list[Project] = []
-    under_construction: list[Project] = []
+    projects_by_stage: dict[CommunicationStage, list[Project]] = {
+        stage: [] for stage in CommunicationStage
+    }
     low_confidence: list[Project] = []
     stale: list[Project] = []
     stale_threshold = now.date() - timedelta(days=90)
@@ -50,8 +53,7 @@ def build_markdown_report(projects: list[Project], *, generated_at: datetime | N
             )
         ):
             conflicts.append(project)
-        if project.current_status == ProjectStatus.UNDER_CONSTRUCTION:
-            under_construction.append(project)
+        projects_by_stage[communication_stage(project.current_status)].append(project)
         if project.status_confidence is None or project.status_confidence < 0.5:
             low_confidence.append(project)
         if project.last_verified_at is None or project.last_verified_at.date() < stale_threshold:
@@ -60,9 +62,13 @@ def build_markdown_report(projects: list[Project], *, generated_at: datetime | N
     def distribution_lines(counter: Counter[str]) -> list[str]:
         return [f"- {name}: {count}" for name, count in sorted(counter.items())] or ["- None"]
 
-    def project_lines(items: list[Project]) -> list[str]:
-        return [f"- {project.canonical_name} (`{project.id[:8]}`)" for project in items] or [
-            "- None"
+    def project_lines(items: list[Project], *, include_status: bool = False) -> list[str]:
+        if not items:
+            return ["- None"]
+        return [
+            f"- {project.canonical_name} (`{project.id[:8]}`)"
+            + (f" — `{project.current_status.value}`" if include_status else "")
+            for project in items
         ]
 
     lines = [
@@ -81,6 +87,20 @@ def build_markdown_report(projects: list[Project], *, generated_at: datetime | N
         "Resolved values are counted once per project. Unknown values are not included in sums. "
         "When claims conflict, the highest-scoring candidate is used and the conflict remains "
         "flagged.",
+        "",
+        "## Communication categories",
+        "",
+        f"- Existing data centers: {len(projects_by_stage[CommunicationStage.EXISTING])}",
+        "- Data centers under construction: "
+        f"{len(projects_by_stage[CommunicationStage.UNDER_CONSTRUCTION])}",
+        f"- Data center projects: {len(projects_by_stage[CommunicationStage.PROJECT])}",
+        f"- Inactive entries: {len(projects_by_stage[CommunicationStage.INACTIVE])}",
+        f"- Uncertain entries: {len(projects_by_stage[CommunicationStage.UNCERTAIN])}",
+        "",
+        "These categories are conservative communication labels. `operational` means existing; "
+        "only `under_construction` and `commissioning` are grouped as under construction; "
+        "`announced`, `planning`, `permitted`, and `site_preparation` remain projects. The exact "
+        "evidence-backed status is shown for every entry below.",
         "",
         "## Status distribution",
         "",
@@ -102,9 +122,27 @@ def build_markdown_report(projects: list[Project], *, generated_at: datetime | N
         "",
         *project_lines(stale),
         "",
-        "## Under construction",
+        "## Existing data centers",
         "",
-        *project_lines(under_construction),
+        *project_lines(projects_by_stage[CommunicationStage.EXISTING], include_status=True),
+        "",
+        "## Data centers under construction",
+        "",
+        *project_lines(
+            projects_by_stage[CommunicationStage.UNDER_CONSTRUCTION], include_status=True
+        ),
+        "",
+        "## Data center projects",
+        "",
+        *project_lines(projects_by_stage[CommunicationStage.PROJECT], include_status=True),
+        "",
+        "## Inactive entries",
+        "",
+        *project_lines(projects_by_stage[CommunicationStage.INACTIVE], include_status=True),
+        "",
+        "## Uncertain entries",
+        "",
+        *project_lines(projects_by_stage[CommunicationStage.UNCERTAIN], include_status=True),
         "",
         "## Low-confidence projects",
         "",

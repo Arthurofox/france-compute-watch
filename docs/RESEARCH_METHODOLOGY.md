@@ -148,6 +148,23 @@ Use these boundaries consistently:
 - `under_construction` requires evidence of project-specific civil, structural, or installation
   work beyond preparatory activity.
 
+### Communication categories
+
+Every public list, export, or portfolio report must show both the exact evidence-backed status and
+one conservative communication category:
+
+| Communication category | Exact statuses | Meaning |
+| --- | --- | --- |
+| `existing` | `operational` | The data center is evidenced as operating. |
+| `under_construction` | `under_construction`, `commissioning` | Project-specific construction or commissioning is evidenced, but operation is not yet established. |
+| `project` | `announced`, `planning`, `permitted`, `site_preparation` | The development exists as a project, but qualifying construction is not yet evidenced. |
+| `inactive` | `paused`, `cancelled` | Delivery is paused or cancelled; never communicate it as active capacity. |
+| `uncertain` | `rumor`, `unknown` | Evidence is insufficient for one of the stronger categories. |
+
+`site_preparation` remains a project for communication purposes: archaeology, demolition,
+remediation, or enabling works do not independently prove data-center construction. Always retain
+the exact status next to the category so the grouping never erases lifecycle detail.
+
 For large programmes, maintain a programme-to-site-to-phase capacity ledger in the monitoring
 dossier. Never assign a mathematical residual to an individual site unless a source does so. A
 related factory, grid project, or port land process must remain separate until primary evidence

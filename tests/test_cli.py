@@ -95,6 +95,8 @@ def test_cli_init_import_list_show_export_and_report(
     list_result = runner.invoke(app, ["list-projects"])
     assert list_result.exit_code == 0, list_result.output
     assert "Example" in list_result.output
+    assert "Stage" in list_result.output
+    assert "Project" in list_result.output
 
     project_prefix = _extract_project_prefix(database_path)
     show_result = runner.invoke(app, ["show", project_prefix])
@@ -106,6 +108,7 @@ def test_cli_init_import_list_show_export_and_report(
     export_result = runner.invoke(app, ["export", "--format", "json", "--output", str(export_path)])
     assert export_result.exit_code == 0, export_result.output
     assert '"has_conflict": false' in export_path.read_text(encoding="utf-8")
+    assert '"communication_stage": "project"' in export_path.read_text(encoding="utf-8")
 
     csv_export_path = tmp_path / "exports" / "projects.csv"
     csv_export_result = runner.invoke(
@@ -114,11 +117,16 @@ def test_cli_init_import_list_show_export_and_report(
     )
     assert csv_export_result.exit_code == 0, csv_export_result.output
     assert b"\r\n" not in csv_export_path.read_bytes()
+    csv_header = csv_export_path.read_text(encoding="utf-8").splitlines()[0].split(",")
+    assert "communication_stage" in csv_header
+    assert csv_header.index("communication_stage") < csv_header.index("current_status")
 
     report_path = tmp_path / "reports" / "portfolio.md"
     report_result = runner.invoke(app, ["report", "--output", str(report_path)])
     assert report_result.exit_code == 0, report_result.output
-    assert "Total projects: 1" in report_path.read_text(encoding="utf-8")
+    report_text = report_path.read_text(encoding="utf-8")
+    assert "Total projects: 1" in report_text
+    assert "Data center projects: 1" in report_text
 
 
 def _extract_project_prefix(database_path: Path) -> str:
