@@ -1,0 +1,555 @@
+{
+  "schema_version": 1,
+  "source_report_path": "reports/MANUAL_50_CANDIDATE_REVIEW_2026-07-26.md",
+  "source_report_sha256": "617b239df98b6e7858a1771955266e955ba45a203dcfaab017687513344f8d5a",
+  "decisions": [
+    {
+      "candidate_id": "4a076bd7-7038-4f5b-b58a-53a12384919f",
+      "source_name": "drieat-idf-datacenters",
+      "source_external_id": "111",
+      "disposition": "link_duplicate",
+      "review_status": "probable_duplicate",
+      "possible_match_project_id": "5ab55de8-bb86-4101-9ea0-ece364255e8b",
+      "possible_match_project": {
+        "canonical_name": "Eclairion Bruyères-le-Châtel Data Center",
+        "operator_name": "Eclairion",
+        "municipality": "Bruyères-le-Châtel"
+      },
+      "review_notes": "Disposition link_duplicate: DRIEAT 111 is the existing Eclairion Bruyères-le-Châtel site by exact operator, address and municipality. Retain the point as source-scoped site evidence; 'en construction' conflicts with Eclairion's current 'operational since 2025' statement and must not overwrite canonical status."
+    },
+    {
+      "candidate_id": "10df0c06-be33-4246-b1e3-31f9e97d0b39",
+      "source_name": "drieat-idf-datacenters",
+      "source_external_id": "7",
+      "disposition": "resolved_building",
+      "review_status": "validated",
+      "possible_match_project_id": null,
+      "possible_match_project": null,
+      "review_notes": "Disposition resolved_building: DRIEAT 7 is DC16, a distinct PAR01 building rather than the existing campus scope. Administrative, contractor and 2024 assurance evidence confirm the identity; retain the point as source-scoped because the nearest generic OSM building is 79 m away. Do not promote the stale construction/2026 fields."
+    },
+    {
+      "candidate_id": "70918324-009c-480b-8c93-b64bfc7738a1",
+      "source_name": "drieat-idf-datacenters",
+      "source_external_id": "2",
+      "disposition": "resolved_building",
+      "review_status": "validated",
+      "possible_match_project_id": null,
+      "possible_match_project": null,
+      "review_notes": "Disposition resolved_building: DRIEAT 2 is CDG1, the first named building within CloudHQ CDG Campus, not a campus duplicate. The point is 18 m from the OSM CDG1 footprint and municipal evidence records first-building inauguration on 2025-06-02. Do not use the DRIEAT 2031 field as a current status date."
+    },
+    {
+      "candidate_id": "bf6afbcf-5030-47f0-aca6-14ea3b75eecf",
+      "source_name": "drieat-idf-datacenters",
+      "source_external_id": "20",
+      "disposition": "resolved_facility",
+      "review_status": "validated",
+      "possible_match_project_id": null,
+      "possible_match_project": null,
+      "review_notes": "Disposition resolved_facility: DRIEAT 20 identifies the Magny 2 data center within TH3, distinct from the canonical 3 MW and 2 MW expansion records. Keep the point at facility/site scope. The 2025 operator release proves completion of one phase only, not the entire Magny 2 build-out."
+    },
+    {
+      "candidate_id": "f95714b0-fb2f-4878-98d4-421a2c6b190e",
+      "source_name": "drieat-idf-datacenters",
+      "source_external_id": "8",
+      "disposition": "link_existing_campus_component",
+      "review_status": "probable_duplicate",
+      "possible_match_project_id": "279f773b-37ab-4af1-ac61-eb7225b6771b",
+      "possible_match_project": {
+        "canonical_name": "DATA4 PAR1 Nozay Campus",
+        "operator_name": "DATA4",
+        "municipality": "Nozay"
+      },
+      "review_notes": "DATA4 confirms DC01 as a building on the PAR01 campus. Link it as a component/source of the existing DATA4 PAR1 Nozay Campus canonical; preserve the Marcoussis versus Nozay address wording as source-level evidence and do not create a second campus project."
+    },
+    {
+      "candidate_id": "a04f5a80-0ffc-4465-81ed-5facab7fbae8",
+      "source_name": "drieat-idf-datacenters",
+      "source_external_id": "97",
+      "disposition": "resolved_precise",
+      "review_status": "validated",
+      "possible_match_project_id": null,
+      "possible_match_project": null,
+      "review_notes": "Validated as the distinct Equinix PA2 IBX at 114 rue Ambroise Croizat, Saint-Denis. Equinix and Annuaire Entreprises corroborate the facility; do not merge it with PA9x merely because they share a campus address."
+    },
+    {
+      "candidate_id": "cb5653f0-78bc-419d-ba3a-84a47eb25b8f",
+      "source_name": "drieat-idf-datacenters",
+      "source_external_id": "99",
+      "disposition": "link_existing_campus_component",
+      "review_status": "probable_duplicate",
+      "possible_match_project_id": "adf025c4-121e-4367-9866-e991f0daa06c",
+      "possible_match_project": {
+        "canonical_name": "Digital Realty Paris Digital Park",
+        "operator_name": "Digital Realty",
+        "municipality": "La Courneuve"
+      },
+      "review_notes": "Digital Realty confirms PAR10 as a named building at 2 avenue Marcel Cachin within the PAR8-PAR11 Digital Park complex. Link it as a component/source of the existing Digital Realty Paris Digital Park campus canonical rather than create a second campus-level project."
+    },
+    {
+      "candidate_id": "205ce128-4b4e-429e-aefc-b87f7c79de72",
+      "source_name": "peeringdb",
+      "source_external_id": "8406",
+      "disposition": "resolved_precise",
+      "review_status": "validated",
+      "possible_match_project_id": null,
+      "possible_match_project": null,
+      "review_notes": "Validated as the dc2scale PAR2 facility at 16 rue Grange Dame Rose, Velizy-Villacoublay. The operator facility page and legal notice independently corroborate the PeeringDB lead; do not promote PeeringDB network counts as project capacity."
+    },
+    {
+      "candidate_id": "6a71e16a-0b55-469a-ba24-ad3ccad4db4e",
+      "source_name": "peeringdb",
+      "source_external_id": "226",
+      "disposition": "rejected_aggregate",
+      "review_status": "rejected",
+      "possible_match_project_id": null,
+      "possible_match_project": null,
+      "review_notes": "Reject PeeringDB fac/226 as a non-atomic network container spanning MRS1, MRS2, MRS3, and MRS4 across multiple physical sites. Do not create an aggregate project or reuse its coordinates; retain the source only as a relationship lead and link evidence to separate facility canonicals."
+    },
+    {
+      "candidate_id": "db695497-c9cb-49ed-80c7-9fd482a86486",
+      "source_name": "peeringdb",
+      "source_external_id": "56",
+      "disposition": "resolved_precise",
+      "review_status": "validated",
+      "possible_match_project_id": null,
+      "possible_match_project": null,
+      "review_notes": "Validated as Digital Realty PAR1 at 45 avenue Victor Hugo, building 260, Aubervilliers. Operator and administrative evidence corroborate the PeeringDB lead; converge this record with the official-operator PAR1 candidate on one canonical key."
+    },
+    {
+      "candidate_id": "be9341d7-a76e-4ba8-b54f-7f32354ee6fc",
+      "source_name": "peeringdb",
+      "source_external_id": "75",
+      "disposition": "resolved_precise",
+      "review_status": "validated",
+      "possible_match_project_id": null,
+      "possible_match_project": null,
+      "review_notes": "Validated as Digital Realty PAR2 at 20-22 rue des Gardinoux, building E501, Aubervilliers. Operator and administrative evidence corroborate the PeeringDB lead; preserve the PeeringDB street-number variant as source-level provenance."
+    },
+    {
+      "candidate_id": "0a620a02-1c73-45bc-8441-707ddd600dcf",
+      "source_name": "peeringdb",
+      "source_external_id": "498",
+      "disposition": "link_existing",
+      "review_status": "probable_duplicate",
+      "possible_match_project_id": "1dbed006-32b7-4258-97c4-bb8aa45d7335",
+      "possible_match_project": {
+        "canonical_name": "Digital Realty PAR3",
+        "operator_name": "Digital Realty",
+        "municipality": "Saint-Denis"
+      },
+      "review_notes": "PeeringDB PAR3 is an exact duplicate lead for the existing Digital Realty PAR3 canonical at 7-9 avenue Arts et Metiers, Saint-Denis. Retain it as an additional source link only."
+    },
+    {
+      "candidate_id": "61a753e8-4dab-47f8-afa3-928f13792e6d",
+      "source_name": "peeringdb",
+      "source_external_id": "842",
+      "disposition": "resolved_precise",
+      "review_status": "validated",
+      "possible_match_project_id": null,
+      "possible_match_project": null,
+      "review_notes": "Validated as Equinix PA6 at building 520, 10 rue Waldeck Rochet, Aubervilliers. Operator and Annuaire Entreprises evidence corroborate the PeeringDB lead; use Aubervilliers rather than PeeringDB's Paris metro label."
+    },
+    {
+      "candidate_id": "29b90713-7906-42b9-86b7-39b3d8381086",
+      "source_name": "peeringdb",
+      "source_external_id": "72",
+      "disposition": "resolved_precise",
+      "review_status": "validated",
+      "possible_match_project_id": null,
+      "possible_match_project": null,
+      "review_notes": "Validated as Equinix PA7 at Energy Park building 9, 130-136 boulevard de Verdun, Courbevoie. Operator and Annuaire Entreprises evidence corroborate the site; treat the former Telecity PAR2 label as historical lineage, not a separate facility."
+    },
+    {
+      "candidate_id": "8d8b60b7-221c-4044-865a-5a8251a51f7a",
+      "source_name": "peeringdb",
+      "source_external_id": "181",
+      "disposition": "resolved_site",
+      "review_status": "validated",
+      "possible_match_project_id": null,
+      "possible_match_project": null,
+      "review_notes": "Validated as a distinct Global Switch Paris campus in Clichy; PeeringDB is a network lead, while Global Switch and Annuaire Entreprises confirm the operator/site identity."
+    },
+    {
+      "candidate_id": "999d1865-cc2c-477d-9f0c-72b815fd05e3",
+      "source_name": "peeringdb",
+      "source_external_id": "655",
+      "disposition": "link_existing",
+      "review_status": "probable_duplicate",
+      "possible_match_project_id": "6f2331b9-5020-4061-80cc-ef2d76e45946",
+      "possible_match_project": {
+        "canonical_name": "OPCORE DC2 Vitry-sur-Seine",
+        "operator_name": "OPCORE",
+        "municipality": "Vitry-sur-Seine"
+      },
+      "review_notes": "PeeringDB OPCORE DC2/PAR2 is an exact source duplicate of the existing OPCORE DC2 Vitry-sur-Seine canonical; retain PeeringDB as a source link only."
+    },
+    {
+      "candidate_id": "fd165098-f1dd-4dc2-95c2-54868c3feee8",
+      "source_name": "peeringdb",
+      "source_external_id": "1402",
+      "disposition": "resolved_precise",
+      "review_status": "validated",
+      "possible_match_project_id": null,
+      "possible_match_project": null,
+      "review_notes": "Validated as a distinct OpCore DC3/PAR3 facility at 61 rue Julian Grimau; administrative and inventory evidence support a precise site, with no existing canonical target found."
+    },
+    {
+      "candidate_id": "5203fce7-7bb9-438d-bd65-239e04320df8",
+      "source_name": "official-operator-portfolios",
+      "source_external_id": "data4:par02",
+      "disposition": "link_existing_campus_component",
+      "review_status": "probable_duplicate",
+      "possible_match_project_id": "279f773b-37ab-4af1-ac61-eb7225b6771b",
+      "possible_match_project": {
+        "canonical_name": "DATA4 PAR1 Nozay Campus",
+        "operator_name": "DATA4",
+        "municipality": "Nozay"
+      },
+      "review_notes": "DATA4 PAR02 is confirmed at 15 rue Angiboust, but should attach as a campus component/source to the existing DATA4 PAR1 Nozay Campus aggregate until building-level canonical modeling is intentionally split."
+    },
+    {
+      "candidate_id": "36e87598-1d46-43e6-bb57-084f749afb1d",
+      "source_name": "official-operator-portfolios",
+      "source_external_id": "digital-realty:par1",
+      "disposition": "resolved_precise",
+      "review_status": "validated",
+      "possible_match_project_id": null,
+      "possible_match_project": null,
+      "review_notes": "Validated as a distinct Digital Realty PAR1 facility at 45 avenue Victor Hugo, Aubervilliers; no exact canonical exists locally."
+    },
+    {
+      "candidate_id": "c1fa4da4-e76a-41f3-ade1-d708346736f9",
+      "source_name": "official-operator-portfolios",
+      "source_external_id": "digital-realty:par6",
+      "disposition": "resolved_precise",
+      "review_status": "validated",
+      "possible_match_project_id": null,
+      "possible_match_project": null,
+      "review_notes": "Validated as a distinct Digital Realty PAR6 facility at 11-15 rue Galilee, Ivry-sur-Seine; administrative matches are supportive but should remain scope-reviewed."
+    },
+    {
+      "candidate_id": "940bd86c-471c-415b-b16b-d734bfddfc1b",
+      "source_name": "official-operator-portfolios",
+      "source_external_id": "digital-realty:par7",
+      "disposition": "resolved_precise",
+      "review_status": "validated",
+      "possible_match_project_id": null,
+      "possible_match_project": null,
+      "review_notes": "Validated as a distinct Digital Realty PAR7 facility at 1-3 rue Rateau, La Courneuve; keep separate from the PAR8-PAR11 Digital Park aggregate."
+    },
+    {
+      "candidate_id": "c24c3ad8-a8e5-45cf-8c54-751a174b6a03",
+      "source_name": "drieat-idf-datacenters",
+      "source_external_id": "12",
+      "disposition": "resolved_precise",
+      "review_status": "validated",
+      "possible_match_project_id": null,
+      "possible_match_project": null,
+      "review_notes": "Validated as the operational Colt Paris South West facility at 15 avenue du Cap Horn, Les Ulis; keep distinct from the planned Colt DCS Paris 5 and Paris 6 Les Ulis Development."
+    },
+    {
+      "candidate_id": "17a5fea4-60b1-4272-a1ad-713787e56487",
+      "source_name": "drieat-idf-datacenters",
+      "source_external_id": "54",
+      "disposition": "resolved_building",
+      "review_status": "validated",
+      "possible_match_project_id": null,
+      "possible_match_project": null,
+      "review_notes": "Disposition resolved_building: MRAe and the 2022 prefectural authorization independently confirm MAE2 as BNP Paribas's distinct second building at 11 Avenue Johannes Gutenberg; the DRIEAT point is 9 m from the named OSM footprint. No primary commissioning evidence was found, so preserve the construction record without inferring operation."
+    },
+    {
+      "candidate_id": "a2d5a9cd-2ee7-4aaa-9a3f-aaf2cda871c1",
+      "source_name": "drieat-idf-datacenters",
+      "source_external_id": "106",
+      "disposition": "resolved_precise",
+      "review_status": "validated",
+      "possible_match_project_id": null,
+      "possible_match_project": null,
+      "review_notes": "Validated as a distinct OpCore DC5/PAR5 facility at 25 avenue de l'Eguillette, Saint-Ouen-l'Aumone; do not merge with the separate OpCore Montereau EDF project."
+    },
+    {
+      "candidate_id": "d9ce67b1-e35c-44f4-a650-3ead5ec84d4b",
+      "source_name": "drieat-idf-datacenters",
+      "source_external_id": "45",
+      "disposition": "resolved_precise",
+      "review_status": "validated",
+      "possible_match_project_id": null,
+      "possible_match_project": null,
+      "review_notes": "Validated as a distinct Digital Realty PAR12 facility at 16 avenue Joseph Froelicher, Ferrieres-en-Brie; Georisques matches are proximity-only, while Digital Realty and Sitadel support the site identity."
+    },
+    {
+      "candidate_id": "622f407b-bdf8-4b68-94dc-4df6ef1f4457",
+      "source_name": "drieat-idf-datacenters",
+      "source_external_id": "5",
+      "disposition": "resolved_precise",
+      "review_status": "validated",
+      "possible_match_project_id": null,
+      "possible_match_project": null,
+      "review_notes": "Validated physical Albiant-IT Sirius facility at 100 rue Alfred-Kastler, Lieusaint. DRIEAT says en exploitation; active INSEE establishment and Seine-et-Marne ICPE list corroborate operator/address. Preserve Natixis/BPCE as parent/customer context and do not promote untyped MW fields."
+    },
+    {
+      "candidate_id": "d3b78170-b87f-4235-9e13-f3652e6ec229",
+      "source_name": "drieat-idf-datacenters",
+      "source_external_id": "48",
+      "disposition": "resolved_precise",
+      "review_status": "validated",
+      "possible_match_project_id": null,
+      "possible_match_project": null,
+      "review_notes": "Validated BNP Paribas CTI Marne Nord at 6 B avenue Gutenberg, Bussy-Saint-Georges. DRIEAT, OSM and current network/operator-estate evidence agree. Ignore nearby EnRezo DC276 label DC IBM as stale/misassigned; no public capacity claim promoted."
+    },
+    {
+      "candidate_id": "b79d424a-093a-4fbf-82dc-a1f74e6560e2",
+      "source_name": "drieat-idf-datacenters",
+      "source_external_id": "43",
+      "disposition": "needs_additional_evidence",
+      "review_status": "needs_research",
+      "possible_match_project_id": null,
+      "possible_match_project": null,
+      "review_notes": "Location at 23-27 rue Pierre-Valette, Malakoff is resolved, but Colt currently calls it an office and public certification describes network/service support rather than a Malakoff data hall. Require operator or administrative evidence explicitly confirming a data-centre facility before promotion."
+    },
+    {
+      "candidate_id": "e104c455-883a-44ce-ba6e-10a7a4431a3b",
+      "source_name": "drieat-idf-datacenters",
+      "source_external_id": "96",
+      "disposition": "resolved_precise",
+      "review_status": "validated",
+      "possible_match_project_id": null,
+      "possible_match_project": null,
+      "review_notes": "Validated Equinix IBX PA10, 114 rue Ambroise-Croizat, Saint-Denis, operational. Keep distinct from PA9x: same campus/address, separate facility code and building. Do not map to PA9x canonical project a2ddad8e-a2a0-4613-83c8-a8ac00ed8dd9."
+    },
+    {
+      "candidate_id": "bb1211c3-771c-4554-996a-1fafe6483738",
+      "source_name": "cerema-enrezo",
+      "source_external_id": "DC20",
+      "disposition": "resolved_precise",
+      "review_status": "validated",
+      "possible_match_project_id": null,
+      "possible_match_project": null,
+      "review_notes": "Validated OPCORE DC4/PAR4 at 58 boulevard Lefebvre, Paris 15. Exact DRIEAT, PeeringDB and certification match; preserve Scaleway DC4 as historical/tenant alias. EnRezo heat attributes are not capacity or lifecycle evidence."
+    },
+    {
+      "candidate_id": "d18c1d23-3876-4b4f-a1cc-44fb067e381e",
+      "source_name": "cerema-enrezo",
+      "source_external_id": "DC273",
+      "disposition": "resolved_building",
+      "review_status": "validated",
+      "possible_match_project_id": null,
+      "possible_match_project": null,
+      "review_notes": "Validated operational Thésée TDC01 building at 32 rue du Clos-Reine. Keep as operational child/site component related to planning expansion project 781b42a6-251d-4f24-8499-0f31950f; do not merge operational building lifecycle into the later 50 MW campus expansion."
+    },
+    {
+      "candidate_id": "0e6e4730-3894-451a-aaed-6f5bd672de5b",
+      "source_name": "cerema-enrezo",
+      "source_external_id": "DC513",
+      "disposition": "link_existing",
+      "review_status": "probable_duplicate",
+      "possible_match_project_id": "8d51ef52-dd78-42c5-a042-51f7e127da2c",
+      "possible_match_project": {
+        "canonical_name": "Equinix PA13x Meudon",
+        "operator_name": "Equinix",
+        "municipality": "Meudon"
+      },
+      "review_notes": "Link EnRezo PAX13 to canonical Equinix PA13x Meudon. Same operator, Meudon complex and official 9 avenue du Maréchal-Juin identity; retain PAX13 as source alias and do not create a second facility."
+    },
+    {
+      "candidate_id": "ee53ea77-f22a-4168-b777-f35d068101c1",
+      "source_name": "official-operator-portfolios",
+      "source_external_id": "scaleway:dc1",
+      "disposition": "resolved_current_operator",
+      "review_status": "validated",
+      "possible_match_project_id": null,
+      "possible_match_project": null,
+      "review_notes": "Resolve physical facility to OPCORE DC1, 80 quai Voltaire, 95870 Bezons. Current Scaleway matrix and Dedirack page show DC1 colocation availability; prefectural ICPE filing confirms OPCORE DC1/address. Preserve Scaleway DC1 as commercial alias, not canonical operator."
+    },
+    {
+      "candidate_id": "bd69c8cb-30bc-43d0-a0bb-8f26448d0658",
+      "source_name": "official-operator-portfolios",
+      "source_external_id": "telehouse:thm1-marseille",
+      "disposition": "resolved_shared_campus",
+      "review_status": "validated",
+      "possible_match_project_id": null,
+      "possible_match_project": null,
+      "review_notes": "Validated current Telehouse THM1 hosting facility inside Jaguar Network Campus, 70 chemin du Passet, Marseille. Preserve same-site relation with Jaguar/Free Pro; do not duplicate full campus area/power or infer Telehouse property ownership."
+    },
+    {
+      "candidate_id": "cff332cb-c52f-441c-bee6-95ec1037622d",
+      "source_name": "cerema-enrezo",
+      "source_external_id": "DC312",
+      "disposition": "resolved_lifecycle_bounded",
+      "review_status": "validated",
+      "possible_match_project_id": null,
+      "possible_match_project": null,
+      "review_notes": "Validated distinct Worldline Seclin La Pointe LP1 facility. Official 2024/2025 reports say closure and migration to Seclin Dassault are in progress; do not mark simply operational or fully decommissioned until a completion source appears. Preserve Atos Worldline as historical alias."
+    },
+    {
+      "candidate_id": "436cf861-c066-4634-800c-9a56307faff6",
+      "source_name": "cerema-enrezo",
+      "source_external_id": "DC267",
+      "disposition": "resolved_precise",
+      "review_status": "validated",
+      "possible_match_project_id": null,
+      "possible_match_project": null,
+      "review_notes": "Validated as the distinct UltraEdge Bordeaux Gabriel-Peri facility. UltraEdge and Georisques confirm the site identity; the EnRezo coordinate is an inventory point and its 70 GWh/year field is modelled heat potential, not IT capacity."
+    },
+    {
+      "candidate_id": "c4817b51-9084-49f5-9cce-9ac78f0e9b6d",
+      "source_name": "cerema-enrezo",
+      "source_external_id": "DC121",
+      "disposition": "link_existing",
+      "review_status": "probable_duplicate",
+      "possible_match_project_id": "20ea0374-24e2-4e3d-a30f-85b39b100a26",
+      "possible_match_project": {
+        "canonical_name": "Digital Realty MRS3",
+        "operator_name": "Digital Realty",
+        "municipality": "Marseille"
+      },
+      "review_notes": "Exact duplicate of the existing Digital Realty MRS3 canonical: operator, facility code, port Gate 4 location, and administrative MRS3 establishment all align. Retain EnRezo only as an additional source observation."
+    },
+    {
+      "candidate_id": "c68ae98d-2e39-41e6-b8b7-20e8a9f3188b",
+      "source_name": "cerema-enrezo",
+      "source_external_id": "DC157",
+      "disposition": "resolved_site_coordinate_unverified",
+      "review_status": "validated",
+      "possible_match_project_id": null,
+      "possible_match_project": null,
+      "review_notes": "Validated as the distinct OVHcloud RBX6 facility within the operating Roubaix campus. OVHcloud lists RBX6 and Georisques confirms the campus; keep the EnRezo coordinate inventory-grade because no building-specific primary coordinate was found."
+    },
+    {
+      "candidate_id": "a25631f9-16eb-4409-96d1-bb42bc23043e",
+      "source_name": "cerema-enrezo",
+      "source_external_id": "DC13",
+      "disposition": "link_existing",
+      "review_status": "probable_duplicate",
+      "possible_match_project_id": "bde19e84-f162-4a62-9aec-863a4120245d",
+      "possible_match_project": {
+        "canonical_name": "Telehouse TH2 Voltaire",
+        "operator_name": "Telehouse",
+        "municipality": "Paris"
+      },
+      "review_notes": "Exact source duplicate of the existing Telehouse TH2 Voltaire canonical at 137 Boulevard Voltaire. The EnRezo shared-office tag and point add source detail but do not define another project."
+    },
+    {
+      "candidate_id": "d9db4846-6ef2-4c51-aaec-4a4b87a999e8",
+      "source_name": "cerema-enrezo",
+      "source_external_id": "DC10",
+      "disposition": "resolved_precise",
+      "review_status": "validated",
+      "possible_match_project_id": null,
+      "possible_match_project": null,
+      "review_notes": "Validated as the distinct operating Equinix PA4 at 110 bis avenue du General Leclerc, Pantin. PA4 is separate from PA8x despite the shared campus address; the EnRezo heat-potential value is not capacity."
+    },
+    {
+      "candidate_id": "b808c196-204b-4f06-bfbb-fef99bcb0c16",
+      "source_name": "cerema-enrezo",
+      "source_external_id": "DC287",
+      "disposition": "resolved_precise",
+      "review_status": "validated",
+      "possible_match_project_id": null,
+      "possible_match_project": null,
+      "review_notes": "Validated as the distinct nLighten Paris PAR1 facility in Lognes, formerly Euclyde DC6. Operator and PeeringDB evidence align; it is not the nearby Penta Infra PAR01 canonical."
+    },
+    {
+      "candidate_id": "629e79c1-d796-43cc-8d1d-38d741d0dad2",
+      "source_name": "official-operator-portfolios",
+      "source_external_id": "digital-realty:par10",
+      "disposition": "link_existing_campus_component",
+      "review_status": "probable_duplicate",
+      "possible_match_project_id": "adf025c4-121e-4367-9866-e991f0daa06c",
+      "possible_match_project": {
+        "canonical_name": "Digital Realty Paris Digital Park",
+        "operator_name": "Digital Realty",
+        "municipality": "La Courneuve"
+      },
+      "review_notes": "Digital Realty PAR10 is confirmed at 2 avenue Marcel Cachin but is a building component of the existing Paris Digital Park PAR8-PAR11 campus canonical. Keep the official page as a component source and leave coordinates null until separately sourced."
+    },
+    {
+      "candidate_id": "50ea933d-f141-4474-a933-ac3e3a46d4ac",
+      "source_name": "official-operator-portfolios",
+      "source_external_id": "digital-realty:par11",
+      "disposition": "link_existing_campus_component",
+      "review_status": "probable_duplicate",
+      "possible_match_project_id": "adf025c4-121e-4367-9866-e991f0daa06c",
+      "possible_match_project": {
+        "canonical_name": "Digital Realty Paris Digital Park",
+        "operator_name": "Digital Realty",
+        "municipality": "La Courneuve"
+      },
+      "review_notes": "Digital Realty PAR11 is the fourth building of the existing Paris Digital Park PAR8-PAR11 campus canonical. Retain it as an official building-level source; the official candidate has an address but no coordinate."
+    },
+    {
+      "candidate_id": "ec54a8d6-93ae-45dd-8142-cd1b637539b4",
+      "source_name": "cerema-enrezo",
+      "source_external_id": "DC510",
+      "disposition": "link_existing",
+      "review_status": "probable_duplicate",
+      "possible_match_project_id": "dbc6bc36-8dd9-4168-9579-b55a80f5c957",
+      "possible_match_project": {
+        "canonical_name": "Digital Realty PAR13 Les Ulis",
+        "operator_name": "Digital Realty",
+        "municipality": "Les Ulis"
+      },
+      "review_notes": "Exact source duplicate of the existing operational Digital Realty PAR13 Les Ulis canonical. Preserve the EnRezo point as inventory evidence and do not conflate PAR13 with the adjacent Digital Les Ulis construction phase."
+    },
+    {
+      "candidate_id": "d2ee82fa-05de-4e69-80f2-e67ba2029456",
+      "source_name": "cerema-enrezo",
+      "source_external_id": "DC380",
+      "disposition": "resolved_precise",
+      "review_status": "validated",
+      "possible_match_project_id": null,
+      "possible_match_project": null,
+      "review_notes": "Validated as the distinct operating Albiant-IT Saphir data-hosting site at 3 avenue de la Montagne Noire, Castres. DREAL and judicial evidence confirm identity; the EnRezo/OSM point remains non-cadastral."
+    },
+    {
+      "candidate_id": "f9038dda-2dae-4957-b6df-04be2e9d480e",
+      "source_name": "openstreetmap",
+      "source_external_id": "way/69382833",
+      "disposition": "resolved_precise",
+      "review_status": "validated",
+      "possible_match_project_id": null,
+      "possible_match_project": null,
+      "review_notes": "Validated as the operating ADISTA/Cyres Tours data center at 9 Rue de Suede. The HDS certificate and active establishment confirm hosting activity; retain the OSM cadastral polygon as mapped geometry, not independent operational proof."
+    },
+    {
+      "candidate_id": "69450d0a-1304-4756-ba9c-96bf924789a5",
+      "source_name": "openstreetmap",
+      "source_external_id": "way/875244715",
+      "disposition": "resolved_site",
+      "review_status": "validated",
+      "possible_match_project_id": null,
+      "possible_match_project": null,
+      "review_notes": "Validated as the current OVHcloud SBG3 datacenter within the Strasbourg campus at 9 Rue du Bassin de l'Industrie. OVHcloud lists SBG3 in the current region inventory and Georisques confirms the operating campus; keep the OSM polygon as mapped geometry only and do not assign campus-wide ICPE power to SBG3."
+    },
+    {
+      "candidate_id": "3aa6fce5-cabc-4264-b6ad-78569773e76c",
+      "source_name": "openstreetmap",
+      "source_external_id": "way/88765054",
+      "disposition": "resolved_site",
+      "review_status": "validated",
+      "possible_match_project_id": null,
+      "possible_match_project": null,
+      "review_notes": "Validated as the operating TDF Aix-Marseille data center at the Aix Realtor site. TDF confirms a 2026 extension and a further 2027 phase; preserve 8 Route versus 6505 Route address variants and treat the OSM polygon as medium-confidence building geometry."
+    },
+    {
+      "candidate_id": "2f12b6f3-972d-475d-ab59-407f1407696c",
+      "source_name": "openstreetmap",
+      "source_external_id": "node/6289564874",
+      "disposition": "resolved_site_current_operator",
+      "review_status": "validated",
+      "possible_match_project_id": null,
+      "possible_match_project": null,
+      "review_notes": "Validated as the former Level 3/Lumen Le Capitole facility now associated with Colt at 55 Avenue des Champs Pierreux. The address is shared with a distinct Green Data scope; retain the OSM node as a site/address point, not a building centroid, and preserve the 2026 Lumen establishment closure as corporate-transition evidence."
+    },
+    {
+      "candidate_id": "076bc148-7e73-451f-b270-2d90daf35596",
+      "source_name": "openstreetmap",
+      "source_external_id": "node/9373660259",
+      "disposition": "resolved_site_current_operator",
+      "review_status": "validated",
+      "possible_match_project_id": null,
+      "possible_match_project": null,
+      "review_notes": "Validated as the physical ETIX Paris #1 site at 19-21 Rue Poissonniere. zColo France is a historical operator identity superseded by the 2023 ETIX acquisition; retain the OSM node as an address point and preserve zColo, NeoCenter, and Zayo as aliases/source claims."
+    }
+  ]
+}

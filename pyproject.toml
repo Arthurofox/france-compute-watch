@@ -21,7 +21,9 @@ fcw = "france_compute_watch.cli:app"
 
 [dependency-groups]
 dev = [
+  "pip-audit>=2.9,<3",
   "pytest>=9.0.3,<10",
+  "pytest-cov>=7.0,<8",
   "ruff>=0.9,<1",
 ]
 

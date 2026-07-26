@@ -1,6 +1,6 @@
 # SoftBank France Strategic Programme
 
-Research cut-off: 2026-07-14.
+Research cut-off: 2026-07-26.
 
 ## Current assessment
 
@@ -8,9 +8,13 @@ SoftBank's French commitment is a strategic development programme, not a single 
 construction project. The national ceiling is up to 5 GW and EUR 75 billion. Its first phase is
 described as 3.1 GW and EUR 45 billion across Loon-Plage, Bosquel, and Bouchain by 2031.
 
-All three sites remain `planning`. Bosquel has the strongest development evidence, followed by
-Bouchain. No authoritative evidence of data-center civil works was found at any of the three
-sites by the research cut-off.
+All three sites remain `planning`. Bosquel has the strongest development evidence: CC2SO selected
+Silver Bands France Computcenter Bosquel, authorized the construction-lease process, and the Somme
+prefecture reports that a lease promise and an RTE connection commitment were signed on
+2026-05-20. Neither document is a final lease, granted authorization, energized connection, or
+construction evidence. Bouchain remains at EDF preferred-bidder and due-diligence stage. No
+authoritative evidence of data-center civil works was found at any of the three sites by the
+research cut-off.
 
 ## Programme and site matrix
 
@@ -19,7 +23,7 @@ sites by the research cut-off.
 | France programme | Up to 5 GW | SoftBank commitment; Schneider Electric partnership | `announced` | Binding allocation beyond the first phase |
 | Hauts-de-France phase 1 | 3.1 GW by 2031 | Loon-Plage, Bosquel, and Bouchain named | Programme evidence only | Complete site allocation and delivery sequence |
 | Loon-Plage | No authoritative site figure | Named by SoftBank; Schneider industrial cluster in the Dunkirk port area | `planning` | Parcel, developer vehicle, grid agreement, permit, and site capacity |
-| Bosquel | 1 GW, not explicitly IT load | SoftBank-majority JV with Sesterce; construction-lease promise and RTE connection commitment signed | `planning` | Permit and environmental files, final land rights, connection detail, works start |
+| Bosquel | 240 MW initial electrical phase; 1 GW campus/grid envelope, neither IT load | SoftBank-majority JV with Sesterce; selected construction lessee; lease promise and RTE connection commitment reported signed | `planning` | Final lease, legal-vehicle chain, permit and environmental files, public connection detail, works start |
 | Bouchain | 400 MW, not explicitly IT load | EDF selected SoftBank as preferred bidder; due diligence underway | `planning` | Preliminary and final lease, required authorizations, works start |
 
 ## Capacity ledger
@@ -50,8 +54,9 @@ source links the exact parcel to SoftBank.
 
 ### Bosquel
 
-- publication of the construction lease or evidence that the promise became binding;
-- RTE connection scope, voltage, milestones, and connection works;
+- publication or execution evidence for the final construction lease and parcel schedule;
+- Silver Bands France Computcenter Bosquel ownership and its relationship to the announced JV;
+- public RTE connection scope, voltage, milestones, route, and connection works;
 - building-permit, ICPE, IOTA, environmental-review, or public-inquiry files;
 - final campus layout and any authoritative allocation across buildings;
 - independent evidence of data-center construction, distinct from studies or preparatory work.
@@ -70,4 +75,11 @@ source links the exact parcel to SoftBank.
 - [EDF Bouchain preferred-bidder announcement](https://www.edf.fr/en/the-edf-group/dedicated-sections/journalists/all-press-releases/edf-selects-softbank-group-as-preferred-bidder-for-the-development-of-a-large-scale-data-center-at-its-bouchain-site)
 - [Schneider Electric partnership and Dunkirk industrial cluster](https://www.se.com/fr/fr/about-us/newsroom/news/press-releases/Schneider-Electric-partenaire-technologique-et-industriel-strat%C3%A9gique-du-projet-d%E2%80%99investissement-de-SoftBank-pour-acc%C3%A9l%C3%A9rer-les-infrastructures-d%E2%80%99intelligence-artificielle-en-France-6a1b2cdded5d7c21ae0f3dbc/)
 - [Somme prefecture Bosquel milestone post](https://fr.linkedin.com/posts/prefet-de-la-somme_dans-le-cadre-du-sommet-choose-france-r%C3%A9uni-activity-7466915971379712000-QEGa)
+- [CC2SO Bosquel selection resolution 118-2026](https://www.cc2so.fr/_files/ugd/4ecabb_0c3c8719aa3148c585cfd09c56db52bc.pdf)
+- [Bosquel official AMI notice](https://ted.europa.eu/fr/notice/825958-2025/xml)
+- [RTE fast-track capacity pre-reservation](https://www.services-rte.com/en/news/pre-reservation-of-capacity-on-four-suitable-sites.html)
 
+Negative-search last checked 2026-07-26: no final Bosquel lease, project permit,
+environmental authorization, public project-specific RTE instrument, or physical works evidence;
+no completed Bouchain due diligence, lease, SPV, authorization, grid instrument, or data-center
+works evidence.
