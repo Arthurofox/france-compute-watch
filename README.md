@@ -85,6 +85,8 @@ uv run fcw admin build-casefiles \
   --carto-manifest data/administrative/inbox/api-carto-TIMESTAMP.json \
   --icpe-manifest data/administrative/inbox/georisques-icpe-TIMESTAMP.json \
   --sitadel-manifest data/administrative/inbox/sitadel-TIMESTAMP.json
+uv run fcw apply-candidate-reviews reports/candidate-review-decisions.json --dry-run
+uv run fcw apply-candidate-reviews reports/candidate-review-decisions.json
 uv run fcw review-candidates --limit 100
 uv run fcw export-candidates --output reports/france_data_center_candidates.csv
 ```
@@ -92,6 +94,12 @@ uv run fcw export-candidates --output reports/france_data_center_candidates.csv
 Raw responses and normalized inbox files remain under `data/discovery/` and are ignored by Git.
 PeeringDB and OSM results are source records, not automatically verified operational sites. The
 review workflow never merges records or writes canonical claims automatically.
+
+`apply-candidate-reviews` validates an all-or-nothing, SHA-256-bound schema-v1 decision manifest and
+records only candidate review status, canonical match target, and notes. Stable source identities
+and canonical project keys keep manifests reusable after a database rebuild; optional UUIDs act as
+additional audit checks. The command never creates canonical projects, sources, or claims, and
+`--dry-run` saves nothing.
 
 The cluster review command groups geocoded records into nested 50 m building, 150 m site, and
 500 m campus proximity proposals. Ungeocoded records remain explicit leads and cannot inflate the

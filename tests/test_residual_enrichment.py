@@ -228,13 +228,16 @@ def _residual_fetch(url: str) -> bytes:
 
 
 def test_clean_address_preserves_existing_postcode_and_removes_annotation() -> None:
-    assert clean_candidate_address(
-        {
-            "address": "2 Research Road (Fictional campus), 99998 Test-sur-Seine, France",
-            "postal_code": "99998",
-            "city": "Wrong City",
-        }
-    ) == "2 Research Road, 99998 Test-sur-Seine"
+    assert (
+        clean_candidate_address(
+            {
+                "address": "2 Research Road (Fictional campus), 99998 Test-sur-Seine, France",
+                "postal_code": "99998",
+                "city": "Wrong City",
+            }
+        )
+        == "2 Research Road, 99998 Test-sur-Seine"
+    )
 
 
 def test_residual_pass_recovers_parcel_and_precise_address_and_reuses_site_evidence(
@@ -405,9 +408,7 @@ def test_residual_manifest_rejects_tampered_counts_and_report_rejects_changed_ba
         ResidualEnrichmentManifest.model_validate(payload)
 
     payload["recovered_rnb_candidate_count"] -= 1
-    recovered = next(
-        item for item in payload["candidates"] if item["outcome"] == "recovered_rnb"
-    )
+    recovered = next(item for item in payload["candidates"] if item["outcome"] == "recovered_rnb")
     recovered["rnb_ids"] = ["FABRICATED-RNB"]
     with pytest.raises(ValidationError, match="RNB IDs disagree"):
         ResidualEnrichmentManifest.model_validate(payload)
@@ -457,9 +458,7 @@ def test_report_rejects_residual_candidate_set_and_query_plan_tampering(
     injected_url = json.loads(json.dumps(original))
     query = injected_url["queries"][0]
     query["request_url"] = "https://example.invalid/injected"
-    query["query_id"] = "rnb_plot-" + hashlib.sha256(
-        query["request_url"].encode()
-    ).hexdigest()[:20]
+    query["query_id"] = "rnb_plot-" + hashlib.sha256(query["request_url"].encode()).hexdigest()[:20]
     for candidate in injected_url["candidates"]:
         candidate["query_ids"] = [
             query["query_id"] if value == original["queries"][0]["query_id"] else value

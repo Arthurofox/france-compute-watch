@@ -46,12 +46,8 @@ def validate_residual_enrichment_manifest_plan(
         output_root / "inbox" / f"residual-enrichment-{stamp}.json"
     ).absolute()
     if manifest_path.absolute() != expected_manifest_path:
-        raise ResidualEnrichmentError(
-            "Residual manifest path is outside its derived run directory"
-        )
-    expected_raw_root = (
-        output_root / "raw" / "residual-enrichment" / stamp
-    ).absolute()
+        raise ResidualEnrichmentError("Residual manifest path is outside its derived run directory")
+    expected_raw_root = (output_root / "raw" / "residual-enrichment" / stamp).absolute()
     actual_queries: dict[tuple[str, str], Any] = {}
     for query in manifest.queries:
         key = query.service, query.request_url
@@ -218,8 +214,7 @@ def validate_residual_enrichment_manifest_plan(
             parcel_ids.update(
                 item["properties"]["idu"]
                 for item in parcel_query.results
-                if parcel_query.status == "success"
-                and item.get("properties", {}).get("idu")
+                if parcel_query.status == "success" and item.get("properties", {}).get("idu")
             )
             if not rnb_ids:
                 closest = expected_query(
@@ -250,8 +245,7 @@ def validate_residual_enrichment_manifest_plan(
                 or record.geocoder_suggestions != suggestions
                 or record.rnb_ids != sorted(rnb_ids)
                 or record.parcel_ids != sorted(parcel_ids)
-                or record.suggested_ban_id
-                != (accepted["id"] if accepted is not None else None)
+                or record.suggested_ban_id != (accepted["id"] if accepted is not None else None)
                 or record.suggested_latitude
                 != (accepted["latitude"] if accepted is not None else None)
                 or record.suggested_longitude
@@ -281,19 +275,15 @@ def validate_residual_enrichment_manifest_plan(
                 member_binding = bindings.get(member_id)
                 if member_binding is None:
                     continue
-                member_rnb_ids = _successful_rnb_ids(
-                    groups.get(member_binding.query_group_id)
-                )
+                member_rnb_ids = _successful_rnb_ids(groups.get(member_binding.query_group_id))
                 if member_rnb_ids:
                     evidence_candidate_ids.append(member_id)
                     rnb_ids.update(member_rnb_ids)
         reused = bool(rnb_ids and evidence_candidate_ids)
         if (
             record.base_method != binding.method
-            or record.strategy
-            != ("semantic_site_reuse" if linked_site_id else "manual_review")
-            or record.outcome
-            != ("reused_site_evidence" if reused else "manual_required")
+            or record.strategy != ("semantic_site_reuse" if linked_site_id else "manual_review")
+            or record.outcome != ("reused_site_evidence" if reused else "manual_required")
             or record.query_ids
             or record.linked_site_id != linked_site_id
             or record.evidence_candidate_ids != sorted(evidence_candidate_ids)

@@ -37,6 +37,25 @@ importer verifies against a bounded regular-file read before changing the databa
 are `new`, `probable_duplicate`, `needs_research`,
 `validated`, and `rejected`. Validation changes only the queue state; it does not create a project.
 
+Batch review manifests provide a reproducible way to set `review_status`,
+`possible_match_project_id`, and `review_notes`. A schema-v1 manifest is SHA-256-bound to the exact
+source report bytes and identifies candidates primarily by the stable
+`(source_name, source_external_id)` pair. `candidate_id` is an optional audit binding because UUIDs
+can change when a database is rebuilt. Canonical targets can likewise use the normalized stable key
+`(canonical_name, operator_name, municipality)`; an optional project UUID must resolve to the same
+project when both forms are present. `probable_duplicate` requires a target, `validated` may carry a
+confirmed target, and `needs_research` and `rejected` cannot carry one. Applying a manifest updates
+only those three review fields. The explicit `link_duplicate` and `link_existing` dispositions must
+use `probable_duplicate`. The command never creates or deletes projects, sources, claims,
+candidates, or snapshots and is not canonical promotion.
+
+A stable project key must resolve to exactly one normalized canonical project. Missing and
+ambiguous keys both reject the entire batch; list order is never used to choose between duplicates.
+
+Automated match refreshes are hints for `new` candidates only. They must not overwrite the status
+or canonical target recorded by a finalized batch or interactive manual decision. Interactive
+rejection also clears any earlier automatic target and score.
+
 Collector-managed EnRezo and DRIEAT candidates use separate evidence families:
 
 - `public_consolidated_inventory` for Cerema EnRezo, whose upstream source and geolocation
@@ -80,6 +99,15 @@ Status claims receive an additional temporal component because they describe pro
 is used first, then source publication date, retrieval date, and claim creation date. This lets a
 credible later cancellation or construction update supersede an earlier planning state without
 deleting either claim. The import summary logs every change to the materialized `current_status`.
+
+After a CSV import, the same field-by-field resolver also refreshes the project's materialized
+navigational values for operator, owner, developer, country, region, department, municipality,
+address, coordinates, and scope type. These values are a current summary only: the underlying
+claims remain immutable, competing values remain available to resolution and reporting, and
+`canonical_name` is never rewritten automatically. Every changed materialized field is returned
+as an immutable before/after audit item in the import summary. An exact historical identity may
+be used to find a project after one of these values changes, but only when a single project matches
+the complete source-scoped identity; partial or cross-source identities never trigger a merge.
 
 This ordering makes precise administrative and regulatory sources strongest by default while
 still allowing source-specific authority, primacy, confidence, and date to affect the result.

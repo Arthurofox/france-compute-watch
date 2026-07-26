@@ -1,0 +1,227 @@
+{
+  "schema_version": 1,
+  "source_report_path": "reports/DRIEAT_PROJECT_CONSTRUCTION_REVIEW_2026-07-21.md",
+  "source_report_sha256": "e41cb2068bd3c40890409f031e70deaa0842cbd84ab16fcc7f05194c40db9673",
+  "decisions": [
+    {
+      "candidate_id": "0526c877-ae18-4a35-bf4f-4c4e67bb7e3c",
+      "source_name": "drieat-idf-datacenters",
+      "source_external_id": "3",
+      "disposition": "link_existing",
+      "review_status": "probable_duplicate",
+      "possible_match_project_id": null,
+      "possible_match_project": {"canonical_name": "CloudHQ CDG Campus Lisses", "operator_name": "CloudHQ", "municipality": "Lisses"},
+      "review_notes": "CDG2 is the second building or phase of the existing CloudHQ Lisses campus; it is not a third canonical campus and its capacity must not be double counted."
+    },
+    {
+      "candidate_id": "d129a694-77ec-40c8-9175-abad66e91975",
+      "source_name": "drieat-idf-datacenters",
+      "source_external_id": "109",
+      "disposition": "resolved_strategic_public_infrastructure",
+      "review_status": "validated",
+      "possible_match_project_id": null,
+      "possible_match_project": {"canonical_name": "Galileo Security Monitoring Centre Saint-Germain-en-Laye", "operator_name": "European Union Agency for the Space Programme", "municipality": "Saint-Germain-en-Laye"},
+      "review_notes": "The Saint-Germain-en-Laye Galileo Security Monitoring Centre is verified operational public infrastructure; capacity remains unknown."
+    },
+    {
+      "candidate_id": "0b72014b-f470-4099-b254-87aa630ccadb",
+      "source_name": "drieat-idf-datacenters",
+      "source_external_id": "22",
+      "disposition": "link_existing",
+      "review_status": "probable_duplicate",
+      "possible_match_project_id": null,
+      "possible_match_project": {"canonical_name": "CyrusOne PAR1 Wissous AWS Dedicated Data Center Expansion", "operator_name": "CyrusOne", "municipality": "Wissous"},
+      "review_notes": "The source record belongs to the existing phased CyrusOne PAR1 Wissous expansion; phase 1 operation does not make every later phase operational."
+    },
+    {
+      "candidate_id": "39a3fc94-d6de-4fad-8245-34b5a4cf0a6c",
+      "source_name": "drieat-idf-datacenters",
+      "source_external_id": "118",
+      "disposition": "link_existing",
+      "review_status": "probable_duplicate",
+      "possible_match_project_id": null,
+      "possible_match_project": {"canonical_name": "Data Hills Aulnay-sous-Bois Data Center", "operator_name": "SNC Data Hills", "municipality": "Aulnay-sous-Bois"},
+      "review_notes": "DataHills Aulnay is the existing canonical campus; the reviewed evidence supports permitted status but not construction."
+    },
+    {
+      "candidate_id": "bea502d8-0549-47f1-9031-49d9e44a876c",
+      "source_name": "drieat-idf-datacenters",
+      "source_external_id": "113",
+      "disposition": "resolved_site",
+      "review_status": "validated",
+      "possible_match_project_id": null,
+      "possible_match_project": {"canonical_name": "Goodman PAR01 Tremblay Data Centre", "operator_name": null, "municipality": "Tremblay-en-France"},
+      "review_notes": "Goodman PAR01 is a distinct permitted campus at site-preparation stage; the energized substation does not prove data-hall construction."
+    },
+    {
+      "candidate_id": "10ff4ed0-81d1-4f1d-b03f-cf5d7694fe0c",
+      "source_name": "drieat-idf-datacenters",
+      "source_external_id": "100",
+      "disposition": "link_existing",
+      "review_status": "probable_duplicate",
+      "possible_match_project_id": null,
+      "possible_match_project": {"canonical_name": "Equinix PA12x", "operator_name": "Equinix", "municipality": "Argenteuil"},
+      "review_notes": "IBX PA12x is the existing Equinix PA12x building in Argenteuil and is under construction."
+    },
+    {
+      "candidate_id": "cf7ba158-024e-4229-9a3a-ab0b0d1deb61",
+      "source_name": "drieat-idf-datacenters",
+      "source_external_id": "101",
+      "disposition": "resolved_phase",
+      "review_status": "validated",
+      "possible_match_project_id": null,
+      "possible_match_project": {"canonical_name": "Equinix PA16 Argenteuil", "operator_name": "Equinix", "municipality": "Argenteuil"},
+      "review_notes": "PA16 is a distinct permitted building or tranche contiguous with PA12x and must remain a separate canonical scope."
+    },
+    {
+      "candidate_id": "720a4849-f1ff-4a9d-bee2-10ecc0b820c8",
+      "source_name": "drieat-idf-datacenters",
+      "source_external_id": "30",
+      "disposition": "resolved_precise",
+      "review_status": "validated",
+      "possible_match_project_id": null,
+      "possible_match_project": {"canonical_name": "ITrium 1 Jouy-en-Josas", "operator_name": "TotaLinuX", "municipality": "Jouy-en-Josas"},
+      "review_notes": "ITrium 1 is a verified building under construction; no dated commissioning evidence was established."
+    },
+    {
+      "candidate_id": "98242e35-a016-433a-8e9d-39cb9ea502b2",
+      "source_name": "drieat-idf-datacenters",
+      "source_external_id": "112",
+      "disposition": "link_existing",
+      "review_status": "probable_duplicate",
+      "possible_match_project_id": null,
+      "possible_match_project": {"canonical_name": "Equinix PA14 Phase 1", "operator_name": "Equinix", "municipality": "Aubervilliers"},
+      "review_notes": "The Icade record describes the common PA14 shell and two existing phases; it links primarily to Phase 1 and does not create a third project."
+    },
+    {
+      "candidate_id": "59b69a86-2b27-4d7e-8d02-6d874d1b5b4c",
+      "source_name": "drieat-idf-datacenters",
+      "source_external_id": "122",
+      "disposition": "link_existing",
+      "review_status": "probable_duplicate",
+      "possible_match_project_id": null,
+      "possible_match_project": {"canonical_name": "Icade Rungis Data Center", "operator_name": "Icade", "municipality": "Rungis"},
+      "review_notes": "Icade DC Hyperscale is the existing Rungis project; environmental authorization is granted and current construction is not established."
+    },
+    {
+      "candidate_id": "5a1e932d-4f78-42b7-ad02-752d4ed928d0",
+      "source_name": "drieat-idf-datacenters",
+      "source_external_id": "1",
+      "disposition": "link_existing",
+      "review_status": "probable_duplicate",
+      "possible_match_project_id": null,
+      "possible_match_project": {"canonical_name": "NTT Paris 1 Campus", "operator_name": "NTT Global Data Centers", "municipality": "Le Coudray-Montceaux; Corbeil-Essonnes"},
+      "review_notes": "LCP-FR-DC1 is the existing cross-municipality NTT Paris 1 campus; building A is in progress while later buildings remain separate scopes."
+    },
+    {
+      "candidate_id": "795f282b-04e8-44af-af63-3a92f74a7a2d",
+      "source_name": "drieat-idf-datacenters",
+      "source_external_id": "132",
+      "disposition": "resolved_identity_bad_coordinate",
+      "review_status": "validated",
+      "possible_match_project_id": null,
+      "possible_match_project": {"canonical_name": "Campus AI Fouju Campus", "operator_name": "Campus AI", "municipality": "Fouju"},
+      "review_notes": "Disposition resolved_identity_bad_coordinate: MGX Fouju is Campus AI Fouju, but the DRIEAT point falls outside the official footprint and is rejected."
+    },
+    {
+      "candidate_id": "5dcab08d-a6c5-47a9-bcbc-2d8b3b103d72",
+      "source_name": "drieat-idf-datacenters",
+      "source_external_id": "115",
+      "disposition": "resolved_phase",
+      "review_status": "validated",
+      "possible_match_project_id": null,
+      "possible_match_project": {"canonical_name": "Goodman PAR02 Building A", "operator_name": null, "municipality": "Villeneuve-Saint-Georges"},
+      "review_notes": "PAR II A is a distinct building scope within Goodman PAR02 and must not be collapsed into Building B or an additional aggregable campus."
+    },
+    {
+      "candidate_id": "f25e117c-798c-434c-945e-b4e3844893e5",
+      "source_name": "drieat-idf-datacenters",
+      "source_external_id": "116",
+      "disposition": "resolved_phase",
+      "review_status": "validated",
+      "possible_match_project_id": null,
+      "possible_match_project": {"canonical_name": "Goodman PAR02 Building B", "operator_name": null, "municipality": "Villeneuve-Saint-Georges"},
+      "review_notes": "PAR II B is a distinct permitted building scope; marketing availability is not evidence of operation."
+    },
+    {
+      "candidate_id": "b8c80320-ff11-4420-9c24-270dbeea4c6a",
+      "source_name": "drieat-idf-datacenters",
+      "source_external_id": "13",
+      "disposition": "link_existing",
+      "review_status": "probable_duplicate",
+      "possible_match_project_id": null,
+      "possible_match_project": {"canonical_name": "Digital Realty PAR13 Les Ulis", "operator_name": "Digital Realty", "municipality": "Les Ulis"},
+      "review_notes": "The record links to the existing PAR13 project while preserving the distinction between the BO0152 construction scope and the operational BO0153 building."
+    },
+    {
+      "candidate_id": "dc2539bd-1d9f-4cef-a8db-743d9a14c7d1",
+      "source_name": "drieat-idf-datacenters",
+      "source_external_id": "117",
+      "disposition": "resolved_phase",
+      "review_status": "validated",
+      "possible_match_project_id": null,
+      "possible_match_project": {"canonical_name": "Digital Realty PAR15", "operator_name": "Digital Realty", "municipality": "Dugny"},
+      "review_notes": "Disposition resolved_phase: PAR15 is the first authorized Dugny campus building on parcel OJ105; competing 2027 and 2030 dates remain separate claims."
+    },
+    {
+      "candidate_id": "cc2498d3-ad46-46a0-a65e-e093d7ae9b20",
+      "source_name": "drieat-idf-datacenters",
+      "source_external_id": "114",
+      "disposition": "link_existing",
+      "review_status": "probable_duplicate",
+      "possible_match_project_id": null,
+      "possible_match_project": {"canonical_name": "Colt DCS Paris 2", "operator_name": "Colt Data Centre Services", "municipality": "Villebon-sur-Yvette"},
+      "review_notes": "PAR2 is the existing Colt Paris 2 project under construction and must not be merged with nearby Alionis."
+    },
+    {
+      "candidate_id": "48567de5-3121-4fe2-bf6b-f4be252b37cf",
+      "source_name": "drieat-idf-datacenters",
+      "source_external_id": "120",
+      "disposition": "resolved_site",
+      "review_status": "validated",
+      "possible_match_project_id": null,
+      "possible_match_project": {"canonical_name": "Prologis Tremblay-en-France Data Center", "operator_name": null, "municipality": "Tremblay-en-France"},
+      "review_notes": "The Prologis redevelopment is a distinct planning-stage retrofit; 30 MW is IT scope and 45 MW is only the requested grid connection."
+    },
+    {
+      "candidate_id": "c7259266-fae8-4813-a62a-30c55dcb91cf",
+      "source_name": "drieat-idf-datacenters",
+      "source_external_id": "119",
+      "disposition": "link_existing",
+      "review_status": "probable_duplicate",
+      "possible_match_project_id": null,
+      "possible_match_project": {"canonical_name": "Segro Le Bourget Data Center", "operator_name": "Segro France", "municipality": "Le Bourget"},
+      "review_notes": "SEGRO Bourget is the existing paused project; the reviewed evidence does not establish active construction."
+    },
+    {
+      "candidate_id": "86659df0-c9b8-42d3-b19f-7e755d927e8f",
+      "source_name": "drieat-idf-datacenters",
+      "source_external_id": "121",
+      "disposition": "link_existing",
+      "review_status": "probable_duplicate",
+      "possible_match_project_id": null,
+      "possible_match_project": {"canonical_name": "Segro Bonneuil-sur-Marne Data Center", "operator_name": "Segro France", "municipality": "Bonneuil-sur-Marne; Sucy-en-Brie"},
+      "review_notes": "SEGRO Bonneuil and Sucy is the existing permitted project; the Sucy parcel is preserved without implying a construction start."
+    },
+    {
+      "candidate_id": "4efa6c48-43f1-447c-bf57-7441f736fc9f",
+      "source_name": "drieat-idf-datacenters",
+      "source_external_id": "124",
+      "disposition": "resolved_phase",
+      "review_status": "validated",
+      "possible_match_project_id": null,
+      "possible_match_project": {"canonical_name": "Pôle Image Bry-Villiers Data Center", "operator_name": null, "municipality": "Bry-sur-Marne; Villiers-sur-Marne"},
+      "review_notes": "Studios is resolved to the planning-stage Pôle Image data-center component formerly identified as Lot E1; studio construction does not prove data-center construction."
+    },
+    {
+      "candidate_id": "6bc909d9-bbf6-49d3-a176-575ed3f901d9",
+      "source_name": "drieat-idf-datacenters",
+      "source_external_id": "123",
+      "disposition": "unresolved_identity",
+      "review_status": "needs_research",
+      "possible_match_project_id": null,
+      "possible_match_project": null,
+      "review_notes": "Disposition needs_confirmation: the Coupvray DRIEAT lead lacks a corroborating parcel, permit, ICPE record, MRAe opinion, or operator announcement."
+    }
+  ]
+}

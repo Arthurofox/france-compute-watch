@@ -274,9 +274,7 @@ def write_candidate_enrichment_report(manifest_path: Path, output_path: Path) ->
                         f"no building within {manifest.rnb_radius_m} m"
                     )
                 distinct_rnb_ids.update(
-                    str(result["rnb_id"])
-                    for result in query.results
-                    if result.get("rnb_id")
+                    str(result["rnb_id"]) for result in query.results if result.get("rnb_id")
                 )
                 ambiguous_rnb_groups += query.result_count > 1
                 empty_rnb_groups += query.status == "success" and query.result_count == 0
@@ -343,8 +341,7 @@ def write_candidate_enrichment_report(manifest_path: Path, output_path: Path) ->
         f"- RNB query groups with multiple possible buildings: {ambiguous_rnb_groups}",
         f"- Successful RNB query groups with no building: {empty_rnb_groups}",
         f"- Successful parcel query groups with no parcel: {empty_parcel_groups}",
-        f"- Coordinate groups whose point falls inside one RNB building: "
-        f"{coordinate_inside_rnb}",
+        f"- Coordinate groups whose point falls inside one RNB building: {coordinate_inside_rnb}",
         f"- Coordinate nearest-building bands: "
         f"{coordinate_nearest_bands['point inside building']} inside, "
         f"{coordinate_nearest_bands['nearest <= 10 m']} within 10 m, "
@@ -389,9 +386,7 @@ def write_candidate_enrichment_report(manifest_path: Path, output_path: Path) ->
             name = str(candidate.get("name") or binding.candidate_id).replace("|", "/")
             source = str(binding.source_name or "unknown").replace("|", "/")
             outcome = rnb_outcomes.get(binding.query_group_id or "", "unknown")
-            lines.append(
-                f"| {name} | {source} | {binding.method} | {outcome.replace('|', '/')} |"
-            )
+            lines.append(f"| {name} | {source} | {binding.method} | {outcome.replace('|', '/')} |")
 
     lines.extend(["", "## Request failures", ""])
     if not error_rows:
@@ -399,9 +394,7 @@ def write_candidate_enrichment_report(manifest_path: Path, output_path: Path) ->
     else:
         lines.extend(["| Query group | Service | Error |", "| --- | --- | --- |"])
         for group_id, service, error in error_rows:
-            lines.append(
-                f"| `{group_id}` | `{service}` | {error.replace('|', '/')} |"
-            )
+            lines.append(f"| `{group_id}` | `{service}` | {error.replace('|', '/')} |")
     lines.extend(
         [
             "",
@@ -545,8 +538,7 @@ def write_residual_enrichment_report(manifest_path: Path, output_path: Path) -> 
         suggestion_label = suggestion.get("label") or "—"
         if suggestion.get("score") is not None:
             suggestion_label = (
-                f"{suggestion_label} ({suggestion['score']:.3f}, "
-                f"{suggestion.get('type')})"
+                f"{suggestion_label} ({suggestion['score']:.3f}, {suggestion.get('type')})"
             )
         lines.append(
             f"| {name.replace('|', '/')} | `{item.base_method}` | "

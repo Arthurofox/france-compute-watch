@@ -11,8 +11,19 @@ from pydantic import ValidationError
 from sqlalchemy import select
 from sqlalchemy.orm import Session
 
-from france_compute_watch.models import Claim, Project, ProjectAlias, ProjectStatus, SourceDocument
-from france_compute_watch.normalization import normalize_url, potential_duplicate_score
+from france_compute_watch.models import (
+    Claim,
+    Project,
+    ProjectAlias,
+    ProjectStatus,
+    ScopeType,
+    SourceDocument,
+)
+from france_compute_watch.normalization import (
+    candidate_deduplication_key,
+    normalize_url,
+    potential_duplicate_score,
+)
 from france_compute_watch.repositories import (
     claim_exists,
     find_project_by_candidate_key,
@@ -54,6 +65,17 @@ class ProjectStatusUpdate:
     resolved_status: str
 
 
+@dataclass(frozen=True)
+class ProjectFieldUpdate:
+    """An audited change to a project's materialized navigational field."""
+
+    project_id: str
+    project_name: str
+    field_name: str
+    previous_value: str | float | None
+    resolved_value: str | float
+
+
 @dataclass
 class ImportSummary:
     """Counters and review items produced by an import."""
@@ -69,6 +91,7 @@ class ImportSummary:
     errors: list[RowError] = field(default_factory=list)
     potential_duplicates: list[PotentialDuplicate] = field(default_factory=list)
     status_updates: list[ProjectStatusUpdate] = field(default_factory=list)
+    field_updates: list[ProjectFieldUpdate] = field(default_factory=list)
     dry_run: bool = False
 
 
@@ -160,6 +183,48 @@ def _find_potential_duplicates(
                 )
             )
     return results
+
+
+def _find_project_by_evidence_key(row: ProjectImportRow, projects: list[Project]) -> Project | None:
+    """Match an exact historical identity after a resolved navigation field changed."""
+    target_keys = {
+        candidate_deduplication_key(row.operator_name, municipality, row.canonical_name)
+        for municipality in {row.municipality, row.claimed_municipality}
+        if municipality is not None
+    }
+    if not target_keys:
+        target_keys.add(candidate_deduplication_key(row.operator_name, None, row.canonical_name))
+    matches: list[Project] = []
+    for project in projects:
+        historical_by_source: dict[str, dict[str, set[str]]] = {}
+        for claim in project.claims:
+            if claim.field_name not in {"operator_name", "municipality"} or not claim.value_text:
+                continue
+            values = historical_by_source.setdefault(
+                claim.source_document_id,
+                {"operator_name": set(), "municipality": set()},
+            )
+            values[claim.field_name].add(claim.value_text)
+        identities = {(project.operator_name, project.municipality)}
+        for values in historical_by_source.values():
+            operators = values["operator_name"]
+            municipalities = values["municipality"]
+            if len(operators) <= 1 and len(municipalities) <= 1:
+                identities.add(
+                    (
+                        next(iter(operators), None),
+                        next(iter(municipalities), None),
+                    )
+                )
+        if any(
+            candidate_deduplication_key(operator, municipality, project.canonical_name)
+            in target_keys
+            for operator, municipality in identities
+        ):
+            matches.append(project)
+    if len(matches) == 1:
+        return matches[0]
+    return None
 
 
 def _get_or_create_source(session: Session, row: ProjectImportRow) -> tuple[SourceDocument, bool]:
@@ -327,6 +392,53 @@ def _refresh_materialized_statuses(projects: list[Project]) -> list[ProjectStatu
     return updates
 
 
+MATERIALIZED_FIELD_TYPES: dict[str, type[str] | type[float] | type[ScopeType]] = {
+    "operator_name": str,
+    "owner_name": str,
+    "developer_name": str,
+    "country": str,
+    "region": str,
+    "department": str,
+    "municipality": str,
+    "address": str,
+    "latitude": float,
+    "longitude": float,
+    "scope_type": ScopeType,
+}
+
+
+def _audit_value(value: object) -> str | float | None:
+    if isinstance(value, ScopeType):
+        return value.value
+    if isinstance(value, (str, float)) or value is None:
+        return value
+    raise TypeError(f"Unsupported materialized project value: {value!r}")
+
+
+def _refresh_materialized_fields(projects: list[Project]) -> list[ProjectFieldUpdate]:
+    updates: list[ProjectFieldUpdate] = []
+    for project in projects:
+        for field_name, field_type in MATERIALIZED_FIELD_TYPES.items():
+            resolved = resolve_claims(project.claims, field_name)
+            if resolved.best is None:
+                continue
+            resolved_value = field_type(resolved.best.value)
+            previous_value = getattr(project, field_name)
+            if resolved_value == previous_value:
+                continue
+            updates.append(
+                ProjectFieldUpdate(
+                    project_id=project.id,
+                    project_name=project.canonical_name,
+                    field_name=field_name,
+                    previous_value=_audit_value(previous_value),
+                    resolved_value=_audit_value(resolved_value),
+                )
+            )
+            setattr(project, field_name, resolved_value)
+    return updates
+
+
 def import_projects_csv(
     session: Session, path: Path, *, dry_run: bool = False, strict: bool = False
 ) -> ImportSummary:
@@ -345,6 +457,8 @@ def import_projects_csv(
             operator_name=row.operator_name,
             municipality=row.municipality,
         )
+        if project is None:
+            project = _find_project_by_evidence_key(row, known_projects)
         if project:
             summary.projects_found += 1
         else:
@@ -362,9 +476,15 @@ def import_projects_csv(
         claims_created, duplicates = _create_claims(session, project, source, row)
         summary.claims_created += claims_created
         summary.duplicates_ignored += duplicates
+        if claims_created:
+            session.expire(project, ["claims"])
 
     session.flush()
-    summary.status_updates.extend(_refresh_materialized_statuses(list(affected_projects.values())))
+    affected = list(affected_projects.values())
+    for project in affected:
+        session.expire(project, ["claims"])
+    summary.status_updates.extend(_refresh_materialized_statuses(affected))
+    summary.field_updates.extend(_refresh_materialized_fields(affected))
 
     if dry_run:
         session.rollback()

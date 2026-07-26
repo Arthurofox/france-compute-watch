@@ -42,7 +42,12 @@ from france_compute_watch.discovery.ovh import (
     collect_ovh_evidence_pack,
     normalize_ovh_evidence_pack,
 )
-from france_compute_watch.models import CandidateSnapshot, DiscoveryCandidate, Project
+from france_compute_watch.models import (
+    CandidateReviewStatus,
+    CandidateSnapshot,
+    DiscoveryCandidate,
+    Project,
+)
 
 runner = CliRunner()
 
@@ -571,6 +576,64 @@ def test_project_matching_rejects_conflicting_facility_codes(db_session: Session
     assert matched == 0
     assert candidate.possible_match_project_id is None
     assert candidate.dedupe_score is None
+
+
+def test_project_matching_preserves_validated_manual_match(db_session: Session) -> None:
+    manual_project = Project(
+        canonical_name="Fictional Compute Manual Campus",
+        operator_name="Fictional Compute",
+    )
+    automatic_project = Project(
+        canonical_name="Fictional Compute PAR1",
+        operator_name="Fictional Compute",
+    )
+    candidate = DiscoveryCandidate(
+        raw_name="Fictional Compute PAR1",
+        raw_operator="Fictional Compute",
+        source_name="fictional-registry",
+        source_external_id="validated-par1",
+        source_url="https://example.invalid/validated-par1",
+        review_status=CandidateReviewStatus.VALIDATED,
+        possible_match_project=manual_project,
+        dedupe_score=91,
+        review_notes="Analyst verified the manual target from primary evidence.",
+    )
+    db_session.add_all((manual_project, automatic_project, candidate))
+    db_session.flush()
+
+    matched = refresh_project_matches(db_session)
+
+    assert matched == 0
+    assert candidate.review_status == CandidateReviewStatus.VALIDATED
+    assert candidate.possible_match_project_id == manual_project.id
+    assert candidate.dedupe_score == 91
+    assert candidate.review_notes == "Analyst verified the manual target from primary evidence."
+
+
+def test_project_matching_preserves_rejected_manual_decision(db_session: Session) -> None:
+    project = Project(
+        canonical_name="Fictional Compute PAR2",
+        operator_name="Fictional Compute",
+    )
+    candidate = DiscoveryCandidate(
+        raw_name="Fictional Compute PAR2",
+        raw_operator="Fictional Compute",
+        source_name="fictional-registry",
+        source_external_id="rejected-par2",
+        source_url="https://example.invalid/rejected-par2",
+        review_status=CandidateReviewStatus.REJECTED,
+        review_notes="Analyst rejected this non-physical product code.",
+    )
+    db_session.add_all((project, candidate))
+    db_session.flush()
+
+    matched = refresh_project_matches(db_session)
+
+    assert matched == 0
+    assert candidate.review_status == CandidateReviewStatus.REJECTED
+    assert candidate.possible_match_project_id is None
+    assert candidate.dedupe_score is None
+    assert candidate.review_notes == "Analyst rejected this non-physical product code."
 
 
 def test_cluster_inventory_preserves_postal_conflict_as_review_link(

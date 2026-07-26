@@ -75,6 +75,11 @@ from france_compute_watch.discovery.public_inventories import (
     collect_drieat,
     collect_enrezo,
 )
+from france_compute_watch.discovery.review_decisions import (
+    CandidateReviewDecisionError,
+    CandidateReviewSummary,
+    apply_candidate_reviews,
+)
 from france_compute_watch.importers.csv_importer import (
     CsvImportError,
     ImportSummary,
@@ -137,6 +142,7 @@ def _display_import_summary(summary: ImportSummary) -> None:
         ("Invalid rows", summary.invalid_rows),
         ("Potential duplicates", len(summary.potential_duplicates)),
         ("Status updates", len(summary.status_updates)),
+        ("Field updates", len(summary.field_updates)),
     )
     for label, value in values:
         table.add_row(label, str(value))
@@ -155,6 +161,11 @@ def _display_import_summary(summary: ImportSummary) -> None:
         console.print(
             f"Status updated: {update.project_name!r} ({update.project_id[:8]}) "
             f"{update.previous_status} → {update.resolved_status}"
+        )
+    for update in summary.field_updates:
+        console.print(
+            f"Field updated: {update.project_name!r} ({update.project_id[:8]}) "
+            f"{update.field_name}: {update.previous_value!r} → {update.resolved_value!r}"
         )
 
 
@@ -299,9 +310,7 @@ def enrich_candidates_command(
         f"parcel matches: {result.parcel_matched_candidates} candidates."
     )
     console.print(f"Candidate enrichment manifest: {result.manifest_path.resolve()}")
-    console.print(
-        "No candidate coordinates, canonical projects, claims, or statuses were changed."
-    )
+    console.print("No candidate coordinates, canonical projects, claims, or statuses were changed.")
 
 
 @admin_app.command("report")
@@ -323,9 +332,9 @@ def administrative_report_command(
 @admin_app.command("report-candidate-enrichment")
 def candidate_enrichment_report_command(
     manifest: Annotated[Path, typer.Argument(help="Candidate enrichment manifest JSON.")],
-    output: Annotated[
-        Path, typer.Option("--output", help="Destination Markdown report.")
-    ] = Path("reports/CANDIDATE_ENRICHMENT_REVIEW.md"),
+    output: Annotated[Path, typer.Option("--output", help="Destination Markdown report.")] = Path(
+        "reports/CANDIDATE_ENRICHMENT_REVIEW.md"
+    ),
 ) -> None:
     """Write a verified RNB and cadastre whole-inventory review report."""
     try:
@@ -408,17 +417,15 @@ def refine_candidate_gaps_command(
         f"{result.failed_requests} failed."
     )
     console.print(f"Residual enrichment manifest: {result.manifest_path.resolve()}")
-    console.print(
-        "No candidate coordinates, canonical projects, claims, or statuses were changed."
-    )
+    console.print("No candidate coordinates, canonical projects, claims, or statuses were changed.")
 
 
 @admin_app.command("report-residual-enrichment")
 def residual_enrichment_report_command(
     manifest: Annotated[Path, typer.Argument(help="Residual enrichment manifest JSON.")],
-    output: Annotated[
-        Path, typer.Option("--output", help="Destination Markdown report.")
-    ] = Path("reports/RESIDUAL_CANDIDATE_ENRICHMENT_REVIEW.md"),
+    output: Annotated[Path, typer.Option("--output", help="Destination Markdown report.")] = Path(
+        "reports/RESIDUAL_CANDIDATE_ENRICHMENT_REVIEW.md"
+    ),
 ) -> None:
     """Write a verified review report for the complete residual pass."""
     try:
@@ -781,6 +788,37 @@ def import_candidates_command(
     _display_candidate_import_summary(summary)
 
 
+def _display_candidate_review_summary(summary: CandidateReviewSummary) -> None:
+    table = Table(title="Candidate review summary")
+    table.add_column("Metric")
+    table.add_column("Count", justify="right")
+    for label, value in (
+        ("Decisions read", summary.decisions_read),
+        ("Candidates updated", summary.candidates_updated),
+        ("Candidates unchanged", summary.candidates_unchanged),
+    ):
+        table.add_row(label, str(value))
+    console.print(table)
+    if summary.dry_run:
+        console.print("Dry run complete; no changes were saved.")
+
+
+@app.command("apply-candidate-reviews")
+def apply_candidate_reviews_command(
+    manifest: Annotated[Path, typer.Argument(help="Hash-bound review decision manifest JSON.")],
+    dry_run: Annotated[bool, typer.Option("--dry-run", help="Validate without saving.")] = False,
+) -> None:
+    """Record reviewed queue fields without promoting candidates to canonical evidence."""
+    engine = _engine_with_schema()
+    try:
+        with session_scope(engine) as session:
+            summary = apply_candidate_reviews(session, manifest, dry_run=dry_run)
+    except CandidateReviewDecisionError as error:
+        error_console.print(str(error))
+        raise typer.Exit(code=1) from error
+    _display_candidate_review_summary(summary)
+
+
 @app.command("duplicates")
 def duplicates_command(
     threshold: Annotated[float, typer.Option(min=0, max=100, help="Minimum review score.")] = 45,
@@ -1058,7 +1096,7 @@ def export_candidates_command(
             ]
         )
         with output.open("w", encoding="utf-8", newline="") as handle:
-            writer = csv.DictWriter(handle, fieldnames=fieldnames)
+            writer = csv.DictWriter(handle, fieldnames=fieldnames, lineterminator="\n")
             writer.writeheader()
             writer.writerows(records)
     console.print(f"Exported {len(records)} candidates to {output.resolve()}")
@@ -1126,8 +1164,13 @@ def review_candidates(
                     if match
                     else CandidateReviewStatus.NEEDS_RESEARCH
                 )
+                if not match:
+                    candidate.possible_match_project_id = None
+                    candidate.dedupe_score = None
             elif action == "r":
                 candidate.review_status = CandidateReviewStatus.REJECTED
+                candidate.possible_match_project_id = None
+                candidate.dedupe_score = None
             elif action != "s":
                 console.print("Unknown action; candidate skipped.")
         session.flush()
@@ -1437,7 +1480,7 @@ def export_projects(
     else:
         fieldnames = list(resolved_project_record_keys())
         with output.open("w", encoding="utf-8", newline="") as handle:
-            writer = csv.DictWriter(handle, fieldnames=fieldnames)
+            writer = csv.DictWriter(handle, fieldnames=fieldnames, lineterminator="\n")
             writer.writeheader()
             writer.writerows(records)
     console.print(f"Exported {len(records)} projects to {output.resolve()}")

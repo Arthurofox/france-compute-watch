@@ -187,9 +187,7 @@ def _parse_geocoder(raw: bytes) -> tuple[list[dict[str, Any]], dict[str, Any]]:
     return summaries, {"returned_feature_count": len(summaries)}
 
 
-def _parse_response(
-    service: str, raw: bytes
-) -> tuple[list[dict[str, Any]], dict[str, Any]]:
+def _parse_response(service: str, raw: bytes) -> tuple[list[dict[str, Any]], dict[str, Any]]:
     if service == "geoplateforme_address":
         return _parse_geocoder(raw)
     if service.startswith("rnb_"):
@@ -274,11 +272,7 @@ def _accepted_geocode(
     if not suggestions:
         return None
     top = suggestions[0]
-    if (
-        top.get("type") != "housenumber"
-        or top.get("score", 0) < minimum_score
-        or not top.get("id")
-    ):
+    if top.get("type") != "housenumber" or top.get("score", 0) < minimum_score or not top.get("id"):
         return None
     returned_postcode = top.get("postcode")
     if candidate_postcodes and returned_postcode not in candidate_postcodes:
@@ -425,15 +419,11 @@ def collect_residual_enrichment(
     query_cache: dict[tuple[str, str], dict[str, Any]] = {}
     query_order: list[dict[str, Any]] = []
 
-    def request(
-        service: str, endpoint: str, url: str, candidate_ids: list[str]
-    ) -> dict[str, Any]:
+    def request(service: str, endpoint: str, url: str, candidate_ids: list[str]) -> dict[str, Any]:
         key = service, url
         existing = query_cache.get(key)
         if existing is not None:
-            existing["candidate_ids"] = sorted(
-                set(existing["candidate_ids"]).union(candidate_ids)
-            )
+            existing["candidate_ids"] = sorted(set(existing["candidate_ids"]).union(candidate_ids))
             return existing
         if query_order and request_interval:
             time.sleep(request_interval)
@@ -613,9 +603,7 @@ def collect_residual_enrichment(
                 member_binding = bindings.get(member_id)
                 if member_binding is None:
                     continue
-                member_rnb_ids = _successful_rnb_ids(
-                    groups.get(member_binding.query_group_id)
-                )
+                member_rnb_ids = _successful_rnb_ids(groups.get(member_binding.query_group_id))
                 if member_rnb_ids:
                     evidence_candidate_ids.append(member_id)
                     rnb_ids.update(member_rnb_ids)
@@ -734,6 +722,4 @@ def verify_residual_enrichment_query(query: dict[str, Any]) -> None:
         or metadata != query["metadata"]
         or len(results) != query["result_count"]
     ):
-        raise ResidualEnrichmentError(
-            f"Residual raw snapshot disagrees with {query['query_id']}"
-        )
+        raise ResidualEnrichmentError(f"Residual raw snapshot disagrees with {query['query_id']}")

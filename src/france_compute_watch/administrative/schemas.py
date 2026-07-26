@@ -306,8 +306,7 @@ class ResidualEnrichmentQuery(BaseModel):
         ):
             raise ValueError("failed residual queries cannot retain raw provenance")
         expected_query_id = (
-            f"{self.service}-"
-            f"{hashlib.sha256(self.request_url.encode()).hexdigest()[:20]}"
+            f"{self.service}-{hashlib.sha256(self.request_url.encode()).hexdigest()[:20]}"
         )
         if self.query_id != expected_query_id:
             raise ValueError("residual query ID must derive from its service and URL")
@@ -417,9 +416,8 @@ class ResidualEnrichmentManifest(BaseModel):
     @model_validator(mode="after")
     def validate_counts(self) -> ResidualEnrichmentManifest:
         candidate_ids = [item.candidate_id for item in self.candidates]
-        if (
-            len(candidate_ids) != self.unresolved_candidate_count
-            or len(candidate_ids) != len(set(candidate_ids))
+        if len(candidate_ids) != self.unresolved_candidate_count or len(candidate_ids) != len(
+            set(candidate_ids)
         ):
             raise ValueError("unresolved candidate count and unique records must agree")
         recovered = sum(item.outcome == "recovered_rnb" for item in self.candidates)

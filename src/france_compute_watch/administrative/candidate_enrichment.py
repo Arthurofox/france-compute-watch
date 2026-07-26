@@ -38,12 +38,10 @@ RNB_CLOSEST_ENDPOINT = "/api/alpha/buildings/closest/"
 RNB_ADDRESS_ENDPOINT = "/api/alpha/buildings/address/"
 CADASTRE_ENDPOINT = "/api/cadastre/parcelle"
 RNB_DOCUMENTATION_URL = (
-    "https://rnb-fr.gitbook.io/documentation/api-et-outils/api-batiments/"
-    "rechercher-un-batiment"
+    "https://rnb-fr.gitbook.io/documentation/api-et-outils/api-batiments/rechercher-un-batiment"
 )
 RNB_MATCHING_GUIDE_URL = (
-    "https://rnb-fr.gitbook.io/documentation/guides/"
-    "faire-et-refaire-un-rapprochement-avec-le-rnb"
+    "https://rnb-fr.gitbook.io/documentation/guides/faire-et-refaire-un-rapprochement-avec-le-rnb"
 )
 WHITESPACE = re.compile(r"\s+")
 MAX_MANIFEST_BYTES = 64 * 1024 * 1024
@@ -89,9 +87,7 @@ def _request_bytes(url: str, *, timeout: int = 45, attempts: int = 3) -> bytes:
                 break
             retry_after = error.headers.get("Retry-After")
             delay = (
-                float(retry_after)
-                if retry_after and retry_after.isdigit()
-                else 2 ** (attempt - 1)
+                float(retry_after) if retry_after and retry_after.isdigit() else 2 ** (attempt - 1)
             )
             time.sleep(delay)
         except (URLError, TimeoutError) as error:
@@ -373,9 +369,7 @@ def _build_manifest(
 
 def _recalculate_counts(manifest: dict[str, Any]) -> None:
     queries = [query for group in manifest["query_groups"] for query in group["queries"]]
-    manifest["successful_request_count"] = sum(
-        query["status"] == "success" for query in queries
-    )
+    manifest["successful_request_count"] = sum(query["status"] == "success" for query in queries)
     manifest["failed_request_count"] = sum(query["status"] == "error" for query in queries)
     rnb_candidate_ids: set[str] = set()
     parcel_candidate_ids: set[str] = set()
@@ -555,9 +549,7 @@ def _load_resume_manifest(
             max_bytes=MAX_MANIFEST_BYTES,
             label="candidate enrichment resume manifest",
         )
-        validated = CandidateEnrichmentManifest.model_validate_json(
-            raw_manifest
-        )
+        validated = CandidateEnrichmentManifest.model_validate_json(raw_manifest)
     except (OSError, UnsafeFileError, ValidationError) as error:
         raise CandidateEnrichmentError(f"Could not load resume manifest {path}: {error}") from error
     expected_hash = hashlib.sha256(inventory_raw).hexdigest()

@@ -8,9 +8,44 @@ from typer.testing import CliRunner
 
 from france_compute_watch.cli import app
 from france_compute_watch.database import create_database_engine, initialize_database
-from france_compute_watch.models import DiscoveryCandidate
+from france_compute_watch.models import DiscoveryCandidate, Project
 
 runner = CliRunner()
+
+
+def test_interactive_rejection_clears_automatic_project_hint(tmp_path: Path, monkeypatch) -> None:
+    database_path = tmp_path / "watch.db"
+    monkeypatch.setenv("FCW_DB_PATH", str(database_path))
+    engine = create_database_engine(database_path)
+    initialize_database(engine)
+    with Session(engine) as session:
+        project = Project(
+            canonical_name="Example Campus",
+            operator_name="Fictional Compute",
+            municipality="Exampleville",
+        )
+        candidate = DiscoveryCandidate(
+            raw_name="Example Campus",
+            raw_operator="Fictional Compute",
+            raw_city="Exampleville",
+            source_name="fictional-registry",
+            source_external_id="example-campus",
+            source_url="https://example.invalid/candidates/example-campus",
+        )
+        session.add_all((project, candidate))
+        session.commit()
+        candidate_id = candidate.id
+
+    result = runner.invoke(app, ["review-candidates", "--limit", "1"], input="r\n")
+
+    assert result.exit_code == 0, result.output
+    with Session(engine) as session:
+        candidate = session.get(DiscoveryCandidate, candidate_id)
+        assert candidate is not None
+        assert candidate.review_status.value == "rejected"
+        assert candidate.possible_match_project_id is None
+        assert candidate.dedupe_score is None
+    engine.dispose()
 
 
 def test_cli_init_import_list_show_export_and_report(
@@ -30,6 +65,7 @@ def test_cli_init_import_list_show_export_and_report(
     )
     assert candidate_export_result.exit_code == 0, candidate_export_result.output
     assert "source_external_id" in candidate_export_path.read_text(encoding="utf-8")
+    assert b"\r\n" not in candidate_export_path.read_bytes()
 
     cluster_export_path = tmp_path / "exports" / "clusters.json"
     cluster_result = runner.invoke(
@@ -70,6 +106,14 @@ def test_cli_init_import_list_show_export_and_report(
     export_result = runner.invoke(app, ["export", "--format", "json", "--output", str(export_path)])
     assert export_result.exit_code == 0, export_result.output
     assert '"has_conflict": false' in export_path.read_text(encoding="utf-8")
+
+    csv_export_path = tmp_path / "exports" / "projects.csv"
+    csv_export_result = runner.invoke(
+        app,
+        ["export", "--format", "csv", "--output", str(csv_export_path)],
+    )
+    assert csv_export_result.exit_code == 0, csv_export_result.output
+    assert b"\r\n" not in csv_export_path.read_bytes()
 
     report_path = tmp_path / "reports" / "portfolio.md"
     report_result = runner.invoke(app, ["report", "--output", str(report_path)])

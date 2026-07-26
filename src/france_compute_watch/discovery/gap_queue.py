@@ -219,9 +219,7 @@ def _candidate_from_record(record: dict[str, Any]) -> DiscoveryCandidate:
         raise GapQueueError(f"Baseline candidate is missing fields: {', '.join(missing)}")
     try:
         last_seen = datetime.fromisoformat(
-            str(record.get("last_seen_at", "1970-01-01T00:00:00+00:00")).replace(
-                "Z", "+00:00"
-            )
+            str(record.get("last_seen_at", "1970-01-01T00:00:00+00:00")).replace("Z", "+00:00")
         )
     except ValueError as error:
         raise GapQueueError(

@@ -52,6 +52,8 @@ uv run fcw import-candidates data/discovery/inbox/FILE.json
 uv run fcw duplicates --threshold 45
 uv run fcw cluster-candidates --output reports/france_data_center_cluster_review.json
 uv run fcw review-candidates
+uv run fcw apply-candidate-reviews reports/candidate-review-decisions.json --dry-run
+uv run fcw apply-candidate-reviews reports/candidate-review-decisions.json
 uv run fcw export-candidates --output reports/france_data_center_candidates.csv
 ```
 
@@ -114,6 +116,26 @@ collector-managed candidate rows from the verified raw bytes. Repeated collectio
 candidate's current source view and preserves every changed raw payload snapshot. Older envelopes
 cannot overwrite newer stored candidate state. Validated requested and final response URLs are
 retained in envelope retrieval metadata.
+
+`apply-candidate-reviews` records a precompiled analyst batch without creating canonical evidence.
+Its schema-v1 JSON manifest contains `source_report_path`, `source_report_sha256`, and a non-empty
+`decisions` list. Each decision contains the stable candidate source pair, an optional audit-only
+`candidate_id`, a non-empty `disposition` and `review_notes`, the target `review_status`, and both a
+nullable `possible_match_project_id` and nullable stable `possible_match_project` key. Relative
+report paths are interpreted from the command's working directory. The importer performs bounded
+regular-file reads, verifies the report SHA-256, rejects duplicate decisions, checks candidate
+identity and target existence, and validates every row before changing any candidate. If both
+project UUID and stable key are supplied, they must identify the same project. A normalized stable
+key that matches more than one canonical project rejects the complete manifest as ambiguous.
+
+The command applies only `review_status`, `possible_match_project_id`, and `review_notes`, exactly
+and idempotently. `probable_duplicate` requires a canonical target; `validated` may carry one when
+the physical candidate is confirmed against that project; `needs_research` and `rejected` cannot.
+The `link_duplicate` and `link_existing` dispositions specifically require `probable_duplicate`.
+The complete batch is all-or-nothing, and `--dry-run` rolls back its review changes. No project,
+source, claim, candidate, or snapshot is created or deleted. This is queue bookkeeping, not
+canonical promotion. Later automatic matching must leave finalized non-`new` manual statuses and
+targets unchanged.
 
 `cluster-candidates` is also non-canonical. It creates nested 50/150/500 metre proximity proposals
 and a configurable site priority queue in JSON. Only geocoded candidates create physical building,

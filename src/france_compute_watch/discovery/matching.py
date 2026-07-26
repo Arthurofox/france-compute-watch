@@ -10,7 +10,7 @@ from difflib import SequenceMatcher
 from sqlalchemy import select
 from sqlalchemy.orm import Session
 
-from france_compute_watch.models import DiscoveryCandidate, Project
+from france_compute_watch.models import CandidateReviewStatus, DiscoveryCandidate, Project
 from france_compute_watch.normalization import (
     normalize_municipality,
     normalize_operator_family,
@@ -255,8 +255,14 @@ def _candidate_project_has_site_code_conflict(
 
 
 def refresh_project_matches(session: Session) -> int:
-    """Store only the best project hint for each candidate; never merge automatically."""
-    candidates = list(session.scalars(select(DiscoveryCandidate)).all())
+    """Store project hints for new candidates without changing analyst decisions."""
+    candidates = list(
+        session.scalars(
+            select(DiscoveryCandidate).where(
+                DiscoveryCandidate.review_status == CandidateReviewStatus.NEW
+            )
+        ).all()
+    )
     projects = list(session.scalars(select(Project)).all())
     matched = 0
     for candidate in candidates:

@@ -111,9 +111,7 @@ def _rnb_building(*, distance: float | None = 0.0) -> dict[str, object]:
 
 def _successful_fetch(url: str) -> bytes:
     if "/buildings/closest/" in url:
-        return json.dumps(
-            {"next": None, "previous": None, "results": [_rnb_building()]}
-        ).encode()
+        return json.dumps({"next": None, "previous": None, "results": [_rnb_building()]}).encode()
     if "/buildings/address/" in url:
         return json.dumps(
             {
@@ -135,9 +133,7 @@ def _successful_fetch(url: str) -> bytes:
                         "id": "parcel.fictional",
                         "geometry": {
                             "type": "Polygon",
-                            "coordinates": [
-                                [[2.349, 48.849], [2.351, 48.849], [2.349, 48.849]]
-                            ],
+                            "coordinates": [[[2.349, 48.849], [2.351, 48.849], [2.349, 48.849]]],
                         },
                         "properties": {
                             "idu": "99999000AB0001",
@@ -318,9 +314,7 @@ def test_resume_rejects_a_query_plan_not_derived_from_the_inventory(tmp_path: Pa
         now=NOW,
     )
     manifest = json.loads(result.manifest_path.read_text(encoding="utf-8"))
-    manifest["query_groups"][0]["queries"][0]["request_url"] = (
-        "https://example.invalid/injected"
-    )
+    manifest["query_groups"][0]["queries"][0]["request_url"] = "https://example.invalid/injected"
     result.manifest_path.write_text(json.dumps(manifest), encoding="utf-8")
 
     with pytest.raises(CandidateEnrichmentError, match="query plan"):
