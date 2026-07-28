@@ -1,0 +1,45 @@
+{
+  "schema_version": "1.0",
+  "research_cutoff": "2026-07-28",
+  "project_count": 58,
+  "cohort": {
+    "path": "reports/project_intelligence_58_cohort_2026-07-28.json",
+    "file_sha256": "dfd912c82f6705bb4fa34787641100d3179745bd2ddd8d3b144d344f101fe77c",
+    "cohort_sha256": "0cfc9f1294c1429f6f5e726567aaa2493e21eede718117472b071b1e457ef2d3"
+  },
+  "batches": [
+    {
+      "batch_id": "ai_hyperscale_2026-07-28",
+      "path": "reports/project_intelligence_batches/ai_hyperscale_2026-07-28.json",
+      "project_count": 22,
+      "sha256": "3afc4928c2d722031268dda85a9ba46aa07b43c04940356e6757297e098a18ff"
+    },
+    {
+      "batch_id": "colocation_2026-07-28",
+      "path": "reports/project_intelligence_batches/colocation_2026-07-28.json",
+      "project_count": 21,
+      "sha256": "230d2b77c301f343afae523dc9d432865c6888c7cc16264f875ddb75e11bb110"
+    },
+    {
+      "batch_id": "developers_regional_2026-07-28",
+      "path": "reports/project_intelligence_batches/developers_regional_2026-07-28.json",
+      "project_count": 15,
+      "sha256": "4452478c0b77a7a33ec9028d6b775f6ba5b7fb99cd7fdf0b14edcbff3406eff3"
+    }
+  ],
+  "supporting_artifacts": {
+    "methodology": "docs/PROJECT_INTELLIGENCE_METHODOLOGY.md",
+    "json_schema": "research/schemas/project_intelligence.schema.json",
+    "validator": "research/validate_project_intelligence.py",
+    "scope_ledger": "reports/project_intelligence_scope_families_2026-07-28.json",
+    "final_report": "reports/PROJECT_INTELLIGENCE_58_2026-07-28.md"
+  },
+  "coverage": {
+    "source_rows": 151,
+    "unique_source_urls": 113,
+    "gap_records": 122,
+    "projects_with_declared_it_power": 25,
+    "projects_with_estimated_it_power": 3
+  },
+  "validation_command": "uv run python research/validate_project_intelligence.py --cohort reports/project_intelligence_58_cohort_2026-07-28.json reports/project_intelligence_batches/ai_hyperscale_2026-07-28.json reports/project_intelligence_batches/colocation_2026-07-28.json reports/project_intelligence_batches/developers_regional_2026-07-28.json"
+}

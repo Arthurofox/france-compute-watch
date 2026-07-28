@@ -198,6 +198,13 @@ workflow is documented in [`docs/RESEARCH_METHODOLOGY.md`](docs/RESEARCH_METHODO
 operator-by-operator completeness assessment is maintained in
 [`reports/RESEARCH_COVERAGE.md`](reports/RESEARCH_COVERAGE.md).
 
+The dated power, hardware, cooling, and workload review of the 58 active-pipeline records is in
+[`reports/PROJECT_INTELLIGENCE_58_2026-07-28.md`](reports/PROJECT_INTELLIGENCE_58_2026-07-28.md).
+Its research interchange contract and evidence rules are documented in
+[`docs/PROJECT_INTELLIGENCE_METHODOLOGY.md`](docs/PROJECT_INTELLIGENCE_METHODOLOGY.md); the batch
+artifacts are review inputs and must not be imported into the canonical database without manual
+claim mapping.
+
 ## Querying and inspecting
 
 ```bash

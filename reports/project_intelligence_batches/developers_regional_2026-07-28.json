@@ -1,0 +1,2959 @@
+{
+  "schema_version": "1.0",
+  "batch_id": "developers_regional_2026-07-28",
+  "research_cutoff": "2026-07-28",
+  "projects": [
+    {
+      "project_id": "c79d7d50-b369-400d-89aa-b45abd6b7cf1",
+      "canonical_name": "Data Hills Aulnay-sous-Bois Data Center",
+      "scope_type": "new_campus",
+      "current_status": "permitted",
+      "power_findings": [
+        {
+          "metric": "it_power_mw",
+          "evidence_level": "unknown",
+          "value_mw": null,
+          "low_mw": null,
+          "high_mw": null,
+          "scope": "campus",
+          "method": "No defensible value found; no conversion performed.",
+          "assumptions": [],
+          "confidence": 0.0,
+          "source_ids": [
+            "datahills-rnt",
+            "datahills-mrae"
+          ]
+        },
+        {
+          "metric": "facility_power_mw",
+          "evidence_level": "declared",
+          "value_mw": 200.0,
+          "low_mw": null,
+          "high_mw": null,
+          "scope": "campus",
+          "method": "Annual consumption of 1,753.62 GWh divided by 8,760 hours; the MRAe states the resulting 200 MW average directly.",
+          "assumptions": [],
+          "confidence": 0.96,
+          "source_ids": [
+            "datahills-mrae"
+          ]
+        },
+        {
+          "metric": "facility_power_mw",
+          "evidence_level": "declared",
+          "value_mw": 240.0,
+          "low_mw": null,
+          "high_mw": null,
+          "scope": "campus",
+          "method": "Maximum whole-facility consumption stated by the MRAe.",
+          "assumptions": [],
+          "confidence": 0.96,
+          "source_ids": [
+            "datahills-mrae"
+          ]
+        },
+        {
+          "metric": "grid_connection_mw",
+          "evidence_level": "declared",
+          "value_mw": 240.0,
+          "low_mw": null,
+          "high_mw": null,
+          "scope": "campus",
+          "method": "Project application states a 240 MW connection through two underground 225 kV links.",
+          "assumptions": [],
+          "confidence": 0.99,
+          "source_ids": [
+            "datahills-rnt"
+          ]
+        },
+        {
+          "metric": "estimated_it_power_mw",
+          "evidence_level": "estimated",
+          "value_mw": null,
+          "low_mw": 160.0,
+          "high_mw": 200.0,
+          "scope": "campus",
+          "method": "Divide the declared 240 MW facility maximum by the project PUE range of 1.50 maximum to 1.20 average.",
+          "assumptions": [
+            "The 240 MW maximum and stated PUE bounds describe the same full-campus design condition.",
+            "This is an analytical range, not a developer-declared IT load."
+          ],
+          "confidence": 0.72,
+          "source_ids": [
+            "datahills-mrae"
+          ]
+        }
+      ],
+      "compute_findings": [
+        {
+          "component": "cooling",
+          "value": {
+            "assertion_type": "capability",
+            "description": "Rooftop refrigeration groups are documented; exact chiller topology and refrigerant vendor are not resolved.",
+            "vendor": null,
+            "model": null,
+            "quantity": null,
+            "unit": null
+          },
+          "evidence_level": "confirmed",
+          "confidence": 0.83,
+          "rationale": "The environmental opinion explicitly attributes a material share of facility electricity to rooftop cooling groups.",
+          "source_ids": [
+            "datahills-mrae"
+          ]
+        },
+        {
+          "component": "platform",
+          "value": {
+            "assertion_type": "capability",
+            "description": "No CPU, GPU, TPU, FPGA, ASIC, server vendor, rack count, or rack-density commitment found.",
+            "vendor": null,
+            "model": null,
+            "quantity": null,
+            "unit": null
+          },
+          "evidence_level": "unknown",
+          "confidence": 0.0,
+          "rationale": "The official application is technology- and tenant-neutral.",
+          "source_ids": [
+            "datahills-rnt"
+          ]
+        }
+      ],
+      "workload_findings": [
+        {
+          "value": "unknown",
+          "evidence_level": "unknown",
+          "confidence": 0.0,
+          "rationale": "The application permits storage and processing of many kinds of public, private, media, banking, and internet data; it does not commit the campus to AI, cloud, colocation, or HPC.",
+          "source_ids": [
+            "datahills-rnt"
+          ]
+        }
+      ],
+      "sources": [
+        {
+          "source_id": "datahills-rnt",
+          "url": "https://www.seine-saint-denis.gouv.fr/contenu/telechargement/27277/218533/file/P1_RNT_DAPT_DAE_DataHills_20240712_v1.pdf",
+          "publisher": "SNC Data Hills / Préfecture de la Seine-Saint-Denis",
+          "title": "Data Hills environmental-authorization non-technical summary",
+          "source_type": "planning_document",
+          "published_at": "2024-07-12",
+          "retrieved_at": "2026-07-28",
+          "is_primary": true,
+          "scope_note": "scope.campus; power.grid_connection; workload.unknown"
+        },
+        {
+          "source_id": "datahills-mrae",
+          "url": "https://www.mrae.developpement-durable.gouv.fr/IMG/pdf/2025-02-12-aulnay-sous-bois_centre_de_donnees_data_hills_avis_adopte_-__1_.pdf",
+          "publisher": "MRAe Île-de-France",
+          "title": "Opinion on the Data Hills data center at Aulnay-sous-Bois",
+          "source_type": "planning_document",
+          "published_at": "2025-02-12",
+          "retrieved_at": "2026-07-28",
+          "is_primary": true,
+          "scope_note": "power.facility; power.estimated_it; compute.cooling"
+        },
+        {
+          "source_id": "datahills-authority",
+          "url": "https://www.seine-saint-denis.gouv.fr/Actions-de-l-Etat/Environnement-risques-et-nuisances/1-Installations-classees-pour-la-protection-de-l-environnement/Enquetes-et-consultations-du-public-en-cours/Enquetes-publiques/Dossiers-ICPE/Enquete-publique-centre-de-donnees-Data-Hills-a-Aulnay-sous-Bois",
+          "publisher": "Préfecture de la Seine-Saint-Denis",
+          "title": "Data Hills public inquiry and authorization dossier",
+          "source_type": "planning_document",
+          "published_at": "2025-09-23",
+          "retrieved_at": "2026-07-28",
+          "is_primary": true,
+          "scope_note": "status.permitted; scope.campus"
+        }
+      ],
+      "gaps": [
+        {
+          "topic": "evidence_gap",
+          "description": "The canonical 240 MW IT claim should be reviewed: primary evidence classifies 240 MW as connection and maximum facility power.",
+          "negative_searches": [
+            "Reviewed the cited operator/developer and public-administration sources; no more specific defensible claim was found by the 2026-07-28 cutoff."
+          ],
+          "as_of_date": "2026-07-28",
+          "next_trigger": "Recheck when a new primary operator technical sheet, permit, grid filing, tenant announcement, or commissioning notice is published."
+        },
+        {
+          "topic": "evidence_gap",
+          "description": "No tenant, compute vendor, accelerator type, rack count, rack density, or committed workload was found.",
+          "negative_searches": [
+            "Reviewed the cited operator/developer and public-administration sources; no more specific defensible claim was found by the 2026-07-28 cutoff."
+          ],
+          "as_of_date": "2026-07-28",
+          "next_trigger": "Recheck when a new primary operator technical sheet, permit, grid filing, tenant announcement, or commissioning notice is published."
+        }
+      ]
+    },
+    {
+      "project_id": "ea5dc1a4-64ad-497e-b08e-41527a8ec2b7",
+      "canonical_name": "Goodman PAR02 Building B",
+      "scope_type": "new_building",
+      "current_status": "permitted",
+      "power_findings": [
+        {
+          "metric": "it_power_mw",
+          "evidence_level": "declared",
+          "value_mw": 54.0,
+          "low_mw": null,
+          "high_mw": null,
+          "scope": "building",
+          "method": "Goodman allocates 54 MW IT to each of the two PAR02 buildings.",
+          "assumptions": [],
+          "confidence": 0.98,
+          "source_ids": [
+            "goodman-par02"
+          ]
+        },
+        {
+          "metric": "facility_power_mw",
+          "evidence_level": "unknown",
+          "value_mw": null,
+          "low_mw": null,
+          "high_mw": null,
+          "scope": "building",
+          "method": "No defensible value found; no conversion performed.",
+          "assumptions": [
+            "Campus-level 160 MW secured and 200 MW marketed capacity are not allocated to Building B."
+          ],
+          "confidence": 0.0,
+          "source_ids": [
+            "goodman-par02"
+          ]
+        },
+        {
+          "metric": "grid_connection_mw",
+          "evidence_level": "unknown",
+          "value_mw": null,
+          "low_mw": null,
+          "high_mw": null,
+          "scope": "building",
+          "method": "No defensible value found; no conversion performed.",
+          "assumptions": [
+            "No residual split of campus connection capacity is made."
+          ],
+          "confidence": 0.0,
+          "source_ids": [
+            "goodman-par02"
+          ]
+        },
+        {
+          "metric": "estimated_it_power_mw",
+          "evidence_level": "unknown",
+          "value_mw": null,
+          "low_mw": null,
+          "high_mw": null,
+          "scope": "building",
+          "method": "No defensible value found; no conversion performed.",
+          "assumptions": [],
+          "confidence": 0.0,
+          "source_ids": [
+            "goodman-par02"
+          ]
+        }
+      ],
+      "compute_findings": [
+        {
+          "component": "cooling",
+          "value": {
+            "assertion_type": "capability",
+            "description": "Waterless cooling is included in the two-building PAR02 design.",
+            "vendor": null,
+            "model": null,
+            "quantity": null,
+            "unit": null
+          },
+          "evidence_level": "confirmed",
+          "confidence": 0.93,
+          "rationale": "Goodman's current PAR02 technical description applies the design to the campus comprising Buildings A and B.",
+          "source_ids": [
+            "goodman-par02"
+          ]
+        },
+        {
+          "component": "platform",
+          "value": {
+            "assertion_type": "capability",
+            "description": "Tenant fit-out, processor/accelerator vendors, rack count, and rack density are undisclosed.",
+            "vendor": null,
+            "model": null,
+            "quantity": null,
+            "unit": null
+          },
+          "evidence_level": "unknown",
+          "confidence": 0.0,
+          "rationale": "Goodman markets a powered development rather than an installed compute fleet.",
+          "source_ids": [
+            "goodman-par02"
+          ]
+        }
+      ],
+      "workload_findings": [
+        {
+          "value": "cloud_general_purpose",
+          "evidence_level": "inferred",
+          "confidence": 0.61,
+          "rationale": "Goodman positions PAR02 for cloud and IT service providers, but no Building B tenant or workload is named.",
+          "source_ids": [
+            "goodman-par02",
+            "goodman-partnership"
+          ]
+        },
+        {
+          "value": "ai_training",
+          "evidence_level": "inferred",
+          "confidence": 0.42,
+          "rationale": "The portfolio is marketed for AI adoption and high-density demand; no Building B AI deployment is committed.",
+          "source_ids": [
+            "goodman-partnership"
+          ]
+        },
+        {
+          "value": "ai_inference",
+          "evidence_level": "inferred",
+          "confidence": 0.35,
+          "rationale": "AI-ready marketing supports possibility, not a disclosed tenant workload.",
+          "source_ids": [
+            "goodman-partnership"
+          ]
+        }
+      ],
+      "sources": [
+        {
+          "source_id": "goodman-par02",
+          "url": "https://fr.goodman.com/fr-fr/immobilier-dentreprise/nos-disponibilites/par02",
+          "publisher": "Goodman",
+          "title": "Goodman PAR02 Data Centre",
+          "source_type": "company_document",
+          "published_at": null,
+          "retrieved_at": "2026-07-28",
+          "is_primary": true,
+          "scope_note": "scope.building; power.it; compute.cooling; workload.general_cloud"
+        },
+        {
+          "source_id": "goodman-par02-acts",
+          "url": "https://villeneuve-saint-georges.fr/l-actu-a-villeneuve/1969-autres-actes-reglementaires.html",
+          "publisher": "Commune de Villeneuve-Saint-Georges",
+          "title": "Environmental authorization acts for PAR II A and PAR II B",
+          "source_type": "planning_document",
+          "published_at": "2024-10-25",
+          "retrieved_at": "2026-07-28",
+          "is_primary": true,
+          "scope_note": "status.permitted; scope.building"
+        },
+        {
+          "source_id": "goodman-partnership",
+          "url": "https://www.goodman.com/-/media/project/goodman/global/files/investor-centre/gmg-goodman-group/announcements/asx-announcements/2025/asx-release-cpp-investments-and-goodman-launch-a%2414-billion-european-data-centre-partnership.pdf",
+          "publisher": "Goodman / CPP Investments",
+          "title": "European data centre partnership portfolio announcement",
+          "source_type": "company_document",
+          "published_at": "2025-12-23",
+          "retrieved_at": "2026-07-28",
+          "is_primary": true,
+          "scope_note": "workload.ai_inferred; workload.cloud_inferred; status.pipeline"
+        }
+      ],
+      "gaps": [
+        {
+          "topic": "evidence_gap",
+          "description": "No Building B-specific grid or facility-power allocation; campus numbers must not be divided residually.",
+          "negative_searches": [
+            "Reviewed the cited operator/developer and public-administration sources; no more specific defensible claim was found by the 2026-07-28 cutoff."
+          ],
+          "as_of_date": "2026-07-28",
+          "next_trigger": "Recheck when a new primary operator technical sheet, permit, grid filing, tenant announcement, or commissioning notice is published."
+        },
+        {
+          "topic": "evidence_gap",
+          "description": "No tenant, server/accelerator vendor, rack count, rack density, or commissioning evidence.",
+          "negative_searches": [
+            "Reviewed the cited operator/developer and public-administration sources; no more specific defensible claim was found by the 2026-07-28 cutoff."
+          ],
+          "as_of_date": "2026-07-28",
+          "next_trigger": "Recheck when a new primary operator technical sheet, permit, grid filing, tenant announcement, or commissioning notice is published."
+        }
+      ]
+    },
+    {
+      "project_id": "b0342cc5-a4dd-48b2-8db7-8474e19ae465",
+      "canonical_name": "Icade Rungis Data Center",
+      "scope_type": "new_campus",
+      "current_status": "permitted",
+      "power_findings": [
+        {
+          "metric": "it_power_mw",
+          "evidence_level": "declared",
+          "value_mw": 84.0,
+          "low_mw": null,
+          "high_mw": null,
+          "scope": "campus",
+          "method": "Environmental dossier explicitly identifies 84 MW dedicated to IT equipment.",
+          "assumptions": [],
+          "confidence": 0.99,
+          "source_ids": [
+            "icade-rungis-mrae"
+          ]
+        },
+        {
+          "metric": "facility_power_mw",
+          "evidence_level": "unknown",
+          "value_mw": null,
+          "low_mw": null,
+          "high_mw": null,
+          "scope": "campus",
+          "method": "No defensible value found; no conversion performed.",
+          "assumptions": [
+            "Icade's shorthand '130 MW hyperscale project' is resolved by the administrative dossier as connection power, not IT."
+          ],
+          "confidence": 0.0,
+          "source_ids": [
+            "icade-rungis-mrae",
+            "icade-2025-report"
+          ]
+        },
+        {
+          "metric": "grid_connection_mw",
+          "evidence_level": "declared",
+          "value_mw": 130.0,
+          "low_mw": null,
+          "high_mw": null,
+          "scope": "campus",
+          "method": "Full-load RTE connection stated by the MRAe; a separate temporary 15 MW Enedis request is for the first phase.",
+          "assumptions": [],
+          "confidence": 0.99,
+          "source_ids": [
+            "icade-rungis-mrae"
+          ]
+        },
+        {
+          "metric": "estimated_it_power_mw",
+          "evidence_level": "unknown",
+          "value_mw": null,
+          "low_mw": null,
+          "high_mw": null,
+          "scope": "campus",
+          "method": "No defensible value found; no conversion performed.",
+          "assumptions": [],
+          "confidence": 0.0,
+          "source_ids": [
+            "icade-rungis-mrae"
+          ]
+        }
+      ],
+      "compute_findings": [
+        {
+          "component": "cooling",
+          "value": {
+            "assertion_type": "capability",
+            "description": "Non-evaporative heat rejection to ambient air; exact equipment vendor and topology are not disclosed.",
+            "vendor": null,
+            "model": null,
+            "quantity": null,
+            "unit": null
+          },
+          "evidence_level": "confirmed",
+          "confidence": 0.88,
+          "rationale": "The MRAe states that evaporative water cooling is not planned and analyzes atmospheric heat rejection.",
+          "source_ids": [
+            "icade-rungis-mrae"
+          ]
+        },
+        {
+          "component": "platform",
+          "value": {
+            "assertion_type": "capability",
+            "description": "Hyperscale powered-shell / potential co-operation model; installed compute hardware is not selected publicly.",
+            "vendor": null,
+            "model": null,
+            "quantity": null,
+            "unit": null
+          },
+          "evidence_level": "confirmed",
+          "confidence": 0.87,
+          "rationale": "Icade describes the project as hyperscale and is still selecting a co-operation partner.",
+          "source_ids": [
+            "icade-2025-report"
+          ]
+        }
+      ],
+      "workload_findings": [
+        {
+          "value": "cloud_general_purpose",
+          "evidence_level": "inferred",
+          "confidence": 0.62,
+          "rationale": "Hyperscale positioning is compatible with cloud deployments, but no tenant is disclosed.",
+          "source_ids": [
+            "icade-2025-report"
+          ]
+        },
+        {
+          "value": "colocation",
+          "evidence_level": "inferred",
+          "confidence": 0.52,
+          "rationale": "The contemplated co-operation model could support wholesale colocation, but the operating partner remains under selection.",
+          "source_ids": [
+            "icade-2025-report"
+          ]
+        }
+      ],
+      "sources": [
+        {
+          "source_id": "icade-rungis-mrae",
+          "url": "https://www.mrae.developpement-durable.gouv.fr/IMG/pdf/2025-05-07_rungis_94_projet_de_datacenter_dicade_delibere.pdf",
+          "publisher": "MRAe Île-de-France",
+          "title": "Opinion on Icade's Rungis data center",
+          "source_type": "planning_document",
+          "published_at": "2025-05-07",
+          "retrieved_at": "2026-07-28",
+          "is_primary": true,
+          "scope_note": "power.it; power.grid_connection; compute.cooling; scope.campus"
+        },
+        {
+          "source_id": "icade-2025-report",
+          "url": "https://www.icade.fr/content/download/7119/file/rapport-annuel-int%C3%A9gr%C3%A9-2025.pdf",
+          "publisher": "Icade",
+          "title": "2025 Annual Integrated Report",
+          "source_type": "company_document",
+          "published_at": "2026-03-01",
+          "retrieved_at": "2026-07-28",
+          "is_primary": true,
+          "scope_note": "status.permitted; scope.hyperscale; workload.inferred"
+        },
+        {
+          "source_id": "icade-rungis-authority",
+          "url": "https://www.val-de-marne.gouv.fr/Publications/Enquetes-publiques-et-concertations-prealables/Projet-de-centre-de-donnees-informatiques-datacenter-de-la-societe-ICADE-a-Rungis",
+          "publisher": "Préfecture du Val-de-Marne",
+          "title": "Environmental authorization for Icade's Rungis data center",
+          "source_type": "planning_document",
+          "published_at": "2025-10-29",
+          "retrieved_at": "2026-07-28",
+          "is_primary": true,
+          "scope_note": "status.permitted"
+        }
+      ],
+      "gaps": [
+        {
+          "topic": "evidence_gap",
+          "description": "No operating/JV partner, tenant, compute vendor, accelerator model, rack count, or rack density is public.",
+          "negative_searches": [
+            "Reviewed the cited operator/developer and public-administration sources; no more specific defensible claim was found by the 2026-07-28 cutoff."
+          ],
+          "as_of_date": "2026-07-28",
+          "next_trigger": "Recheck when a new primary operator technical sheet, permit, grid filing, tenant announcement, or commissioning notice is published."
+        },
+        {
+          "topic": "evidence_gap",
+          "description": "The 15 MW temporary first-phase connection must not be added to the 130 MW full connection.",
+          "negative_searches": [
+            "Reviewed the cited operator/developer and public-administration sources; no more specific defensible claim was found by the 2026-07-28 cutoff."
+          ],
+          "as_of_date": "2026-07-28",
+          "next_trigger": "Recheck when a new primary operator technical sheet, permit, grid filing, tenant announcement, or commissioning notice is published."
+        }
+      ]
+    },
+    {
+      "project_id": "b9c759c2-6043-4125-87bd-7f17d0df4bfa",
+      "canonical_name": "Segro Bonneuil-sur-Marne Data Center",
+      "scope_type": "new_building",
+      "current_status": "permitted",
+      "power_findings": [
+        {
+          "metric": "it_power_mw",
+          "evidence_level": "unknown",
+          "value_mw": null,
+          "low_mw": null,
+          "high_mw": null,
+          "scope": "building",
+          "method": "No defensible value found; no conversion performed.",
+          "assumptions": [],
+          "confidence": 0.0,
+          "source_ids": [
+            "segro-mrae"
+          ]
+        },
+        {
+          "metric": "facility_power_mw",
+          "evidence_level": "declared",
+          "value_mw": 70.0,
+          "low_mw": null,
+          "high_mw": null,
+          "scope": "building",
+          "method": "MRAe states the project's forecast consumed power at full load.",
+          "assumptions": [],
+          "confidence": 0.97,
+          "source_ids": [
+            "segro-mrae"
+          ]
+        },
+        {
+          "metric": "grid_connection_mw",
+          "evidence_level": "unknown",
+          "value_mw": null,
+          "low_mw": null,
+          "high_mw": null,
+          "scope": "building",
+          "method": "No defensible value found; no conversion performed.",
+          "assumptions": [],
+          "confidence": 0.0,
+          "source_ids": [
+            "segro-mrae",
+            "segro-authority"
+          ]
+        },
+        {
+          "metric": "estimated_it_power_mw",
+          "evidence_level": "estimated",
+          "value_mw": null,
+          "low_mw": 51.9,
+          "high_mw": 53.8,
+          "scope": "building",
+          "method": "Divide 70 MW facility power by stated PUE 1.35 forecast and 1.30 objective.",
+          "assumptions": [
+            "The stated facility power and PUE values apply at the same full-load design point.",
+            "This range is analytical and not SEGRO-declared IT capacity."
+          ],
+          "confidence": 0.78,
+          "source_ids": [
+            "segro-mrae"
+          ]
+        }
+      ],
+      "compute_findings": [
+        {
+          "component": "cooling",
+          "value": {
+            "assertion_type": "capability",
+            "description": "Refrigerant-based cooling with buffer tanks; exact refrigerant, chiller architecture, and vendor are undisclosed.",
+            "vendor": null,
+            "model": null,
+            "quantity": null,
+            "unit": null
+          },
+          "evidence_level": "confirmed",
+          "confidence": 0.84,
+          "rationale": "The public-inquiry report records lower-energy cooling, less-polluting refrigerants, and buffer tanks associated with cooling groups.",
+          "source_ids": [
+            "segro-inquiry"
+          ]
+        },
+        {
+          "component": "platform",
+          "value": {
+            "assertion_type": "capability",
+            "description": "No processor/accelerator vendor, rack count, or rack density found.",
+            "vendor": null,
+            "model": null,
+            "quantity": null,
+            "unit": null
+          },
+          "evidence_level": "unknown",
+          "confidence": 0.0,
+          "rationale": "Administrative documents describe the facility plant, not tenant IT equipment.",
+          "source_ids": [
+            "segro-mrae"
+          ]
+        }
+      ],
+      "workload_findings": [
+        {
+          "value": "unknown",
+          "evidence_level": "unknown",
+          "confidence": 0.0,
+          "rationale": "Neither the authorization nor the MRAe opinion identifies a tenant or workload class.",
+          "source_ids": [
+            "segro-authority",
+            "segro-mrae"
+          ]
+        }
+      ],
+      "sources": [
+        {
+          "source_id": "segro-mrae",
+          "url": "https://www.mrae.developpement-durable.gouv.fr/IMG/pdf/2025-04-28-bonneuil_sucy_en_brie_projet_dc_segro_avis_adopte_.pdf",
+          "publisher": "MRAe Île-de-France",
+          "title": "Opinion on the SEGRO Bonneuil-sur-Marne / Sucy-en-Brie data center",
+          "source_type": "planning_document",
+          "published_at": "2025-04-28",
+          "retrieved_at": "2026-07-28",
+          "is_primary": true,
+          "scope_note": "power.facility; power.estimated_it; scope.building"
+        },
+        {
+          "source_id": "segro-authority",
+          "url": "https://www.val-de-marne.gouv.fr/Publications/Enquetes-publiques-et-concertations-prealables/Projet-de-centre-de-donnees-informatiques-datacenter-de-la-societe-SEGRO-a-Bonneuil-sur-Marne",
+          "publisher": "Préfecture du Val-de-Marne",
+          "title": "SEGRO Bonneuil/Sucy environmental authorization dossier",
+          "source_type": "planning_document",
+          "published_at": "2025-09-18",
+          "retrieved_at": "2026-07-28",
+          "is_primary": true,
+          "scope_note": "status.permitted; scope.two_municipalities"
+        },
+        {
+          "source_id": "segro-inquiry",
+          "url": "https://www.val-de-marne.gouv.fr/contenu/telechargement/25777/197969/file/Rapport%20data%20Center%20Bonneuil-sur-marne.pdf",
+          "publisher": "Préfecture du Val-de-Marne / public inquiry commission",
+          "title": "Public inquiry report for the SEGRO Bonneuil data center",
+          "source_type": "planning_document",
+          "published_at": "2025-09-18",
+          "retrieved_at": "2026-07-28",
+          "is_primary": true,
+          "scope_note": "compute.cooling; power.pue"
+        }
+      ],
+      "gaps": [
+        {
+          "topic": "evidence_gap",
+          "description": "No declared IT MW or grid-connection MW.",
+          "negative_searches": [
+            "Reviewed the cited operator/developer and public-administration sources; no more specific defensible claim was found by the 2026-07-28 cutoff."
+          ],
+          "as_of_date": "2026-07-28",
+          "next_trigger": "Recheck when a new primary operator technical sheet, permit, grid filing, tenant announcement, or commissioning notice is published."
+        },
+        {
+          "topic": "evidence_gap",
+          "description": "No tenant, processor/accelerator vendor, rack count, rack density, or specific workload evidence.",
+          "negative_searches": [
+            "Reviewed the cited operator/developer and public-administration sources; no more specific defensible claim was found by the 2026-07-28 cutoff."
+          ],
+          "as_of_date": "2026-07-28",
+          "next_trigger": "Recheck when a new primary operator technical sheet, permit, grid filing, tenant announcement, or commissioning notice is published."
+        }
+      ]
+    },
+    {
+      "project_id": "794fb17d-2c2b-4cbc-9e37-71b71747b8f5",
+      "canonical_name": "Datavest Capital Mâcon Data Center",
+      "scope_type": "new_building",
+      "current_status": "planning",
+      "power_findings": [
+        {
+          "metric": "it_power_mw",
+          "evidence_level": "unknown",
+          "value_mw": null,
+          "low_mw": null,
+          "high_mw": null,
+          "scope": "campus",
+          "method": "No defensible value found; no conversion performed.",
+          "assumptions": [],
+          "confidence": 0.0,
+          "source_ids": [
+            "datavest-site",
+            "datavest-macon-report"
+          ]
+        },
+        {
+          "metric": "facility_power_mw",
+          "evidence_level": "declared",
+          "value_mw": 20.0,
+          "low_mw": null,
+          "high_mw": null,
+          "scope": "phase",
+          "method": "Reported initial project power; source does not label it IT or grid power.",
+          "assumptions": [
+            "Classified conservatively as facility power because the reported announcement says only 'puissance'."
+          ],
+          "confidence": 0.66,
+          "source_ids": [
+            "datavest-macon-report"
+          ]
+        },
+        {
+          "metric": "facility_power_mw",
+          "evidence_level": "declared",
+          "value_mw": 60.0,
+          "low_mw": null,
+          "high_mw": null,
+          "scope": "campus",
+          "method": "Reported ultimate project power; source does not label it IT or grid power.",
+          "assumptions": [
+            "Classified conservatively as facility power, not IT."
+          ],
+          "confidence": 0.66,
+          "source_ids": [
+            "datavest-macon-report"
+          ]
+        },
+        {
+          "metric": "grid_connection_mw",
+          "evidence_level": "unknown",
+          "value_mw": null,
+          "low_mw": null,
+          "high_mw": null,
+          "scope": "campus",
+          "method": "No defensible value found; no conversion performed.",
+          "assumptions": [],
+          "confidence": 0.0,
+          "source_ids": [
+            "datavest-site",
+            "datavest-macon-report"
+          ]
+        },
+        {
+          "metric": "estimated_it_power_mw",
+          "evidence_level": "unknown",
+          "value_mw": null,
+          "low_mw": null,
+          "high_mw": null,
+          "scope": "campus",
+          "method": "No defensible value found; no conversion performed.",
+          "assumptions": [
+            "No site PUE or explicit IT share was found; no total-to-IT conversion is defensible."
+          ],
+          "confidence": 0.0,
+          "source_ids": [
+            "datavest-site",
+            "datavest-macon-report"
+          ]
+        }
+      ],
+      "compute_findings": [
+        {
+          "component": "cooling",
+          "value": {
+            "assertion_type": "capability",
+            "description": "Immersion cooling is an optional generic partner offering, not confirmed for Mâcon.",
+            "vendor": null,
+            "model": null,
+            "quantity": null,
+            "unit": null
+          },
+          "evidence_level": "inferred",
+          "confidence": 0.38,
+          "rationale": "Datavest describes immersion as an option across its development platform but publishes no Mâcon technical design.",
+          "source_ids": [
+            "datavest-site"
+          ]
+        },
+        {
+          "component": "platform",
+          "value": {
+            "assertion_type": "capability",
+            "description": "AI-ready/high-density positioning is generic; no Mâcon hardware, vendor, rack count, or density is disclosed.",
+            "vendor": null,
+            "model": null,
+            "quantity": null,
+            "unit": null
+          },
+          "evidence_level": "inferred",
+          "confidence": 0.42,
+          "rationale": "The developer markets projects as AI-ready but does not publish a site specification.",
+          "source_ids": [
+            "datavest-site"
+          ]
+        }
+      ],
+      "workload_findings": [
+        {
+          "value": "cloud_general_purpose",
+          "evidence_level": "inferred",
+          "confidence": 0.5,
+          "rationale": "Datavest targets cloud operators at portfolio level; no Mâcon tenant is named.",
+          "source_ids": [
+            "datavest-site"
+          ]
+        },
+        {
+          "value": "ai_training",
+          "evidence_level": "inferred",
+          "confidence": 0.33,
+          "rationale": "AI-ready marketing does not establish an AI training deployment.",
+          "source_ids": [
+            "datavest-site"
+          ]
+        },
+        {
+          "value": "ai_inference",
+          "evidence_level": "inferred",
+          "confidence": 0.3,
+          "rationale": "AI-ready marketing does not establish an inference deployment.",
+          "source_ids": [
+            "datavest-site"
+          ]
+        }
+      ],
+      "sources": [
+        {
+          "source_id": "datavest-site",
+          "url": "https://www.datavestcapital.com/",
+          "publisher": "Datavest Capital",
+          "title": "Datavest Capital development platform",
+          "source_type": "company_document",
+          "published_at": null,
+          "retrieved_at": "2026-07-28",
+          "is_primary": true,
+          "scope_note": "compute.generic_ai_ready; compute.optional_immersion; workload.inferred"
+        },
+        {
+          "source_id": "datavest-macon-report",
+          "url": "https://www.businessman.fr/information-veille-economique-actualite-entreprise-services/information-veille-economique-actualite-entreprise-immobilier/informatique-datavest-capital-va-investir-300-me-dans-un-centre-de-donnees-a-macon/766004",
+          "publisher": "BusinessMan / Les Echos reporting",
+          "title": "Datavest Capital to invest €300m in a Mâcon data center",
+          "source_type": "company_document",
+          "published_at": "2026-03-12",
+          "retrieved_at": "2026-07-28",
+          "is_primary": false,
+          "scope_note": "power.facility_untyped; scope.macon; status.planning"
+        }
+      ],
+      "gaps": [
+        {
+          "topic": "evidence_gap",
+          "description": "No primary Mâcon project page, permit, grid filing, or operator statement was found.",
+          "negative_searches": [
+            "Reviewed the cited operator/developer and public-administration sources; no more specific defensible claim was found by the 2026-07-28 cutoff."
+          ],
+          "as_of_date": "2026-07-28",
+          "next_trigger": "Recheck when a new primary operator technical sheet, permit, grid filing, tenant announcement, or commissioning notice is published."
+        },
+        {
+          "topic": "evidence_gap",
+          "description": "The 20 MW and 60 MW figures are not typed as IT, facility, or connection power by the accessible report.",
+          "negative_searches": [
+            "Reviewed the cited operator/developer and public-administration sources; no more specific defensible claim was found by the 2026-07-28 cutoff."
+          ],
+          "as_of_date": "2026-07-28",
+          "next_trigger": "Recheck when a new primary operator technical sheet, permit, grid filing, tenant announcement, or commissioning notice is published."
+        },
+        {
+          "topic": "evidence_gap",
+          "description": "No tenant, hardware vendor, rack count, rack density, cooling commitment, or workload commitment.",
+          "negative_searches": [
+            "Reviewed the cited operator/developer and public-administration sources; no more specific defensible claim was found by the 2026-07-28 cutoff."
+          ],
+          "as_of_date": "2026-07-28",
+          "next_trigger": "Recheck when a new primary operator technical sheet, permit, grid filing, tenant announcement, or commissioning notice is published."
+        }
+      ]
+    },
+    {
+      "project_id": "88093977-6436-4aeb-b8e5-248a4c558a66",
+      "canonical_name": "Eclairion Bessé-sur-Braye Data Center",
+      "scope_type": "new_campus",
+      "current_status": "planning",
+      "power_findings": [
+        {
+          "metric": "it_power_mw",
+          "evidence_level": "unknown",
+          "value_mw": null,
+          "low_mw": null,
+          "high_mw": null,
+          "scope": "campus",
+          "method": "No defensible value found; no conversion performed.",
+          "assumptions": [],
+          "confidence": 0.0,
+          "source_ids": [
+            "eclairion-besse-fr",
+            "eclairion-besse-en"
+          ]
+        },
+        {
+          "metric": "facility_power_mw",
+          "evidence_level": "declared",
+          "value_mw": 335.0,
+          "low_mw": null,
+          "high_mw": null,
+          "scope": "campus",
+          "method": "French operator page calls 335 MW the final capacity.",
+          "assumptions": [
+            "The operator does not type the value as IT or grid power, so it is retained as facility-level marketed capacity."
+          ],
+          "confidence": 0.82,
+          "source_ids": [
+            "eclairion-besse-fr"
+          ]
+        },
+        {
+          "metric": "facility_power_mw",
+          "evidence_level": "declared",
+          "value_mw": 75.0,
+          "low_mw": null,
+          "high_mw": null,
+          "scope": "campus",
+          "method": "English operator page and current portfolio page display 75 MW for full delivery.",
+          "assumptions": [
+            "The value is not typed as IT or grid power."
+          ],
+          "confidence": 0.82,
+          "source_ids": [
+            "eclairion-besse-en",
+            "eclairion-sites"
+          ]
+        },
+        {
+          "metric": "grid_connection_mw",
+          "evidence_level": "unknown",
+          "value_mw": null,
+          "low_mw": null,
+          "high_mw": null,
+          "scope": "campus",
+          "method": "No defensible value found; no conversion performed.",
+          "assumptions": [],
+          "confidence": 0.0,
+          "source_ids": [
+            "eclairion-besse-fr",
+            "sarthe-numerique-besse"
+          ]
+        },
+        {
+          "metric": "estimated_it_power_mw",
+          "evidence_level": "unknown",
+          "value_mw": null,
+          "low_mw": null,
+          "high_mw": null,
+          "scope": "campus",
+          "method": "No defensible value found; no conversion performed.",
+          "assumptions": [
+            "Conflicting untyped operator capacities and no site PUE prevent an IT estimate."
+          ],
+          "confidence": 0.0,
+          "source_ids": [
+            "eclairion-besse-fr",
+            "eclairion-besse-en"
+          ]
+        }
+      ],
+      "compute_findings": [
+        {
+          "component": "gpu",
+          "value": {
+            "assertion_type": "capability",
+            "description": "GPU-hosting design; tenant GPUs are expected, but no installed model or vendor commitment is site-confirmed.",
+            "vendor": null,
+            "model": null,
+            "quantity": null,
+            "unit": null
+          },
+          "evidence_level": "inferred",
+          "confidence": 0.69,
+          "rationale": "Éclairion's AI Factory/SPC model is designed around customer-owned GPU clusters; the planned Bessé site has no disclosed tenant bill of materials.",
+          "source_ids": [
+            "eclairion-faq",
+            "eclairion-besse-fr"
+          ]
+        },
+        {
+          "component": "rack_density_kw",
+          "value": {
+            "assertion_type": "capability",
+            "description": "Operator platform advertises racks above 100 kW; site-specific rack density is not published.",
+            "vendor": null,
+            "model": null,
+            "quantity": null,
+            "unit": null
+          },
+          "evidence_level": "inferred",
+          "confidence": 0.62,
+          "rationale": "The >100 kW statement is portfolio-wide, so it cannot be promoted as a confirmed Bessé specification.",
+          "source_ids": [
+            "eclairion-platform"
+          ]
+        },
+        {
+          "component": "cooling",
+          "value": {
+            "assertion_type": "capability",
+            "description": "Immersion and direct-to-chip capability are part of the operator model; Bessé-specific cooling selection is undisclosed.",
+            "vendor": null,
+            "model": null,
+            "quantity": null,
+            "unit": null
+          },
+          "evidence_level": "inferred",
+          "confidence": 0.65,
+          "rationale": "Éclairion describes these systems across its AI Factory offering, not in a site equipment schedule.",
+          "source_ids": [
+            "eclairion-faq"
+          ]
+        }
+      ],
+      "workload_findings": [
+        {
+          "value": "ai_training",
+          "evidence_level": "inferred",
+          "confidence": 0.72,
+          "rationale": "Éclairion positions the site as an AI Infrastructure Factory and its operating model explicitly supports large-model training.",
+          "source_ids": [
+            "eclairion-besse-fr",
+            "eclairion-faq"
+          ]
+        },
+        {
+          "value": "ai_inference",
+          "evidence_level": "inferred",
+          "confidence": 0.72,
+          "rationale": "The operator's AI Factory description explicitly includes large-scale inference.",
+          "source_ids": [
+            "eclairion-faq"
+          ]
+        },
+        {
+          "value": "hpc_scientific",
+          "evidence_level": "inferred",
+          "confidence": 0.72,
+          "rationale": "Éclairion explicitly includes scientific high-performance computing in its supported workloads.",
+          "source_ids": [
+            "eclairion-faq"
+          ]
+        },
+        {
+          "value": "colocation",
+          "evidence_level": "inferred",
+          "confidence": 0.72,
+          "rationale": "The operator describes a high-density colocation model in which clients bring and operate their own GPU servers.",
+          "source_ids": [
+            "eclairion-faq"
+          ]
+        },
+        {
+          "value": "sovereign_cloud",
+          "evidence_level": "inferred",
+          "confidence": 0.66,
+          "rationale": "The platform targets sovereign-cloud operators, but no Bessé tenant is named.",
+          "source_ids": [
+            "eclairion-faq"
+          ]
+        }
+      ],
+      "sources": [
+        {
+          "source_id": "eclairion-besse-fr",
+          "url": "https://eclairion.com/sites/besse-sur-braye",
+          "publisher": "Éclairion",
+          "title": "Bessé-sur-Braye site — French page",
+          "source_type": "company_document",
+          "published_at": null,
+          "retrieved_at": "2026-07-28",
+          "is_primary": true,
+          "scope_note": "power.facility_335_conflict; scope.campus; workload.ai"
+        },
+        {
+          "source_id": "eclairion-besse-en",
+          "url": "https://eclairion.com/en/sites/besse-sur-braye",
+          "publisher": "Éclairion",
+          "title": "Bessé-sur-Braye site — English page",
+          "source_type": "company_document",
+          "published_at": null,
+          "retrieved_at": "2026-07-28",
+          "is_primary": true,
+          "scope_note": "power.facility_75_conflict; scope.campus"
+        },
+        {
+          "source_id": "eclairion-sites",
+          "url": "https://eclairion.com/nos-sites",
+          "publisher": "Éclairion",
+          "title": "Éclairion sites portfolio",
+          "source_type": "company_document",
+          "published_at": null,
+          "retrieved_at": "2026-07-28",
+          "is_primary": true,
+          "scope_note": "power.facility_75_conflict"
+        },
+        {
+          "source_id": "eclairion-faq",
+          "url": "https://eclairion.com/en/faq",
+          "publisher": "Éclairion",
+          "title": "AI Factory and computing infrastructure FAQ",
+          "source_type": "company_document",
+          "published_at": null,
+          "retrieved_at": "2026-07-28",
+          "is_primary": true,
+          "scope_note": "compute.gpu_model; compute.cooling; workload.ai_training; workload.ai_inference; workload.hpc; workload.colocation"
+        },
+        {
+          "source_id": "eclairion-platform",
+          "url": "https://eclairion.com/en",
+          "publisher": "Éclairion",
+          "title": "Éclairion AI Infrastructure Factory platform",
+          "source_type": "company_document",
+          "published_at": null,
+          "retrieved_at": "2026-07-28",
+          "is_primary": true,
+          "scope_note": "compute.rack_density; compute.cooling"
+        },
+        {
+          "source_id": "sarthe-numerique-besse",
+          "url": "https://sarthe-numerique.sarthe.fr/sites/default/files/documents_sarthe_numerique/D%C3%A9lib%C3%A9rations_CS_Sarthe%20Num%C3%A9rique_26.02.2026.pdf",
+          "publisher": "Sarthe Numérique",
+          "title": "Board deliberations on the Bessé-sur-Braye hosting site",
+          "source_type": "planning_document",
+          "published_at": "2026-02-26",
+          "retrieved_at": "2026-07-28",
+          "is_primary": true,
+          "scope_note": "scope.besse; status.planning"
+        }
+      ],
+      "gaps": [
+        {
+          "topic": "evidence_gap",
+          "description": "Direct operator conflict: 335 MW final capacity on the French page versus 75 MW on the English and portfolio pages; neither value is typed as IT or grid power.",
+          "negative_searches": [
+            "Reviewed the cited operator/developer and public-administration sources; no more specific defensible claim was found by the 2026-07-28 cutoff."
+          ],
+          "as_of_date": "2026-07-28",
+          "next_trigger": "Recheck when a new primary operator technical sheet, permit, grid filing, tenant announcement, or commissioning notice is published."
+        },
+        {
+          "topic": "evidence_gap",
+          "description": "No site-specific PUE, grid contract, tenant, GPU vendor/model, rack count, or cooling design commitment.",
+          "negative_searches": [
+            "Reviewed the cited operator/developer and public-administration sources; no more specific defensible claim was found by the 2026-07-28 cutoff."
+          ],
+          "as_of_date": "2026-07-28",
+          "next_trigger": "Recheck when a new primary operator technical sheet, permit, grid filing, tenant announcement, or commissioning notice is published."
+        }
+      ]
+    },
+    {
+      "project_id": "6b593509-ba9e-46ab-9e8b-ad3c065a5eb3",
+      "canonical_name": "Eclairion La Maxe Data Center",
+      "scope_type": "new_campus",
+      "current_status": "planning",
+      "power_findings": [
+        {
+          "metric": "it_power_mw",
+          "evidence_level": "unknown",
+          "value_mw": null,
+          "low_mw": null,
+          "high_mw": null,
+          "scope": "campus",
+          "method": "No defensible value found; no conversion performed.",
+          "assumptions": [],
+          "confidence": 0.0,
+          "source_ids": [
+            "eclairion-la-maxe"
+          ]
+        },
+        {
+          "metric": "facility_power_mw",
+          "evidence_level": "declared",
+          "value_mw": 250.0,
+          "low_mw": null,
+          "high_mw": null,
+          "scope": "campus",
+          "method": "Operator states total capacity delivered as 50 MW in Q4 2028 plus 200 MW by 2030.",
+          "assumptions": [
+            "The operator labels this only as power/capacity, so it is not treated as IT or grid connection."
+          ],
+          "confidence": 0.9,
+          "source_ids": [
+            "eclairion-la-maxe"
+          ]
+        },
+        {
+          "metric": "grid_connection_mw",
+          "evidence_level": "unknown",
+          "value_mw": null,
+          "low_mw": null,
+          "high_mw": null,
+          "scope": "campus",
+          "method": "No defensible value found; no conversion performed.",
+          "assumptions": [
+            "EDF's approximately 1 GW aggregate across three sites cannot be allocated to La Maxe."
+          ],
+          "confidence": 0.0,
+          "source_ids": [
+            "edf-urd-2025",
+            "eclairion-la-maxe"
+          ]
+        },
+        {
+          "metric": "estimated_it_power_mw",
+          "evidence_level": "unknown",
+          "value_mw": null,
+          "low_mw": null,
+          "high_mw": null,
+          "scope": "campus",
+          "method": "No defensible value found; no conversion performed.",
+          "assumptions": [
+            "No site PUE or explicit IT share is available."
+          ],
+          "confidence": 0.0,
+          "source_ids": [
+            "eclairion-la-maxe"
+          ]
+        }
+      ],
+      "compute_findings": [
+        {
+          "component": "gpu",
+          "value": {
+            "assertion_type": "capability",
+            "description": "GPU-hosting design, with tenant-owned hardware; no La Maxe vendor/model commitment.",
+            "vendor": null,
+            "model": null,
+            "quantity": null,
+            "unit": null
+          },
+          "evidence_level": "inferred",
+          "confidence": 0.69,
+          "rationale": "The operator's AI Factory model is GPU-centric, but the site is planned and tenant hardware is undisclosed.",
+          "source_ids": [
+            "eclairion-faq",
+            "eclairion-la-maxe"
+          ]
+        },
+        {
+          "component": "rack_density_kw",
+          "value": {
+            "assertion_type": "capability",
+            "description": "Portfolio design advertises racks above 100 kW; not site-confirmed.",
+            "vendor": null,
+            "model": null,
+            "quantity": null,
+            "unit": null
+          },
+          "evidence_level": "inferred",
+          "confidence": 0.62,
+          "rationale": "The density statement is platform-wide.",
+          "source_ids": [
+            "eclairion-platform"
+          ]
+        },
+        {
+          "component": "cooling",
+          "value": {
+            "assertion_type": "capability",
+            "description": "Immersion and direct-to-chip capable platform; site choice unresolved.",
+            "vendor": null,
+            "model": null,
+            "quantity": null,
+            "unit": null
+          },
+          "evidence_level": "inferred",
+          "confidence": 0.65,
+          "rationale": "Cooling technologies are described at operator level, not in a La Maxe equipment schedule.",
+          "source_ids": [
+            "eclairion-faq"
+          ]
+        }
+      ],
+      "workload_findings": [
+        {
+          "value": "ai_training",
+          "evidence_level": "inferred",
+          "confidence": 0.72,
+          "rationale": "The site is marketed for intensive AI computing and the operator model explicitly includes model training.",
+          "source_ids": [
+            "eclairion-la-maxe",
+            "eclairion-faq"
+          ]
+        },
+        {
+          "value": "ai_inference",
+          "evidence_level": "inferred",
+          "confidence": 0.72,
+          "rationale": "The operator explicitly includes large-scale inference.",
+          "source_ids": [
+            "eclairion-faq"
+          ]
+        },
+        {
+          "value": "hpc_scientific",
+          "evidence_level": "inferred",
+          "confidence": 0.72,
+          "rationale": "The operator explicitly includes scientific HPC.",
+          "source_ids": [
+            "eclairion-faq"
+          ]
+        },
+        {
+          "value": "colocation",
+          "evidence_level": "inferred",
+          "confidence": 0.72,
+          "rationale": "Éclairion's SPC model explicitly offers high-density colocation.",
+          "source_ids": [
+            "eclairion-faq"
+          ]
+        },
+        {
+          "value": "sovereign_cloud",
+          "evidence_level": "inferred",
+          "confidence": 0.67,
+          "rationale": "The site and operator emphasize European sovereignty, but no sovereign-cloud tenant is disclosed.",
+          "source_ids": [
+            "eclairion-la-maxe",
+            "eclairion-faq"
+          ]
+        }
+      ],
+      "sources": [
+        {
+          "source_id": "eclairion-la-maxe",
+          "url": "https://eclairion.com/en/sites/la-maxe",
+          "publisher": "Éclairion",
+          "title": "La Maxe site",
+          "source_type": "company_document",
+          "published_at": null,
+          "retrieved_at": "2026-07-28",
+          "is_primary": true,
+          "scope_note": "power.facility; scope.campus; workload.ai; status.planning"
+        },
+        {
+          "source_id": "eclairion-faq",
+          "url": "https://eclairion.com/en/faq",
+          "publisher": "Éclairion",
+          "title": "AI Factory and computing infrastructure FAQ",
+          "source_type": "company_document",
+          "published_at": null,
+          "retrieved_at": "2026-07-28",
+          "is_primary": true,
+          "scope_note": "compute.gpu_model; compute.cooling; workload.ai_training; workload.ai_inference; workload.hpc; workload.colocation"
+        },
+        {
+          "source_id": "eclairion-platform",
+          "url": "https://eclairion.com/en",
+          "publisher": "Éclairion",
+          "title": "Éclairion AI Infrastructure Factory platform",
+          "source_type": "company_document",
+          "published_at": null,
+          "retrieved_at": "2026-07-28",
+          "is_primary": true,
+          "scope_note": "compute.rack_density; compute.cooling"
+        },
+        {
+          "source_id": "edf-urd-2025",
+          "url": "https://www.edf.fr/sites/groupe/files/2026-03/2026-03-31-edf-urd-2025.pdf",
+          "publisher": "EDF",
+          "title": "2025 Universal Registration Document",
+          "source_type": "company_document",
+          "published_at": "2026-03-31",
+          "retrieved_at": "2026-07-28",
+          "is_primary": true,
+          "scope_note": "scope.edf_site; status.preferred_bidder; power.aggregate_not_allocated"
+        }
+      ],
+      "gaps": [
+        {
+          "topic": "evidence_gap",
+          "description": "250 MW is untyped operator capacity, not declared IT or grid connection.",
+          "negative_searches": [
+            "Reviewed the cited operator/developer and public-administration sources; no more specific defensible claim was found by the 2026-07-28 cutoff."
+          ],
+          "as_of_date": "2026-07-28",
+          "next_trigger": "Recheck when a new primary operator technical sheet, permit, grid filing, tenant announcement, or commissioning notice is published."
+        },
+        {
+          "topic": "evidence_gap",
+          "description": "No site-specific PUE, grid contract, tenant, processor/accelerator model, rack count, or cooling selection.",
+          "negative_searches": [
+            "Reviewed the cited operator/developer and public-administration sources; no more specific defensible claim was found by the 2026-07-28 cutoff."
+          ],
+          "as_of_date": "2026-07-28",
+          "next_trigger": "Recheck when a new primary operator technical sheet, permit, grid filing, tenant announcement, or commissioning notice is published."
+        }
+      ]
+    },
+    {
+      "project_id": "89c6c675-1f0f-4903-8b5f-172a290d7828",
+      "canonical_name": "Eclairion Richemont Data Center",
+      "scope_type": "new_campus",
+      "current_status": "planning",
+      "power_findings": [
+        {
+          "metric": "it_power_mw",
+          "evidence_level": "unknown",
+          "value_mw": null,
+          "low_mw": null,
+          "high_mw": null,
+          "scope": "campus",
+          "method": "No defensible value found; no conversion performed.",
+          "assumptions": [],
+          "confidence": 0.0,
+          "source_ids": [
+            "eclairion-richemont"
+          ]
+        },
+        {
+          "metric": "facility_power_mw",
+          "evidence_level": "declared",
+          "value_mw": 150.0,
+          "low_mw": null,
+          "high_mw": null,
+          "scope": "campus",
+          "method": "Operator states 150 MW of on-site capacity for Q2 2029.",
+          "assumptions": [
+            "The operator does not type the value as IT or grid power."
+          ],
+          "confidence": 0.9,
+          "source_ids": [
+            "eclairion-richemont"
+          ]
+        },
+        {
+          "metric": "grid_connection_mw",
+          "evidence_level": "unknown",
+          "value_mw": null,
+          "low_mw": null,
+          "high_mw": null,
+          "scope": "campus",
+          "method": "No defensible value found; no conversion performed.",
+          "assumptions": [
+            "EDF's approximately 1 GW aggregate across three sites cannot be allocated to Richemont."
+          ],
+          "confidence": 0.0,
+          "source_ids": [
+            "edf-urd-2025",
+            "eclairion-richemont"
+          ]
+        },
+        {
+          "metric": "estimated_it_power_mw",
+          "evidence_level": "unknown",
+          "value_mw": null,
+          "low_mw": null,
+          "high_mw": null,
+          "scope": "campus",
+          "method": "No defensible value found; no conversion performed.",
+          "assumptions": [
+            "No site PUE or explicit IT share is available."
+          ],
+          "confidence": 0.0,
+          "source_ids": [
+            "eclairion-richemont"
+          ]
+        }
+      ],
+      "compute_findings": [
+        {
+          "component": "gpu",
+          "value": {
+            "assertion_type": "capability",
+            "description": "GPU-hosting design, with tenant-owned hardware; no Richemont vendor/model commitment.",
+            "vendor": null,
+            "model": null,
+            "quantity": null,
+            "unit": null
+          },
+          "evidence_level": "inferred",
+          "confidence": 0.69,
+          "rationale": "The operator model is GPU-centric, but site hardware is undisclosed.",
+          "source_ids": [
+            "eclairion-faq",
+            "eclairion-richemont"
+          ]
+        },
+        {
+          "component": "rack_density_kw",
+          "value": {
+            "assertion_type": "capability",
+            "description": "Portfolio design advertises racks above 100 kW; not site-confirmed.",
+            "vendor": null,
+            "model": null,
+            "quantity": null,
+            "unit": null
+          },
+          "evidence_level": "inferred",
+          "confidence": 0.62,
+          "rationale": "The density claim is platform-wide.",
+          "source_ids": [
+            "eclairion-platform"
+          ]
+        },
+        {
+          "component": "cooling",
+          "value": {
+            "assertion_type": "capability",
+            "description": "Immersion and direct-to-chip capable platform; site choice unresolved.",
+            "vendor": null,
+            "model": null,
+            "quantity": null,
+            "unit": null
+          },
+          "evidence_level": "inferred",
+          "confidence": 0.65,
+          "rationale": "Cooling technologies are operator-wide, not a Richemont equipment commitment.",
+          "source_ids": [
+            "eclairion-faq"
+          ]
+        }
+      ],
+      "workload_findings": [
+        {
+          "value": "ai_training",
+          "evidence_level": "inferred",
+          "confidence": 0.72,
+          "rationale": "Richemont is marketed as a European AI node and the platform explicitly supports training.",
+          "source_ids": [
+            "eclairion-richemont",
+            "eclairion-faq"
+          ]
+        },
+        {
+          "value": "ai_inference",
+          "evidence_level": "inferred",
+          "confidence": 0.72,
+          "rationale": "The operator explicitly supports large-scale inference.",
+          "source_ids": [
+            "eclairion-faq"
+          ]
+        },
+        {
+          "value": "hpc_scientific",
+          "evidence_level": "inferred",
+          "confidence": 0.72,
+          "rationale": "The operator explicitly supports scientific HPC.",
+          "source_ids": [
+            "eclairion-faq"
+          ]
+        },
+        {
+          "value": "colocation",
+          "evidence_level": "inferred",
+          "confidence": 0.72,
+          "rationale": "The SPC model explicitly offers high-density colocation.",
+          "source_ids": [
+            "eclairion-faq"
+          ]
+        },
+        {
+          "value": "sovereign_cloud",
+          "evidence_level": "inferred",
+          "confidence": 0.68,
+          "rationale": "The site emphasizes European digital sovereignty, but no cloud tenant is disclosed.",
+          "source_ids": [
+            "eclairion-richemont",
+            "eclairion-faq"
+          ]
+        }
+      ],
+      "sources": [
+        {
+          "source_id": "eclairion-richemont",
+          "url": "https://eclairion.com/en/sites/richemont",
+          "publisher": "Éclairion",
+          "title": "Richemont site",
+          "source_type": "company_document",
+          "published_at": null,
+          "retrieved_at": "2026-07-28",
+          "is_primary": true,
+          "scope_note": "power.facility; scope.campus; workload.ai; status.planning"
+        },
+        {
+          "source_id": "eclairion-faq",
+          "url": "https://eclairion.com/en/faq",
+          "publisher": "Éclairion",
+          "title": "AI Factory and computing infrastructure FAQ",
+          "source_type": "company_document",
+          "published_at": null,
+          "retrieved_at": "2026-07-28",
+          "is_primary": true,
+          "scope_note": "compute.gpu_model; compute.cooling; workload.ai_training; workload.ai_inference; workload.hpc; workload.colocation"
+        },
+        {
+          "source_id": "eclairion-platform",
+          "url": "https://eclairion.com/en",
+          "publisher": "Éclairion",
+          "title": "Éclairion AI Infrastructure Factory platform",
+          "source_type": "company_document",
+          "published_at": null,
+          "retrieved_at": "2026-07-28",
+          "is_primary": true,
+          "scope_note": "compute.rack_density; compute.cooling"
+        },
+        {
+          "source_id": "edf-urd-2025",
+          "url": "https://www.edf.fr/sites/groupe/files/2026-03/2026-03-31-edf-urd-2025.pdf",
+          "publisher": "EDF",
+          "title": "2025 Universal Registration Document",
+          "source_type": "company_document",
+          "published_at": "2026-03-31",
+          "retrieved_at": "2026-07-28",
+          "is_primary": true,
+          "scope_note": "scope.edf_site; status.preferred_bidder; power.aggregate_not_allocated"
+        }
+      ],
+      "gaps": [
+        {
+          "topic": "evidence_gap",
+          "description": "150 MW is untyped on-site capacity, not declared IT or grid connection.",
+          "negative_searches": [
+            "Reviewed the cited operator/developer and public-administration sources; no more specific defensible claim was found by the 2026-07-28 cutoff."
+          ],
+          "as_of_date": "2026-07-28",
+          "next_trigger": "Recheck when a new primary operator technical sheet, permit, grid filing, tenant announcement, or commissioning notice is published."
+        },
+        {
+          "topic": "evidence_gap",
+          "description": "No site-specific PUE, grid contract, tenant, accelerator model, rack count, or cooling selection.",
+          "negative_searches": [
+            "Reviewed the cited operator/developer and public-administration sources; no more specific defensible claim was found by the 2026-07-28 cutoff."
+          ],
+          "as_of_date": "2026-07-28",
+          "next_trigger": "Recheck when a new primary operator technical sheet, permit, grid filing, tenant announcement, or commissioning notice is published."
+        }
+      ]
+    },
+    {
+      "project_id": "0b50a3a5-1096-48ab-bc94-e027205a1f6f",
+      "canonical_name": "OpCore Montereau EDF Data Center",
+      "scope_type": "new_campus",
+      "current_status": "planning",
+      "power_findings": [
+        {
+          "metric": "it_power_mw",
+          "evidence_level": "unknown",
+          "value_mw": null,
+          "low_mw": null,
+          "high_mw": null,
+          "scope": "campus",
+          "method": "No defensible value found; no conversion performed.",
+          "assumptions": [],
+          "confidence": 0.0,
+          "source_ids": [
+            "edf-opcore-montereau",
+            "rte-fast-track"
+          ]
+        },
+        {
+          "metric": "facility_power_mw",
+          "evidence_level": "unknown",
+          "value_mw": null,
+          "low_mw": null,
+          "high_mw": null,
+          "scope": "campus",
+          "method": "EDF and OpCore disclose only 'several hundred megawatts', without a precise numeric facility or IT value.",
+          "assumptions": [],
+          "confidence": 0.0,
+          "source_ids": [
+            "edf-opcore-montereau"
+          ]
+        },
+        {
+          "metric": "grid_connection_mw",
+          "evidence_level": "declared",
+          "value_mw": 700.0,
+          "low_mw": null,
+          "high_mw": null,
+          "scope": "campus",
+          "method": "RTE states 700 MW was pre-reserved under the fast-track procedure; this is an upper connection envelope, not proof of a contracted 700 MW load.",
+          "assumptions": [
+            "Pre-reservation may differ from the capacity ultimately contracted by the project beneficiary."
+          ],
+          "confidence": 0.97,
+          "source_ids": [
+            "rte-fast-track"
+          ]
+        },
+        {
+          "metric": "estimated_it_power_mw",
+          "evidence_level": "unknown",
+          "value_mw": null,
+          "low_mw": null,
+          "high_mw": null,
+          "scope": "campus",
+          "method": "No defensible value found; no conversion performed.",
+          "assumptions": [
+            "No project PUE or contracted facility load; a 700 MW grid envelope cannot be converted to IT."
+          ],
+          "confidence": 0.0,
+          "source_ids": [
+            "edf-opcore-montereau",
+            "rte-fast-track"
+          ]
+        }
+      ],
+      "compute_findings": [
+        {
+          "component": "platform",
+          "value": {
+            "assertion_type": "capability",
+            "description": "Hyperscale AI-compute campus; no CPU/GPU/TPU/FPGA/ASIC vendor, model, rack count, density, or cooling design disclosed.",
+            "vendor": null,
+            "model": null,
+            "quantity": null,
+            "unit": null
+          },
+          "evidence_level": "confirmed",
+          "confidence": 0.88,
+          "rationale": "EDF and OpCore explicitly describe a hyperscale strategic computing center for the AI sector, while omitting the hardware design.",
+          "source_ids": [
+            "edf-opcore-montereau"
+          ]
+        }
+      ],
+      "workload_findings": [
+        {
+          "value": "ai_training",
+          "evidence_level": "inferred",
+          "confidence": 0.73,
+          "rationale": "The project is an AI computing center of hyperscale size, but training is not separately committed.",
+          "source_ids": [
+            "edf-opcore-montereau"
+          ]
+        },
+        {
+          "value": "ai_inference",
+          "evidence_level": "inferred",
+          "confidence": 0.55,
+          "rationale": "AI-sector use supports inference as a plausible workload, without a disclosed tenant/service.",
+          "source_ids": [
+            "edf-opcore-montereau"
+          ]
+        },
+        {
+          "value": "hpc_scientific",
+          "evidence_level": "inferred",
+          "confidence": 0.59,
+          "rationale": "The fast-track and project materials refer to intensive/strategic computing, but do not explicitly commit scientific HPC.",
+          "source_ids": [
+            "edf-opcore-montereau",
+            "rte-fast-track"
+          ]
+        },
+        {
+          "value": "sovereign_cloud",
+          "evidence_level": "inferred",
+          "confidence": 0.63,
+          "rationale": "Digital sovereignty is a stated objective; no sovereign-cloud service or tenant is named.",
+          "source_ids": [
+            "edf-opcore-montereau"
+          ]
+        }
+      ],
+      "sources": [
+        {
+          "source_id": "edf-opcore-montereau",
+          "url": "https://www.edf.fr/groupe-edf/espaces-dedies/journalistes/tous-les-communiques-de-presse/edf-et-opcore-s-engagent-pour-le-developpement-d-un-centre-de-donnees-de-grande-puissance-sur-le-site-de-l-ancienne-centrale-thermique-de-montereau-vallee-de-la-seine-seine-et-marne",
+          "publisher": "EDF and OpCore",
+          "title": "Development of a high-power data center at Montereau-Vallée-de-la-Seine",
+          "source_type": "company_document",
+          "published_at": "2025-11-17",
+          "retrieved_at": "2026-07-28",
+          "is_primary": true,
+          "scope_note": "scope.campus; power.facility_unquantified; workload.ai; status.planning"
+        },
+        {
+          "source_id": "rte-fast-track",
+          "url": "https://www.services-rte.com/en/news/pre-reservation-of-capacity-on-four-suitable-sites.html",
+          "publisher": "RTE",
+          "title": "Pre-reservation of capacity on four suitable sites",
+          "source_type": "company_document",
+          "published_at": "2025-05-20",
+          "retrieved_at": "2026-07-28",
+          "is_primary": true,
+          "scope_note": "power.grid_connection_envelope; scope.montereau"
+        },
+        {
+          "source_id": "edf-urd-2025",
+          "url": "https://www.edf.fr/sites/groupe/files/2026-03/2026-03-31-edf-urd-2025.pdf",
+          "publisher": "EDF",
+          "title": "2025 Universal Registration Document",
+          "source_type": "company_document",
+          "published_at": "2026-03-31",
+          "retrieved_at": "2026-07-28",
+          "is_primary": true,
+          "scope_note": "status.preferred_bidder; scope.edf_site"
+        }
+      ],
+      "gaps": [
+        {
+          "topic": "evidence_gap",
+          "description": "700 MW is an RTE pre-reserved grid envelope, not declared IT capacity and not proof of final contracted power.",
+          "negative_searches": [
+            "Reviewed the cited operator/developer and public-administration sources; no more specific defensible claim was found by the 2026-07-28 cutoff."
+          ],
+          "as_of_date": "2026-07-28",
+          "next_trigger": "Recheck when a new primary operator technical sheet, permit, grid filing, tenant announcement, or commissioning notice is published."
+        },
+        {
+          "topic": "evidence_gap",
+          "description": "No precise facility MW, PUE, tenant, hardware vendor/model, rack count, rack density, or cooling architecture.",
+          "negative_searches": [
+            "Reviewed the cited operator/developer and public-administration sources; no more specific defensible claim was found by the 2026-07-28 cutoff."
+          ],
+          "as_of_date": "2026-07-28",
+          "next_trigger": "Recheck when a new primary operator technical sheet, permit, grid filing, tenant announcement, or commissioning notice is published."
+        }
+      ]
+    },
+    {
+      "project_id": "6fb62311-198e-4d30-91d8-cc7ebd0b8355",
+      "canonical_name": "Prologis Tremblay-en-France Data Center",
+      "scope_type": "retrofit",
+      "current_status": "planning",
+      "power_findings": [
+        {
+          "metric": "facility_power_mw",
+          "evidence_level": "unknown",
+          "value_mw": null,
+          "low_mw": null,
+          "high_mw": null,
+          "scope": "building",
+          "method": "No defensible value found; no conversion performed.",
+          "assumptions": [],
+          "confidence": 0.0,
+          "source_ids": [
+            "prologis-regional-approval"
+          ]
+        },
+        {
+          "metric": "grid_connection_mw",
+          "evidence_level": "declared",
+          "value_mw": 45.0,
+          "low_mw": null,
+          "high_mw": null,
+          "scope": "building",
+          "method": "Approval states that the requested RTE connection is limited to 45 MW.",
+          "assumptions": [
+            "Requested connection is not treated as commissioned or finally contracted capacity."
+          ],
+          "confidence": 0.97,
+          "source_ids": [
+            "prologis-regional-approval"
+          ]
+        },
+        {
+          "metric": "it_power_mw",
+          "evidence_level": "declared",
+          "value_mw": 30.0,
+          "low_mw": null,
+          "high_mw": null,
+          "scope": "building",
+          "method": "The regional administration records the petitioner's explicit 30 MW IT estimate; no analyst conversion performed.",
+          "assumptions": [],
+          "confidence": 0.95,
+          "source_ids": [
+            "prologis-regional-approval"
+          ]
+        }
+      ],
+      "compute_findings": [
+        {
+          "component": "platform",
+          "value": {
+            "assertion_type": "capability",
+            "description": "No compute platform, processor/accelerator vendor, rack count, rack density, or cooling design is committed.",
+            "vendor": null,
+            "model": null,
+            "quantity": null,
+            "unit": null
+          },
+          "evidence_level": "unknown",
+          "confidence": 0.0,
+          "rationale": "The current Prologis property page still markets the 1981 warehouse for short-term logistics use, while the approval concerns a future retrofit.",
+          "source_ids": [
+            "prologis-property",
+            "prologis-regional-approval"
+          ]
+        }
+      ],
+      "workload_findings": [
+        {
+          "value": "unknown",
+          "evidence_level": "unknown",
+          "confidence": 0.0,
+          "rationale": "No operator, tenant, or target workload is identified in the approval or current property listing.",
+          "source_ids": [
+            "prologis-regional-approval",
+            "prologis-property"
+          ]
+        }
+      ],
+      "sources": [
+        {
+          "source_id": "prologis-regional-approval",
+          "url": "https://www.prefectures-regions.gouv.fr/ile-de-france/irecontenu/telechargement/123225/913590/file/recueil-idf-036-2024-12-recueil-des-actes-administratifs-special%20du%2018.12.2024.pdf",
+          "publisher": "Préfecture de la région Île-de-France",
+          "title": "Regional approval for the Prologis Tremblay data-center redevelopment",
+          "source_type": "planning_document",
+          "published_at": "2024-12-18",
+          "retrieved_at": "2026-07-28",
+          "is_primary": true,
+          "scope_note": "power.it_estimate; power.grid_connection_requested; scope.retrofit; status.planning"
+        },
+        {
+          "source_id": "prologis-property",
+          "url": "https://www.prologis.fr/en/properties/building/fr000558-prologis-park-paris-nord-ii-dc5",
+          "publisher": "Prologis",
+          "title": "Prologis Park Paris Nord II DC5",
+          "source_type": "company_document",
+          "published_at": "2026-07-08",
+          "retrieved_at": "2026-07-28",
+          "is_primary": true,
+          "scope_note": "status.current_warehouse; scope.address"
+        }
+      ],
+      "gaps": [
+        {
+          "topic": "evidence_gap",
+          "description": "The 45 MW RTE request is not a commissioned connection.",
+          "negative_searches": [
+            "Reviewed the cited operator/developer and public-administration sources; no more specific defensible claim was found by the 2026-07-28 cutoff."
+          ],
+          "as_of_date": "2026-07-28",
+          "next_trigger": "Recheck when a new primary operator technical sheet, permit, grid filing, tenant announcement, or commissioning notice is published."
+        },
+        {
+          "topic": "evidence_gap",
+          "description": "No data-center permit/construction-start evidence, operator, tenant, hardware, racks, cooling, or workload was found; the property remained marketed as a warehouse on 2026-07-08.",
+          "negative_searches": [
+            "Reviewed the cited operator/developer and public-administration sources; no more specific defensible claim was found by the 2026-07-28 cutoff."
+          ],
+          "as_of_date": "2026-07-28",
+          "next_trigger": "Recheck when a new primary operator technical sheet, permit, grid filing, tenant announcement, or commissioning notice is published."
+        }
+      ]
+    },
+    {
+      "project_id": "38980830-4536-4fe8-ab7b-78f2bc3bb310",
+      "canonical_name": "Pôle Image Bry-Villiers Data Center",
+      "scope_type": "new_building",
+      "current_status": "planning",
+      "power_findings": [
+        {
+          "metric": "it_power_mw",
+          "evidence_level": "unknown",
+          "value_mw": null,
+          "low_mw": null,
+          "high_mw": null,
+          "scope": "building",
+          "method": "No defensible value found; no conversion performed.",
+          "assumptions": [],
+          "confidence": 0.0,
+          "source_ids": [
+            "pole-image-mrae"
+          ]
+        },
+        {
+          "metric": "facility_power_mw",
+          "evidence_level": "unknown",
+          "value_mw": null,
+          "low_mw": null,
+          "high_mw": null,
+          "scope": "building",
+          "method": "No defensible value found; no conversion performed.",
+          "assumptions": [],
+          "confidence": 0.0,
+          "source_ids": [
+            "pole-image-mrae"
+          ]
+        },
+        {
+          "metric": "grid_connection_mw",
+          "evidence_level": "unknown",
+          "value_mw": null,
+          "low_mw": null,
+          "high_mw": null,
+          "scope": "building",
+          "method": "No defensible value found; no conversion performed.",
+          "assumptions": [],
+          "confidence": 0.0,
+          "source_ids": [
+            "pole-image-mrae"
+          ]
+        },
+        {
+          "metric": "estimated_it_power_mw",
+          "evidence_level": "unknown",
+          "value_mw": null,
+          "low_mw": null,
+          "high_mw": null,
+          "scope": "building",
+          "method": "No defensible value found; no conversion performed.",
+          "assumptions": [
+            "Floor area alone cannot support a power estimate."
+          ],
+          "confidence": 0.0,
+          "source_ids": [
+            "pole-image-mrae"
+          ]
+        }
+      ],
+      "compute_findings": [
+        {
+          "component": "platform",
+          "value": {
+            "assertion_type": "capability",
+            "description": "No CPU, GPU, TPU, FPGA, ASIC, server vendor, rack count, rack density, or cooling system found.",
+            "vendor": null,
+            "model": null,
+            "quantity": null,
+            "unit": null
+          },
+          "evidence_level": "unknown",
+          "confidence": 0.0,
+          "rationale": "The environmental file identifies a 30,130 m² data-center component but lacks its technical and energy design.",
+          "source_ids": [
+            "pole-image-mrae"
+          ]
+        }
+      ],
+      "workload_findings": [
+        {
+          "value": "enterprise_private",
+          "evidence_level": "inferred",
+          "confidence": 0.58,
+          "rationale": "Territorial plans link storage and processing of digital/audiovisual content to the Pôle Image ecosystem, but no tenant or final operator is named for the data-center lot.",
+          "source_ids": [
+            "pole-image-territory",
+            "pole-image-mrae"
+          ]
+        }
+      ],
+      "sources": [
+        {
+          "source_id": "pole-image-mrae",
+          "url": "https://www.mrae.developpement-durable.gouv.fr/IMG/pdf/2024-04-10_bry-villiers-sur-marne_94_projet_pole_image_avis_delibere.pdf",
+          "publisher": "MRAe Île-de-France",
+          "title": "Opinion on renovation and extension of the Bry studios and mixed Pôle Image programme",
+          "source_type": "planning_document",
+          "published_at": "2024-04-10",
+          "retrieved_at": "2026-07-28",
+          "is_primary": true,
+          "scope_note": "scope.building; status.planning; power.unknown"
+        },
+        {
+          "source_id": "pole-image-territory",
+          "url": "https://www.parisestmarnebois.fr/sites/default/files/2024-07/PV%20du%2022-04-2024.pdf",
+          "publisher": "Établissement public territorial Paris Est Marne & Bois",
+          "title": "Proceedings on NEMOA permits for the Pôle Image project",
+          "source_type": "planning_document",
+          "published_at": "2024-04-22",
+          "retrieved_at": "2026-07-28",
+          "is_primary": true,
+          "scope_note": "scope.programme; workload.audiovisual_inferred"
+        },
+        {
+          "source_id": "pole-image-epamarne",
+          "url": "https://www.epamarne-epafrance.fr/actualites/pole-de-limage-du-son-et-de-la-photographie/",
+          "publisher": "EPAMARNE-EPAFRANCE",
+          "title": "Pôle de l'Image, du Son et de la Photographie urban-design consultation",
+          "source_type": "planning_document",
+          "published_at": "2020-11-03",
+          "retrieved_at": "2026-07-28",
+          "is_primary": true,
+          "scope_note": "scope.audiovisual_cluster"
+        }
+      ],
+      "gaps": [
+        {
+          "topic": "evidence_gap",
+          "description": "No power figure, PUE, grid filing, operator, tenant, compute vendor, rack count, rack density, or cooling design.",
+          "negative_searches": [
+            "Reviewed the cited operator/developer and public-administration sources; no more specific defensible claim was found by the 2026-07-28 cutoff."
+          ],
+          "as_of_date": "2026-07-28",
+          "next_trigger": "Recheck when a new primary operator technical sheet, permit, grid filing, tenant announcement, or commissioning notice is published."
+        },
+        {
+          "topic": "evidence_gap",
+          "description": "Later permit amendments merge lots; the data-center component's current independent delivery scope remains insufficiently explicit.",
+          "negative_searches": [
+            "Reviewed the cited operator/developer and public-administration sources; no more specific defensible claim was found by the 2026-07-28 cutoff."
+          ],
+          "as_of_date": "2026-07-28",
+          "next_trigger": "Recheck when a new primary operator technical sheet, permit, grid filing, tenant announcement, or commissioning notice is published."
+        }
+      ]
+    },
+    {
+      "project_id": "a3c35b98-471c-4fdc-ada0-c29edb469840",
+      "canonical_name": "Goodman PAR01 Tremblay Data Centre",
+      "scope_type": "new_campus",
+      "current_status": "site_preparation",
+      "power_findings": [
+        {
+          "metric": "it_power_mw",
+          "evidence_level": "declared",
+          "value_mw": 72.0,
+          "low_mw": null,
+          "high_mw": null,
+          "scope": "campus",
+          "method": "Current Goodman pipeline labels PAR01 with 72 MW IT power.",
+          "assumptions": [],
+          "confidence": 0.97,
+          "source_ids": [
+            "goodman-pipeline"
+          ]
+        },
+        {
+          "metric": "facility_power_mw",
+          "evidence_level": "unknown",
+          "value_mw": null,
+          "low_mw": null,
+          "high_mw": null,
+          "scope": "campus",
+          "method": "No defensible value found; no conversion performed.",
+          "assumptions": [
+            "105 MW is treated as secured connection capacity, not whole-facility consumption."
+          ],
+          "confidence": 0.0,
+          "source_ids": [
+            "goodman-pipeline",
+            "goodman-par01-mrae"
+          ]
+        },
+        {
+          "metric": "grid_connection_mw",
+          "evidence_level": "declared",
+          "value_mw": 105.0,
+          "low_mw": null,
+          "high_mw": null,
+          "scope": "campus",
+          "method": "Goodman states 105 MW secured power; MRAe independently records a 105 MW connection requirement.",
+          "assumptions": [],
+          "confidence": 0.98,
+          "source_ids": [
+            "goodman-pipeline",
+            "goodman-par01-mrae"
+          ]
+        },
+        {
+          "metric": "estimated_it_power_mw",
+          "evidence_level": "unknown",
+          "value_mw": null,
+          "low_mw": null,
+          "high_mw": null,
+          "scope": "campus",
+          "method": "No defensible value found; no conversion performed.",
+          "assumptions": [],
+          "confidence": 0.0,
+          "source_ids": [
+            "goodman-pipeline"
+          ]
+        }
+      ],
+      "compute_findings": [
+        {
+          "component": "cooling",
+          "value": {
+            "assertion_type": "capability",
+            "description": "Project PUE target 1.3 is documented; exact cooling technology and vendor are not.",
+            "vendor": null,
+            "model": null,
+            "quantity": null,
+            "unit": null
+          },
+          "evidence_level": "unknown",
+          "confidence": 0.0,
+          "rationale": "The MRAe discusses energy performance and heat rejection but does not identify a site-specific cooling system suitable for structured promotion.",
+          "source_ids": [
+            "goodman-par01-mrae"
+          ]
+        },
+        {
+          "component": "platform",
+          "value": {
+            "assertion_type": "capability",
+            "description": "Hyperscale/cloud-and-AI-ready powered campus; no installed hardware, vendor, rack count, or rack density disclosed.",
+            "vendor": null,
+            "model": null,
+            "quantity": null,
+            "unit": null
+          },
+          "evidence_level": "inferred",
+          "confidence": 0.62,
+          "rationale": "Goodman's pipeline and partnership position PAR01 in a cloud/AI demand portfolio, without naming a tenant.",
+          "source_ids": [
+            "goodman-pipeline",
+            "goodman-partnership"
+          ]
+        }
+      ],
+      "workload_findings": [
+        {
+          "value": "cloud_general_purpose",
+          "evidence_level": "inferred",
+          "confidence": 0.63,
+          "rationale": "Goodman positions its Paris powered sites for cloud demand; no tenant is named.",
+          "source_ids": [
+            "goodman-pipeline",
+            "goodman-partnership"
+          ]
+        },
+        {
+          "value": "ai_training",
+          "evidence_level": "inferred",
+          "confidence": 0.44,
+          "rationale": "AI adoption is a portfolio demand driver, not a confirmed PAR01 workload.",
+          "source_ids": [
+            "goodman-partnership"
+          ]
+        },
+        {
+          "value": "ai_inference",
+          "evidence_level": "inferred",
+          "confidence": 0.37,
+          "rationale": "AI-ready positioning is insufficient to establish an inference deployment.",
+          "source_ids": [
+            "goodman-partnership"
+          ]
+        }
+      ],
+      "sources": [
+        {
+          "source_id": "goodman-pipeline",
+          "url": "https://fr.goodman.com/our-properties/data-centres/global-data-centre-pipeline",
+          "publisher": "Goodman",
+          "title": "Global data-center pipeline — PAR01",
+          "source_type": "company_document",
+          "published_at": null,
+          "retrieved_at": "2026-07-28",
+          "is_primary": true,
+          "scope_note": "power.it; power.grid_secured; scope.campus; workload.inferred"
+        },
+        {
+          "source_id": "goodman-par01-mrae",
+          "url": "https://www.mrae.developpement-durable.gouv.fr/IMG/pdf/2023-11-02_tremblay-en-france_data_center_goodman_avis_delibere.pdf",
+          "publisher": "MRAe Île-de-France",
+          "title": "Opinion on the Goodman data center at Tremblay-en-France",
+          "source_type": "planning_document",
+          "published_at": "2023-11-02",
+          "retrieved_at": "2026-07-28",
+          "is_primary": true,
+          "scope_note": "power.grid_connection; power.pue; scope.campus"
+        },
+        {
+          "source_id": "goodman-partnership",
+          "url": "https://www.goodman.com/-/media/project/goodman/global/files/investor-centre/gmg-goodman-group/announcements/asx-announcements/2025/asx-release-cpp-investments-and-goodman-launch-a%2414-billion-european-data-centre-partnership.pdf",
+          "publisher": "Goodman / CPP Investments",
+          "title": "European data centre partnership portfolio announcement",
+          "source_type": "company_document",
+          "published_at": "2025-12-23",
+          "retrieved_at": "2026-07-28",
+          "is_primary": true,
+          "scope_note": "status.pipeline; workload.ai_inferred; workload.cloud_inferred"
+        }
+      ],
+      "gaps": [
+        {
+          "topic": "evidence_gap",
+          "description": "No tenant, compute vendor/model, rack count, rack density, or confirmed cooling architecture.",
+          "negative_searches": [
+            "Reviewed the cited operator/developer and public-administration sources; no more specific defensible claim was found by the 2026-07-28 cutoff."
+          ],
+          "as_of_date": "2026-07-28",
+          "next_trigger": "Recheck when a new primary operator technical sheet, permit, grid filing, tenant announcement, or commissioning notice is published."
+        },
+        {
+          "topic": "evidence_gap",
+          "description": "Substation/site-preparation evidence does not establish data-hall construction or operation.",
+          "negative_searches": [
+            "Reviewed the cited operator/developer and public-administration sources; no more specific defensible claim was found by the 2026-07-28 cutoff."
+          ],
+          "as_of_date": "2026-07-28",
+          "next_trigger": "Recheck when a new primary operator technical sheet, permit, grid filing, tenant announcement, or commissioning notice is published."
+        }
+      ]
+    },
+    {
+      "project_id": "e034aee9-c800-40e0-a889-57fdef8e9c0d",
+      "canonical_name": "CloudHQ CDG Campus Lisses",
+      "scope_type": "new_campus",
+      "current_status": "under_construction",
+      "power_findings": [
+        {
+          "metric": "it_power_mw",
+          "evidence_level": "declared",
+          "value_mw": 150.0,
+          "low_mw": null,
+          "high_mw": null,
+          "scope": "campus",
+          "method": "CloudHQ markets 150 MW total critical IT load; two 74.4 MW buildings explain the rounded campus total.",
+          "assumptions": [
+            "The 150 MW headline is retained as the declared campus total rather than summing/rounding building values independently."
+          ],
+          "confidence": 0.99,
+          "source_ids": [
+            "cloudhq-cdg"
+          ]
+        },
+        {
+          "metric": "facility_power_mw",
+          "evidence_level": "unknown",
+          "value_mw": null,
+          "low_mw": null,
+          "high_mw": null,
+          "scope": "campus",
+          "method": "No defensible value found; no conversion performed.",
+          "assumptions": [],
+          "confidence": 0.0,
+          "source_ids": [
+            "cloudhq-cdg",
+            "cloudhq-mrae"
+          ]
+        },
+        {
+          "metric": "grid_connection_mw",
+          "evidence_level": "unknown",
+          "value_mw": null,
+          "low_mw": null,
+          "high_mw": null,
+          "scope": "campus",
+          "method": "No defensible value found; no conversion performed.",
+          "assumptions": [
+            "A 225 kV on-site substation states voltage, not MW connection capacity."
+          ],
+          "confidence": 0.0,
+          "source_ids": [
+            "cloudhq-cdg"
+          ]
+        },
+        {
+          "metric": "estimated_it_power_mw",
+          "evidence_level": "unknown",
+          "value_mw": null,
+          "low_mw": null,
+          "high_mw": null,
+          "scope": "campus",
+          "method": "No defensible value found; no conversion performed.",
+          "assumptions": [],
+          "confidence": 0.0,
+          "source_ids": [
+            "cloudhq-cdg"
+          ]
+        }
+      ],
+      "compute_findings": [
+        {
+          "component": "platform",
+          "value": {
+            "assertion_type": "capability",
+            "description": "Customizable hyperscale capacity; no tenant hardware, processor/accelerator vendor, rack count, or rack density disclosed.",
+            "vendor": null,
+            "model": null,
+            "quantity": null,
+            "unit": null
+          },
+          "evidence_level": "confirmed",
+          "confidence": 0.91,
+          "rationale": "CloudHQ explicitly markets hyperscale capacity but does not disclose the customer compute fleet.",
+          "source_ids": [
+            "cloudhq-cdg"
+          ]
+        },
+        {
+          "component": "cooling",
+          "value": {
+            "assertion_type": "capability",
+            "description": "Mechanical refrigeration using regulated refrigerants is documented; exact topology/vendor is unresolved.",
+            "vendor": null,
+            "model": null,
+            "quantity": null,
+            "unit": null
+          },
+          "evidence_level": "confirmed",
+          "confidence": 0.78,
+          "rationale": "The environmental opinion covers refrigeration equipment and refrigerants for the two-building campus.",
+          "source_ids": [
+            "cloudhq-mrae"
+          ]
+        }
+      ],
+      "workload_findings": [
+        {
+          "value": "cloud_general_purpose",
+          "evidence_level": "inferred",
+          "confidence": 0.75,
+          "rationale": "The campus is explicitly hyperscale and connected to Paris availability zones, but no cloud tenant is named.",
+          "source_ids": [
+            "cloudhq-cdg"
+          ]
+        },
+        {
+          "value": "colocation",
+          "evidence_level": "inferred",
+          "confidence": 0.68,
+          "rationale": "CloudHQ develops customizable customer capacity, consistent with wholesale colocation, without a public customer contract.",
+          "source_ids": [
+            "cloudhq-cdg"
+          ]
+        }
+      ],
+      "sources": [
+        {
+          "source_id": "cloudhq-cdg",
+          "url": "https://cloudhq.com/campus/cdg-campus/",
+          "publisher": "CloudHQ",
+          "title": "CDG Campus",
+          "source_type": "company_document",
+          "published_at": null,
+          "retrieved_at": "2026-07-28",
+          "is_primary": true,
+          "scope_note": "power.it; scope.campus; scope.two_buildings; compute.hyperscale; workload.inferred"
+        },
+        {
+          "source_id": "cloudhq-mrae",
+          "url": "https://www.mrae.developpement-durable.gouv.fr/IMG/pdf/2021-08-15__avis_projet_dc_lisses91_150521__signe.pdf",
+          "publisher": "MRAe Île-de-France",
+          "title": "Opinion on CloudHQ France's Lisses data center",
+          "source_type": "planning_document",
+          "published_at": "2021-05-15",
+          "retrieved_at": "2026-07-28",
+          "is_primary": true,
+          "scope_note": "scope.two_buildings; compute.cooling; power.facility_unknown"
+        },
+        {
+          "source_id": "cloudhq-lisses-local",
+          "url": "https://www.ville-lisses.fr/wp-content/uploads/2025/06/lisses-mag-144-juillet-aout-2025.pdf",
+          "publisher": "Commune de Lisses",
+          "title": "Lisses magazine — inauguration and second-building status",
+          "source_type": "planning_document",
+          "published_at": "2025-07-01",
+          "retrieved_at": "2026-07-28",
+          "is_primary": true,
+          "scope_note": "status.partial_operation; status.under_construction"
+        }
+      ],
+      "gaps": [
+        {
+          "topic": "evidence_gap",
+          "description": "No declared facility MW or grid-connection MW; 225 kV must not be converted to MW.",
+          "negative_searches": [
+            "Reviewed the cited operator/developer and public-administration sources; no more specific defensible claim was found by the 2026-07-28 cutoff."
+          ],
+          "as_of_date": "2026-07-28",
+          "next_trigger": "Recheck when a new primary operator technical sheet, permit, grid filing, tenant announcement, or commissioning notice is published."
+        },
+        {
+          "topic": "evidence_gap",
+          "description": "No tenant, CPU/GPU/TPU/FPGA/ASIC vendor, rack count, rack density, or AI-specific workload evidence.",
+          "negative_searches": [
+            "Reviewed the cited operator/developer and public-administration sources; no more specific defensible claim was found by the 2026-07-28 cutoff."
+          ],
+          "as_of_date": "2026-07-28",
+          "next_trigger": "Recheck when a new primary operator technical sheet, permit, grid filing, tenant announcement, or commissioning notice is published."
+        }
+      ]
+    },
+    {
+      "project_id": "3bfd160b-90d0-4393-8719-303d6790214b",
+      "canonical_name": "Goodman PAR02 Building A",
+      "scope_type": "new_building",
+      "current_status": "under_construction",
+      "power_findings": [
+        {
+          "metric": "it_power_mw",
+          "evidence_level": "declared",
+          "value_mw": 54.0,
+          "low_mw": null,
+          "high_mw": null,
+          "scope": "building",
+          "method": "Goodman allocates 54 MW IT to each PAR02 building.",
+          "assumptions": [],
+          "confidence": 0.98,
+          "source_ids": [
+            "goodman-par02"
+          ]
+        },
+        {
+          "metric": "facility_power_mw",
+          "evidence_level": "unknown",
+          "value_mw": null,
+          "low_mw": null,
+          "high_mw": null,
+          "scope": "building",
+          "method": "No defensible value found; no conversion performed.",
+          "assumptions": [
+            "Campus-level power values are not allocated to Building A."
+          ],
+          "confidence": 0.0,
+          "source_ids": [
+            "goodman-par02"
+          ]
+        },
+        {
+          "metric": "grid_connection_mw",
+          "evidence_level": "unknown",
+          "value_mw": null,
+          "low_mw": null,
+          "high_mw": null,
+          "scope": "building",
+          "method": "No defensible value found; no conversion performed.",
+          "assumptions": [
+            "No residual split of campus connection capacity is made."
+          ],
+          "confidence": 0.0,
+          "source_ids": [
+            "goodman-par02"
+          ]
+        },
+        {
+          "metric": "estimated_it_power_mw",
+          "evidence_level": "unknown",
+          "value_mw": null,
+          "low_mw": null,
+          "high_mw": null,
+          "scope": "building",
+          "method": "No defensible value found; no conversion performed.",
+          "assumptions": [],
+          "confidence": 0.0,
+          "source_ids": [
+            "goodman-par02"
+          ]
+        }
+      ],
+      "compute_findings": [
+        {
+          "component": "cooling",
+          "value": {
+            "assertion_type": "capability",
+            "description": "Waterless cooling is included in the two-building PAR02 design.",
+            "vendor": null,
+            "model": null,
+            "quantity": null,
+            "unit": null
+          },
+          "evidence_level": "confirmed",
+          "confidence": 0.93,
+          "rationale": "Goodman's current description applies the design to both buildings.",
+          "source_ids": [
+            "goodman-par02"
+          ]
+        },
+        {
+          "component": "platform",
+          "value": {
+            "assertion_type": "capability",
+            "description": "Tenant fit-out, processor/accelerator vendors, rack count, and rack density are undisclosed.",
+            "vendor": null,
+            "model": null,
+            "quantity": null,
+            "unit": null
+          },
+          "evidence_level": "unknown",
+          "confidence": 0.0,
+          "rationale": "Goodman markets a powered development rather than installed compute.",
+          "source_ids": [
+            "goodman-par02"
+          ]
+        }
+      ],
+      "workload_findings": [
+        {
+          "value": "cloud_general_purpose",
+          "evidence_level": "inferred",
+          "confidence": 0.61,
+          "rationale": "Goodman positions PAR02 for cloud and IT service providers, but no Building A tenant is named.",
+          "source_ids": [
+            "goodman-par02",
+            "goodman-partnership"
+          ]
+        },
+        {
+          "value": "ai_training",
+          "evidence_level": "inferred",
+          "confidence": 0.42,
+          "rationale": "Portfolio AI-readiness does not establish a Building A deployment.",
+          "source_ids": [
+            "goodman-partnership"
+          ]
+        },
+        {
+          "value": "ai_inference",
+          "evidence_level": "inferred",
+          "confidence": 0.35,
+          "rationale": "AI-ready marketing is not a disclosed workload.",
+          "source_ids": [
+            "goodman-partnership"
+          ]
+        }
+      ],
+      "sources": [
+        {
+          "source_id": "goodman-par02",
+          "url": "https://fr.goodman.com/fr-fr/immobilier-dentreprise/nos-disponibilites/par02",
+          "publisher": "Goodman",
+          "title": "Goodman PAR02 Data Centre",
+          "source_type": "company_document",
+          "published_at": null,
+          "retrieved_at": "2026-07-28",
+          "is_primary": true,
+          "scope_note": "scope.building; power.it; compute.cooling; workload.general_cloud"
+        },
+        {
+          "source_id": "goodman-par02-acts",
+          "url": "https://villeneuve-saint-georges.fr/l-actu-a-villeneuve/1969-autres-actes-reglementaires.html",
+          "publisher": "Commune de Villeneuve-Saint-Georges",
+          "title": "Environmental authorization acts for PAR II A and PAR II B",
+          "source_type": "planning_document",
+          "published_at": "2024-10-25",
+          "retrieved_at": "2026-07-28",
+          "is_primary": true,
+          "scope_note": "status.under_construction_context; scope.building"
+        },
+        {
+          "source_id": "goodman-partnership",
+          "url": "https://www.goodman.com/-/media/project/goodman/global/files/investor-centre/gmg-goodman-group/announcements/asx-announcements/2025/asx-release-cpp-investments-and-goodman-launch-a%2414-billion-european-data-centre-partnership.pdf",
+          "publisher": "Goodman / CPP Investments",
+          "title": "European data centre partnership portfolio announcement",
+          "source_type": "company_document",
+          "published_at": "2025-12-23",
+          "retrieved_at": "2026-07-28",
+          "is_primary": true,
+          "scope_note": "workload.ai_inferred; workload.cloud_inferred; status.pipeline"
+        }
+      ],
+      "gaps": [
+        {
+          "topic": "evidence_gap",
+          "description": "No Building A-specific grid or facility-power allocation; no residual split from campus values.",
+          "negative_searches": [
+            "Reviewed the cited operator/developer and public-administration sources; no more specific defensible claim was found by the 2026-07-28 cutoff."
+          ],
+          "as_of_date": "2026-07-28",
+          "next_trigger": "Recheck when a new primary operator technical sheet, permit, grid filing, tenant announcement, or commissioning notice is published."
+        },
+        {
+          "topic": "evidence_gap",
+          "description": "No tenant, server/accelerator vendor, rack count, rack density, or commissioning evidence.",
+          "negative_searches": [
+            "Reviewed the cited operator/developer and public-administration sources; no more specific defensible claim was found by the 2026-07-28 cutoff."
+          ],
+          "as_of_date": "2026-07-28",
+          "next_trigger": "Recheck when a new primary operator technical sheet, permit, grid filing, tenant announcement, or commissioning notice is published."
+        }
+      ]
+    },
+    {
+      "project_id": "8945bdf2-788d-42a6-a14d-f129b44daeba",
+      "canonical_name": "ITrium 1 Jouy-en-Josas",
+      "scope_type": "new_building",
+      "current_status": "under_construction",
+      "power_findings": [
+        {
+          "metric": "it_power_mw",
+          "evidence_level": "declared",
+          "value_mw": 1.0,
+          "low_mw": null,
+          "high_mw": null,
+          "scope": "building",
+          "method": "Trade reporting attributes 1 MW to the planned 1,000-server installation; no equally specific primary power statement was found.",
+          "assumptions": [
+            "The figure is treated as IT because the source directly ties it to the server fleet."
+          ],
+          "confidence": 0.66,
+          "source_ids": [
+            "itrium-usine-digitale"
+          ]
+        },
+        {
+          "metric": "facility_power_mw",
+          "evidence_level": "unknown",
+          "value_mw": null,
+          "low_mw": null,
+          "high_mw": null,
+          "scope": "building",
+          "method": "No defensible value found; no conversion performed.",
+          "assumptions": [],
+          "confidence": 0.0,
+          "source_ids": [
+            "itrium-programme",
+            "itrium-idf"
+          ]
+        },
+        {
+          "metric": "grid_connection_mw",
+          "evidence_level": "unknown",
+          "value_mw": null,
+          "low_mw": null,
+          "high_mw": null,
+          "scope": "building",
+          "method": "No defensible value found; no conversion performed.",
+          "assumptions": [],
+          "confidence": 0.0,
+          "source_ids": [
+            "itrium-programme",
+            "itrium-idf"
+          ]
+        },
+        {
+          "metric": "estimated_it_power_mw",
+          "evidence_level": "unknown",
+          "value_mw": null,
+          "low_mw": null,
+          "high_mw": null,
+          "scope": "building",
+          "method": "No defensible value found; no conversion performed.",
+          "assumptions": [
+            "The operator's PUE claim cannot create a facility estimate without total power."
+          ],
+          "confidence": 0.0,
+          "source_ids": [
+            "itrium-programme"
+          ]
+        }
+      ],
+      "compute_findings": [
+        {
+          "component": "cooling",
+          "value": {
+            "assertion_type": "capability",
+            "description": "Full-server immersion cooling with heat recovery; operator claims PUE near 1.01 and WUE 0.",
+            "vendor": null,
+            "model": null,
+            "quantity": null,
+            "unit": null
+          },
+          "evidence_level": "confirmed",
+          "confidence": 0.94,
+          "rationale": "The project company, public co-investor, and municipal MRAe all describe the immersed data center.",
+          "source_ids": [
+            "itrium-programme",
+            "itrium-idf",
+            "itrium-mrae"
+          ]
+        },
+        {
+          "component": "platform",
+          "value": {
+            "assertion_type": "deployment",
+            "description": "A 1,000-server installation is reported; CPU/GPU/TPU/FPGA/ASIC models and vendors are not disclosed.",
+            "vendor": null,
+            "model": null,
+            "quantity": 1000,
+            "unit": "servers"
+          },
+          "evidence_level": "confirmed",
+          "confidence": 0.64,
+          "rationale": "The fleet count comes from trade reporting, while primary sources confirm only the immersion/AI data-center concept.",
+          "source_ids": [
+            "itrium-usine-digitale",
+            "itrium-programme"
+          ]
+        },
+        {
+          "component": "rack_density_kw",
+          "value": {
+            "assertion_type": "capability",
+            "description": "No rack count or rack-density figure found; immersion capability alone is not converted to density.",
+            "vendor": null,
+            "model": null,
+            "quantity": null,
+            "unit": null
+          },
+          "evidence_level": "unknown",
+          "confidence": 0.0,
+          "rationale": "No primary or supporting source publishes a rack layout.",
+          "source_ids": [
+            "itrium-programme",
+            "itrium-idf"
+          ]
+        }
+      ],
+      "workload_findings": [
+        {
+          "value": "hpc_scientific",
+          "evidence_level": "inferred",
+          "confidence": 0.68,
+          "rationale": "The reported server fleet is dedicated to AI and supercomputing, and TotaLinuX identifies itself as an HPC/AI integrator for ITrium.",
+          "source_ids": [
+            "itrium-usine-digitale",
+            "itrium-totalinux"
+          ]
+        },
+        {
+          "value": "ai_training",
+          "evidence_level": "inferred",
+          "confidence": 0.62,
+          "rationale": "The project is marketed as an AI data center, but training is not separately specified.",
+          "source_ids": [
+            "itrium-programme",
+            "itrium-usine-digitale"
+          ]
+        },
+        {
+          "value": "ai_inference",
+          "evidence_level": "inferred",
+          "confidence": 0.52,
+          "rationale": "AI use is confirmed but inference is not separately specified.",
+          "source_ids": [
+            "itrium-programme",
+            "itrium-usine-digitale"
+          ]
+        },
+        {
+          "value": "sovereign_cloud",
+          "evidence_level": "inferred",
+          "confidence": 0.54,
+          "rationale": "ITrium markets a sovereign AI data center, without describing a cloud service or tenant.",
+          "source_ids": [
+            "itrium-programme"
+          ]
+        }
+      ],
+      "sources": [
+        {
+          "source_id": "itrium-programme",
+          "url": "https://itrium.fr/commercialisation/",
+          "publisher": "ITrium / TotaLinuX",
+          "title": "ITrium 1 commercialization and technical concept",
+          "source_type": "company_document",
+          "published_at": null,
+          "retrieved_at": "2026-07-28",
+          "is_primary": true,
+          "scope_note": "compute.cooling; power.pue; workload.ai; scope.building"
+        },
+        {
+          "source_id": "itrium-idf",
+          "url": "https://idf-invest-territoires.fr/itrium-green-data-center-2/",
+          "publisher": "Île-de-France Investissements & Territoires",
+          "title": "ITrium 1 construction start and immersion design",
+          "source_type": "planning_document",
+          "published_at": "2022-07-12",
+          "retrieved_at": "2026-07-28",
+          "is_primary": true,
+          "scope_note": "status.under_construction; compute.cooling; scope.mixed_building"
+        },
+        {
+          "source_id": "itrium-mrae",
+          "url": "https://www.jouy-en-josas.fr/iso_album/avis_mrae_du_23_octobre.pdf",
+          "publisher": "MRAe Île-de-France / Commune de Jouy-en-Josas",
+          "title": "Municipal-plan opinion documenting ITrium construction and immersion",
+          "source_type": "planning_document",
+          "published_at": "2024-10-23",
+          "retrieved_at": "2026-07-28",
+          "is_primary": true,
+          "scope_note": "status.under_construction; compute.cooling"
+        },
+        {
+          "source_id": "itrium-usine-digitale",
+          "url": "https://www.usine-digitale.fr/article/totalinux-installe-le-premier-datacenter-francais-a-refroidissement-par-immersion.N2226978",
+          "publisher": "L'Usine Digitale",
+          "title": "TotaLinuX installs France's first immersion-cooled data center",
+          "source_type": "company_document",
+          "published_at": "2024-02-01",
+          "retrieved_at": "2026-07-28",
+          "is_primary": false,
+          "scope_note": "power.it; compute.server_count; workload.ai; workload.hpc"
+        },
+        {
+          "source_id": "itrium-totalinux",
+          "url": "https://www.totalinux.fr/itrium/",
+          "publisher": "TotaLinuX",
+          "title": "ITrium programme",
+          "source_type": "company_document",
+          "published_at": null,
+          "retrieved_at": "2026-07-28",
+          "is_primary": true,
+          "scope_note": "workload.hpc_ai_context; scope.operator"
+        }
+      ],
+      "gaps": [
+        {
+          "topic": "evidence_gap",
+          "description": "The 1 MW / 1,000-server figure is supporting trade evidence and lacks a matching primary technical sheet.",
+          "negative_searches": [
+            "Reviewed the cited operator/developer and public-administration sources; no more specific defensible claim was found by the 2026-07-28 cutoff."
+          ],
+          "as_of_date": "2026-07-28",
+          "next_trigger": "Recheck when a new primary operator technical sheet, permit, grid filing, tenant announcement, or commissioning notice is published."
+        },
+        {
+          "topic": "evidence_gap",
+          "description": "No processor or accelerator model/vendor, rack count, rack density, grid MW, facility MW, or dated commissioning evidence.",
+          "negative_searches": [
+            "Reviewed the cited operator/developer and public-administration sources; no more specific defensible claim was found by the 2026-07-28 cutoff."
+          ],
+          "as_of_date": "2026-07-28",
+          "next_trigger": "Recheck when a new primary operator technical sheet, permit, grid filing, tenant announcement, or commissioning notice is published."
+        }
+      ]
+    }
+  ]
+}

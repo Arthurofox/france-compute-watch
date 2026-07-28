@@ -1,0 +1,649 @@
+{
+  "schema_version": "1.0",
+  "batch_id": "ai_hyperscale_2026-07-28",
+  "research_cutoff": "2026-07-28",
+  "projects": [
+    {
+      "project_id": "dca75e91-ea32-49ea-8569-c3eb4f9df128",
+      "canonical_name": "AWS Paris Region Cloud Infrastructure Expansion Programme",
+      "scope_type": "expansion",
+      "current_status": "announced",
+      "power_findings": [
+        {"metric":"it_power_mw","evidence_level":"unknown","value_mw":null,"low_mw":null,"high_mw":null,"scope":"programme","method":"No defensible method available.","assumptions":[],"confidence":0.0,"source_ids":["aws-2022","amazon-2026"]},
+        {"metric":"facility_power_mw","evidence_level":"unknown","value_mw":null,"low_mw":null,"high_mw":null,"scope":"programme","method":"No defensible method available.","assumptions":[],"confidence":0.0,"source_ids":["aws-2022","amazon-2026"]},
+        {"metric":"grid_connection_mw","evidence_level":"unknown","value_mw":null,"low_mw":null,"high_mw":null,"scope":"programme","method":"No defensible method available.","assumptions":[],"confidence":0.0,"source_ids":["aws-2022","amazon-2026"]},
+        {"metric":"estimated_it_power_mw","evidence_level":"unknown","value_mw":null,"low_mw":null,"high_mw":null,"scope":"programme","method":"No site list, facility load, grid allocation, or PUE supports a bounded estimate.","assumptions":[],"confidence":0.0,"source_ids":["aws-2022","amazon-2026"]}
+      ],
+      "compute_findings": [
+        {"component":"platform","value":{"assertion_type":"capability","description":"AWS cloud and AI capacity expansion; no hardware deployment is allocated to the Paris programme.","vendor":"AWS","model":null,"quantity":null,"unit":null},"evidence_level":"confirmed","confidence":0.9,"rationale":"Primary releases confirm cloud/AI infrastructure expansion but name no CPU, GPU, Trainium, Inferentia, TPU, FPGA, rack-density, or cooling deployment.","source_ids":["aws-2022","amazon-2026"]}
+      ],
+      "workload_findings": [
+        {"value":"cloud_general_purpose","evidence_level":"confirmed","confidence":0.95,"rationale":"AWS explicitly describes expansion of the AWS Europe (Paris) Region and French cloud capacity.","source_ids":["aws-2022","amazon-2026"]},
+        {"value":"ai_training","evidence_level":"inferred","confidence":0.65,"rationale":"The 2026 release says AI capacity will expand, but does not break out training, inference, or the Paris share.","source_ids":["amazon-2026"]},
+        {"value":"ai_inference","evidence_level":"inferred","confidence":0.65,"rationale":"The 2026 release says AI capacity will expand, but does not break out training, inference, or the Paris share.","source_ids":["amazon-2026"]}
+      ],
+      "sources": [
+        {"source_id":"aws-2022","url":"https://aws.amazon.com/fr/blogs/france/amazon-web-services-investit-en-france-sur-le-long-terme","publisher":"Amazon Web Services","title":"Amazon Web Services invests in France for the long term","source_type":"operator_press_release","published_at":"2022-09-27","retrieved_at":"2026-07-28","is_primary":true,"scope_note":"Supports the Paris Region programme and investment horizon; no MW or hardware allocation."},
+        {"source_id":"amazon-2026","url":"https://www.aboutamazon.fr/amazon-annonce-un-plan-dinvestissement-de-plus-de-15-milliards-deuros-en-france-qui-creera-plus-de-7-000-emplois-en-cdi","publisher":"Amazon France","title":"Amazon announces more than EUR 15 billion investment plan in France","source_type":"operator_press_release","published_at":"2026-05-05","retrieved_at":"2026-07-28","is_primary":true,"scope_note":"Confirms French cloud and AI capacity expansion; the EUR 15bn package also includes logistics and cannot be assigned wholly to AWS or Paris."}
+      ],
+      "gaps": [
+        {"topic":"power","description":"No Paris-programme IT, facility, grid, site count, or PUE disclosure.","negative_searches":["AWS and Amazon France investment pages checked through 2026-07-28."],"as_of_date":"2026-07-28","next_trigger":"A Paris-region site, grid, or capacity disclosure."},
+        {"topic":"compute","description":"No programme-specific CPU/GPU/ASIC/FPGA model, count, rack density, or cooling design.","negative_searches":["Did not transfer globally available AWS silicon or services to French physical infrastructure."],"as_of_date":"2026-07-28","next_trigger":"A France-region physical hardware or facility-design disclosure."}
+      ]
+    },
+    {
+      "project_id": "e48c5004-f913-4646-a792-b88f3c6d1c27",
+      "canonical_name": "Campus AI France Network Programme",
+      "scope_type": "expansion",
+      "current_status": "announced",
+      "power_findings": [
+        {"metric":"it_power_mw","evidence_level":"unknown","value_mw":null,"low_mw":null,"high_mw":null,"scope":"programme","method":"The source says compute capacity, not IT load.","assumptions":[],"confidence":0.0,"source_ids":["mgx-network-2026"]},
+        {"metric":"facility_power_mw","evidence_level":"unknown","value_mw":null,"low_mw":null,"high_mw":null,"scope":"programme","method":"MGX's up-to-3 GW compute-capacity ceiling is not facility input and is therefore not mapped to a power metric.","assumptions":["The historical 3 GW figure includes Fouju and future unnamed AI factories."],"confidence":0.0,"source_ids":["mgx-network-2026"]},
+        {"metric":"grid_connection_mw","evidence_level":"unknown","value_mw":null,"low_mw":null,"high_mw":null,"scope":"programme","method":"No defensible method available.","assumptions":[],"confidence":0.0,"source_ids":["mgx-network-2026"]},
+        {"metric":"estimated_it_power_mw","evidence_level":"unknown","value_mw":null,"low_mw":null,"high_mw":null,"scope":"programme","method":"No site inventory or typed electrical inputs; Fouju capacity must not be added again.","assumptions":[],"confidence":0.0,"source_ids":["mgx-network-2026"]}
+      ],
+      "compute_findings": [
+        {"component":"platform","value":{"assertion_type":"capability","description":"Planned national network of AI factories; no site-specific deployed hardware is disclosed.","vendor":null,"model":null,"quantity":null,"unit":null},"evidence_level":"confirmed","confidence":0.9,"rationale":"MGX confirms the network purpose. The founders' NVIDIA relationship is not deployment proof.","source_ids":["mgx-network-2026"]}
+      ],
+      "workload_findings": [
+        {"value":"ai_training","evidence_level":"inferred","confidence":0.8,"rationale":"AI-factory and Mistral partnership positioning strongly supports training demand, but no programme workload split is published.","source_ids":["mgx-network-2026"]},
+        {"value":"ai_inference","evidence_level":"inferred","confidence":0.7,"rationale":"AI-factory positioning supports inference capability but no customer allocation is published.","source_ids":["mgx-network-2026"]},
+        {"value":"sovereign_cloud","evidence_level":"inferred","confidence":0.75,"rationale":"The programme is framed as European sovereign AI infrastructure, without a formal cloud certification or tenant list.","source_ids":["mgx-network-2026"]}
+      ],
+      "sources": [
+        {"source_id":"mgx-network-2026","url":"https://www.mgx.ae/news-insights/bpifrance-mistral-and-mgx-expand-campus-ai-across-france-deliver-3-gw-network-ai","publisher":"MGX","title":"Bpifrance, Mistral and MGX expand Campus AI across France","source_type":"operator_press_release","published_at":"2026-06-01","retrieved_at":"2026-07-28","is_primary":true,"scope_note":"Supports an up-to-3 GW nationwide compute-capacity network; no site allocations beyond separate project disclosures."}
+      ],
+      "gaps": [
+        {"topic":"scope","description":"MGX announces up to 3 GW of compute capacity, but future sites, phase allocations, and mapping to IT/facility/grid power are undisclosed; 3 GW is excluded from typed power aggregation.","negative_searches":["No additional primary site list or typed MW breakdown found."],"as_of_date":"2026-07-28","next_trigger":"A primary site list with typed capacity allocations."},
+        {"topic":"compute","description":"No deployed chip vendor/model/count, density, or cooling design at programme scope.","negative_searches":["NVIDIA's founder role was not treated as hardware deployment."],"as_of_date":"2026-07-28","next_trigger":"A site-specific procurement or deployment announcement."}
+      ]
+    },
+    {
+      "project_id": "e53aa880-f135-48b0-9203-3a598d417dac",
+      "canonical_name": "Fluidstack France AI Supercomputer Programme",
+      "scope_type": "expansion",
+      "current_status": "announced",
+      "power_findings": [
+        {"metric":"it_power_mw","evidence_level":"unknown","value_mw":null,"low_mw":null,"high_mw":null,"scope":"programme","method":"The historical 1 GW announcement was not explicitly IT load.","assumptions":[],"confidence":0.0,"source_ids":["elysee-ai-2025","bloomberg-fluidstack-2026"]},
+        {"metric":"facility_power_mw","evidence_level":"unknown","value_mw":null,"low_mw":null,"high_mw":null,"scope":"programme","method":"The historical 1 GW supercomputer-capacity announcement is not facility input; 2026 withdrawal reporting also makes it inactive and excluded from current aggregation.","assumptions":["Not current deliverable capacity.","Top-level status remains the frozen cohort value pending a separate status-review action."],"confidence":0.0,"source_ids":["elysee-ai-2025","bloomberg-fluidstack-2026"]},
+        {"metric":"grid_connection_mw","evidence_level":"unknown","value_mw":null,"low_mw":null,"high_mw":null,"scope":"programme","method":"No defensible method available.","assumptions":[],"confidence":0.0,"source_ids":["elysee-ai-2025","bloomberg-fluidstack-2026"]},
+        {"metric":"estimated_it_power_mw","evidence_level":"unknown","value_mw":null,"low_mw":null,"high_mw":null,"scope":"programme","method":"Cancelled, unlocated programme with no facility design or PUE.","assumptions":[],"confidence":0.0,"source_ids":["bloomberg-fluidstack-2026","dcd-fluidstack-2026"]}
+      ],
+      "compute_findings": [
+        {"component":"platform","value":{"assertion_type":"capability","description":"Historical proposal for a decarbonized AI supercomputer; no deployed programme hardware.","vendor":"Fluidstack","model":null,"quantity":null,"unit":null},"evidence_level":"confirmed","confidence":0.85,"rationale":"The proposal was announced, but later reporting says Fluidstack withdrew before a physical site or deployed cluster was verified.","source_ids":["elysee-ai-2025","bloomberg-fluidstack-2026"]}
+      ],
+      "workload_findings": [
+        {"value":"ai_training","evidence_level":"inferred","confidence":0.7,"rationale":"AI-supercomputer positioning strongly suggests training, but the announcement did not publish an explicit workload allocation and no deployment followed.","source_ids":["elysee-ai-2025"]}
+      ],
+      "sources": [
+        {"source_id":"elysee-ai-2025","url":"https://www.elysee.fr/admin/upload/default/0001/17/23058aa82354edfd8a30ff11b57b36f2801504f3.pdf","publisher":"Élysée","title":"Make France an AI power — investment overview","source_type":"government_open_data","published_at":"2025-02-10","retrieved_at":"2026-07-28","is_primary":true,"scope_note":"Historical 1 GW and EUR 10bn Fluidstack programme announcement."},
+        {"source_id":"bloomberg-fluidstack-2026","url":"https://www.bloomberg.com/news/articles/2026-03-18/fluidstack-drops-out-of-marquee-10-billion-ai-project-in-france","publisher":"Bloomberg","title":"Fluidstack Drops Out of Marquee EUR 10 Billion AI Project in France","source_type":"general_press","published_at":"2026-03-18","retrieved_at":"2026-07-28","is_primary":false,"scope_note":"Reports Fluidstack withdrawal from the 1 GW France programme; key current-status source."},
+        {"source_id":"dcd-fluidstack-2026","url":"https://www.datacenterdynamics.com/en/news/fluidstack-drops-projects-in-france-to-focus-on-us-report/","publisher":"Data Center Dynamics","title":"Fluidstack drops data center projects in France to focus on US","source_type":"trade_press","published_at":"2026-03-19","retrieved_at":"2026-07-28","is_primary":false,"scope_note":"Secondary corroboration of withdrawal; notes the original MoU was non-binding."}
+      ],
+      "gaps": [
+        {"topic":"status","description":"The database status remains announced, but Bloomberg and DCD report that Fluidstack withdrew; propose review to cancelled while excluding the ambiguous historical 1 GW supercomputer-capacity figure from typed/current aggregates.","negative_searches":["No direct Fluidstack cancellation notice was located.","Fluidstack's current newsroom/homepage contains no active France programme page."],"as_of_date":"2026-07-28","next_trigger":"Direct Fluidstack or French-government confirmation of cancellation, transfer, or replacement sponsor."},
+        {"topic":"scope","description":"No final municipality, land, grid instrument, permits, or hardware procurement was verified.","negative_searches":["No programme-to-site allocation attempted."],"as_of_date":"2026-07-28","next_trigger":"A named successor, physical site, or formal termination instrument."}
+      ]
+    },
+    {
+      "project_id": "543c7713-5a9b-4a63-a676-c1d27b31e642",
+      "canonical_name": "GazelEnergie Saint-Avold Data Center",
+      "scope_type": "new_campus",
+      "current_status": "announced",
+      "power_findings": [
+        {"metric":"it_power_mw","evidence_level":"unknown","value_mw":null,"low_mw":null,"high_mw":null,"scope":"campus","method":"The announced ceiling is not labelled IT.","assumptions":[],"confidence":0.0,"source_ids":["afp-gazel-2025"]},
+        {"metric":"facility_power_mw","evidence_level":"declared","value_mw":300,"low_mw":null,"high_mw":null,"scope":"campus","method":"Retained as an eventual site-capacity ceiling in AFP/GazelEnergie wording.","assumptions":["No selected tenant or phase schedule."],"confidence":0.84,"source_ids":["afp-gazel-2025"]},
+        {"metric":"grid_connection_mw","evidence_level":"unknown","value_mw":null,"low_mw":null,"high_mw":null,"scope":"campus","method":"No defensible method available.","assumptions":[],"confidence":0.0,"source_ids":["afp-gazel-2025","georisques-gazel-2026"]},
+        {"metric":"estimated_it_power_mw","evidence_level":"unknown","value_mw":null,"low_mw":null,"high_mw":null,"scope":"campus","method":"No PUE, building plan, or contracted operator supports a bound.","assumptions":[],"confidence":0.0,"source_ids":["afp-gazel-2025"]}
+      ],
+      "compute_findings": [
+        {"component":"platform","value":{"assertion_type":"capability","description":"Undesigned data-center opportunity at a redeveloping energy site.","vendor":null,"model":null,"quantity":null,"unit":null},"evidence_level":"unknown","confidence":0.0,"rationale":"No operator, compute platform, chip deployment, rack density, or cooling design is published.","source_ids":["afp-gazel-2025"]}
+      ],
+      "workload_findings": [
+        {"value":"unknown","evidence_level":"unknown","confidence":0.0,"rationale":"The source says data centers but does not identify AI, cloud, colocation, HPC, enterprise, or edge tenants.","source_ids":["afp-gazel-2025"]}
+      ],
+      "sources": [
+        {"source_id":"afp-gazel-2025","url":"https://www.connaissancedesenergies.org/afp/gazelenergie-annonce-un-projet-de-data-center-sur-le-site-de-la-centrale-charbon-de-saint-avold-250902","publisher":"Connaissance des Énergies / AFP","title":"GazelEnergie announces a data-center project at Saint-Avold","source_type":"general_press","published_at":"2025-09-02","retrieved_at":"2026-07-28","is_primary":false,"scope_note":"Only located source for the up-to-300 MW site opportunity and 2028 ambition."},
+        {"source_id":"georisques-gazel-2026","url":"https://www.georisques.gouv.fr/risques/installations/donnees/details/0006207853","publisher":"Géorisques","title":"GAZELENERGIE GENERATION — Centrale Émile Huchet","source_type":"government_open_data","published_at":null,"retrieved_at":"2026-07-28","is_primary":true,"scope_note":"Confirms the existing regulated industrial site, not a data-center authorization or capacity."}
+      ],
+      "gaps": [
+        {"topic":"project_maturity","description":"No selected operator, land instrument, permit, grid agreement, or construction evidence.","negative_searches":["GazelEnergie site and Géorisques records checked; current site material focuses on battery and hydrogen projects."],"as_of_date":"2026-07-28","next_trigger":"Selection of a data-center partner or an administrative/grid filing."},
+        {"topic":"compute","description":"All hardware, workloads, rack density, and cooling remain unknown.","negative_searches":["No site-specific technology disclosure found."],"as_of_date":"2026-07-28","next_trigger":"An operator design or tenant announcement."}
+      ]
+    },
+    {
+      "project_id": "b39aa7b8-697d-4f87-b920-ca05a284451a",
+      "canonical_name": "Microsoft Marseille Existing Cloud and AI Infrastructure Expansion",
+      "scope_type": "expansion",
+      "current_status": "announced",
+      "power_findings": [
+        {"metric":"it_power_mw","evidence_level":"unknown","value_mw":null,"low_mw":null,"high_mw":null,"scope":"expansion","method":"No defensible method available.","assumptions":[],"confidence":0.0,"source_ids":["microsoft-france-2024","elysee-choose-france-2024"]},
+        {"metric":"facility_power_mw","evidence_level":"unknown","value_mw":null,"low_mw":null,"high_mw":null,"scope":"expansion","method":"No defensible method available.","assumptions":[],"confidence":0.0,"source_ids":["microsoft-france-2024"]},
+        {"metric":"grid_connection_mw","evidence_level":"unknown","value_mw":null,"low_mw":null,"high_mw":null,"scope":"expansion","method":"No defensible method available.","assumptions":[],"confidence":0.0,"source_ids":["microsoft-france-2024"]},
+        {"metric":"estimated_it_power_mw","evidence_level":"unknown","value_mw":null,"low_mw":null,"high_mw":null,"scope":"expansion","method":"No Marseille allocation of the national investment or 25,000-GPU target.","assumptions":[],"confidence":0.0,"source_ids":["microsoft-france-2024"]}
+      ],
+      "compute_findings": [
+        {"component":"gpu","value":{"assertion_type":"capability","description":"National GPU capacity is planned; Marseille count, model, and delivery are undisclosed.","vendor":null,"model":null,"quantity":null,"unit":null},"evidence_level":"inferred","confidence":0.55,"rationale":"Microsoft couples the France-wide target of up to 25,000 advanced GPUs with Paris/Marseille expansions and a new Grand Est campus, but provides no site allocation or regional deployment proof.","source_ids":["microsoft-france-2024"]},
+        {"component":"platform","value":{"assertion_type":"capability","description":"Existing Microsoft Azure/Cloud region expansion.","vendor":"Microsoft","model":"Azure","quantity":null,"unit":null},"evidence_level":"confirmed","confidence":0.9,"rationale":"Microsoft explicitly describes expanding existing cloud and AI infrastructure in Marseille.","source_ids":["microsoft-france-2024"]}
+      ],
+      "workload_findings": [
+        {"value":"cloud_general_purpose","evidence_level":"confirmed","confidence":0.95,"rationale":"The Marseille region already provides Microsoft cloud services and is explicitly in the expansion scope.","source_ids":["microsoft-france-2024"]},
+        {"value":"ai_training","evidence_level":"inferred","confidence":0.6,"rationale":"National AI/GPU expansion includes Marseille, but no workload split is assigned.","source_ids":["microsoft-france-2024"]},
+        {"value":"ai_inference","evidence_level":"inferred","confidence":0.6,"rationale":"National AI/GPU expansion includes Marseille, but no workload split is assigned.","source_ids":["microsoft-france-2024"]}
+      ],
+      "sources": [
+        {"source_id":"microsoft-france-2024","url":"https://news.microsoft.com/fr-fr/2024/05/13/microsoft-annonce-son-investissement-en-france-le-plus-important-a-ce-jour-pour-accelerer-ladoption-de-lia-les-competences-et-linnovation/","publisher":"Microsoft","title":"Microsoft announces its largest investment in France","source_type":"operator_press_release","published_at":"2024-05-13","retrieved_at":"2026-07-28","is_primary":true,"scope_note":"Confirms Marseille expansion and a nationwide 25,000-GPU target; no regional allocation."},
+        {"source_id":"elysee-choose-france-2024","url":"https://www.elysee.fr/admin/upload/default/0001/16/63d434034d727df8380d6579c1cd517b3afcdca8.pdf","publisher":"Élysée","title":"Choose France 2024 Investment Projects","source_type":"government_open_data","published_at":"2024-05-13","retrieved_at":"2026-07-28","is_primary":true,"scope_note":"Independent government confirmation of Paris and Marseille expansion; no MW or hardware allocation."}
+      ],
+      "gaps": [
+        {"topic":"scope","description":"Physical campus/building, phase, MW, grid, and construction scope are not disclosed.","negative_searches":["No residual share of EUR 4bn or 25,000 GPUs assigned to Marseille."],"as_of_date":"2026-07-28","next_trigger":"A Marseille-specific facility, grid, or GPU allocation."},
+        {"topic":"compute","description":"GPU vendor/model/count, CPU/ASIC/FPGA/TPU, density, and cooling are unknown at Marseille scope.","negative_searches":["National Azure capability was not treated as installed site hardware."],"as_of_date":"2026-07-28","next_trigger":"A site-specific procurement or commissioning statement."}
+      ]
+    },
+    {
+      "project_id": "f76a9876-d815-4e75-a72a-f4ec8a44f31e",
+      "canonical_name": "Microsoft Paris Existing Cloud and AI Infrastructure Expansion",
+      "scope_type": "expansion",
+      "current_status": "announced",
+      "power_findings": [
+        {"metric":"it_power_mw","evidence_level":"unknown","value_mw":null,"low_mw":null,"high_mw":null,"scope":"expansion","method":"No defensible method available.","assumptions":[],"confidence":0.0,"source_ids":["microsoft-france-2024","elysee-choose-france-2024"]},
+        {"metric":"facility_power_mw","evidence_level":"unknown","value_mw":null,"low_mw":null,"high_mw":null,"scope":"expansion","method":"No defensible method available.","assumptions":[],"confidence":0.0,"source_ids":["microsoft-france-2024"]},
+        {"metric":"grid_connection_mw","evidence_level":"unknown","value_mw":null,"low_mw":null,"high_mw":null,"scope":"expansion","method":"No defensible method available.","assumptions":[],"confidence":0.0,"source_ids":["microsoft-france-2024"]},
+        {"metric":"estimated_it_power_mw","evidence_level":"unknown","value_mw":null,"low_mw":null,"high_mw":null,"scope":"expansion","method":"No Paris allocation of the national investment or 25,000-GPU target.","assumptions":[],"confidence":0.0,"source_ids":["microsoft-france-2024"]}
+      ],
+      "compute_findings": [
+        {"component":"gpu","value":{"assertion_type":"capability","description":"National GPU capacity is planned; Paris count, model, campus, and delivery are undisclosed.","vendor":null,"model":null,"quantity":null,"unit":null},"evidence_level":"inferred","confidence":0.55,"rationale":"Microsoft couples the France-wide GPU target with regional expansion but does not allocate it to Paris or prove regional deployment.","source_ids":["microsoft-france-2024"]},
+        {"component":"platform","value":{"assertion_type":"capability","description":"Existing Microsoft Azure/Cloud region expansion.","vendor":"Microsoft","model":"Azure","quantity":null,"unit":null},"evidence_level":"confirmed","confidence":0.9,"rationale":"Microsoft explicitly describes expanding existing cloud and AI infrastructure in Paris.","source_ids":["microsoft-france-2024"]}
+      ],
+      "workload_findings": [
+        {"value":"cloud_general_purpose","evidence_level":"confirmed","confidence":0.95,"rationale":"The Paris region already provides Microsoft cloud services and is explicitly in expansion scope.","source_ids":["microsoft-france-2024"]},
+        {"value":"ai_training","evidence_level":"inferred","confidence":0.6,"rationale":"National AI/GPU expansion includes Paris, but no workload split is assigned.","source_ids":["microsoft-france-2024"]},
+        {"value":"ai_inference","evidence_level":"inferred","confidence":0.6,"rationale":"National AI/GPU expansion includes Paris, but no workload split is assigned.","source_ids":["microsoft-france-2024"]}
+      ],
+      "sources": [
+        {"source_id":"microsoft-france-2024","url":"https://news.microsoft.com/fr-fr/2024/05/13/microsoft-annonce-son-investissement-en-france-le-plus-important-a-ce-jour-pour-accelerer-ladoption-de-lia-les-competences-et-linnovation/","publisher":"Microsoft","title":"Microsoft announces its largest investment in France","source_type":"operator_press_release","published_at":"2024-05-13","retrieved_at":"2026-07-28","is_primary":true,"scope_note":"Confirms Paris expansion and nationwide 25,000-GPU target; no campus or regional allocation."},
+        {"source_id":"elysee-choose-france-2024","url":"https://www.elysee.fr/admin/upload/default/0001/16/63d434034d727df8380d6579c1cd517b3afcdca8.pdf","publisher":"Élysée","title":"Choose France 2024 Investment Projects","source_type":"government_open_data","published_at":"2024-05-13","retrieved_at":"2026-07-28","is_primary":true,"scope_note":"Government confirmation of Paris/Marseille expansion; no MW or hardware allocation."}
+      ],
+      "gaps": [
+        {"topic":"scope","description":"Physical campuses/buildings, phases, MW, grid, and construction scope are not disclosed.","negative_searches":["No residual share of EUR 4bn or 25,000 GPUs assigned to Paris."],"as_of_date":"2026-07-28","next_trigger":"A Paris-specific facility, grid, or GPU allocation."},
+        {"topic":"compute","description":"GPU vendor/model/count, CPU/ASIC/FPGA/TPU, density, and cooling remain unknown at Paris scope.","negative_searches":["Regional service availability was not treated as physical deployment evidence."],"as_of_date":"2026-07-28","next_trigger":"A site-specific procurement or commissioning statement."}
+      ]
+    },
+    {
+      "project_id": "2a0474ce-fa37-4677-a55f-f7785675f0b8",
+      "canonical_name": "SoftBank France AI Data Center Programme",
+      "scope_type": "expansion",
+      "current_status": "announced",
+      "power_findings": [
+        {"metric":"it_power_mw","evidence_level":"unknown","value_mw":null,"low_mw":null,"high_mw":null,"scope":"programme","method":"SoftBank says AI data-center capacity, not IT load.","assumptions":[],"confidence":0.0,"source_ids":["softbank-france-2026","schneider-softbank-2026"]},
+        {"metric":"facility_power_mw","evidence_level":"declared","value_mw":5000,"low_mw":null,"high_mw":null,"scope":"programme","method":"National announced AI data-center capacity ceiling; includes the separately tracked first-phase sites.","assumptions":["Not additive to the 3.1 GW first phase."],"confidence":0.97,"source_ids":["softbank-france-2026"]},
+        {"metric":"facility_power_mw","evidence_level":"declared","value_mw":3100,"low_mw":null,"high_mw":null,"scope":"phase","method":"Hauts-de-France first-phase envelope across Loon-Plage, Bosquel, and Bouchain.","assumptions":["No residual site allocation."],"confidence":0.97,"source_ids":["softbank-france-2026","schneider-softbank-2026"]},
+        {"metric":"grid_connection_mw","evidence_level":"unknown","value_mw":null,"low_mw":null,"high_mw":null,"scope":"programme","method":"No defensible method available.","assumptions":[],"confidence":0.0,"source_ids":["softbank-france-2026"]},
+        {"metric":"estimated_it_power_mw","evidence_level":"unknown","value_mw":null,"low_mw":null,"high_mw":null,"scope":"programme","method":"No typed IT share or PUE, and site envelopes overlap the programme.","assumptions":[],"confidence":0.0,"source_ids":["softbank-france-2026"]}
+      ],
+      "compute_findings": [
+        {"component":"platform","value":{"assertion_type":"capability","description":"Programme for high-performance AI infrastructure; hardware architecture is undisclosed.","vendor":null,"model":null,"quantity":null,"unit":null},"evidence_level":"confirmed","confidence":0.9,"rationale":"SoftBank confirms the AI/HPC capacity programme. Schneider supplies power modules, not compute hardware.","source_ids":["softbank-france-2026","schneider-softbank-2026"]},
+        {"component":"cooling","value":{"assertion_type":"capability","description":"Cooling technology not selected or disclosed at programme scope.","vendor":null,"model":null,"quantity":null,"unit":null},"evidence_level":"unknown","confidence":0.0,"rationale":"The Schneider partnership concerns electrical and prefabricated power infrastructure; it does not prove cooling design.","source_ids":["schneider-softbank-2026"]}
+      ],
+      "workload_findings": [
+        {"value":"ai_training","evidence_level":"inferred","confidence":0.85,"rationale":"Large-scale AI compute and model-builder demand imply training, but no programme workload split is disclosed.","source_ids":["softbank-france-2026"]},
+        {"value":"ai_inference","evidence_level":"inferred","confidence":0.8,"rationale":"SoftBank names AI companies, cloud providers, enterprises, public institutions, and research users, without allocation.","source_ids":["softbank-france-2026"]},
+        {"value":"hpc_scientific","evidence_level":"inferred","confidence":0.65,"rationale":"SoftBank mentions high-performance computing demand broadly, but no scientific-HPC tenant or workload allocation is published.","source_ids":["softbank-france-2026"]}
+      ],
+      "sources": [
+        {"source_id":"softbank-france-2026","url":"https://group.softbank/en/news/press/20260531_0","publisher":"SoftBank Group","title":"SoftBank Group to Build 5 GW of AI Data Center Capacity in France","source_type":"operator_press_release","published_at":"2026-05-31","retrieved_at":"2026-07-28","is_primary":true,"scope_note":"National 5 GW ceiling, 3.1 GW first phase, three named sites, and broad user groups; no site residuals or IT semantics."},
+        {"source_id":"schneider-softbank-2026","url":"https://www.se.com/fr/fr/about-us/newsroom/news/press-releases/Schneider-Electric-partenaire-technologique-et-industriel-strat%C3%A9gique-du-projet-d%E2%80%99investissement-de-SoftBank-pour-acc%C3%A9l%C3%A9rer-les-infrastructures-d%E2%80%99intelligence-artificielle-en-France-6a1b2cdded5d7c21ae0f3dbc","publisher":"Schneider Electric","title":"Schneider Electric strategic technology and industrial partner for SoftBank France","source_type":"company_document","published_at":"2026-05-30","retrieved_at":"2026-07-28","is_primary":true,"scope_note":"Confirms first-phase envelope and power-module industrial partnership; not compute hardware deployment."}
+      ],
+      "gaps": [
+        {"topic":"power","description":"No IT-load semantics, national grid instrument, or site allocation for the full programme.","negative_searches":["Did not assign the 1.7 GW arithmetic remainder to Loon-Plage."],"as_of_date":"2026-07-28","next_trigger":"Typed site allocations or project-specific connection instruments."},
+        {"topic":"compute","description":"No CPU/GPU/ASIC/TPU/FPGA vendor, model, count, rack density, or selected cooling design.","negative_searches":["Arm ownership and Schneider partnership were not treated as installed compute."],"as_of_date":"2026-07-28","next_trigger":"A site-specific compute or cooling procurement disclosure."}
+      ]
+    },
+    {
+      "project_id": "4401e86c-8c52-483d-9fd7-13ab789d2d8a",
+      "canonical_name": "BXIA Bordeaux-Lac AI Campus",
+      "scope_type": "new_campus",
+      "current_status": "planning",
+      "power_findings": [
+        {"metric":"it_power_mw","evidence_level":"declared","value_mw":250,"low_mw":null,"high_mw":null,"scope":"campus","method":"Trade report explicitly labels 250 MW as IT capacity across five buildings.","assumptions":["50 MW per building is reported, not independently verified."],"confidence":0.82,"source_ids":["dcd-bxia-2026"]},
+        {"metric":"facility_power_mw","evidence_level":"unknown","value_mw":null,"low_mw":null,"high_mw":null,"scope":"campus","method":"No facility-input capacity is disclosed separately from IT and grid availability.","assumptions":[],"confidence":0.0,"source_ids":["dcd-bxia-2026"]},
+        {"metric":"grid_connection_mw","evidence_level":"unknown","value_mw":null,"low_mw":null,"high_mw":null,"scope":"campus","method":"A secondary source reports 380 MW of power available, but does not establish grid-connection semantics, contract stage, or network operator.","assumptions":[],"confidence":0.0,"source_ids":["dcd-bxia-2026"]},
+        {"metric":"estimated_it_power_mw","evidence_level":"unknown","value_mw":null,"low_mw":null,"high_mw":null,"scope":"campus","method":"Declared IT capacity exists; no separate estimate is required.","assumptions":[],"confidence":0.0,"source_ids":["dcd-bxia-2026"]}
+      ],
+      "compute_findings": [
+        {"component":"platform","value":{"assertion_type":"capability","description":"Proposed sovereign AI campus and supercomputer; deployment architecture undisclosed.","vendor":null,"model":null,"quantity":null,"unit":null},"evidence_level":"inferred","confidence":0.65,"rationale":"Trade reporting supports the design purpose, but no primary developer specification or hardware order was found.","source_ids":["dcd-bxia-2026"]},
+        {"component":"cooling","value":{"assertion_type":"capability","description":"Closed-loop water system reported for the proposed design.","vendor":null,"model":null,"quantity":null,"unit":null},"evidence_level":"inferred","confidence":0.55,"rationale":"A secondary summary reports closed-loop cooling; no primary design dossier was located.","source_ids":["dcd-bxia-2026"]}
+      ],
+      "workload_findings": [
+        {"value":"ai_training","evidence_level":"inferred","confidence":0.75,"rationale":"Sovereign AI and supercomputer positioning imply training, but no signed tenant or workload allocation is published.","source_ids":["dcd-bxia-2026"]},
+        {"value":"sovereign_cloud","evidence_level":"inferred","confidence":0.75,"rationale":"The project is presented as sovereign AI infrastructure, without an operator certification or customer contract.","source_ids":["dcd-bxia-2026"]}
+      ],
+      "sources": [
+        {"source_id":"dcd-bxia-2026","url":"https://www.datacenterdynamics.com/en/news/250mw-data-center-planned-for-bordeaux-france-to-boost-national-ai-capabilities/","publisher":"Data Center Dynamics","title":"250MW data center planned for Bordeaux, France","source_type":"trade_press","published_at":"2026-01-28","retrieved_at":"2026-07-28","is_primary":false,"scope_note":"Only located detailed source: 250 MW IT, 380 MW site power, five buildings, AI purpose, and planning stage."}
+      ],
+      "gaps": [
+        {"topic":"source_quality","description":"No primary NFU/Osae, Bordeaux Métropole, grid, permit, or environmental dossier was located; the reported 380 MW remains ambiguous site power, not a grid claim.","negative_searches":["Developer/operator and municipal searches returned secondary coverage but no technical primary publication."],"as_of_date":"2026-07-28","next_trigger":"A council decision, land instrument, permit, grid agreement, or developer technical page."},
+        {"topic":"compute","description":"No deployed GPU/CPU/TPU/ASIC/FPGA vendor, model, count, rack density, or verified cooling specification.","negative_searches":["Named prospective users were not treated as tenants or hardware evidence."],"as_of_date":"2026-07-28","next_trigger":"A tenant contract or primary technical design."}
+      ]
+    },
+    {
+      "project_id": "992e4ce3-ffa7-4b30-bae8-36babcbc0e90",
+      "canonical_name": "Campus AI Fouju Campus",
+      "scope_type": "new_campus",
+      "current_status": "planning",
+      "power_findings": [
+        {"metric":"it_power_mw","evidence_level":"declared","value_mw":848,"low_mw":null,"high_mw":null,"scope":"campus","method":"Administrative submitted design total across eleven buildings.","assumptions":["Not a commissioned value."],"confidence":0.95,"source_ids":["mrae-fouju-2026"]},
+        {"metric":"facility_power_mw","evidence_level":"declared","value_mw":1400,"low_mw":null,"high_mw":null,"scope":"campus","method":"Eventual campus capacity in owner and Bpifrance announcements; retained as total electricity, not IT.","assumptions":["Ultimate envelope, not delivered capacity."],"confidence":0.96,"source_ids":["campus-ai-project","bpifrance-fouju-2025"]},
+        {"metric":"facility_power_mw","evidence_level":"declared","value_mw":1200,"low_mw":null,"high_mw":null,"scope":"campus","method":"Approximate full-design electrical demand in the MRAe opinion; not reconciled arithmetically with the 1.4 GW ambition.","assumptions":[],"confidence":0.9,"source_ids":["mrae-fouju-2026"]},
+        {"metric":"grid_connection_mw","evidence_level":"declared","value_mw":240,"low_mw":null,"high_mw":null,"scope":"phase","method":"RTE first connection tier targeted by end-2027.","assumptions":["Target is not evidence of delivery."],"confidence":0.97,"source_ids":["rte-fouju-2026"]},
+        {"metric":"grid_connection_mw","evidence_level":"declared","value_mw":700,"low_mw":null,"high_mw":null,"scope":"phase","method":"RTE second tier before end-2029 and separately documented Phase 1 contracted power.","assumptions":["Nested inside the 1.4 GW campus envelope."],"confidence":0.97,"source_ids":["rte-fouju-2026","campus-ai-project"]},
+        {"metric":"grid_connection_mw","evidence_level":"declared","value_mw":1400,"low_mw":null,"high_mw":null,"scope":"campus","method":"Future infrastructure envelope designed by RTE to permit eventual 1.4 GW supply; 240 and 700 MW are nested tiers and must not be added.","assumptions":["Not an energized or currently available connection."],"confidence":0.95,"source_ids":["rte-fouju-2026"]},
+        {"metric":"estimated_it_power_mw","evidence_level":"unknown","value_mw":null,"low_mw":null,"high_mw":null,"scope":"campus","method":"A declared 848 MW administrative IT design exists; no estimate replaces it.","assumptions":[],"confidence":0.0,"source_ids":["mrae-fouju-2026"]}
+      ],
+      "compute_findings": [
+        {"component":"platform","value":{"assertion_type":"capability","description":"AI-factory campus backed by MGX, Bpifrance, Mistral AI, and NVIDIA; no campus-wide deployed chip inventory.","vendor":null,"model":null,"quantity":null,"unit":null},"evidence_level":"confirmed","confidence":0.9,"rationale":"The partnership and AI-campus purpose are primary-source facts; NVIDIA participation is not a hardware deployment claim.","source_ids":["bpifrance-fouju-2025","campus-ai-project"]},
+        {"component":"cooling","value":{"assertion_type":"capability","description":"DC1 is designed water-free; later-building cooling may differ and cannot be generalized campus-wide.","vendor":null,"model":null,"quantity":null,"unit":null},"evidence_level":"confirmed","confidence":0.9,"rationale":"MRAe provides a building-specific cooling boundary, not a campus-wide cooling system.","source_ids":["mrae-fouju-2026"]}
+      ],
+      "workload_findings": [
+        {"value":"ai_training","evidence_level":"inferred","confidence":0.85,"rationale":"AI-campus purpose and Mistral tenancy strongly support training, but no campus capacity split is disclosed.","source_ids":["bpifrance-fouju-2025","campus-ai-project"]},
+        {"value":"ai_inference","evidence_level":"inferred","confidence":0.75,"rationale":"AI factory capability supports inference, but no tenant-by-workload allocation is published.","source_ids":["bpifrance-fouju-2025"]},
+        {"value":"sovereign_cloud","evidence_level":"inferred","confidence":0.8,"rationale":"The campus is positioned as European sovereign AI infrastructure, without a formal certification in the reviewed sources.","source_ids":["bpifrance-fouju-2025"]}
+      ],
+      "sources": [
+        {"source_id":"campus-ai-project","url":"https://www.concertation-campus-ia.fr/fr/comprendre-le-projet","publisher":"Campus AI","title":"Understand the Campus AI project","source_type":"company_document","published_at":null,"retrieved_at":"2026-07-28","is_primary":true,"scope_note":"Owner description of approximately twelve data centers and eventual 1.4 GW campus capacity."},
+        {"source_id":"bpifrance-fouju-2025","url":"https://presse.bpifrance.fr/mgx-bpifrance-mistral-ai-et-nvidia-annoncent-la-creation-dune-joint-venture-pour-developper-en-france-le-plus-grand-campus-ia-deurope?lang=fra","publisher":"Bpifrance","title":"MGX, Bpifrance, Mistral AI and NVIDIA launch the Fouju joint venture","source_type":"operator_press_release","published_at":"2025-05-19","retrieved_at":"2026-07-28","is_primary":true,"scope_note":"Founders, AI purpose, and 1.4 GW campus ambition; no proof of NVIDIA hardware deployment."},
+        {"source_id":"mrae-fouju-2026","url":"https://www.seine-et-marne.gouv.fr/contenu/telechargement/71752/584548/file/2026%2004%2008%20Avis%20MRAe.pdf","publisher":"MRAe Île-de-France","title":"Campus AI Fouju project opinion","source_type":"planning_document","published_at":"2026-04-08","retrieved_at":"2026-07-28","is_primary":true,"scope_note":"Administrative design: 848 MW IT, about 1,200 MW electrical demand, building range, cooling and heat-reuse boundaries."},
+        {"source_id":"rte-fouju-2026","url":"https://www.rte-france.com/actualites/campus-ia-rte-signent-contrat-raccordement-accelere-campus-infrastructures-numeriques","publisher":"RTE","title":"Campus AI and RTE sign accelerated connection contract","source_type":"regulator_or_grid","published_at":"2026-01-26","retrieved_at":"2026-07-28","is_primary":true,"scope_note":"Grid tiers: 240 MW, 700 MW, eventual 1.4 GW-capable infrastructure; targets are not energization."}
+      ],
+      "gaps": [
+        {"topic":"administrative_status","description":"No published inquiry conclusions, granted permit, environmental authorization, or final PLU decision found.","negative_searches":["CNCE, prefecture, municipality, Campus AI, and RTE checked after the inquiry through 2026-07-28."],"as_of_date":"2026-07-28","next_trigger":"Commission conclusions or a permit/environmental/PLU decision."},
+        {"topic":"compute","description":"No campus-wide deployed GPU/CPU/TPU/ASIC/FPGA inventory, rack density, or uniform cooling design.","negative_searches":["NVIDIA shareholder status and Mistral tenant capacity were not generalized to the campus."],"as_of_date":"2026-07-28","next_trigger":"A building- or tenant-specific procurement/design disclosure."}
+      ]
+    },
+    {
+      "project_id": "121f05ba-a85b-4020-a7d3-4be7d5ee8903",
+      "canonical_name": "Campus AI Fouju DC1",
+      "scope_type": "new_building",
+      "current_status": "planning",
+      "power_findings": [
+        {"metric":"it_power_mw","evidence_level":"declared","value_mw":80,"low_mw":null,"high_mw":null,"scope":"building","method":"MRAe page 13 explicitly assigns 80 MW IT to DC1.","assumptions":["Submitted design, not commissioned load."],"confidence":0.97,"source_ids":["mrae-fouju-2026"]},
+        {"metric":"facility_power_mw","evidence_level":"unknown","value_mw":null,"low_mw":null,"high_mw":null,"scope":"building","method":"No building-level facility input is published.","assumptions":[],"confidence":0.0,"source_ids":["mrae-fouju-2026"]},
+        {"metric":"grid_connection_mw","evidence_level":"declared","value_mw":130,"low_mw":null,"high_mw":null,"scope":"building","method":"MRAe page 13 explicitly assigns 130 MW connection capacity to DC1.","assumptions":["Design/connection figure, not evidence of energization."],"confidence":0.97,"source_ids":["mrae-fouju-2026"]},
+        {"metric":"estimated_it_power_mw","evidence_level":"unknown","value_mw":null,"low_mw":null,"high_mw":null,"scope":"building","method":"Exact declared 80 MW IT design exists; no estimate is required.","assumptions":[],"confidence":0.0,"source_ids":["mrae-fouju-2026"]}
+      ],
+      "compute_findings": [
+        {"component":"cooling","value":{"assertion_type":"capability","description":"Water-free cooling design for DC1; detailed technology and density undisclosed.","vendor":null,"model":null,"quantity":null,"unit":null},"evidence_level":"confirmed","confidence":0.9,"rationale":"Administrative evidence is expressly building-specific to DC1.","source_ids":["mrae-fouju-2026"]},
+        {"component":"platform","value":{"assertion_type":"capability","description":"No DC1 compute hardware deployment disclosed.","vendor":null,"model":null,"quantity":null,"unit":null},"evidence_level":"unknown","confidence":0.0,"rationale":"Parent-campus partnerships and tenant plans do not allocate hardware to DC1.","source_ids":["mrae-fouju-2026","cnce-fouju"]}
+      ],
+      "workload_findings": [
+        {"value":"unknown","evidence_level":"unknown","confidence":0.0,"rationale":"AI-campus context does not prove DC1's tenant or workload mix.","source_ids":["mrae-fouju-2026","cnce-fouju"]}
+      ],
+      "sources": [
+        {"source_id":"mrae-fouju-2026","url":"https://www.seine-et-marne.gouv.fr/contenu/telechargement/71752/584548/file/2026%2004%2008%20Avis%20MRAe.pdf","publisher":"MRAe Île-de-France","title":"Campus AI Fouju project opinion","source_type":"planning_document","published_at":"2026-04-08","retrieved_at":"2026-07-28","is_primary":true,"scope_note":"Page 13 assigns DC1 80 MW IT and 130 MW connection; also supports water-free cooling design."},
+        {"source_id":"cnce-fouju","url":"https://www.cnce.fr/procedure/3097","publisher":"Compagnie nationale des commissaires enquêteurs","title":"Campus AI Fouju public inquiry","source_type":"planning_document","published_at":null,"retrieved_at":"2026-07-28","is_primary":true,"scope_note":"Confirms DC1/SPV1/AIOT 0100306123 and shared permit scope; not a granted authorization."}
+      ],
+      "gaps": [
+        {"topic":"power","description":"DC1 has declared design values, but facility input, energization, and commissioning remain unknown.","negative_searches":["No evidence that the 80 MW IT or 130 MW connection is delivered."],"as_of_date":"2026-07-28","next_trigger":"A granted DC1 permit, connection delivery, or commissioning record."},
+        {"topic":"compute","description":"No CPU/GPU/TPU/ASIC/FPGA deployment, rack density, tenant, or workload disclosure.","negative_searches":["Parent NVIDIA partnership was not transferred to DC1."],"as_of_date":"2026-07-28","next_trigger":"A DC1 tenant or procurement announcement."}
+      ]
+    },
+    {
+      "project_id": "fd2632f0-5c79-431a-83a8-9b5fe9635c74",
+      "canonical_name": "Campus AI Fouju DC2",
+      "scope_type": "new_building",
+      "current_status": "planning",
+      "power_findings": [
+        {"metric":"it_power_mw","evidence_level":"declared","value_mw":null,"low_mw":48,"high_mw":96,"scope":"building","method":"Source-stated MRAe design range applying to each campus building; DC2 exact value is not published.","assumptions":["Submitted design range, not an analyst estimate or commissioned load."],"confidence":0.9,"source_ids":["mrae-fouju-2026","cnce-fouju"]},
+        {"metric":"facility_power_mw","evidence_level":"unknown","value_mw":null,"low_mw":null,"high_mw":null,"scope":"building","method":"No building-level facility input is published.","assumptions":[],"confidence":0.0,"source_ids":["mrae-fouju-2026"]},
+        {"metric":"grid_connection_mw","evidence_level":"unknown","value_mw":null,"low_mw":null,"high_mw":null,"scope":"building","method":"Campus/phase grid tiers are not allocated to DC2.","assumptions":[],"confidence":0.0,"source_ids":["mrae-fouju-2026"]},
+        {"metric":"estimated_it_power_mw","evidence_level":"unknown","value_mw":null,"low_mw":null,"high_mw":null,"scope":"building","method":"The source already declares a 48–96 MW IT range; no analyst estimate is added.","assumptions":[],"confidence":0.0,"source_ids":["mrae-fouju-2026"]}
+      ],
+      "compute_findings": [
+        {"component":"cooling","value":{"assertion_type":"capability","description":"Primary cooling technology is undisclosed for DC2; heat recovery is only a planned integration objective.","vendor":null,"model":null,"quantity":null,"unit":null},"evidence_level":"unknown","confidence":0.0,"rationale":"MRAe includes DC2 in initial heat-recovery scope but does not identify its cooling technology or extend DC1's water-free claim.","source_ids":["mrae-fouju-2026"]},
+        {"component":"platform","value":{"assertion_type":"capability","description":"No DC2 compute hardware deployment disclosed.","vendor":null,"model":null,"quantity":null,"unit":null},"evidence_level":"unknown","confidence":0.0,"rationale":"Parent-campus partnerships and tenant plans do not allocate hardware to DC2.","source_ids":["mrae-fouju-2026","cnce-fouju"]}
+      ],
+      "workload_findings": [
+        {"value":"unknown","evidence_level":"unknown","confidence":0.0,"rationale":"AI-campus context does not prove DC2's tenant or workload mix.","source_ids":["mrae-fouju-2026","cnce-fouju"]}
+      ],
+      "sources": [
+        {"source_id":"mrae-fouju-2026","url":"https://www.seine-et-marne.gouv.fr/contenu/telechargement/71752/584548/file/2026%2004%2008%20Avis%20MRAe.pdf","publisher":"MRAe Île-de-France","title":"Campus AI Fouju project opinion","source_type":"planning_document","published_at":"2026-04-08","retrieved_at":"2026-07-28","is_primary":true,"scope_note":"Building range and DC2 heat-recovery boundary; no exact DC2 MW or cooling technology."},
+        {"source_id":"cnce-fouju","url":"https://www.cnce.fr/procedure/3097","publisher":"Compagnie nationale des commissaires enquêteurs","title":"Campus AI Fouju public inquiry","source_type":"planning_document","published_at":null,"retrieved_at":"2026-07-28","is_primary":true,"scope_note":"Confirms DC2/SPV2/AIOT 0100306122 and shared permit scope; not a granted authorization."}
+      ],
+      "gaps": [
+        {"topic":"power","description":"DC2 IT is source-bounded at 48–96 MW, while exact IT, facility input, grid allocation, and energization remain unknown.","negative_searches":["No exact DC2 schedule beyond the MRAe range found."],"as_of_date":"2026-07-28","next_trigger":"A DC2 technical schedule or granted permit dossier."},
+        {"topic":"compute","description":"No CPU/GPU/TPU/ASIC/FPGA deployment, rack density, cooling system, tenant, or workload disclosure.","negative_searches":["DC1 cooling and parent NVIDIA partnership were not transferred to DC2."],"as_of_date":"2026-07-28","next_trigger":"A DC2 tenant, procurement, or design announcement."}
+      ]
+    },
+    {
+      "project_id": "c407a1cd-6786-44d4-8261-2ce9eba08e82",
+      "canonical_name": "Campus AI Fouju DC4",
+      "scope_type": "new_building",
+      "current_status": "planning",
+      "power_findings": [
+        {"metric":"it_power_mw","evidence_level":"declared","value_mw":null,"low_mw":48,"high_mw":96,"scope":"building","method":"Source-stated MRAe design range applying to each campus building; DC4 exact value is not published.","assumptions":["Submitted design range, not an analyst estimate or commissioned load."],"confidence":0.9,"source_ids":["mrae-fouju-2026","cnce-fouju"]},
+        {"metric":"facility_power_mw","evidence_level":"unknown","value_mw":null,"low_mw":null,"high_mw":null,"scope":"building","method":"No building-level facility input is published.","assumptions":[],"confidence":0.0,"source_ids":["mrae-fouju-2026"]},
+        {"metric":"grid_connection_mw","evidence_level":"unknown","value_mw":null,"low_mw":null,"high_mw":null,"scope":"building","method":"Campus/phase grid tiers are not allocated to DC4.","assumptions":[],"confidence":0.0,"source_ids":["mrae-fouju-2026"]},
+        {"metric":"estimated_it_power_mw","evidence_level":"unknown","value_mw":null,"low_mw":null,"high_mw":null,"scope":"building","method":"The source already declares a 48–96 MW IT range; no analyst estimate is added.","assumptions":[],"confidence":0.0,"source_ids":["mrae-fouju-2026"]}
+      ],
+      "compute_findings": [
+        {"component":"cooling","value":{"assertion_type":"capability","description":"Primary cooling technology is undisclosed for DC4; heat recovery is only a planned integration objective.","vendor":null,"model":null,"quantity":null,"unit":null},"evidence_level":"unknown","confidence":0.0,"rationale":"MRAe includes DC4 in initial heat-recovery scope but does not identify its cooling technology or extend DC1's water-free claim.","source_ids":["mrae-fouju-2026"]},
+        {"component":"platform","value":{"assertion_type":"capability","description":"No DC4 compute hardware deployment disclosed.","vendor":null,"model":null,"quantity":null,"unit":null},"evidence_level":"unknown","confidence":0.0,"rationale":"Parent-campus partnerships and tenant plans do not allocate hardware to DC4.","source_ids":["mrae-fouju-2026","cnce-fouju"]}
+      ],
+      "workload_findings": [
+        {"value":"unknown","evidence_level":"unknown","confidence":0.0,"rationale":"AI-campus context does not prove DC4's tenant or workload mix.","source_ids":["mrae-fouju-2026","cnce-fouju"]}
+      ],
+      "sources": [
+        {"source_id":"mrae-fouju-2026","url":"https://www.seine-et-marne.gouv.fr/contenu/telechargement/71752/584548/file/2026%2004%2008%20Avis%20MRAe.pdf","publisher":"MRAe Île-de-France","title":"Campus AI Fouju project opinion","source_type":"planning_document","published_at":"2026-04-08","retrieved_at":"2026-07-28","is_primary":true,"scope_note":"Building range and DC4 heat-recovery boundary; no exact DC4 MW or cooling technology."},
+        {"source_id":"cnce-fouju","url":"https://www.cnce.fr/procedure/3097","publisher":"Compagnie nationale des commissaires enquêteurs","title":"Campus AI Fouju public inquiry","source_type":"planning_document","published_at":null,"retrieved_at":"2026-07-28","is_primary":true,"scope_note":"Confirms DC4/SPV4/AIOT 0100306121 and shared permit scope; not a granted authorization."}
+      ],
+      "gaps": [
+        {"topic":"power","description":"DC4 IT is source-bounded at 48–96 MW, while exact IT, facility input, grid allocation, and energization remain unknown.","negative_searches":["No exact DC4 schedule beyond the MRAe range found."],"as_of_date":"2026-07-28","next_trigger":"A DC4 technical schedule or granted permit dossier."},
+        {"topic":"compute","description":"No CPU/GPU/TPU/ASIC/FPGA deployment, rack density, cooling system, tenant, or workload disclosure.","negative_searches":["DC1 cooling and parent NVIDIA partnership were not transferred to DC4."],"as_of_date":"2026-07-28","next_trigger":"A DC4 tenant, procurement, or design announcement."}
+      ]
+    },
+    {
+      "project_id": "2cd0e399-0504-4580-aca3-961f646ecaf0",
+      "canonical_name": "Campus AI Fouju Phase 1",
+      "scope_type": "new_campus",
+      "current_status": "site_preparation",
+      "power_findings": [
+        {"metric":"it_power_mw","evidence_level":"unknown","value_mw":null,"low_mw":null,"high_mw":null,"scope":"phase","method":"No Phase 1 IT total is published; tenant capacity is nested and not the phase total.","assumptions":[],"confidence":0.0,"source_ids":["campus-ai-phase1","assembly-fouju-2026"]},
+        {"metric":"facility_power_mw","evidence_level":"unknown","value_mw":null,"low_mw":null,"high_mw":null,"scope":"phase","method":"The 700 MW figure is explicitly electrical connection, not facility or IT load.","assumptions":[],"confidence":0.0,"source_ids":["assembly-fouju-2026"]},
+        {"metric":"grid_connection_mw","evidence_level":"declared","value_mw":700,"low_mw":null,"high_mw":null,"scope":"phase","method":"Contracted Phase 1 electrical connection; nested within the campus connection plan.","assumptions":["Not evidence of current energization."],"confidence":0.98,"source_ids":["campus-ai-phase1","assembly-fouju-2026","rte-fouju-2026"]},
+        {"metric":"estimated_it_power_mw","evidence_level":"unknown","value_mw":null,"low_mw":null,"high_mw":null,"scope":"phase","method":"No phase PUE, exact building allocation, or comprehensive tenant load supports a bound.","assumptions":[],"confidence":0.0,"source_ids":["mrae-fouju-2026","assembly-fouju-2026"]}
+      ],
+      "compute_findings": [
+        {"component":"platform","value":{"assertion_type":"capability","description":"No phase-wide compute hardware deployment disclosed; Mistral is a nested initial tenant.","vendor":null,"model":null,"quantity":null,"unit":null},"evidence_level":"unknown","confidence":0.0,"rationale":"Tenant plans do not establish the hardware or full workload of Phase 1.","source_ids":["mrae-fouju-2026"]},
+        {"component":"cooling","value":{"assertion_type":"capability","description":"Cooling varies by building; only DC1 water-free design and initial heat-recovery participants are evidenced.","vendor":null,"model":null,"quantity":null,"unit":null},"evidence_level":"inferred","confidence":0.75,"rationale":"Building-level administrative evidence applies within Phase 1 but does not define one uniform phase system.","source_ids":["mrae-fouju-2026"]}
+      ],
+      "workload_findings": [
+        {"value":"ai_training","evidence_level":"inferred","confidence":0.7,"rationale":"The first Mistral deployment is nested in the initial campus delivery, but no full phase allocation is published.","source_ids":["mrae-fouju-2026"]},
+        {"value":"ai_inference","evidence_level":"inferred","confidence":0.6,"rationale":"AI-factory capability and tenant context support possible inference, without phase-wide proof.","source_ids":["mrae-fouju-2026"]}
+      ],
+      "sources": [
+        {"source_id":"campus-ai-phase1","url":"https://www.concertation-campus-ia.fr/fr/le-maitre-d-ouvrage-le-cout-et-le-calendrier","publisher":"Campus AI","title":"Project owner, cost and schedule","source_type":"company_document","published_at":null,"retrieved_at":"2026-07-28","is_primary":true,"scope_note":"Phase 1 scope and 700 MW contracted electrical connection."},
+        {"source_id":"assembly-fouju-2026","url":"https://questions.assemblee-nationale.fr/q17/17-8839QE.htm","publisher":"Assemblée nationale","title":"Question no. 8839: Centre de données à Fouju","source_type":"government_open_data","published_at":"2026-05-19","retrieved_at":"2026-07-28","is_primary":true,"scope_note":"Confirms 700 MW contracted with RTE, not 1.4 GW for the current phase."},
+        {"source_id":"rte-fouju-2026","url":"https://www.rte-france.com/actualites/campus-ia-rte-signent-contrat-raccordement-accelere-campus-infrastructures-numeriques","publisher":"RTE","title":"Campus AI and RTE sign accelerated connection contract","source_type":"regulator_or_grid","published_at":"2026-01-26","retrieved_at":"2026-07-28","is_primary":true,"scope_note":"Connection phasing; targets are not delivery evidence."},
+        {"source_id":"mrae-fouju-2026","url":"https://www.seine-et-marne.gouv.fr/contenu/telechargement/71752/584548/file/2026%2004%2008%20Avis%20MRAe.pdf","publisher":"MRAe Île-de-France","title":"Campus AI Fouju project opinion","source_type":"planning_document","published_at":"2026-04-08","retrieved_at":"2026-07-28","is_primary":true,"scope_note":"Administrative design and building/cooling boundaries."},
+        {"source_id":"fouju-archaeology-2026","url":"https://www.fouju.fr/actualites","publisher":"Commune de Fouju","title":"Preventive archaeology excavations","source_type":"government_open_data","published_at":"2026-05-17","retrieved_at":"2026-07-28","is_primary":true,"scope_note":"Supports site_preparation through preventive archaeology only; not data-center civil construction."}
+      ],
+      "gaps": [
+        {"topic":"power","description":"No Phase 1 IT total or building-by-building allocation; 700 MW is grid scope only.","negative_searches":["Did not add Mistral 96–200 MW tenant capacity to the phase total."],"as_of_date":"2026-07-28","next_trigger":"A Phase 1 technical schedule with typed IT/facility loads."},
+        {"topic":"status","description":"Archaeology supports site preparation, not project-specific civil construction.","negative_searches":["No dated foundations, structures, or electrical installation evidence found."],"as_of_date":"2026-07-28","next_trigger":"Project-specific enabling/civil works or granted permits."}
+      ]
+    },
+    {
+      "project_id": "dc03f3a2-5d2e-4f36-a5ec-2e7446be8dd3",
+      "canonical_name": "Google Ozans-Châteauroux Data Center Campus",
+      "scope_type": "new_campus",
+      "current_status": "planning",
+      "power_findings": [
+        {"metric":"it_power_mw","evidence_level":"unknown","value_mw":null,"low_mw":null,"high_mw":null,"scope":"campus","method":"No authoritative IT value is published.","assumptions":[],"confidence":0.0,"source_ids":["cndp-ozans-2026","chateauroux-google-2025"]},
+        {"metric":"facility_power_mw","evidence_level":"unknown","value_mw":null,"low_mw":null,"high_mw":null,"scope":"campus","method":"A secondary >500 MW claim is excluded pending primary confirmation.","assumptions":[],"confidence":0.0,"source_ids":["cndp-ozans-2026"]},
+        {"metric":"grid_connection_mw","evidence_level":"unknown","value_mw":null,"low_mw":null,"high_mw":null,"scope":"campus","method":"225 kV and 400 kV are voltage stages, not MW capacity.","assumptions":[],"confidence":0.0,"source_ids":["cndp-ozans-2026"]},
+        {"metric":"estimated_it_power_mw","evidence_level":"unknown","value_mw":null,"low_mw":null,"high_mw":null,"scope":"campus","method":"No primary MW, building loads, or PUE support a bound.","assumptions":[],"confidence":0.0,"source_ids":["cndp-ozans-2026"]}
+      ],
+      "compute_findings": [
+        {"component":"platform","value":{"assertion_type":"capability","description":"Proposed Google data-center campus; site-specific compute deployment undisclosed.","vendor":"Google","model":null,"quantity":null,"unit":null},"evidence_level":"confirmed","confidence":0.9,"rationale":"CNDP confirms Google-linked campus identity but no CPU/GPU/TPU deployment.","source_ids":["cndp-ozans-2026"]},
+        {"component":"cooling","value":{"assertion_type":"capability","description":"Cooling technology is undisclosed; residual-heat recovery is only an announced project objective.","vendor":null,"model":null,"quantity":null,"unit":null},"evidence_level":"unknown","confidence":0.0,"rationale":"CNDP describes an objective for heat recovery, not cooling technology or a delivered system.","source_ids":["cndp-ozans-2026"]}
+      ],
+      "workload_findings": [
+        {"value":"cloud_general_purpose","evidence_level":"inferred","confidence":0.65,"rationale":"Google operator identity and stated French-market data-storage objective support cloud use, but no service or tenant allocation is published.","source_ids":["cndp-ozans-2026"]},
+        {"value":"unknown","evidence_level":"unknown","confidence":0.0,"rationale":"AI training, inference, TPU deployment, and other workload categories are not confirmed at Ozans scope.","source_ids":["cndp-ozans-2026"]}
+      ],
+      "sources": [
+        {"source_id":"cndp-ozans-2026","url":"https://www.debatpublic.fr/data-center-ozans-chateauroux-de-google-et-son-raccordement-electrique-8996","publisher":"Commission nationale du débat public","title":"Google Ozans-Châteauroux data center and electrical connection","source_type":"planning_document","published_at":"2026-04-01","retrieved_at":"2026-07-28","is_primary":true,"scope_note":"Identity, 195-hectare scope, 8–10 buildings, RTE connection process, heat recovery objective; no MW."},
+        {"source_id":"chateauroux-google-2025","url":"https://www.chateauroux-metropole.fr/informations/actualites/google-sinteresse-a-ozans","publisher":"Châteauroux Métropole","title":"Google is interested in Ozans","source_type":"government_open_data","published_at":"2025-06-23","retrieved_at":"2026-07-28","is_primary":true,"scope_note":"Confirms early site interest, not final land, permit, capacity, or construction."}
+      ],
+      "gaps": [
+        {"topic":"power","description":"No authoritative IT, facility, or grid MW; voltage and annual energy are not converted.","negative_searches":["CNDP and local authority pages checked through 2026-07-28.","Secondary >500 MW reporting excluded from numeric findings."],"as_of_date":"2026-07-28","next_trigger":"A consultation dossier or RTE agreement publishing typed MW."},
+        {"topic":"compute","description":"No site-specific CPU/GPU/TPU/ASIC/FPGA deployment, rack density, cooling design, or workload split.","negative_searches":["Google's global TPU/cloud capabilities were not transferred to Ozans."],"as_of_date":"2026-07-28","next_trigger":"A Google technical design, permit dossier, or hardware procurement."}
+      ]
+    },
+    {
+      "project_id": "1b3fd5f7-65f8-4a30-a8f0-6b14c0fd6d86",
+      "canonical_name": "Microsoft Petit-Landau–Hombourg Data Center Campus",
+      "scope_type": "new_campus",
+      "current_status": "planning",
+      "power_findings": [
+        {"metric":"it_power_mw","evidence_level":"unknown","value_mw":null,"low_mw":null,"high_mw":null,"scope":"campus","method":"No authoritative IT-load figure is published.","assumptions":[],"confidence":0.0,"source_ids":["microsoft-france-2024","mrae-petit-landau-2026"]},
+        {"metric":"facility_power_mw","evidence_level":"unknown","value_mw":null,"low_mw":null,"high_mw":null,"scope":"campus","method":"More than 1,500 GWh/year is annual energy, not converted to MW.","assumptions":[],"confidence":0.0,"source_ids":["mrae-petit-landau-2026"]},
+        {"metric":"grid_connection_mw","evidence_level":"unknown","value_mw":null,"low_mw":null,"high_mw":null,"scope":"campus","method":"Two 225 kV lines describe voltage and topology, not MW capacity.","assumptions":[],"confidence":0.0,"source_ids":["mrae-petit-landau-2026","prefecture-petit-landau-2026"]},
+        {"metric":"estimated_it_power_mw","evidence_level":"unknown","value_mw":null,"low_mw":null,"high_mw":null,"scope":"campus","method":"Annual energy cannot yield IT load without utilization, facility losses, and PUE; no bound is defensible.","assumptions":[],"confidence":0.0,"source_ids":["mrae-petit-landau-2026"]}
+      ],
+      "compute_findings": [
+        {"component":"gpu","value":{"assertion_type":"capability","description":"The national France plan includes up to 25,000 advanced GPUs, but Petit-Landau allocation, vendor, model, and delivered count are undisclosed.","vendor":null,"model":null,"quantity":null,"unit":null},"evidence_level":"inferred","confidence":0.55,"rationale":"Microsoft names the Grand Est campus in the same national infrastructure package but does not allocate GPUs or prove deployment at the site.","source_ids":["microsoft-france-2024"]},
+        {"component":"cooling","value":{"assertion_type":"capability","description":"Cooling platforms are shown in the administrative site scope, but technology, rack density, and operational design are not sufficiently disclosed in reviewed primary summaries.","vendor":null,"model":null,"quantity":null,"unit":null},"evidence_level":"unknown","confidence":0.0,"rationale":"The MRAe material establishes environmental significance, not a defensible cooling implementation classification.","source_ids":["mrae-petit-landau-2026"]}
+      ],
+      "workload_findings": [
+        {"value":"cloud_general_purpose","evidence_level":"inferred","confidence":0.75,"rationale":"Microsoft announced a next-generation cloud and AI campus, without a local service mix.","source_ids":["microsoft-france-2024"]},
+        {"value":"ai_training","evidence_level":"inferred","confidence":0.7,"rationale":"National GPU/AI infrastructure framing supports training capability but no campus allocation or tenant is published.","source_ids":["microsoft-france-2024"]},
+        {"value":"ai_inference","evidence_level":"inferred","confidence":0.65,"rationale":"AI infrastructure framing supports inference capability but no campus allocation is published.","source_ids":["microsoft-france-2024"]}
+      ],
+      "sources": [
+        {"source_id":"microsoft-france-2024","url":"https://news.microsoft.com/fr-fr/2024/05/13/microsoft-announces-the-largest-investment-to-date-in-france-to-accelerate-the-adoption-of-ai-skilling-and-innovation/","publisher":"Microsoft","title":"Microsoft announces its largest investment in France","source_type":"operator_press_release","published_at":"2024-05-13","retrieved_at":"2026-07-28","is_primary":true,"scope_note":"Confirms a new Grand Est campus within the national cloud/AI and 25,000-GPU plan; no campus allocation."},
+        {"source_id":"mrae-petit-landau-2026","url":"https://www.mrae.developpement-durable.gouv.fr/IMG/pdf/20260319-cp-mrae-grand-est.pdf","publisher":"MRAe Grand Est","title":"Data-center project at Petit-Landau and Hombourg","source_type":"planning_document","published_at":"2026-03-24","retrieved_at":"2026-07-28","is_primary":true,"scope_note":"36-hectare campus, more than 1,500 GWh/year, two 225 kV lines; none converted to IT MW."},
+        {"source_id":"prefecture-petit-landau-2026","url":"https://www.haut-rhin.gouv.fr/Publications/Consultation-du-public-et-installations-classees/Avis-de-consultation/2026-05-13-MICROSOFT-1985-France-Sarl-a-Petit-Landau-et-Hombourg","publisher":"Préfecture du Haut-Rhin","title":"Single public inquiry for Microsoft Petit-Landau–Hombourg","source_type":"planning_document","published_at":"2026-05-12","retrieved_at":"2026-07-28","is_primary":true,"scope_note":"Inquiry scope includes environmental authorization, RTE connection, two building permits, and PLU compatibility; no granted decision."}
+      ],
+      "gaps": [
+        {"topic":"power","description":"IT, facility, and grid MW remain unknown; annual energy and voltage cannot substitute.","negative_searches":["Inquiry register, MRAe, prefecture, Microsoft, and local planning sources checked through 2026-07-28."],"as_of_date":"2026-07-28","next_trigger":"A technical annex or RTE instrument publishing typed MW."},
+        {"topic":"status","description":"No commissioner conclusions or final permit, environmental, RTE, or PLU decisions located after the 3 July inquiry close.","negative_searches":["Haut-Rhin prefecture and inquiry register rechecked."],"as_of_date":"2026-07-28","next_trigger":"Commissioner report or a granted/refused administrative decision."},
+        {"topic":"compute","description":"No site-specific CPU/GPU/TPU/ASIC/FPGA deployment, count, rack density, or cooling technology.","negative_searches":["The national 25,000-GPU target was not divided among Paris, Marseille, and Grand Est."],"as_of_date":"2026-07-28","next_trigger":"A campus hardware procurement or technical-design disclosure."}
+      ]
+    },
+    {
+      "project_id": "6dac7d6f-6ddf-44f5-aab6-6e6dceb80f36",
+      "canonical_name": "Mistral AI Bruyères-le-Châtel Compute Deployment",
+      "scope_type": "expansion",
+      "current_status": "planning",
+      "power_findings": [
+        {"metric":"it_power_mw","evidence_level":"unknown","value_mw":null,"low_mw":null,"high_mw":null,"scope":"tenant","method":"Mistral says powered capacity, not IT load.","assumptions":[],"confidence":0.0,"source_ids":["mistral-financing-2026","bnp-mistral-2026"]},
+        {"metric":"facility_power_mw","evidence_level":"declared","value_mw":44,"low_mw":null,"high_mw":null,"scope":"tenant","method":"Mistral's primary statement says the financed deployment brings powered capacity to 44 MW.","assumptions":["Planned/financed capacity, not verified energized load."],"confidence":0.95,"source_ids":["mistral-financing-2026"]},
+        {"metric":"grid_connection_mw","evidence_level":"unknown","value_mw":null,"low_mw":null,"high_mw":null,"scope":"tenant","method":"Eclairion host-site capacity and grid access are not a tenant connection allocation.","assumptions":[],"confidence":0.0,"source_ids":["fluidstack-mistral-2025","mistral-financing-2026"]},
+        {"metric":"estimated_it_power_mw","evidence_level":"unknown","value_mw":null,"low_mw":null,"high_mw":null,"scope":"tenant","method":"No tenant PUE, energized load, or hall-level design supports an IT bound from 44 MW powered capacity.","assumptions":[],"confidence":0.0,"source_ids":["mistral-financing-2026"]}
+      ],
+      "compute_findings": [
+        {"component":"gpu","value":{"assertion_type":"deployment","description":"Financed planned deployment of NVIDIA GB300 GPUs; installation/commissioning not independently confirmed.","vendor":"NVIDIA","model":"GB300","quantity":13800,"unit":"GPUs"},"evidence_level":"confirmed","confidence":0.97,"rationale":"Mistral and financing-bank communications identify the exact planned site, architecture, model, and count.","source_ids":["mistral-financing-2026","bnp-mistral-2026"]},
+        {"component":"platform","value":{"assertion_type":"deployment","description":"NVIDIA Grace Blackwell infrastructure planned for the Mistral tenant deployment.","vendor":"NVIDIA","model":"Grace Blackwell / GB300","quantity":null,"unit":null},"evidence_level":"confirmed","confidence":0.97,"rationale":"Primary Mistral financing communication is site-specific.","source_ids":["mistral-financing-2026"]},
+        {"component":"cooling","value":{"assertion_type":"capability","description":"Host is described as modular and high-density; cooling technology and rack density for the financed cluster are undisclosed.","vendor":null,"model":null,"quantity":null,"unit":null},"evidence_level":"unknown","confidence":0.0,"rationale":"High-density capability is not a cooling implementation or a declared density figure.","source_ids":["fluidstack-mistral-2025"]}
+      ],
+      "workload_findings": [
+        {"value":"ai_training","evidence_level":"confirmed","confidence":0.97,"rationale":"BNP Paribas CIB identifies intensive LLM training at the Bruyères deployment; the earlier release says foundation-model training.","source_ids":["bnp-mistral-2026","fluidstack-mistral-2025"]},
+        {"value":"ai_inference","evidence_level":"inferred","confidence":0.75,"rationale":"The earlier site release says the GPU platform is optimized for training and inference, but the 2026 financed phase emphasizes training.","source_ids":["fluidstack-mistral-2025","mistral-financing-2026"]},
+        {"value":"sovereign_cloud","evidence_level":"inferred","confidence":0.8,"rationale":"Mistral frames the owned French infrastructure as an independent AI stack for governments and enterprises, without a reviewed cloud certification.","source_ids":["mistral-financing-2026"]}
+      ],
+      "sources": [
+        {"source_id":"mistral-financing-2026","url":"https://www.linkedin.com/posts/mistralai_weve-announced-today-our-first-debt-financing-activity-7444301546013622272-we3w","publisher":"Mistral AI","title":"Mistral AI announces first debt financing for Bruyères-le-Châtel","source_type":"social_media","published_at":"2026-03-30","retrieved_at":"2026-07-28","is_primary":true,"scope_note":"Site-specific 44 MW powered capacity, 13,800 NVIDIA GB300 GPUs, Grace Blackwell infrastructure; financing/planned deployment, not commissioning proof."},
+        {"source_id":"bnp-mistral-2026","url":"https://www.linkedin.com/posts/activity-7444401927817330688-XYxn","publisher":"BNP Paribas CIB","title":"Financing NVIDIA Grace Blackwell infrastructure for Mistral AI","source_type":"social_media","published_at":"2026-03-30","retrieved_at":"2026-07-28","is_primary":true,"scope_note":"Financing arranger corroborates site, model/count, intensive LLM training, and Q2 target; target is not completion evidence."},
+        {"source_id":"fluidstack-mistral-2025","url":"https://www.businesswire.com/news/home/20250303970989/en/Fluidstack-Delivering-Europes-Largest-AI-Supercomputer-to-Mistral-AI-in-2025","publisher":"Fluidstack / Business Wire","title":"Fluidstack delivering Europe's largest AI supercomputer to Mistral AI","source_type":"operator_press_release","published_at":"2025-03-05","retrieved_at":"2026-07-28","is_primary":true,"scope_note":"Historical phased >18,000-GPU ambition, training/inference purpose, and Eclairion host boundary; superseded in specificity by 2026 financing."}
+      ],
+      "gaps": [
+        {"topic":"status","description":"The Q2 2026 operation target has passed without located primary commissioning confirmation.","negative_searches":["Mistral, Eclairion, Fluidstack, bank, and operator searches found financing but no dated go-live acceptance."],"as_of_date":"2026-07-28","next_trigger":"A Mistral/Eclairion commissioning or service-availability notice."},
+        {"topic":"power","description":"44 MW is powered capacity, not IT load; host-site 40/100+ MW figures are separate facility scope.","negative_searches":["No tenant PUE or hall electrical schedule found."],"as_of_date":"2026-07-28","next_trigger":"A tenant IT-load or energized-capacity disclosure."},
+        {"topic":"compute","description":"CPU count, rack density, network fabric, and cooling implementation remain undisclosed.","negative_searches":["No unverified GB300 rack count or cooling design inferred."],"as_of_date":"2026-07-28","next_trigger":"A technical cluster specification or acceptance document."}
+      ]
+    },
+    {
+      "project_id": "ca90b4cf-4f9b-4815-ba3f-7f7953202159",
+      "canonical_name": "Mistral AI Fouju Compute Deployment",
+      "scope_type": "expansion",
+      "current_status": "planning",
+      "power_findings": [
+        {"metric":"it_power_mw","evidence_level":"declared","value_mw":96,"low_mw":null,"high_mw":null,"scope":"tenant","method":"Bpifrance explicitly labels the secured initial tenant deployment as IT capacity.","assumptions":["Nested inside Fouju campus/Phase 1."],"confidence":0.97,"source_ids":["bpifrance-mistral-fouju-2026"]},
+        {"metric":"it_power_mw","evidence_level":"declared","value_mw":200,"low_mw":null,"high_mw":null,"scope":"tenant","method":"Eventual tenant ramp ceiling explicitly labelled IT capacity.","assumptions":["Not additive to the 96 MW initial tranche or campus totals."],"confidence":0.97,"source_ids":["bpifrance-mistral-fouju-2026"]},
+        {"metric":"facility_power_mw","evidence_level":"unknown","value_mw":null,"low_mw":null,"high_mw":null,"scope":"tenant","method":"No separate tenant facility-input capacity published.","assumptions":[],"confidence":0.0,"source_ids":["bpifrance-mistral-fouju-2026"]},
+        {"metric":"grid_connection_mw","evidence_level":"unknown","value_mw":null,"low_mw":null,"high_mw":null,"scope":"tenant","method":"Campus and Phase 1 grid tiers cannot be allocated to the Mistral tenant.","assumptions":[],"confidence":0.0,"source_ids":["bpifrance-mistral-fouju-2026"]},
+        {"metric":"estimated_it_power_mw","evidence_level":"unknown","value_mw":null,"low_mw":null,"high_mw":null,"scope":"tenant","method":"Declared 96–200 MW IT phasing exists; no separate estimate is needed.","assumptions":[],"confidence":0.0,"source_ids":["bpifrance-mistral-fouju-2026"]}
+      ],
+      "compute_findings": [
+        {"component":"gpu","value":{"assertion_type":"capability","description":"Accelerated compute capability is expected for Mistral's AI deployment, but GPU vendor, model, count, order, and assigned building are undisclosed.","vendor":null,"model":null,"quantity":null,"unit":null},"evidence_level":"inferred","confidence":0.7,"rationale":"Mistral's AI-compute allocation implies accelerator capability, but NVIDIA's shareholder role does not prove a site-specific hardware deployment.","source_ids":["bpifrance-mistral-fouju-2026"]},
+        {"component":"cooling","value":{"assertion_type":"capability","description":"Tenant cooling and rack-density requirements are undisclosed.","vendor":null,"model":null,"quantity":null,"unit":null},"evidence_level":"unknown","confidence":0.0,"rationale":"Building-level campus cooling cannot be assigned to Mistral without a building allocation.","source_ids":["bpifrance-mistral-fouju-2026"]}
+      ],
+      "workload_findings": [
+        {"value":"ai_training","evidence_level":"inferred","confidence":0.85,"rationale":"Mistral's secured large-scale compute deployment strongly supports model training, but the release does not publish a workload split.","source_ids":["bpifrance-mistral-fouju-2026"]},
+        {"value":"ai_inference","evidence_level":"inferred","confidence":0.7,"rationale":"Mistral platform demand can include inference, but the Fouju release does not explicitly allocate it.","source_ids":["bpifrance-mistral-fouju-2026"]},
+        {"value":"sovereign_cloud","evidence_level":"inferred","confidence":0.8,"rationale":"The deployment is positioned within a European sovereign AI campus, without a site-specific certification.","source_ids":["bpifrance-mistral-fouju-2026"]}
+      ],
+      "sources": [
+        {"source_id":"bpifrance-mistral-fouju-2026","url":"https://presse.bpifrance.fr/mistral-securise-jusqua-200-mw-de-capacite-de-calcul-avec-campus-ai-en-france?lang=fra","publisher":"Bpifrance","title":"Mistral secures up to 200 MW of compute capacity with Campus AI","source_type":"operator_press_release","published_at":"2026-06-01","retrieved_at":"2026-07-28","is_primary":true,"scope_note":"Site-specific tenant 96 MW initial and up-to-200 MW IT capacity, nested in Fouju; no hardware specification."}
+      ],
+      "gaps": [
+        {"topic":"compute","description":"No chip vendor/model/count, CPU design, rack density, network, cooling, or building allocation.","negative_searches":["NVIDIA founder participation was not treated as Mistral hardware deployment."],"as_of_date":"2026-07-28","next_trigger":"A Mistral procurement or building/cluster allocation."},
+        {"topic":"status","description":"Early-2028 operation is a target; no construction or deployment milestone is yet evidenced for the tenant.","negative_searches":["No tenant-specific installation or commissioning notice found."],"as_of_date":"2026-07-28","next_trigger":"Hardware delivery, installation, or tenant commissioning evidence."}
+      ]
+    },
+    {
+      "project_id": "26d9b02d-49b3-4b27-8e74-343ff2bbc188",
+      "canonical_name": "Nebius Béthune AI Data Center",
+      "scope_type": "retrofit",
+      "current_status": "under_construction",
+      "power_findings": [
+        {"metric":"it_power_mw","evidence_level":"unknown","value_mw":null,"low_mw":null,"high_mw":null,"scope":"campus","method":"The 240 MW wholesale agreement/site claim is not explicitly IT load.","assumptions":[],"confidence":0.0,"source_ids":["reuters-nebius-2026","inflect-nebius-2026"]},
+        {"metric":"facility_power_mw","evidence_level":"declared","value_mw":240,"low_mw":null,"high_mw":null,"scope":"campus","method":"Eventual three-phase site/wholesale capacity; retained as unlabeled facility capacity.","assumptions":["Not commissioned load."],"confidence":0.9,"source_ids":["reuters-nebius-2026","inflect-nebius-2026"]},
+        {"metric":"grid_connection_mw","evidence_level":"unknown","value_mw":null,"low_mw":null,"high_mw":null,"scope":"campus","method":"Inflect says an existing grid connection was operational, but publishes no MW allocation or instrument.","assumptions":[],"confidence":0.0,"source_ids":["inflect-nebius-2026"]},
+        {"metric":"estimated_it_power_mw","evidence_level":"unknown","value_mw":null,"low_mw":null,"high_mw":null,"scope":"campus","method":"No PUE, hall load, or phase MW supports a bounded IT estimate.","assumptions":[],"confidence":0.0,"source_ids":["inflect-nebius-2026"]}
+      ],
+      "compute_findings": [
+        {"component":"cooling","value":{"assertion_type":"capability","description":"AI-grade liquid cooling plus high-capacity air cooling are part of the Béthune engineering approach; no rack-density number is assigned.","vendor":null,"model":null,"quantity":null,"unit":null},"evidence_level":"confirmed","confidence":0.85,"rationale":"Inflect's interview with Azur's CEO discusses the specific Béthune deal and site engineering; a 160 kW switch-rack example is not recorded as site rack density.","source_ids":["inflect-nebius-2026"]},
+        {"component":"gpu","value":{"assertion_type":"capability","description":"NVIDIA accelerated capability is plausible under Nebius's global platform partnership; Béthune model, count, order, and deployment are undisclosed.","vendor":"NVIDIA","model":null,"quantity":null,"unit":null},"evidence_level":"inferred","confidence":0.6,"rationale":"Nebius/NVIDIA confirms global multi-generation deployment, but does not bind hardware to Béthune.","source_ids":["nebius-nvidia-2026","inflect-nebius-2026"]}
+      ],
+      "workload_findings": [
+        {"value":"ai_training","evidence_level":"inferred","confidence":0.8,"rationale":"Dedicated AI-campus and Nebius AI-cloud context strongly support training, without a Béthune workload split.","source_ids":["inflect-nebius-2026","nebius-nvidia-2026"]},
+        {"value":"ai_inference","evidence_level":"inferred","confidence":0.8,"rationale":"Nebius's NVIDIA partnership explicitly targets inference, but does not allocate a specific stack to Béthune.","source_ids":["nebius-nvidia-2026"]}
+      ],
+      "sources": [
+        {"source_id":"reuters-nebius-2026","url":"https://www.reuters.com/technology/amsterdam-based-ai-firm-nebius-build-240mw-data-centre-near-lille-france-2026-02-12","publisher":"Reuters","title":"Nebius to build 240MW data centre near Lille","source_type":"general_press","published_at":"2026-02-12","retrieved_at":"2026-07-28","is_primary":false,"scope_note":"Independent 240 MW site/retrofit announcement; capacity type not IT-labelled."},
+        {"source_id":"inflect-nebius-2026","url":"https://inflect.com/blog/france-ai-data-center-investment-inside-the-nebius-azur-datacenters-and-inflect-240mw-deal","publisher":"Inflect","title":"Inside the Nebius, Azur Datacenters and Inflect 240MW deal","source_type":"company_document","published_at":"2026-07-01","retrieved_at":"2026-07-28","is_primary":true,"scope_note":"Deal facilitator/operator interview: three phases, retrofit/grid context, first-tranche target, liquid/air cooling engineering; no GPU model/count."},
+        {"source_id":"nebius-nvidia-2026","url":"https://nebius.com/newsroom/nvidia-and-nebius-partner-to-scale-full-stack-ai-cloud","publisher":"Nebius / NVIDIA","title":"NVIDIA and Nebius partner to scale full-stack AI cloud","source_type":"operator_press_release","published_at":"2026-03-11","retrieved_at":"2026-07-28","is_primary":true,"scope_note":"Global platform partnership and training/inference capabilities; not Béthune-specific deployment proof."}
+      ],
+      "gaps": [
+        {"topic":"power","description":"240 MW capacity type, phase allocation, and grid instrument are undisclosed; IT estimate remains null.","negative_searches":["No operator technical schedule or PUE located."],"as_of_date":"2026-07-28","next_trigger":"A Nebius/Azur phase specification with typed IT and utility loads."},
+        {"topic":"compute","description":"No Béthune-specific GPU model/count, CPU/network architecture, or declared rack density.","negative_searches":["Global NVIDIA partnership and other-country Blackwell deployments were not transferred to Béthune."],"as_of_date":"2026-07-28","next_trigger":"A site-specific Nebius cluster announcement."},
+        {"topic":"status","description":"Inflect's first-tranche July wording does not provide an exact acceptance date or primary operational notice.","negative_searches":["No Nebius commissioning release located."],"as_of_date":"2026-07-28","next_trigger":"A dated first-phase service or commissioning confirmation."}
+      ]
+    },
+    {
+      "project_id": "871fccb1-99e0-4f7c-a66a-4dd204955775",
+      "canonical_name": "Sesterce SoftBank Bosquel AI Campus",
+      "scope_type": "new_campus",
+      "current_status": "planning",
+      "power_findings": [
+        {"metric":"it_power_mw","evidence_level":"unknown","value_mw":null,"low_mw":null,"high_mw":null,"scope":"campus","method":"SoftBank/Sesterce say AI data-center capacity, not IT load.","assumptions":[],"confidence":0.0,"source_ids":["softbank-bosquel-2026","sesterce-bosquel-2026"]},
+        {"metric":"facility_power_mw","evidence_level":"declared","value_mw":1000,"low_mw":null,"high_mw":null,"scope":"campus","method":"Campus capacity envelope in operator releases; type remains unlabeled.","assumptions":["Nested within SoftBank's 3.1 GW first phase and 5 GW programme."],"confidence":0.98,"source_ids":["softbank-bosquel-2026","sesterce-bosquel-2026"]},
+        {"metric":"grid_connection_mw","evidence_level":"declared","value_mw":240,"low_mw":null,"high_mw":null,"scope":"phase","method":"Initial installed electrical phase in the official site AMI; not IT load or current energization.","assumptions":[],"confidence":0.9,"source_ids":["bosquel-ami-2025"]},
+        {"metric":"grid_connection_mw","evidence_level":"declared","value_mw":1000,"low_mw":null,"high_mw":null,"scope":"campus","method":"RTE pre-reserved site-consumption capacity and planned expansion envelope; project commitment details are not public.","assumptions":["Not an energized connection."],"confidence":0.9,"source_ids":["rte-bosquel-2025","prefecture-bosquel-2026"]},
+        {"metric":"estimated_it_power_mw","evidence_level":"unknown","value_mw":null,"low_mw":null,"high_mw":null,"scope":"campus","method":"No typed IT load, PUE, or building decomposition supports a bound.","assumptions":[],"confidence":0.0,"source_ids":["softbank-bosquel-2026","bosquel-ami-2025"]}
+      ],
+      "compute_findings": [
+        {"component":"gpu","value":{"assertion_type":"capability","description":"GPU clusters are part of Sesterce's general operating capability; no Bosquel vendor, model, order, count, or deployment is disclosed.","vendor":null,"model":null,"quantity":null,"unit":null},"evidence_level":"inferred","confidence":0.55,"rationale":"SoftBank describes Sesterce's GPU-cluster business in the partner profile, not a site-specific deployment.","source_ids":["softbank-bosquel-2026"]},
+        {"component":"cooling","value":{"assertion_type":"capability","description":"Project intends to minimize water use; selected cooling technology and density remain undisclosed.","vendor":null,"model":null,"quantity":null,"unit":null},"evidence_level":"unknown","confidence":0.0,"rationale":"Environmental intent is not an implemented cooling design.","source_ids":["softbank-bosquel-2026","bosquel-ami-2025"]}
+      ],
+      "workload_findings": [
+        {"value":"ai_training","evidence_level":"inferred","confidence":0.8,"rationale":"AI-factory and model-builder positioning strongly imply training; no tenant allocation exists.","source_ids":["softbank-bosquel-2026"]},
+        {"value":"ai_inference","evidence_level":"inferred","confidence":0.75,"rationale":"Advanced AI workloads and low-latency service positioning support inference without a tenant commitment.","source_ids":["softbank-bosquel-2026"]},
+        {"value":"hpc_scientific","evidence_level":"inferred","confidence":0.55,"rationale":"SoftBank mentions HPC and research organizations broadly, but no scientific-HPC tenant is confirmed.","source_ids":["softbank-bosquel-2026"]},
+        {"value":"sovereign_cloud","evidence_level":"inferred","confidence":0.75,"rationale":"Sesterce frames Bosquel as sovereign AI infrastructure; no reviewed certification or tenant contract.","source_ids":["softbank-bosquel-2026","sesterce-bosquel-2026"]}
+      ],
+      "sources": [
+        {"source_id":"softbank-bosquel-2026","url":"https://group.softbank/en/news/press/20260531","publisher":"SoftBank Group","title":"SoftBank Group and Sesterce to Develop 1 GW AI Data Center in Bosquel","source_type":"operator_press_release","published_at":"2026-05-31","retrieved_at":"2026-07-28","is_primary":true,"scope_note":"1 GW campus, majority-owned JV, broad AI/HPC positioning, environmental intent; no IT or hardware allocation."},
+        {"source_id":"sesterce-bosquel-2026","url":"https://www.sesterce.com/newsroom/softbank-group-sesterce-1gw-ai-data-center-bosquel-france","publisher":"Sesterce","title":"SoftBank Group and Sesterce to develop 1 GW AI data center in Bosquel","source_type":"operator_press_release","published_at":"2026-06-01","retrieved_at":"2026-07-28","is_primary":true,"scope_note":"Partner confirmation of campus identity and 1 GW envelope."},
+        {"source_id":"bosquel-ami-2025","url":"https://ted.europa.eu/en/notice/-/detail/825958-2025","publisher":"Tenders Electronic Daily / CC2SO","title":"AMI-Bosquel-2026","source_type":"planning_document","published_at":"2025-12-12","retrieved_at":"2026-07-28","is_primary":true,"scope_note":"Site planning: approximately 240 MW initial electrical phase, planned 400 kV substation, expansion to 1 GW."},
+        {"source_id":"rte-bosquel-2025","url":"https://www.services-rte.com/en/news/pre-reservation-of-capacity-on-four-suitable-sites.html","publisher":"RTE","title":"Pre-reservation of capacity on suitable sites","source_type":"regulator_or_grid","published_at":"2025-05-20","retrieved_at":"2026-07-28","is_primary":true,"scope_note":"1 GW site pre-reservation at the ZAC; predates consortium selection and is not energization."},
+        {"source_id":"prefecture-bosquel-2026","url":"https://fr.linkedin.com/posts/prefet-de-la-somme_dans-le-cadre-du-sommet-choose-france-r%C3%A9uni-activity-7466915971379712000-QEGa","publisher":"Préfecture de la Somme","title":"Bosquel digital and industrial campus milestones","source_type":"social_media","published_at":"2026-05-21","retrieved_at":"2026-07-28","is_primary":true,"scope_note":"Reports signed lease promise and RTE connection commitment; instrument text and MW terms are not public."}
+      ],
+      "gaps": [
+        {"topic":"power","description":"No IT semantics, building allocation, public connection instrument, delivery schedule, or energization.","negative_searches":["240 MW phase was not added to the 1 GW envelope.","1 GW was not relabelled IT."],"as_of_date":"2026-07-28","next_trigger":"A public RTE instrument or technical schedule with typed loads."},
+        {"topic":"compute","description":"No site-specific CPU/GPU/TPU/ASIC/FPGA order, count, rack density, networking, or selected cooling.","negative_searches":["Sesterce corporate GPU capability was not treated as deployed Bosquel hardware."],"as_of_date":"2026-07-28","next_trigger":"A tenant or cluster procurement/design disclosure."},
+        {"topic":"administrative_status","description":"No permit, ICPE/IOTA filing, inquiry, granted authorization, or project-linked works found.","negative_searches":["Somme prefecture, MRAe, RTE, and inquiry indexes checked."],"as_of_date":"2026-07-28","next_trigger":"An environmental/building filing or final lease."}
+      ]
+    },
+    {
+      "project_id": "12df01d5-a976-4e59-add1-a7ae38d5e2b5",
+      "canonical_name": "SoftBank Bouchain AI Data Center",
+      "scope_type": "new_campus",
+      "current_status": "planning",
+      "power_findings": [
+        {"metric":"it_power_mw","evidence_level":"unknown","value_mw":null,"low_mw":null,"high_mw":null,"scope":"campus","method":"EDF's 400 MW data-center wording is not explicit IT load.","assumptions":[],"confidence":0.0,"source_ids":["edf-bouchain-2026"]},
+        {"metric":"facility_power_mw","evidence_level":"declared","value_mw":400,"low_mw":null,"high_mw":null,"scope":"campus","method":"EDF site-specific data-center capacity; retained as unlabeled facility envelope.","assumptions":["Preferred-bidder stage, not delivered capacity."],"confidence":0.99,"source_ids":["edf-bouchain-2026"]},
+        {"metric":"grid_connection_mw","evidence_level":"unknown","value_mw":null,"low_mw":null,"high_mw":null,"scope":"campus","method":"Favorable grid access and national fast-track context do not prove a project connection agreement or MW allocation.","assumptions":[],"confidence":0.0,"source_ids":["edf-bouchain-2026","softbank-france-2026"]},
+        {"metric":"estimated_it_power_mw","evidence_level":"unknown","value_mw":null,"low_mw":null,"high_mw":null,"scope":"campus","method":"No PUE, building plan, or IT/facility split supports a bound.","assumptions":[],"confidence":0.0,"source_ids":["edf-bouchain-2026"]}
+      ],
+      "compute_findings": [
+        {"component":"platform","value":{"assertion_type":"capability","description":"No site-specific compute platform or hardware deployment disclosed.","vendor":null,"model":null,"quantity":null,"unit":null},"evidence_level":"unknown","confidence":0.0,"rationale":"SoftBank programme positioning and Schneider industrial partnership do not identify Bouchain hardware.","source_ids":["edf-bouchain-2026","softbank-france-2026"]},
+        {"component":"cooling","value":{"assertion_type":"capability","description":"Cooling technology, water design, rack density, and heat reuse are undisclosed.","vendor":null,"model":null,"quantity":null,"unit":null},"evidence_level":"unknown","confidence":0.0,"rationale":"No project technical dossier is public.","source_ids":["edf-bouchain-2026"]}
+      ],
+      "workload_findings": [
+        {"value":"ai_training","evidence_level":"inferred","confidence":0.65,"rationale":"Bouchain is nested in SoftBank's AI programme, but no tenant or workload split is site-specific.","source_ids":["softbank-france-2026","edf-bouchain-2026"]},
+        {"value":"ai_inference","evidence_level":"inferred","confidence":0.6,"rationale":"AI programme context supports possible inference but no site allocation.","source_ids":["softbank-france-2026"]}
+      ],
+      "sources": [
+        {"source_id":"edf-bouchain-2026","url":"https://www.edf.fr/en/the-edf-group/dedicated-sections/journalists/all-press-releases/edf-selects-softbank-group-as-preferred-bidder-for-the-development-of-a-large-scale-data-center-at-its-bouchain-site","publisher":"EDF","title":"EDF selects SoftBank as preferred bidder for Bouchain","source_type":"operator_press_release","published_at":"2026-05-30","retrieved_at":"2026-07-28","is_primary":true,"scope_note":"Site-specific preferred bidder and 400 MW envelope; due diligence/lease/authorizations remain future."},
+        {"source_id":"softbank-france-2026","url":"https://group.softbank/en/news/press/20260531_0","publisher":"SoftBank Group","title":"SoftBank Group to Build 5 GW of AI Data Center Capacity in France","source_type":"operator_press_release","published_at":"2026-05-31","retrieved_at":"2026-07-28","is_primary":true,"scope_note":"Programme nesting and Bouchain naming; no site hardware or additional capacity allocation."}
+      ],
+      "gaps": [
+        {"topic":"project_maturity","description":"Due diligence, preliminary/final construction lease, SPV, permits, grid instrument, and works remain unverified.","negative_searches":["EDF, SoftBank, Nord prefecture, MRAe, RTE, and municipal searches found no later project milestone."],"as_of_date":"2026-07-28","next_trigger":"EDF confirmation of due-diligence completion and executed lease."},
+        {"topic":"compute","description":"No CPU/GPU/TPU/ASIC/FPGA deployment, density, cooling, or tenant workload.","negative_searches":["Schneider power-module partnership and SoftBank/Arm relationship were not treated as Bouchain compute."],"as_of_date":"2026-07-28","next_trigger":"A tenant or technical design/procurement disclosure."}
+      ]
+    },
+    {
+      "project_id": "7360c6cd-611e-4939-a049-f64f99ea184b",
+      "canonical_name": "SoftBank Loon-Plage AI Data Center",
+      "scope_type": "new_campus",
+      "current_status": "planning",
+      "power_findings": [
+        {"metric":"it_power_mw","evidence_level":"unknown","value_mw":null,"low_mw":null,"high_mw":null,"scope":"campus","method":"No Loon-Plage-specific capacity is published.","assumptions":[],"confidence":0.0,"source_ids":["softbank-france-2026","schneider-softbank-2026"]},
+        {"metric":"facility_power_mw","evidence_level":"unknown","value_mw":null,"low_mw":null,"high_mw":null,"scope":"campus","method":"The shared 3.1 GW first phase and 5 GW programme cannot be allocated by residual arithmetic.","assumptions":[],"confidence":0.0,"source_ids":["softbank-france-2026"]},
+        {"metric":"grid_connection_mw","evidence_level":"unknown","value_mw":null,"low_mw":null,"high_mw":null,"scope":"campus","method":"No site-specific RTE/Enedis application, agreement, or MW value found.","assumptions":[],"confidence":0.0,"source_ids":["softbank-france-2026"]},
+        {"metric":"estimated_it_power_mw","evidence_level":"unknown","value_mw":null,"low_mw":null,"high_mw":null,"scope":"campus","method":"No site envelope, PUE, building plan, or tenant supports a bound.","assumptions":[],"confidence":0.0,"source_ids":["softbank-france-2026"]}
+      ],
+      "compute_findings": [
+        {"component":"platform","value":{"assertion_type":"capability","description":"No Loon-Plage compute platform or hardware deployment disclosed.","vendor":null,"model":null,"quantity":null,"unit":null},"evidence_level":"unknown","confidence":0.0,"rationale":"The nearby SoftBank/Schneider industrial cluster manufactures infrastructure modules; it is a separate asset and not site compute.","source_ids":["softbank-france-2026","schneider-softbank-2026"]},
+        {"component":"cooling","value":{"assertion_type":"capability","description":"Cooling, water design, rack density, and heat reuse are undisclosed.","vendor":null,"model":null,"quantity":null,"unit":null},"evidence_level":"unknown","confidence":0.0,"rationale":"No Loon-Plage technical project dossier is public.","source_ids":["softbank-france-2026"]}
+      ],
+      "workload_findings": [
+        {"value":"ai_training","evidence_level":"inferred","confidence":0.65,"rationale":"Loon-Plage is named inside SoftBank's AI programme, without site tenant or workload allocation.","source_ids":["softbank-france-2026"]},
+        {"value":"ai_inference","evidence_level":"inferred","confidence":0.6,"rationale":"Programme AI demand supports possible inference but no site evidence.","source_ids":["softbank-france-2026"]}
+      ],
+      "sources": [
+        {"source_id":"softbank-france-2026","url":"https://group.softbank/en/news/press/20260531_0","publisher":"SoftBank Group","title":"SoftBank Group to Build 5 GW of AI Data Center Capacity in France","source_type":"operator_press_release","published_at":"2026-05-31","retrieved_at":"2026-07-28","is_primary":true,"scope_note":"Names Loon-Plage within the shared 3.1 GW first phase; no site allocation, parcel, or technical specification."},
+        {"source_id":"schneider-softbank-2026","url":"https://www.se.com/fr/fr/about-us/newsroom/news/press-releases/Schneider-Electric-partenaire-technologique-et-industriel-strat%C3%A9gique-du-projet-d%E2%80%99investissement-de-SoftBank-pour-acc%C3%A9l%C3%A9rer-les-infrastructures-d%E2%80%99intelligence-artificielle-en-France-6a1b2cdded5d7c21ae0f3dbc","publisher":"Schneider Electric","title":"Schneider Electric strategic technology and industrial partner for SoftBank France","source_type":"company_document","published_at":"2026-05-30","retrieved_at":"2026-07-28","is_primary":true,"scope_note":"Confirms programme partnership and Dunkirk industrial module facilities; those facilities are not Loon-Plage compute deployment."}
+      ],
+      "gaps": [
+        {"topic":"power","description":"No Loon-Plage site capacity; the 1.7 GW arithmetic remainder is explicitly rejected.","negative_searches":["Operator, prefecture, port, municipality, MRAe, ICPE, public-inquiry, and grid searches found no site allocation."],"as_of_date":"2026-07-28","next_trigger":"A site-specific capacity or grid/land instrument."},
+        {"topic":"compute","description":"No CPU/GPU/TPU/ASIC/FPGA hardware, rack density, cooling, tenant, or detailed workload.","negative_searches":["Manufacturing modules and partner capabilities were not assigned to the data center."],"as_of_date":"2026-07-28","next_trigger":"A Loon-Plage technical or tenant announcement."}
+      ]
+    },
+    {
+      "project_id": "87ce7771-ace1-4b81-a175-426b500e6b82",
+      "canonical_name": "evroc Mougins AI Factory",
+      "scope_type": "new_campus",
+      "current_status": "under_construction",
+      "power_findings": [
+        {"metric":"it_power_mw","evidence_level":"unknown","value_mw":null,"low_mw":null,"high_mw":null,"scope":"campus","method":"evroc says 96 MW data-center capacity, not IT load.","assumptions":[],"confidence":0.0,"source_ids":["evroc-mougins-2025"]},
+        {"metric":"facility_power_mw","evidence_level":"declared","value_mw":96,"low_mw":null,"high_mw":null,"scope":"campus","method":"Operator's campus capacity, retained as unlabeled facility total.","assumptions":["Phased design, not commissioned load."],"confidence":0.92,"source_ids":["evroc-mougins-2025"]},
+        {"metric":"grid_connection_mw","evidence_level":"unknown","value_mw":null,"low_mw":null,"high_mw":null,"scope":"campus","method":"No grid operator, connection MW, voltage, or energization stage published.","assumptions":[],"confidence":0.0,"source_ids":["evroc-mougins-2025","evroc-datacenters-current"]},
+        {"metric":"estimated_it_power_mw","evidence_level":"unknown","value_mw":null,"low_mw":null,"high_mw":null,"scope":"campus","method":"No PUE or utility-to-IT split supports a bound from 96 MW.","assumptions":[],"confidence":0.0,"source_ids":["evroc-mougins-2025"]}
+      ],
+      "compute_findings": [
+        {"component":"gpu","value":{"assertion_type":"capability","description":"Design capacity for up to 50,000 GPUs; vendor/model and installed count are undisclosed.","vendor":null,"model":null,"quantity":50000,"unit":"GPUs"},"evidence_level":"confirmed","confidence":0.92,"rationale":"Operator announcement is explicit that this is designed capacity, not an installed deployment.","source_ids":["evroc-mougins-2025"]},
+        {"component":"cooling","value":{"assertion_type":"capability","description":"Advanced liquid cooling is an operator-wide data-center design commitment; Mougins-specific implementation detail is not published.","vendor":null,"model":null,"quantity":null,"unit":null},"evidence_level":"inferred","confidence":0.65,"rationale":"The current fleet design page says evroc data centers will use liquid cooling, but only Arlandastad receives a site-specific density statement.","source_ids":["evroc-datacenters-current"]},
+        {"component":"rack_density_kw","value":{"assertion_type":"capability","description":"Mougins rack density is unknown; the >150 kW/rack figure applies to Arlandastad and is excluded.","vendor":null,"model":null,"quantity":null,"unit":"kW/rack"},"evidence_level":"unknown","confidence":0.0,"rationale":"No cross-site transfer of the Swedish facility specification.","source_ids":["evroc-datacenters-current"]}
+      ],
+      "workload_findings": [
+        {"value":"ai_training","evidence_level":"inferred","confidence":0.8,"rationale":"The site is designed for large-scale AI workloads and a 50,000-GPU envelope, but no workload split or tenant is published.","source_ids":["evroc-mougins-2025"]},
+        {"value":"ai_inference","evidence_level":"inferred","confidence":0.75,"rationale":"AI-factory capability supports inference, without a site service allocation.","source_ids":["evroc-mougins-2025"]},
+        {"value":"cloud_general_purpose","evidence_level":"confirmed","confidence":0.85,"rationale":"evroc identifies itself as the European cloud and describes Mougins as its own hyperscale data center.","source_ids":["evroc-mougins-2025","evroc-datacenters-current"]},
+        {"value":"sovereign_cloud","evidence_level":"confirmed","confidence":0.85,"rationale":"Operator explicitly frames the site as European sovereign cloud/AI infrastructure with EU data residency.","source_ids":["evroc-mougins-2025"]}
+      ],
+      "sources": [
+        {"source_id":"evroc-mougins-2025","url":"https://evroc.com/news/evroc-mougins-datacenter","publisher":"evroc","title":"evroc boosts Europe's competitiveness with first AI factory in France","source_type":"operator_press_release","published_at":"2025-02-10","retrieved_at":"2026-07-28","is_primary":true,"scope_note":"96 MW unlabeled campus capacity, 50,000-GPU design capacity, AI/cloud purpose, phased build; missed 2025 target."},
+        {"source_id":"evroc-datacenters-current","url":"https://evroc.com/data-centers/","publisher":"evroc","title":"Data centers","source_type":"company_document","published_at":null,"retrieved_at":"2026-07-28","is_primary":true,"scope_note":"Current page says Mougins is being built and states fleet-wide liquid-cooling design; Arlandastad's 150 kW/rack is explicitly not transferred."}
+      ],
+      "gaps": [
+        {"topic":"power","description":"No IT-load semantics, grid connection, PUE, or phase allocation for the 96 MW envelope.","negative_searches":["No permit or grid technical dossier located."],"as_of_date":"2026-07-28","next_trigger":"A primary facility specification or grid/permit record."},
+        {"topic":"compute","description":"No installed GPU count, vendor/model, CPU/network architecture, Mougins density, or site-specific cooling implementation.","negative_searches":["Arlandastad density and evroc product GPU models were not transferred to Mougins."],"as_of_date":"2026-07-28","next_trigger":"A Mougins cluster procurement or technical-design page."},
+        {"topic":"status","description":"Original 2025 completion target passed; current operator page still says being built.","negative_searches":["No commissioning or operational availability notice found."],"as_of_date":"2026-07-28","next_trigger":"A dated commissioning or capacity-availability announcement."}
+      ]
+    }
+  ]
+}

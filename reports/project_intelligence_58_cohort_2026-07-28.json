@@ -1,0 +1,2605 @@
+{
+  "schema_version": "1.0",
+  "as_of_date": "2026-07-28",
+  "source_database": "data/processed/france_compute_watch.db",
+  "source_database_sha256": "1608ee9d9531ea1407635bb9888b3b7eb284dc1638ee0a7096788dd9f3c72afb",
+  "selection": {
+    "description": "All canonical projects in active pre-operational delivery statuses at the extraction cut-off.",
+    "included_statuses": [
+      "announced",
+      "planning",
+      "permitted",
+      "site_preparation",
+      "under_construction",
+      "commissioning"
+    ],
+    "excluded_statuses": [
+      "rumor",
+      "operational",
+      "paused",
+      "cancelled",
+      "unknown"
+    ],
+    "ordering": "canonical_name Unicode casefold ascending, then project UUID ascending"
+  },
+  "project_count": 58,
+  "cohort_sha256": "0cfc9f1294c1429f6f5e726567aaa2493e21eede718117472b071b1e457ef2d3",
+  "cohort_hash_contract": {
+    "algorithm": "SHA-256",
+    "payload": "UTF-8 JSON serialization of the projects array only",
+    "serialization": "json.dumps(projects, ensure_ascii=False, sort_keys=True, separators=(\",\", \":\"))"
+  },
+  "coverage_summary": {
+    "status_counts": {
+      "announced": 7,
+      "planning": 30,
+      "permitted": 8,
+      "site_preparation": 2,
+      "under_construction": 11,
+      "commissioning": 0
+    },
+    "scope_counts": {
+      "new_campus": 25,
+      "new_building": 19,
+      "expansion": 12,
+      "retrofit": 2,
+      "unknown": 0
+    },
+    "power_claims": {
+      "declared_it": {
+        "field_name": "announced_it_mw",
+        "projects_with_claims": 15,
+        "total_claim_count": 15,
+        "projects_with_conflicts": 0
+      },
+      "declared_total": {
+        "field_name": "announced_total_mw",
+        "projects_with_claims": 19,
+        "total_claim_count": 22,
+        "projects_with_conflicts": 0
+      },
+      "estimated_it": {
+        "field_name": "estimated_it_mw",
+        "projects_with_claims": 0,
+        "total_claim_count": 0,
+        "projects_with_conflicts": 0
+      }
+    },
+    "warning": "Coverage counts describe stored claims, not additive capacity. Programme, campus, building, phase, tenant, and expansion overlap must be resolved before aggregation."
+  },
+  "projects": [
+    {
+      "id": "dca75e91-ea32-49ea-8569-c3eb4f9df128",
+      "canonical_name": "AWS Paris Region Cloud Infrastructure Expansion Programme",
+      "scope_type": "expansion",
+      "current_status": "announced",
+      "operator_name": "Amazon Web Services",
+      "municipality": null,
+      "power_claim_coverage": {
+        "declared_it": {
+          "field_name": "announced_it_mw",
+          "claim_count": 0,
+          "claim_ids": [],
+          "source_document_ids": [],
+          "values_mw": [],
+          "resolved_value_mw": null,
+          "resolved_claim_id": null,
+          "has_conflict": false
+        },
+        "declared_total": {
+          "field_name": "announced_total_mw",
+          "claim_count": 0,
+          "claim_ids": [],
+          "source_document_ids": [],
+          "values_mw": [],
+          "resolved_value_mw": null,
+          "resolved_claim_id": null,
+          "has_conflict": false
+        },
+        "estimated_it": {
+          "field_name": "estimated_it_mw",
+          "claim_count": 0,
+          "claim_ids": [],
+          "source_document_ids": [],
+          "values_mw": [],
+          "resolved_value_mw": null,
+          "resolved_claim_id": null,
+          "has_conflict": false
+        }
+      }
+    },
+    {
+      "id": "4401e86c-8c52-483d-9fd7-13ab789d2d8a",
+      "canonical_name": "BXIA Bordeaux-Lac AI Campus",
+      "scope_type": "new_campus",
+      "current_status": "planning",
+      "operator_name": "NFU Digital",
+      "municipality": "Bordeaux",
+      "power_claim_coverage": {
+        "declared_it": {
+          "field_name": "announced_it_mw",
+          "claim_count": 1,
+          "claim_ids": [
+            "3b09fd16-c069-4de0-8113-6b746a075f5e"
+          ],
+          "source_document_ids": [
+            "8f96e1df-d899-41aa-9c47-5bf192050666"
+          ],
+          "values_mw": [
+            250.0
+          ],
+          "resolved_value_mw": 250.0,
+          "resolved_claim_id": "3b09fd16-c069-4de0-8113-6b746a075f5e",
+          "has_conflict": false
+        },
+        "declared_total": {
+          "field_name": "announced_total_mw",
+          "claim_count": 0,
+          "claim_ids": [],
+          "source_document_ids": [],
+          "values_mw": [],
+          "resolved_value_mw": null,
+          "resolved_claim_id": null,
+          "has_conflict": false
+        },
+        "estimated_it": {
+          "field_name": "estimated_it_mw",
+          "claim_count": 0,
+          "claim_ids": [],
+          "source_document_ids": [],
+          "values_mw": [],
+          "resolved_value_mw": null,
+          "resolved_claim_id": null,
+          "has_conflict": false
+        }
+      }
+    },
+    {
+      "id": "992e4ce3-ffa7-4b30-bae8-36babcbc0e90",
+      "canonical_name": "Campus AI Fouju Campus",
+      "scope_type": "new_campus",
+      "current_status": "planning",
+      "operator_name": "Campus AI",
+      "municipality": "Fouju",
+      "power_claim_coverage": {
+        "declared_it": {
+          "field_name": "announced_it_mw",
+          "claim_count": 0,
+          "claim_ids": [],
+          "source_document_ids": [],
+          "values_mw": [],
+          "resolved_value_mw": null,
+          "resolved_claim_id": null,
+          "has_conflict": false
+        },
+        "declared_total": {
+          "field_name": "announced_total_mw",
+          "claim_count": 2,
+          "claim_ids": [
+            "330e3f96-f811-4cab-8a98-e359da173c40",
+            "01737b96-3797-48cd-ad3d-ee88e9181e66"
+          ],
+          "source_document_ids": [
+            "b806386a-377e-4c97-96bd-f41bdf2838a6",
+            "c408f0af-9e7f-463a-999e-40c80189e7b6"
+          ],
+          "values_mw": [
+            1400.0,
+            1400.0
+          ],
+          "resolved_value_mw": 1400.0,
+          "resolved_claim_id": "330e3f96-f811-4cab-8a98-e359da173c40",
+          "has_conflict": false
+        },
+        "estimated_it": {
+          "field_name": "estimated_it_mw",
+          "claim_count": 0,
+          "claim_ids": [],
+          "source_document_ids": [],
+          "values_mw": [],
+          "resolved_value_mw": null,
+          "resolved_claim_id": null,
+          "has_conflict": false
+        }
+      }
+    },
+    {
+      "id": "121f05ba-a85b-4020-a7d3-4be7d5ee8903",
+      "canonical_name": "Campus AI Fouju DC1",
+      "scope_type": "new_building",
+      "current_status": "planning",
+      "operator_name": "Campus AI SPV1",
+      "municipality": "Fouju",
+      "power_claim_coverage": {
+        "declared_it": {
+          "field_name": "announced_it_mw",
+          "claim_count": 0,
+          "claim_ids": [],
+          "source_document_ids": [],
+          "values_mw": [],
+          "resolved_value_mw": null,
+          "resolved_claim_id": null,
+          "has_conflict": false
+        },
+        "declared_total": {
+          "field_name": "announced_total_mw",
+          "claim_count": 0,
+          "claim_ids": [],
+          "source_document_ids": [],
+          "values_mw": [],
+          "resolved_value_mw": null,
+          "resolved_claim_id": null,
+          "has_conflict": false
+        },
+        "estimated_it": {
+          "field_name": "estimated_it_mw",
+          "claim_count": 0,
+          "claim_ids": [],
+          "source_document_ids": [],
+          "values_mw": [],
+          "resolved_value_mw": null,
+          "resolved_claim_id": null,
+          "has_conflict": false
+        }
+      }
+    },
+    {
+      "id": "fd2632f0-5c79-431a-83a8-9b5fe9635c74",
+      "canonical_name": "Campus AI Fouju DC2",
+      "scope_type": "new_building",
+      "current_status": "planning",
+      "operator_name": "Campus AI SPV2",
+      "municipality": "Fouju",
+      "power_claim_coverage": {
+        "declared_it": {
+          "field_name": "announced_it_mw",
+          "claim_count": 0,
+          "claim_ids": [],
+          "source_document_ids": [],
+          "values_mw": [],
+          "resolved_value_mw": null,
+          "resolved_claim_id": null,
+          "has_conflict": false
+        },
+        "declared_total": {
+          "field_name": "announced_total_mw",
+          "claim_count": 0,
+          "claim_ids": [],
+          "source_document_ids": [],
+          "values_mw": [],
+          "resolved_value_mw": null,
+          "resolved_claim_id": null,
+          "has_conflict": false
+        },
+        "estimated_it": {
+          "field_name": "estimated_it_mw",
+          "claim_count": 0,
+          "claim_ids": [],
+          "source_document_ids": [],
+          "values_mw": [],
+          "resolved_value_mw": null,
+          "resolved_claim_id": null,
+          "has_conflict": false
+        }
+      }
+    },
+    {
+      "id": "c407a1cd-6786-44d4-8261-2ce9eba08e82",
+      "canonical_name": "Campus AI Fouju DC4",
+      "scope_type": "new_building",
+      "current_status": "planning",
+      "operator_name": "Campus AI SPV4",
+      "municipality": "Fouju",
+      "power_claim_coverage": {
+        "declared_it": {
+          "field_name": "announced_it_mw",
+          "claim_count": 0,
+          "claim_ids": [],
+          "source_document_ids": [],
+          "values_mw": [],
+          "resolved_value_mw": null,
+          "resolved_claim_id": null,
+          "has_conflict": false
+        },
+        "declared_total": {
+          "field_name": "announced_total_mw",
+          "claim_count": 0,
+          "claim_ids": [],
+          "source_document_ids": [],
+          "values_mw": [],
+          "resolved_value_mw": null,
+          "resolved_claim_id": null,
+          "has_conflict": false
+        },
+        "estimated_it": {
+          "field_name": "estimated_it_mw",
+          "claim_count": 0,
+          "claim_ids": [],
+          "source_document_ids": [],
+          "values_mw": [],
+          "resolved_value_mw": null,
+          "resolved_claim_id": null,
+          "has_conflict": false
+        }
+      }
+    },
+    {
+      "id": "2cd0e399-0504-4580-aca3-961f646ecaf0",
+      "canonical_name": "Campus AI Fouju Phase 1",
+      "scope_type": "new_campus",
+      "current_status": "site_preparation",
+      "operator_name": "Campus AI",
+      "municipality": "Fouju",
+      "power_claim_coverage": {
+        "declared_it": {
+          "field_name": "announced_it_mw",
+          "claim_count": 0,
+          "claim_ids": [],
+          "source_document_ids": [],
+          "values_mw": [],
+          "resolved_value_mw": null,
+          "resolved_claim_id": null,
+          "has_conflict": false
+        },
+        "declared_total": {
+          "field_name": "announced_total_mw",
+          "claim_count": 0,
+          "claim_ids": [],
+          "source_document_ids": [],
+          "values_mw": [],
+          "resolved_value_mw": null,
+          "resolved_claim_id": null,
+          "has_conflict": false
+        },
+        "estimated_it": {
+          "field_name": "estimated_it_mw",
+          "claim_count": 0,
+          "claim_ids": [],
+          "source_document_ids": [],
+          "values_mw": [],
+          "resolved_value_mw": null,
+          "resolved_claim_id": null,
+          "has_conflict": false
+        }
+      }
+    },
+    {
+      "id": "e48c5004-f913-4646-a792-b88f3c6d1c27",
+      "canonical_name": "Campus AI France Network Programme",
+      "scope_type": "expansion",
+      "current_status": "announced",
+      "operator_name": "Campus AI",
+      "municipality": null,
+      "power_claim_coverage": {
+        "declared_it": {
+          "field_name": "announced_it_mw",
+          "claim_count": 0,
+          "claim_ids": [],
+          "source_document_ids": [],
+          "values_mw": [],
+          "resolved_value_mw": null,
+          "resolved_claim_id": null,
+          "has_conflict": false
+        },
+        "declared_total": {
+          "field_name": "announced_total_mw",
+          "claim_count": 0,
+          "claim_ids": [],
+          "source_document_ids": [],
+          "values_mw": [],
+          "resolved_value_mw": null,
+          "resolved_claim_id": null,
+          "has_conflict": false
+        },
+        "estimated_it": {
+          "field_name": "estimated_it_mw",
+          "claim_count": 0,
+          "claim_ids": [],
+          "source_document_ids": [],
+          "values_mw": [],
+          "resolved_value_mw": null,
+          "resolved_claim_id": null,
+          "has_conflict": false
+        }
+      }
+    },
+    {
+      "id": "e034aee9-c800-40e0-a889-57fdef8e9c0d",
+      "canonical_name": "CloudHQ CDG Campus Lisses",
+      "scope_type": "new_campus",
+      "current_status": "under_construction",
+      "operator_name": "CloudHQ",
+      "municipality": "Lisses",
+      "power_claim_coverage": {
+        "declared_it": {
+          "field_name": "announced_it_mw",
+          "claim_count": 1,
+          "claim_ids": [
+            "01dc77d7-e3a8-418d-bc53-30bab4a40ea6"
+          ],
+          "source_document_ids": [
+            "4047e217-fc36-4a84-8093-76d716fa63e4"
+          ],
+          "values_mw": [
+            150.0
+          ],
+          "resolved_value_mw": 150.0,
+          "resolved_claim_id": "01dc77d7-e3a8-418d-bc53-30bab4a40ea6",
+          "has_conflict": false
+        },
+        "declared_total": {
+          "field_name": "announced_total_mw",
+          "claim_count": 0,
+          "claim_ids": [],
+          "source_document_ids": [],
+          "values_mw": [],
+          "resolved_value_mw": null,
+          "resolved_claim_id": null,
+          "has_conflict": false
+        },
+        "estimated_it": {
+          "field_name": "estimated_it_mw",
+          "claim_count": 0,
+          "claim_ids": [],
+          "source_document_ids": [],
+          "values_mw": [],
+          "resolved_value_mw": null,
+          "resolved_claim_id": null,
+          "has_conflict": false
+        }
+      }
+    },
+    {
+      "id": "85f587e8-750a-4dd9-9fad-73ae2a828384",
+      "canonical_name": "Colt DCS Paris 2",
+      "scope_type": "new_building",
+      "current_status": "under_construction",
+      "operator_name": "Colt Data Centre Services",
+      "municipality": "Villebon-sur-Yvette",
+      "power_claim_coverage": {
+        "declared_it": {
+          "field_name": "announced_it_mw",
+          "claim_count": 1,
+          "claim_ids": [
+            "baae8ecb-8eae-421a-a4b1-d724321e2f2b"
+          ],
+          "source_document_ids": [
+            "ab2e1b57-8b2a-4c4e-bc31-0e41e4e02d92"
+          ],
+          "values_mw": [
+            40.0
+          ],
+          "resolved_value_mw": 40.0,
+          "resolved_claim_id": "baae8ecb-8eae-421a-a4b1-d724321e2f2b",
+          "has_conflict": false
+        },
+        "declared_total": {
+          "field_name": "announced_total_mw",
+          "claim_count": 0,
+          "claim_ids": [],
+          "source_document_ids": [],
+          "values_mw": [],
+          "resolved_value_mw": null,
+          "resolved_claim_id": null,
+          "has_conflict": false
+        },
+        "estimated_it": {
+          "field_name": "estimated_it_mw",
+          "claim_count": 0,
+          "claim_ids": [],
+          "source_document_ids": [],
+          "values_mw": [],
+          "resolved_value_mw": null,
+          "resolved_claim_id": null,
+          "has_conflict": false
+        }
+      }
+    },
+    {
+      "id": "7e8d8d80-edca-4657-a3ed-e3faf2754313",
+      "canonical_name": "Colt DCS Paris 3",
+      "scope_type": "new_building",
+      "current_status": "planning",
+      "operator_name": "Colt Data Centre Services",
+      "municipality": "Villebon-sur-Yvette",
+      "power_claim_coverage": {
+        "declared_it": {
+          "field_name": "announced_it_mw",
+          "claim_count": 1,
+          "claim_ids": [
+            "325cec91-27ea-4bc0-8fa1-c7ecdc4a7d31"
+          ],
+          "source_document_ids": [
+            "bc3fb3c5-7a01-44dc-8239-bae1ed1345bc"
+          ],
+          "values_mw": [
+            36.0
+          ],
+          "resolved_value_mw": 36.0,
+          "resolved_claim_id": "325cec91-27ea-4bc0-8fa1-c7ecdc4a7d31",
+          "has_conflict": false
+        },
+        "declared_total": {
+          "field_name": "announced_total_mw",
+          "claim_count": 0,
+          "claim_ids": [],
+          "source_document_ids": [],
+          "values_mw": [],
+          "resolved_value_mw": null,
+          "resolved_claim_id": null,
+          "has_conflict": false
+        },
+        "estimated_it": {
+          "field_name": "estimated_it_mw",
+          "claim_count": 0,
+          "claim_ids": [],
+          "source_document_ids": [],
+          "values_mw": [],
+          "resolved_value_mw": null,
+          "resolved_claim_id": null,
+          "has_conflict": false
+        }
+      }
+    },
+    {
+      "id": "45626e97-f111-4646-8e42-b9fd17b7fef8",
+      "canonical_name": "Colt DCS Paris 4",
+      "scope_type": "new_building",
+      "current_status": "planning",
+      "operator_name": "Colt Data Centre Services",
+      "municipality": "Villebon-sur-Yvette",
+      "power_claim_coverage": {
+        "declared_it": {
+          "field_name": "announced_it_mw",
+          "claim_count": 1,
+          "claim_ids": [
+            "40c8c9a6-e904-4687-8bb8-6ec40ad4fa41"
+          ],
+          "source_document_ids": [
+            "bc3fb3c5-7a01-44dc-8239-bae1ed1345bc"
+          ],
+          "values_mw": [
+            12.0
+          ],
+          "resolved_value_mw": 12.0,
+          "resolved_claim_id": "40c8c9a6-e904-4687-8bb8-6ec40ad4fa41",
+          "has_conflict": false
+        },
+        "declared_total": {
+          "field_name": "announced_total_mw",
+          "claim_count": 0,
+          "claim_ids": [],
+          "source_document_ids": [],
+          "values_mw": [],
+          "resolved_value_mw": null,
+          "resolved_claim_id": null,
+          "has_conflict": false
+        },
+        "estimated_it": {
+          "field_name": "estimated_it_mw",
+          "claim_count": 0,
+          "claim_ids": [],
+          "source_document_ids": [],
+          "values_mw": [],
+          "resolved_value_mw": null,
+          "resolved_claim_id": null,
+          "has_conflict": false
+        }
+      }
+    },
+    {
+      "id": "b506c7a3-a0e9-470a-877f-c97396f98b42",
+      "canonical_name": "Colt DCS Paris 5 and Paris 6 Les Ulis Development",
+      "scope_type": "new_campus",
+      "current_status": "planning",
+      "operator_name": "Colt Data Centre Services",
+      "municipality": "Les Ulis",
+      "power_claim_coverage": {
+        "declared_it": {
+          "field_name": "announced_it_mw",
+          "claim_count": 0,
+          "claim_ids": [],
+          "source_document_ids": [],
+          "values_mw": [],
+          "resolved_value_mw": null,
+          "resolved_claim_id": null,
+          "has_conflict": false
+        },
+        "declared_total": {
+          "field_name": "announced_total_mw",
+          "claim_count": 0,
+          "claim_ids": [],
+          "source_document_ids": [],
+          "values_mw": [],
+          "resolved_value_mw": null,
+          "resolved_claim_id": null,
+          "has_conflict": false
+        },
+        "estimated_it": {
+          "field_name": "estimated_it_mw",
+          "claim_count": 0,
+          "claim_ids": [],
+          "source_document_ids": [],
+          "values_mw": [],
+          "resolved_value_mw": null,
+          "resolved_claim_id": null,
+          "has_conflict": false
+        }
+      }
+    },
+    {
+      "id": "1e6435a3-6f26-469b-b08b-33c212215488",
+      "canonical_name": "Colt DCS Paris Expansion Programme",
+      "scope_type": "expansion",
+      "current_status": "planning",
+      "operator_name": "Colt Data Centre Services",
+      "municipality": null,
+      "power_claim_coverage": {
+        "declared_it": {
+          "field_name": "announced_it_mw",
+          "claim_count": 0,
+          "claim_ids": [],
+          "source_document_ids": [],
+          "values_mw": [],
+          "resolved_value_mw": null,
+          "resolved_claim_id": null,
+          "has_conflict": false
+        },
+        "declared_total": {
+          "field_name": "announced_total_mw",
+          "claim_count": 0,
+          "claim_ids": [],
+          "source_document_ids": [],
+          "values_mw": [],
+          "resolved_value_mw": null,
+          "resolved_claim_id": null,
+          "has_conflict": false
+        },
+        "estimated_it": {
+          "field_name": "estimated_it_mw",
+          "claim_count": 0,
+          "claim_ids": [],
+          "source_document_ids": [],
+          "values_mw": [],
+          "resolved_value_mw": null,
+          "resolved_claim_id": null,
+          "has_conflict": false
+        }
+      }
+    },
+    {
+      "id": "b6e53205-2d33-46f3-bb81-24cb66a19344",
+      "canonical_name": "CyrusOne PAR1 Wissous AWS Dedicated Data Center Expansion",
+      "scope_type": "expansion",
+      "current_status": "permitted",
+      "operator_name": "CyrusOne",
+      "municipality": "Wissous",
+      "power_claim_coverage": {
+        "declared_it": {
+          "field_name": "announced_it_mw",
+          "claim_count": 1,
+          "claim_ids": [
+            "cf9085de-72bd-4677-b2a4-9516dbb99342"
+          ],
+          "source_document_ids": [
+            "62b3e842-e06a-446c-a793-ee1f8ee74ead"
+          ],
+          "values_mw": [
+            27.0
+          ],
+          "resolved_value_mw": 27.0,
+          "resolved_claim_id": "cf9085de-72bd-4677-b2a4-9516dbb99342",
+          "has_conflict": false
+        },
+        "declared_total": {
+          "field_name": "announced_total_mw",
+          "claim_count": 0,
+          "claim_ids": [],
+          "source_document_ids": [],
+          "values_mw": [],
+          "resolved_value_mw": null,
+          "resolved_claim_id": null,
+          "has_conflict": false
+        },
+        "estimated_it": {
+          "field_name": "estimated_it_mw",
+          "claim_count": 0,
+          "claim_ids": [],
+          "source_document_ids": [],
+          "values_mw": [],
+          "resolved_value_mw": null,
+          "resolved_claim_id": null,
+          "has_conflict": false
+        }
+      }
+    },
+    {
+      "id": "c79d7d50-b369-400d-89aa-b45abd6b7cf1",
+      "canonical_name": "Data Hills Aulnay-sous-Bois Data Center",
+      "scope_type": "new_campus",
+      "current_status": "permitted",
+      "operator_name": "SNC Data Hills",
+      "municipality": "Aulnay-sous-Bois",
+      "power_claim_coverage": {
+        "declared_it": {
+          "field_name": "announced_it_mw",
+          "claim_count": 1,
+          "claim_ids": [
+            "df0139d0-c741-4f81-b870-78abb1761333"
+          ],
+          "source_document_ids": [
+            "48043a15-fbc2-411e-87e6-fe724138f2d7"
+          ],
+          "values_mw": [
+            240.0
+          ],
+          "resolved_value_mw": 240.0,
+          "resolved_claim_id": "df0139d0-c741-4f81-b870-78abb1761333",
+          "has_conflict": false
+        },
+        "declared_total": {
+          "field_name": "announced_total_mw",
+          "claim_count": 0,
+          "claim_ids": [],
+          "source_document_ids": [],
+          "values_mw": [],
+          "resolved_value_mw": null,
+          "resolved_claim_id": null,
+          "has_conflict": false
+        },
+        "estimated_it": {
+          "field_name": "estimated_it_mw",
+          "claim_count": 0,
+          "claim_ids": [],
+          "source_document_ids": [],
+          "values_mw": [],
+          "resolved_value_mw": null,
+          "resolved_claim_id": null,
+          "has_conflict": false
+        }
+      }
+    },
+    {
+      "id": "e1a1e92d-6c66-493d-9b89-53e0df111fed",
+      "canonical_name": "DATA4 Escaudain Campus",
+      "scope_type": "new_campus",
+      "current_status": "planning",
+      "operator_name": "DATA4",
+      "municipality": "Escaudain",
+      "power_claim_coverage": {
+        "declared_it": {
+          "field_name": "announced_it_mw",
+          "claim_count": 0,
+          "claim_ids": [],
+          "source_document_ids": [],
+          "values_mw": [],
+          "resolved_value_mw": null,
+          "resolved_claim_id": null,
+          "has_conflict": false
+        },
+        "declared_total": {
+          "field_name": "announced_total_mw",
+          "claim_count": 1,
+          "claim_ids": [
+            "8c756b94-940f-4381-b2b4-38a73ab6ceaf"
+          ],
+          "source_document_ids": [
+            "adc9b4cf-c700-48fe-9311-36d911ba58b1"
+          ],
+          "values_mw": [
+            700.0
+          ],
+          "resolved_value_mw": 700.0,
+          "resolved_claim_id": "8c756b94-940f-4381-b2b4-38a73ab6ceaf",
+          "has_conflict": false
+        },
+        "estimated_it": {
+          "field_name": "estimated_it_mw",
+          "claim_count": 0,
+          "claim_ids": [],
+          "source_document_ids": [],
+          "values_mw": [],
+          "resolved_value_mw": null,
+          "resolved_claim_id": null,
+          "has_conflict": false
+        }
+      }
+    },
+    {
+      "id": "7bfaffa1-535f-4cd8-b21e-bda8160607f6",
+      "canonical_name": "DATA4 PAR3 Nozay Campus",
+      "scope_type": "new_campus",
+      "current_status": "planning",
+      "operator_name": "DATA4",
+      "municipality": "Nozay",
+      "power_claim_coverage": {
+        "declared_it": {
+          "field_name": "announced_it_mw",
+          "claim_count": 0,
+          "claim_ids": [],
+          "source_document_ids": [],
+          "values_mw": [],
+          "resolved_value_mw": null,
+          "resolved_claim_id": null,
+          "has_conflict": false
+        },
+        "declared_total": {
+          "field_name": "announced_total_mw",
+          "claim_count": 1,
+          "claim_ids": [
+            "88f34e1b-e390-45e7-b9fe-f0cf58ff3a6e"
+          ],
+          "source_document_ids": [
+            "b3f6a444-5e86-4673-829b-5d4b689ea5af"
+          ],
+          "values_mw": [
+            250.0
+          ],
+          "resolved_value_mw": 250.0,
+          "resolved_claim_id": "88f34e1b-e390-45e7-b9fe-f0cf58ff3a6e",
+          "has_conflict": false
+        },
+        "estimated_it": {
+          "field_name": "estimated_it_mw",
+          "claim_count": 0,
+          "claim_ids": [],
+          "source_document_ids": [],
+          "values_mw": [],
+          "resolved_value_mw": null,
+          "resolved_claim_id": null,
+          "has_conflict": false
+        }
+      }
+    },
+    {
+      "id": "794fb17d-2c2b-4cbc-9e37-71b71747b8f5",
+      "canonical_name": "Datavest Capital Mâcon Data Center",
+      "scope_type": "new_building",
+      "current_status": "planning",
+      "operator_name": "Datavest Capital",
+      "municipality": "Mâcon",
+      "power_claim_coverage": {
+        "declared_it": {
+          "field_name": "announced_it_mw",
+          "claim_count": 0,
+          "claim_ids": [],
+          "source_document_ids": [],
+          "values_mw": [],
+          "resolved_value_mw": null,
+          "resolved_claim_id": null,
+          "has_conflict": false
+        },
+        "declared_total": {
+          "field_name": "announced_total_mw",
+          "claim_count": 1,
+          "claim_ids": [
+            "96e3931b-b2f9-4d47-9d0c-edd2a01b9e5a"
+          ],
+          "source_document_ids": [
+            "a8ebe240-d557-4ebe-8694-30d5a5335d40"
+          ],
+          "values_mw": [
+            40.0
+          ],
+          "resolved_value_mw": 40.0,
+          "resolved_claim_id": "96e3931b-b2f9-4d47-9d0c-edd2a01b9e5a",
+          "has_conflict": false
+        },
+        "estimated_it": {
+          "field_name": "estimated_it_mw",
+          "claim_count": 0,
+          "claim_ids": [],
+          "source_document_ids": [],
+          "values_mw": [],
+          "resolved_value_mw": null,
+          "resolved_claim_id": null,
+          "has_conflict": false
+        }
+      }
+    },
+    {
+      "id": "c1e314bb-84d3-487a-80db-2f34c90c8c80",
+      "canonical_name": "Digital Realty Dugny Digital Hub",
+      "scope_type": "new_campus",
+      "current_status": "under_construction",
+      "operator_name": "Digital Realty",
+      "municipality": "Dugny",
+      "power_claim_coverage": {
+        "declared_it": {
+          "field_name": "announced_it_mw",
+          "claim_count": 1,
+          "claim_ids": [
+            "4f7a695d-6c37-4c85-b0a8-7a6875a188bb"
+          ],
+          "source_document_ids": [
+            "03186090-20c9-4400-86f5-a19b68e15237"
+          ],
+          "values_mw": [
+            176.0
+          ],
+          "resolved_value_mw": 176.0,
+          "resolved_claim_id": "4f7a695d-6c37-4c85-b0a8-7a6875a188bb",
+          "has_conflict": false
+        },
+        "declared_total": {
+          "field_name": "announced_total_mw",
+          "claim_count": 0,
+          "claim_ids": [],
+          "source_document_ids": [],
+          "values_mw": [],
+          "resolved_value_mw": null,
+          "resolved_claim_id": null,
+          "has_conflict": false
+        },
+        "estimated_it": {
+          "field_name": "estimated_it_mw",
+          "claim_count": 0,
+          "claim_ids": [],
+          "source_document_ids": [],
+          "values_mw": [],
+          "resolved_value_mw": null,
+          "resolved_claim_id": null,
+          "has_conflict": false
+        }
+      }
+    },
+    {
+      "id": "05f82b12-af14-4e26-a563-0325c0b527d0",
+      "canonical_name": "Digital Realty MRS5",
+      "scope_type": "new_building",
+      "current_status": "planning",
+      "operator_name": "Digital Realty",
+      "municipality": "Marseille",
+      "power_claim_coverage": {
+        "declared_it": {
+          "field_name": "announced_it_mw",
+          "claim_count": 1,
+          "claim_ids": [
+            "937502b9-e786-4679-8618-370a318a6cee"
+          ],
+          "source_document_ids": [
+            "b4e3139a-b896-4e75-85bf-ea1f41abf1c9"
+          ],
+          "values_mw": [
+            22.0
+          ],
+          "resolved_value_mw": 22.0,
+          "resolved_claim_id": "937502b9-e786-4679-8618-370a318a6cee",
+          "has_conflict": false
+        },
+        "declared_total": {
+          "field_name": "announced_total_mw",
+          "claim_count": 0,
+          "claim_ids": [],
+          "source_document_ids": [],
+          "values_mw": [],
+          "resolved_value_mw": null,
+          "resolved_claim_id": null,
+          "has_conflict": false
+        },
+        "estimated_it": {
+          "field_name": "estimated_it_mw",
+          "claim_count": 0,
+          "claim_ids": [],
+          "source_document_ids": [],
+          "values_mw": [],
+          "resolved_value_mw": null,
+          "resolved_claim_id": null,
+          "has_conflict": false
+        }
+      }
+    },
+    {
+      "id": "7144093b-1c99-4d09-8a91-c9b7711f16a5",
+      "canonical_name": "Digital Realty MRS6",
+      "scope_type": "new_building",
+      "current_status": "planning",
+      "operator_name": "Digital Realty",
+      "municipality": "Bouc-Bel-Air",
+      "power_claim_coverage": {
+        "declared_it": {
+          "field_name": "announced_it_mw",
+          "claim_count": 1,
+          "claim_ids": [
+            "f1a98ceb-e363-4bd6-b67e-94d7c08e9c03"
+          ],
+          "source_document_ids": [
+            "75bdbad3-d9d5-4254-9108-71691575b11f"
+          ],
+          "values_mw": [
+            50.0
+          ],
+          "resolved_value_mw": 50.0,
+          "resolved_claim_id": "f1a98ceb-e363-4bd6-b67e-94d7c08e9c03",
+          "has_conflict": false
+        },
+        "declared_total": {
+          "field_name": "announced_total_mw",
+          "claim_count": 0,
+          "claim_ids": [],
+          "source_document_ids": [],
+          "values_mw": [],
+          "resolved_value_mw": null,
+          "resolved_claim_id": null,
+          "has_conflict": false
+        },
+        "estimated_it": {
+          "field_name": "estimated_it_mw",
+          "claim_count": 0,
+          "claim_ids": [],
+          "source_document_ids": [],
+          "values_mw": [],
+          "resolved_value_mw": null,
+          "resolved_claim_id": null,
+          "has_conflict": false
+        }
+      }
+    },
+    {
+      "id": "d8d2949f-39d1-4b48-b35c-ac125930836e",
+      "canonical_name": "Digital Realty PAR15",
+      "scope_type": "new_building",
+      "current_status": "permitted",
+      "operator_name": "Digital Realty",
+      "municipality": "Dugny",
+      "power_claim_coverage": {
+        "declared_it": {
+          "field_name": "announced_it_mw",
+          "claim_count": 0,
+          "claim_ids": [],
+          "source_document_ids": [],
+          "values_mw": [],
+          "resolved_value_mw": null,
+          "resolved_claim_id": null,
+          "has_conflict": false
+        },
+        "declared_total": {
+          "field_name": "announced_total_mw",
+          "claim_count": 0,
+          "claim_ids": [],
+          "source_document_ids": [],
+          "values_mw": [],
+          "resolved_value_mw": null,
+          "resolved_claim_id": null,
+          "has_conflict": false
+        },
+        "estimated_it": {
+          "field_name": "estimated_it_mw",
+          "claim_count": 0,
+          "claim_ids": [],
+          "source_document_ids": [],
+          "values_mw": [],
+          "resolved_value_mw": null,
+          "resolved_claim_id": null,
+          "has_conflict": false
+        }
+      }
+    },
+    {
+      "id": "88093977-6436-4aeb-b8e5-248a4c558a66",
+      "canonical_name": "Eclairion Bessé-sur-Braye Data Center",
+      "scope_type": "new_campus",
+      "current_status": "planning",
+      "operator_name": "Eclairion",
+      "municipality": "Bessé-sur-Braye",
+      "power_claim_coverage": {
+        "declared_it": {
+          "field_name": "announced_it_mw",
+          "claim_count": 0,
+          "claim_ids": [],
+          "source_document_ids": [],
+          "values_mw": [],
+          "resolved_value_mw": null,
+          "resolved_claim_id": null,
+          "has_conflict": false
+        },
+        "declared_total": {
+          "field_name": "announced_total_mw",
+          "claim_count": 1,
+          "claim_ids": [
+            "ba31372f-889d-47a8-a3be-ca0c4ddd0af4"
+          ],
+          "source_document_ids": [
+            "2b7874f7-0795-423a-b881-cffcbed008f0"
+          ],
+          "values_mw": [
+            335.0
+          ],
+          "resolved_value_mw": 335.0,
+          "resolved_claim_id": "ba31372f-889d-47a8-a3be-ca0c4ddd0af4",
+          "has_conflict": false
+        },
+        "estimated_it": {
+          "field_name": "estimated_it_mw",
+          "claim_count": 0,
+          "claim_ids": [],
+          "source_document_ids": [],
+          "values_mw": [],
+          "resolved_value_mw": null,
+          "resolved_claim_id": null,
+          "has_conflict": false
+        }
+      }
+    },
+    {
+      "id": "6b593509-ba9e-46ab-9e8b-ad3c065a5eb3",
+      "canonical_name": "Eclairion La Maxe Data Center",
+      "scope_type": "new_campus",
+      "current_status": "planning",
+      "operator_name": "Eclairion",
+      "municipality": "La Maxe",
+      "power_claim_coverage": {
+        "declared_it": {
+          "field_name": "announced_it_mw",
+          "claim_count": 0,
+          "claim_ids": [],
+          "source_document_ids": [],
+          "values_mw": [],
+          "resolved_value_mw": null,
+          "resolved_claim_id": null,
+          "has_conflict": false
+        },
+        "declared_total": {
+          "field_name": "announced_total_mw",
+          "claim_count": 1,
+          "claim_ids": [
+            "cebe1015-e297-4715-83a1-39003a2523ea"
+          ],
+          "source_document_ids": [
+            "b79e846c-5242-473e-9d41-8422c26634ed"
+          ],
+          "values_mw": [
+            250.0
+          ],
+          "resolved_value_mw": 250.0,
+          "resolved_claim_id": "cebe1015-e297-4715-83a1-39003a2523ea",
+          "has_conflict": false
+        },
+        "estimated_it": {
+          "field_name": "estimated_it_mw",
+          "claim_count": 0,
+          "claim_ids": [],
+          "source_document_ids": [],
+          "values_mw": [],
+          "resolved_value_mw": null,
+          "resolved_claim_id": null,
+          "has_conflict": false
+        }
+      }
+    },
+    {
+      "id": "89c6c675-1f0f-4903-8b5f-172a290d7828",
+      "canonical_name": "Eclairion Richemont Data Center",
+      "scope_type": "new_campus",
+      "current_status": "planning",
+      "operator_name": "Eclairion",
+      "municipality": "Richemont",
+      "power_claim_coverage": {
+        "declared_it": {
+          "field_name": "announced_it_mw",
+          "claim_count": 0,
+          "claim_ids": [],
+          "source_document_ids": [],
+          "values_mw": [],
+          "resolved_value_mw": null,
+          "resolved_claim_id": null,
+          "has_conflict": false
+        },
+        "declared_total": {
+          "field_name": "announced_total_mw",
+          "claim_count": 1,
+          "claim_ids": [
+            "ed35f62e-2ca0-4190-9d6d-37a6b8908062"
+          ],
+          "source_document_ids": [
+            "30911123-7bff-4892-8f0c-2750cc045a6a"
+          ],
+          "values_mw": [
+            150.0
+          ],
+          "resolved_value_mw": 150.0,
+          "resolved_claim_id": "ed35f62e-2ca0-4190-9d6d-37a6b8908062",
+          "has_conflict": false
+        },
+        "estimated_it": {
+          "field_name": "estimated_it_mw",
+          "claim_count": 0,
+          "claim_ids": [],
+          "source_document_ids": [],
+          "values_mw": [],
+          "resolved_value_mw": null,
+          "resolved_claim_id": null,
+          "has_conflict": false
+        }
+      }
+    },
+    {
+      "id": "b71ff6d8-9283-4962-9ff7-e167cf16c511",
+      "canonical_name": "Equinix PA12x",
+      "scope_type": "new_building",
+      "current_status": "under_construction",
+      "operator_name": "Equinix",
+      "municipality": "Argenteuil",
+      "power_claim_coverage": {
+        "declared_it": {
+          "field_name": "announced_it_mw",
+          "claim_count": 0,
+          "claim_ids": [],
+          "source_document_ids": [],
+          "values_mw": [],
+          "resolved_value_mw": null,
+          "resolved_claim_id": null,
+          "has_conflict": false
+        },
+        "declared_total": {
+          "field_name": "announced_total_mw",
+          "claim_count": 0,
+          "claim_ids": [],
+          "source_document_ids": [],
+          "values_mw": [],
+          "resolved_value_mw": null,
+          "resolved_claim_id": null,
+          "has_conflict": false
+        },
+        "estimated_it": {
+          "field_name": "estimated_it_mw",
+          "claim_count": 0,
+          "claim_ids": [],
+          "source_document_ids": [],
+          "values_mw": [],
+          "resolved_value_mw": null,
+          "resolved_claim_id": null,
+          "has_conflict": false
+        }
+      }
+    },
+    {
+      "id": "0d2fe756-0361-4464-b676-a9fc065ed521",
+      "canonical_name": "Equinix PA14 Phase 1",
+      "scope_type": "new_building",
+      "current_status": "under_construction",
+      "operator_name": "Equinix",
+      "municipality": "Aubervilliers",
+      "power_claim_coverage": {
+        "declared_it": {
+          "field_name": "announced_it_mw",
+          "claim_count": 0,
+          "claim_ids": [],
+          "source_document_ids": [],
+          "values_mw": [],
+          "resolved_value_mw": null,
+          "resolved_claim_id": null,
+          "has_conflict": false
+        },
+        "declared_total": {
+          "field_name": "announced_total_mw",
+          "claim_count": 0,
+          "claim_ids": [],
+          "source_document_ids": [],
+          "values_mw": [],
+          "resolved_value_mw": null,
+          "resolved_claim_id": null,
+          "has_conflict": false
+        },
+        "estimated_it": {
+          "field_name": "estimated_it_mw",
+          "claim_count": 0,
+          "claim_ids": [],
+          "source_document_ids": [],
+          "values_mw": [],
+          "resolved_value_mw": null,
+          "resolved_claim_id": null,
+          "has_conflict": false
+        }
+      }
+    },
+    {
+      "id": "36335868-eb7c-4c90-8aab-f73632262d0c",
+      "canonical_name": "Equinix PA14 Phase 2",
+      "scope_type": "expansion",
+      "current_status": "under_construction",
+      "operator_name": "Equinix",
+      "municipality": "Aubervilliers",
+      "power_claim_coverage": {
+        "declared_it": {
+          "field_name": "announced_it_mw",
+          "claim_count": 0,
+          "claim_ids": [],
+          "source_document_ids": [],
+          "values_mw": [],
+          "resolved_value_mw": null,
+          "resolved_claim_id": null,
+          "has_conflict": false
+        },
+        "declared_total": {
+          "field_name": "announced_total_mw",
+          "claim_count": 0,
+          "claim_ids": [],
+          "source_document_ids": [],
+          "values_mw": [],
+          "resolved_value_mw": null,
+          "resolved_claim_id": null,
+          "has_conflict": false
+        },
+        "estimated_it": {
+          "field_name": "estimated_it_mw",
+          "claim_count": 0,
+          "claim_ids": [],
+          "source_document_ids": [],
+          "values_mw": [],
+          "resolved_value_mw": null,
+          "resolved_claim_id": null,
+          "has_conflict": false
+        }
+      }
+    },
+    {
+      "id": "868f4ab2-3d99-45f2-8f62-b30df3dfc728",
+      "canonical_name": "Equinix PA16 Argenteuil",
+      "scope_type": "new_building",
+      "current_status": "permitted",
+      "operator_name": "Equinix",
+      "municipality": "Argenteuil",
+      "power_claim_coverage": {
+        "declared_it": {
+          "field_name": "announced_it_mw",
+          "claim_count": 0,
+          "claim_ids": [],
+          "source_document_ids": [],
+          "values_mw": [],
+          "resolved_value_mw": null,
+          "resolved_claim_id": null,
+          "has_conflict": false
+        },
+        "declared_total": {
+          "field_name": "announced_total_mw",
+          "claim_count": 0,
+          "claim_ids": [],
+          "source_document_ids": [],
+          "values_mw": [],
+          "resolved_value_mw": null,
+          "resolved_claim_id": null,
+          "has_conflict": false
+        },
+        "estimated_it": {
+          "field_name": "estimated_it_mw",
+          "claim_count": 0,
+          "claim_ids": [],
+          "source_document_ids": [],
+          "values_mw": [],
+          "resolved_value_mw": null,
+          "resolved_claim_id": null,
+          "has_conflict": false
+        }
+      }
+    },
+    {
+      "id": "87ce7771-ace1-4b81-a175-426b500e6b82",
+      "canonical_name": "evroc Mougins AI Factory",
+      "scope_type": "new_campus",
+      "current_status": "under_construction",
+      "operator_name": "evroc",
+      "municipality": "Mougins",
+      "power_claim_coverage": {
+        "declared_it": {
+          "field_name": "announced_it_mw",
+          "claim_count": 0,
+          "claim_ids": [],
+          "source_document_ids": [],
+          "values_mw": [],
+          "resolved_value_mw": null,
+          "resolved_claim_id": null,
+          "has_conflict": false
+        },
+        "declared_total": {
+          "field_name": "announced_total_mw",
+          "claim_count": 1,
+          "claim_ids": [
+            "d3ac548b-fbbb-49dc-8269-109d3e16830a"
+          ],
+          "source_document_ids": [
+            "215f0399-e80f-40f5-89e7-908b91c48e36"
+          ],
+          "values_mw": [
+            96.0
+          ],
+          "resolved_value_mw": 96.0,
+          "resolved_claim_id": "d3ac548b-fbbb-49dc-8269-109d3e16830a",
+          "has_conflict": false
+        },
+        "estimated_it": {
+          "field_name": "estimated_it_mw",
+          "claim_count": 0,
+          "claim_ids": [],
+          "source_document_ids": [],
+          "values_mw": [],
+          "resolved_value_mw": null,
+          "resolved_claim_id": null,
+          "has_conflict": false
+        }
+      }
+    },
+    {
+      "id": "e53aa880-f135-48b0-9203-3a598d417dac",
+      "canonical_name": "Fluidstack France AI Supercomputer Programme",
+      "scope_type": "expansion",
+      "current_status": "announced",
+      "operator_name": "Fluidstack",
+      "municipality": null,
+      "power_claim_coverage": {
+        "declared_it": {
+          "field_name": "announced_it_mw",
+          "claim_count": 0,
+          "claim_ids": [],
+          "source_document_ids": [],
+          "values_mw": [],
+          "resolved_value_mw": null,
+          "resolved_claim_id": null,
+          "has_conflict": false
+        },
+        "declared_total": {
+          "field_name": "announced_total_mw",
+          "claim_count": 0,
+          "claim_ids": [],
+          "source_document_ids": [],
+          "values_mw": [],
+          "resolved_value_mw": null,
+          "resolved_claim_id": null,
+          "has_conflict": false
+        },
+        "estimated_it": {
+          "field_name": "estimated_it_mw",
+          "claim_count": 0,
+          "claim_ids": [],
+          "source_document_ids": [],
+          "values_mw": [],
+          "resolved_value_mw": null,
+          "resolved_claim_id": null,
+          "has_conflict": false
+        }
+      }
+    },
+    {
+      "id": "543c7713-5a9b-4a63-a676-c1d27b31e642",
+      "canonical_name": "GazelEnergie Saint-Avold Data Center",
+      "scope_type": "new_campus",
+      "current_status": "announced",
+      "operator_name": "GazelEnergie",
+      "municipality": "Saint-Avold",
+      "power_claim_coverage": {
+        "declared_it": {
+          "field_name": "announced_it_mw",
+          "claim_count": 0,
+          "claim_ids": [],
+          "source_document_ids": [],
+          "values_mw": [],
+          "resolved_value_mw": null,
+          "resolved_claim_id": null,
+          "has_conflict": false
+        },
+        "declared_total": {
+          "field_name": "announced_total_mw",
+          "claim_count": 1,
+          "claim_ids": [
+            "3717bd77-907b-4fd9-8585-b03c2f9e1c69"
+          ],
+          "source_document_ids": [
+            "f225a5a4-2575-407f-b3c2-a33444644f99"
+          ],
+          "values_mw": [
+            300.0
+          ],
+          "resolved_value_mw": 300.0,
+          "resolved_claim_id": "3717bd77-907b-4fd9-8585-b03c2f9e1c69",
+          "has_conflict": false
+        },
+        "estimated_it": {
+          "field_name": "estimated_it_mw",
+          "claim_count": 0,
+          "claim_ids": [],
+          "source_document_ids": [],
+          "values_mw": [],
+          "resolved_value_mw": null,
+          "resolved_claim_id": null,
+          "has_conflict": false
+        }
+      }
+    },
+    {
+      "id": "a3c35b98-471c-4fdc-ada0-c29edb469840",
+      "canonical_name": "Goodman PAR01 Tremblay Data Centre",
+      "scope_type": "new_campus",
+      "current_status": "site_preparation",
+      "operator_name": null,
+      "municipality": "Tremblay-en-France",
+      "power_claim_coverage": {
+        "declared_it": {
+          "field_name": "announced_it_mw",
+          "claim_count": 0,
+          "claim_ids": [],
+          "source_document_ids": [],
+          "values_mw": [],
+          "resolved_value_mw": null,
+          "resolved_claim_id": null,
+          "has_conflict": false
+        },
+        "declared_total": {
+          "field_name": "announced_total_mw",
+          "claim_count": 0,
+          "claim_ids": [],
+          "source_document_ids": [],
+          "values_mw": [],
+          "resolved_value_mw": null,
+          "resolved_claim_id": null,
+          "has_conflict": false
+        },
+        "estimated_it": {
+          "field_name": "estimated_it_mw",
+          "claim_count": 0,
+          "claim_ids": [],
+          "source_document_ids": [],
+          "values_mw": [],
+          "resolved_value_mw": null,
+          "resolved_claim_id": null,
+          "has_conflict": false
+        }
+      }
+    },
+    {
+      "id": "3bfd160b-90d0-4393-8719-303d6790214b",
+      "canonical_name": "Goodman PAR02 Building A",
+      "scope_type": "new_building",
+      "current_status": "under_construction",
+      "operator_name": null,
+      "municipality": "Villeneuve-Saint-Georges",
+      "power_claim_coverage": {
+        "declared_it": {
+          "field_name": "announced_it_mw",
+          "claim_count": 0,
+          "claim_ids": [],
+          "source_document_ids": [],
+          "values_mw": [],
+          "resolved_value_mw": null,
+          "resolved_claim_id": null,
+          "has_conflict": false
+        },
+        "declared_total": {
+          "field_name": "announced_total_mw",
+          "claim_count": 0,
+          "claim_ids": [],
+          "source_document_ids": [],
+          "values_mw": [],
+          "resolved_value_mw": null,
+          "resolved_claim_id": null,
+          "has_conflict": false
+        },
+        "estimated_it": {
+          "field_name": "estimated_it_mw",
+          "claim_count": 0,
+          "claim_ids": [],
+          "source_document_ids": [],
+          "values_mw": [],
+          "resolved_value_mw": null,
+          "resolved_claim_id": null,
+          "has_conflict": false
+        }
+      }
+    },
+    {
+      "id": "ea5dc1a4-64ad-497e-b08e-41527a8ec2b7",
+      "canonical_name": "Goodman PAR02 Building B",
+      "scope_type": "new_building",
+      "current_status": "permitted",
+      "operator_name": null,
+      "municipality": "Villeneuve-Saint-Georges",
+      "power_claim_coverage": {
+        "declared_it": {
+          "field_name": "announced_it_mw",
+          "claim_count": 0,
+          "claim_ids": [],
+          "source_document_ids": [],
+          "values_mw": [],
+          "resolved_value_mw": null,
+          "resolved_claim_id": null,
+          "has_conflict": false
+        },
+        "declared_total": {
+          "field_name": "announced_total_mw",
+          "claim_count": 0,
+          "claim_ids": [],
+          "source_document_ids": [],
+          "values_mw": [],
+          "resolved_value_mw": null,
+          "resolved_claim_id": null,
+          "has_conflict": false
+        },
+        "estimated_it": {
+          "field_name": "estimated_it_mw",
+          "claim_count": 0,
+          "claim_ids": [],
+          "source_document_ids": [],
+          "values_mw": [],
+          "resolved_value_mw": null,
+          "resolved_claim_id": null,
+          "has_conflict": false
+        }
+      }
+    },
+    {
+      "id": "dc03f3a2-5d2e-4f36-a5ec-2e7446be8dd3",
+      "canonical_name": "Google Ozans-Châteauroux Data Center Campus",
+      "scope_type": "new_campus",
+      "current_status": "planning",
+      "operator_name": "Google",
+      "municipality": "Étrechet",
+      "power_claim_coverage": {
+        "declared_it": {
+          "field_name": "announced_it_mw",
+          "claim_count": 0,
+          "claim_ids": [],
+          "source_document_ids": [],
+          "values_mw": [],
+          "resolved_value_mw": null,
+          "resolved_claim_id": null,
+          "has_conflict": false
+        },
+        "declared_total": {
+          "field_name": "announced_total_mw",
+          "claim_count": 0,
+          "claim_ids": [],
+          "source_document_ids": [],
+          "values_mw": [],
+          "resolved_value_mw": null,
+          "resolved_claim_id": null,
+          "has_conflict": false
+        },
+        "estimated_it": {
+          "field_name": "estimated_it_mw",
+          "claim_count": 0,
+          "claim_ids": [],
+          "source_document_ids": [],
+          "values_mw": [],
+          "resolved_value_mw": null,
+          "resolved_claim_id": null,
+          "has_conflict": false
+        }
+      }
+    },
+    {
+      "id": "b0342cc5-a4dd-48b2-8db7-8474e19ae465",
+      "canonical_name": "Icade Rungis Data Center",
+      "scope_type": "new_campus",
+      "current_status": "permitted",
+      "operator_name": "Icade",
+      "municipality": "Rungis",
+      "power_claim_coverage": {
+        "declared_it": {
+          "field_name": "announced_it_mw",
+          "claim_count": 1,
+          "claim_ids": [
+            "28124497-8cf6-4b6c-beb0-1d62c2fa894c"
+          ],
+          "source_document_ids": [
+            "01959708-80c6-4960-8dca-55c6ad4dc0bc"
+          ],
+          "values_mw": [
+            84.0
+          ],
+          "resolved_value_mw": 84.0,
+          "resolved_claim_id": "28124497-8cf6-4b6c-beb0-1d62c2fa894c",
+          "has_conflict": false
+        },
+        "declared_total": {
+          "field_name": "announced_total_mw",
+          "claim_count": 1,
+          "claim_ids": [
+            "4608cf7f-8485-47fa-ab56-60fd63d18a83"
+          ],
+          "source_document_ids": [
+            "01959708-80c6-4960-8dca-55c6ad4dc0bc"
+          ],
+          "values_mw": [
+            130.0
+          ],
+          "resolved_value_mw": 130.0,
+          "resolved_claim_id": "4608cf7f-8485-47fa-ab56-60fd63d18a83",
+          "has_conflict": false
+        },
+        "estimated_it": {
+          "field_name": "estimated_it_mw",
+          "claim_count": 0,
+          "claim_ids": [],
+          "source_document_ids": [],
+          "values_mw": [],
+          "resolved_value_mw": null,
+          "resolved_claim_id": null,
+          "has_conflict": false
+        }
+      }
+    },
+    {
+      "id": "8945bdf2-788d-42a6-a14d-f129b44daeba",
+      "canonical_name": "ITrium 1 Jouy-en-Josas",
+      "scope_type": "new_building",
+      "current_status": "under_construction",
+      "operator_name": "TotaLinuX",
+      "municipality": "Jouy-en-Josas",
+      "power_claim_coverage": {
+        "declared_it": {
+          "field_name": "announced_it_mw",
+          "claim_count": 0,
+          "claim_ids": [],
+          "source_document_ids": [],
+          "values_mw": [],
+          "resolved_value_mw": null,
+          "resolved_claim_id": null,
+          "has_conflict": false
+        },
+        "declared_total": {
+          "field_name": "announced_total_mw",
+          "claim_count": 0,
+          "claim_ids": [],
+          "source_document_ids": [],
+          "values_mw": [],
+          "resolved_value_mw": null,
+          "resolved_claim_id": null,
+          "has_conflict": false
+        },
+        "estimated_it": {
+          "field_name": "estimated_it_mw",
+          "claim_count": 0,
+          "claim_ids": [],
+          "source_document_ids": [],
+          "values_mw": [],
+          "resolved_value_mw": null,
+          "resolved_claim_id": null,
+          "has_conflict": false
+        }
+      }
+    },
+    {
+      "id": "b39aa7b8-697d-4f87-b920-ca05a284451a",
+      "canonical_name": "Microsoft Marseille Existing Cloud and AI Infrastructure Expansion",
+      "scope_type": "expansion",
+      "current_status": "announced",
+      "operator_name": "Microsoft",
+      "municipality": "Marseille",
+      "power_claim_coverage": {
+        "declared_it": {
+          "field_name": "announced_it_mw",
+          "claim_count": 0,
+          "claim_ids": [],
+          "source_document_ids": [],
+          "values_mw": [],
+          "resolved_value_mw": null,
+          "resolved_claim_id": null,
+          "has_conflict": false
+        },
+        "declared_total": {
+          "field_name": "announced_total_mw",
+          "claim_count": 0,
+          "claim_ids": [],
+          "source_document_ids": [],
+          "values_mw": [],
+          "resolved_value_mw": null,
+          "resolved_claim_id": null,
+          "has_conflict": false
+        },
+        "estimated_it": {
+          "field_name": "estimated_it_mw",
+          "claim_count": 0,
+          "claim_ids": [],
+          "source_document_ids": [],
+          "values_mw": [],
+          "resolved_value_mw": null,
+          "resolved_claim_id": null,
+          "has_conflict": false
+        }
+      }
+    },
+    {
+      "id": "f76a9876-d815-4e75-a72a-f4ec8a44f31e",
+      "canonical_name": "Microsoft Paris Existing Cloud and AI Infrastructure Expansion",
+      "scope_type": "expansion",
+      "current_status": "announced",
+      "operator_name": "Microsoft",
+      "municipality": null,
+      "power_claim_coverage": {
+        "declared_it": {
+          "field_name": "announced_it_mw",
+          "claim_count": 0,
+          "claim_ids": [],
+          "source_document_ids": [],
+          "values_mw": [],
+          "resolved_value_mw": null,
+          "resolved_claim_id": null,
+          "has_conflict": false
+        },
+        "declared_total": {
+          "field_name": "announced_total_mw",
+          "claim_count": 0,
+          "claim_ids": [],
+          "source_document_ids": [],
+          "values_mw": [],
+          "resolved_value_mw": null,
+          "resolved_claim_id": null,
+          "has_conflict": false
+        },
+        "estimated_it": {
+          "field_name": "estimated_it_mw",
+          "claim_count": 0,
+          "claim_ids": [],
+          "source_document_ids": [],
+          "values_mw": [],
+          "resolved_value_mw": null,
+          "resolved_claim_id": null,
+          "has_conflict": false
+        }
+      }
+    },
+    {
+      "id": "1b3fd5f7-65f8-4a30-a8f0-6b14c0fd6d86",
+      "canonical_name": "Microsoft Petit-Landau–Hombourg Data Center Campus",
+      "scope_type": "new_campus",
+      "current_status": "planning",
+      "operator_name": "Microsoft",
+      "municipality": "Petit-Landau",
+      "power_claim_coverage": {
+        "declared_it": {
+          "field_name": "announced_it_mw",
+          "claim_count": 0,
+          "claim_ids": [],
+          "source_document_ids": [],
+          "values_mw": [],
+          "resolved_value_mw": null,
+          "resolved_claim_id": null,
+          "has_conflict": false
+        },
+        "declared_total": {
+          "field_name": "announced_total_mw",
+          "claim_count": 0,
+          "claim_ids": [],
+          "source_document_ids": [],
+          "values_mw": [],
+          "resolved_value_mw": null,
+          "resolved_claim_id": null,
+          "has_conflict": false
+        },
+        "estimated_it": {
+          "field_name": "estimated_it_mw",
+          "claim_count": 0,
+          "claim_ids": [],
+          "source_document_ids": [],
+          "values_mw": [],
+          "resolved_value_mw": null,
+          "resolved_claim_id": null,
+          "has_conflict": false
+        }
+      }
+    },
+    {
+      "id": "6dac7d6f-6ddf-44f5-aab6-6e6dceb80f36",
+      "canonical_name": "Mistral AI Bruyères-le-Châtel Compute Deployment",
+      "scope_type": "expansion",
+      "current_status": "planning",
+      "operator_name": "Mistral AI",
+      "municipality": "Bruyères-le-Châtel",
+      "power_claim_coverage": {
+        "declared_it": {
+          "field_name": "announced_it_mw",
+          "claim_count": 0,
+          "claim_ids": [],
+          "source_document_ids": [],
+          "values_mw": [],
+          "resolved_value_mw": null,
+          "resolved_claim_id": null,
+          "has_conflict": false
+        },
+        "declared_total": {
+          "field_name": "announced_total_mw",
+          "claim_count": 0,
+          "claim_ids": [],
+          "source_document_ids": [],
+          "values_mw": [],
+          "resolved_value_mw": null,
+          "resolved_claim_id": null,
+          "has_conflict": false
+        },
+        "estimated_it": {
+          "field_name": "estimated_it_mw",
+          "claim_count": 0,
+          "claim_ids": [],
+          "source_document_ids": [],
+          "values_mw": [],
+          "resolved_value_mw": null,
+          "resolved_claim_id": null,
+          "has_conflict": false
+        }
+      }
+    },
+    {
+      "id": "ca90b4cf-4f9b-4815-ba3f-7f7953202159",
+      "canonical_name": "Mistral AI Fouju Compute Deployment",
+      "scope_type": "expansion",
+      "current_status": "planning",
+      "operator_name": "Mistral AI",
+      "municipality": "Fouju",
+      "power_claim_coverage": {
+        "declared_it": {
+          "field_name": "announced_it_mw",
+          "claim_count": 1,
+          "claim_ids": [
+            "54dd7e4f-72a5-46d0-b2d1-3af97f59077b"
+          ],
+          "source_document_ids": [
+            "e5f2ffd2-f6d0-498d-9a86-2b4b9922d454"
+          ],
+          "values_mw": [
+            200.0
+          ],
+          "resolved_value_mw": 200.0,
+          "resolved_claim_id": "54dd7e4f-72a5-46d0-b2d1-3af97f59077b",
+          "has_conflict": false
+        },
+        "declared_total": {
+          "field_name": "announced_total_mw",
+          "claim_count": 0,
+          "claim_ids": [],
+          "source_document_ids": [],
+          "values_mw": [],
+          "resolved_value_mw": null,
+          "resolved_claim_id": null,
+          "has_conflict": false
+        },
+        "estimated_it": {
+          "field_name": "estimated_it_mw",
+          "claim_count": 0,
+          "claim_ids": [],
+          "source_document_ids": [],
+          "values_mw": [],
+          "resolved_value_mw": null,
+          "resolved_claim_id": null,
+          "has_conflict": false
+        }
+      }
+    },
+    {
+      "id": "26d9b02d-49b3-4b27-8e74-343ff2bbc188",
+      "canonical_name": "Nebius Béthune AI Data Center",
+      "scope_type": "retrofit",
+      "current_status": "under_construction",
+      "operator_name": "Nebius Group",
+      "municipality": "Béthune",
+      "power_claim_coverage": {
+        "declared_it": {
+          "field_name": "announced_it_mw",
+          "claim_count": 0,
+          "claim_ids": [],
+          "source_document_ids": [],
+          "values_mw": [],
+          "resolved_value_mw": null,
+          "resolved_claim_id": null,
+          "has_conflict": false
+        },
+        "declared_total": {
+          "field_name": "announced_total_mw",
+          "claim_count": 1,
+          "claim_ids": [
+            "c75ff101-5d4e-4eff-93d7-4cddd8ee3af7"
+          ],
+          "source_document_ids": [
+            "4f9810a9-1622-4f87-a055-4f34951f83ca"
+          ],
+          "values_mw": [
+            240.0
+          ],
+          "resolved_value_mw": 240.0,
+          "resolved_claim_id": "c75ff101-5d4e-4eff-93d7-4cddd8ee3af7",
+          "has_conflict": false
+        },
+        "estimated_it": {
+          "field_name": "estimated_it_mw",
+          "claim_count": 0,
+          "claim_ids": [],
+          "source_document_ids": [],
+          "values_mw": [],
+          "resolved_value_mw": null,
+          "resolved_claim_id": null,
+          "has_conflict": false
+        }
+      }
+    },
+    {
+      "id": "d067b490-4def-4f67-9356-7ea02b356131",
+      "canonical_name": "NTT Paris 1 Campus",
+      "scope_type": "new_campus",
+      "current_status": "under_construction",
+      "operator_name": "NTT Global Data Centers",
+      "municipality": "Le Coudray-Montceaux; Corbeil-Essonnes",
+      "power_claim_coverage": {
+        "declared_it": {
+          "field_name": "announced_it_mw",
+          "claim_count": 1,
+          "claim_ids": [
+            "60fb91ff-8be9-4243-bd60-2594da155568"
+          ],
+          "source_document_ids": [
+            "9addd6bb-51c1-45e8-88c3-111be5ce1f70"
+          ],
+          "values_mw": [
+            84.0
+          ],
+          "resolved_value_mw": 84.0,
+          "resolved_claim_id": "60fb91ff-8be9-4243-bd60-2594da155568",
+          "has_conflict": false
+        },
+        "declared_total": {
+          "field_name": "announced_total_mw",
+          "claim_count": 0,
+          "claim_ids": [],
+          "source_document_ids": [],
+          "values_mw": [],
+          "resolved_value_mw": null,
+          "resolved_claim_id": null,
+          "has_conflict": false
+        },
+        "estimated_it": {
+          "field_name": "estimated_it_mw",
+          "claim_count": 0,
+          "claim_ids": [],
+          "source_document_ids": [],
+          "values_mw": [],
+          "resolved_value_mw": null,
+          "resolved_claim_id": null,
+          "has_conflict": false
+        }
+      }
+    },
+    {
+      "id": "0b50a3a5-1096-48ab-bc94-e027205a1f6f",
+      "canonical_name": "OpCore Montereau EDF Data Center",
+      "scope_type": "new_campus",
+      "current_status": "planning",
+      "operator_name": "OpCore",
+      "municipality": "La Grande-Paroisse",
+      "power_claim_coverage": {
+        "declared_it": {
+          "field_name": "announced_it_mw",
+          "claim_count": 0,
+          "claim_ids": [],
+          "source_document_ids": [],
+          "values_mw": [],
+          "resolved_value_mw": null,
+          "resolved_claim_id": null,
+          "has_conflict": false
+        },
+        "declared_total": {
+          "field_name": "announced_total_mw",
+          "claim_count": 1,
+          "claim_ids": [
+            "a16b89c1-9c5d-46b3-9f32-67e973a1926f"
+          ],
+          "source_document_ids": [
+            "4aa672ed-9382-40c3-87b8-974397561af0"
+          ],
+          "values_mw": [
+            700.0
+          ],
+          "resolved_value_mw": 700.0,
+          "resolved_claim_id": "a16b89c1-9c5d-46b3-9f32-67e973a1926f",
+          "has_conflict": false
+        },
+        "estimated_it": {
+          "field_name": "estimated_it_mw",
+          "claim_count": 0,
+          "claim_ids": [],
+          "source_document_ids": [],
+          "values_mw": [],
+          "resolved_value_mw": null,
+          "resolved_claim_id": null,
+          "has_conflict": false
+        }
+      }
+    },
+    {
+      "id": "d3df2991-1ccf-4c0b-93c3-78c36a40faf3",
+      "canonical_name": "Penta Infra Lyon Saint-Priest Data Center",
+      "scope_type": "new_building",
+      "current_status": "planning",
+      "operator_name": "Penta Infra",
+      "municipality": "Saint-Priest",
+      "power_claim_coverage": {
+        "declared_it": {
+          "field_name": "announced_it_mw",
+          "claim_count": 0,
+          "claim_ids": [],
+          "source_document_ids": [],
+          "values_mw": [],
+          "resolved_value_mw": null,
+          "resolved_claim_id": null,
+          "has_conflict": false
+        },
+        "declared_total": {
+          "field_name": "announced_total_mw",
+          "claim_count": 1,
+          "claim_ids": [
+            "bb96812f-e487-4275-88a6-d4e1b115f69a"
+          ],
+          "source_document_ids": [
+            "788abd45-4d20-4d4f-beb9-a4e04968a0f2"
+          ],
+          "values_mw": [
+            23.0
+          ],
+          "resolved_value_mw": 23.0,
+          "resolved_claim_id": "bb96812f-e487-4275-88a6-d4e1b115f69a",
+          "has_conflict": false
+        },
+        "estimated_it": {
+          "field_name": "estimated_it_mw",
+          "claim_count": 0,
+          "claim_ids": [],
+          "source_document_ids": [],
+          "values_mw": [],
+          "resolved_value_mw": null,
+          "resolved_claim_id": null,
+          "has_conflict": false
+        }
+      }
+    },
+    {
+      "id": "6fb62311-198e-4d30-91d8-cc7ebd0b8355",
+      "canonical_name": "Prologis Tremblay-en-France Data Center",
+      "scope_type": "retrofit",
+      "current_status": "planning",
+      "operator_name": null,
+      "municipality": "Tremblay-en-France",
+      "power_claim_coverage": {
+        "declared_it": {
+          "field_name": "announced_it_mw",
+          "claim_count": 1,
+          "claim_ids": [
+            "13d2f9e4-cff3-4092-96c4-97dd03043f3e"
+          ],
+          "source_document_ids": [
+            "d807a374-44a0-4854-9663-f0573381aee1"
+          ],
+          "values_mw": [
+            30.0
+          ],
+          "resolved_value_mw": 30.0,
+          "resolved_claim_id": "13d2f9e4-cff3-4092-96c4-97dd03043f3e",
+          "has_conflict": false
+        },
+        "declared_total": {
+          "field_name": "announced_total_mw",
+          "claim_count": 1,
+          "claim_ids": [
+            "46ebbb0d-f0f8-4525-8b08-51a37ccef9e1"
+          ],
+          "source_document_ids": [
+            "d807a374-44a0-4854-9663-f0573381aee1"
+          ],
+          "values_mw": [
+            45.0
+          ],
+          "resolved_value_mw": 45.0,
+          "resolved_claim_id": "46ebbb0d-f0f8-4525-8b08-51a37ccef9e1",
+          "has_conflict": false
+        },
+        "estimated_it": {
+          "field_name": "estimated_it_mw",
+          "claim_count": 0,
+          "claim_ids": [],
+          "source_document_ids": [],
+          "values_mw": [],
+          "resolved_value_mw": null,
+          "resolved_claim_id": null,
+          "has_conflict": false
+        }
+      }
+    },
+    {
+      "id": "38980830-4536-4fe8-ab7b-78f2bc3bb310",
+      "canonical_name": "Pôle Image Bry-Villiers Data Center",
+      "scope_type": "new_building",
+      "current_status": "planning",
+      "operator_name": null,
+      "municipality": "Bry-sur-Marne; Villiers-sur-Marne",
+      "power_claim_coverage": {
+        "declared_it": {
+          "field_name": "announced_it_mw",
+          "claim_count": 0,
+          "claim_ids": [],
+          "source_document_ids": [],
+          "values_mw": [],
+          "resolved_value_mw": null,
+          "resolved_claim_id": null,
+          "has_conflict": false
+        },
+        "declared_total": {
+          "field_name": "announced_total_mw",
+          "claim_count": 0,
+          "claim_ids": [],
+          "source_document_ids": [],
+          "values_mw": [],
+          "resolved_value_mw": null,
+          "resolved_claim_id": null,
+          "has_conflict": false
+        },
+        "estimated_it": {
+          "field_name": "estimated_it_mw",
+          "claim_count": 0,
+          "claim_ids": [],
+          "source_document_ids": [],
+          "values_mw": [],
+          "resolved_value_mw": null,
+          "resolved_claim_id": null,
+          "has_conflict": false
+        }
+      }
+    },
+    {
+      "id": "b9c759c2-6043-4125-87bd-7f17d0df4bfa",
+      "canonical_name": "Segro Bonneuil-sur-Marne Data Center",
+      "scope_type": "new_building",
+      "current_status": "permitted",
+      "operator_name": "Segro France",
+      "municipality": "Bonneuil-sur-Marne; Sucy-en-Brie",
+      "power_claim_coverage": {
+        "declared_it": {
+          "field_name": "announced_it_mw",
+          "claim_count": 0,
+          "claim_ids": [],
+          "source_document_ids": [],
+          "values_mw": [],
+          "resolved_value_mw": null,
+          "resolved_claim_id": null,
+          "has_conflict": false
+        },
+        "declared_total": {
+          "field_name": "announced_total_mw",
+          "claim_count": 1,
+          "claim_ids": [
+            "5212157a-7f84-4e42-9e86-e449cf45dfcf"
+          ],
+          "source_document_ids": [
+            "48fd8b42-79e1-429c-b408-b234ebfdad81"
+          ],
+          "values_mw": [
+            70.0
+          ],
+          "resolved_value_mw": 70.0,
+          "resolved_claim_id": "5212157a-7f84-4e42-9e86-e449cf45dfcf",
+          "has_conflict": false
+        },
+        "estimated_it": {
+          "field_name": "estimated_it_mw",
+          "claim_count": 0,
+          "claim_ids": [],
+          "source_document_ids": [],
+          "values_mw": [],
+          "resolved_value_mw": null,
+          "resolved_claim_id": null,
+          "has_conflict": false
+        }
+      }
+    },
+    {
+      "id": "871fccb1-99e0-4f7c-a66a-4dd204955775",
+      "canonical_name": "Sesterce SoftBank Bosquel AI Campus",
+      "scope_type": "new_campus",
+      "current_status": "planning",
+      "operator_name": "Sesterce",
+      "municipality": "Bosquel",
+      "power_claim_coverage": {
+        "declared_it": {
+          "field_name": "announced_it_mw",
+          "claim_count": 0,
+          "claim_ids": [],
+          "source_document_ids": [],
+          "values_mw": [],
+          "resolved_value_mw": null,
+          "resolved_claim_id": null,
+          "has_conflict": false
+        },
+        "declared_total": {
+          "field_name": "announced_total_mw",
+          "claim_count": 2,
+          "claim_ids": [
+            "0424edaa-7dca-4bf0-8922-d8f7b0f73694",
+            "cf403e53-ff46-444f-9041-9bfb4107015c"
+          ],
+          "source_document_ids": [
+            "e329a548-c608-4551-b019-585daf9c370a",
+            "b066e064-c101-470d-a961-27f873596e18"
+          ],
+          "values_mw": [
+            1000.0,
+            1000.0
+          ],
+          "resolved_value_mw": 1000.0,
+          "resolved_claim_id": "cf403e53-ff46-444f-9041-9bfb4107015c",
+          "has_conflict": false
+        },
+        "estimated_it": {
+          "field_name": "estimated_it_mw",
+          "claim_count": 0,
+          "claim_ids": [],
+          "source_document_ids": [],
+          "values_mw": [],
+          "resolved_value_mw": null,
+          "resolved_claim_id": null,
+          "has_conflict": false
+        }
+      }
+    },
+    {
+      "id": "12df01d5-a976-4e59-add1-a7ae38d5e2b5",
+      "canonical_name": "SoftBank Bouchain AI Data Center",
+      "scope_type": "new_campus",
+      "current_status": "planning",
+      "operator_name": "SoftBank Group",
+      "municipality": "Bouchain",
+      "power_claim_coverage": {
+        "declared_it": {
+          "field_name": "announced_it_mw",
+          "claim_count": 0,
+          "claim_ids": [],
+          "source_document_ids": [],
+          "values_mw": [],
+          "resolved_value_mw": null,
+          "resolved_claim_id": null,
+          "has_conflict": false
+        },
+        "declared_total": {
+          "field_name": "announced_total_mw",
+          "claim_count": 1,
+          "claim_ids": [
+            "a6db5f49-0153-42d9-9d33-63c3947660d5"
+          ],
+          "source_document_ids": [
+            "894d4238-dbef-4a87-8ba9-cf13bc878182"
+          ],
+          "values_mw": [
+            400.0
+          ],
+          "resolved_value_mw": 400.0,
+          "resolved_claim_id": "a6db5f49-0153-42d9-9d33-63c3947660d5",
+          "has_conflict": false
+        },
+        "estimated_it": {
+          "field_name": "estimated_it_mw",
+          "claim_count": 0,
+          "claim_ids": [],
+          "source_document_ids": [],
+          "values_mw": [],
+          "resolved_value_mw": null,
+          "resolved_claim_id": null,
+          "has_conflict": false
+        }
+      }
+    },
+    {
+      "id": "2a0474ce-fa37-4677-a55f-f7785675f0b8",
+      "canonical_name": "SoftBank France AI Data Center Programme",
+      "scope_type": "expansion",
+      "current_status": "announced",
+      "operator_name": "SoftBank Group",
+      "municipality": null,
+      "power_claim_coverage": {
+        "declared_it": {
+          "field_name": "announced_it_mw",
+          "claim_count": 0,
+          "claim_ids": [],
+          "source_document_ids": [],
+          "values_mw": [],
+          "resolved_value_mw": null,
+          "resolved_claim_id": null,
+          "has_conflict": false
+        },
+        "declared_total": {
+          "field_name": "announced_total_mw",
+          "claim_count": 0,
+          "claim_ids": [],
+          "source_document_ids": [],
+          "values_mw": [],
+          "resolved_value_mw": null,
+          "resolved_claim_id": null,
+          "has_conflict": false
+        },
+        "estimated_it": {
+          "field_name": "estimated_it_mw",
+          "claim_count": 0,
+          "claim_ids": [],
+          "source_document_ids": [],
+          "values_mw": [],
+          "resolved_value_mw": null,
+          "resolved_claim_id": null,
+          "has_conflict": false
+        }
+      }
+    },
+    {
+      "id": "7360c6cd-611e-4939-a049-f64f99ea184b",
+      "canonical_name": "SoftBank Loon-Plage AI Data Center",
+      "scope_type": "new_campus",
+      "current_status": "planning",
+      "operator_name": "SoftBank Group",
+      "municipality": "Loon-Plage",
+      "power_claim_coverage": {
+        "declared_it": {
+          "field_name": "announced_it_mw",
+          "claim_count": 0,
+          "claim_ids": [],
+          "source_document_ids": [],
+          "values_mw": [],
+          "resolved_value_mw": null,
+          "resolved_claim_id": null,
+          "has_conflict": false
+        },
+        "declared_total": {
+          "field_name": "announced_total_mw",
+          "claim_count": 0,
+          "claim_ids": [],
+          "source_document_ids": [],
+          "values_mw": [],
+          "resolved_value_mw": null,
+          "resolved_claim_id": null,
+          "has_conflict": false
+        },
+        "estimated_it": {
+          "field_name": "estimated_it_mw",
+          "claim_count": 0,
+          "claim_ids": [],
+          "source_document_ids": [],
+          "values_mw": [],
+          "resolved_value_mw": null,
+          "resolved_claim_id": null,
+          "has_conflict": false
+        }
+      }
+    },
+    {
+      "id": "0703afe2-4953-4b70-bb77-79f0d0f408bb",
+      "canonical_name": "Telehouse Cezanne Les Pennes-Mirabeau Campus",
+      "scope_type": "new_campus",
+      "current_status": "permitted",
+      "operator_name": "Telehouse",
+      "municipality": "Les Pennes-Mirabeau",
+      "power_claim_coverage": {
+        "declared_it": {
+          "field_name": "announced_it_mw",
+          "claim_count": 0,
+          "claim_ids": [],
+          "source_document_ids": [],
+          "values_mw": [],
+          "resolved_value_mw": null,
+          "resolved_claim_id": null,
+          "has_conflict": false
+        },
+        "declared_total": {
+          "field_name": "announced_total_mw",
+          "claim_count": 1,
+          "claim_ids": [
+            "b74599f3-2c97-484c-b6f4-dd78b6aa63fb"
+          ],
+          "source_document_ids": [
+            "14fe1b3b-c3bc-4bee-b509-fb40426bdaee"
+          ],
+          "values_mw": [
+            50.0
+          ],
+          "resolved_value_mw": 50.0,
+          "resolved_claim_id": "b74599f3-2c97-484c-b6f4-dd78b6aa63fb",
+          "has_conflict": false
+        },
+        "estimated_it": {
+          "field_name": "estimated_it_mw",
+          "claim_count": 0,
+          "claim_ids": [],
+          "source_document_ids": [],
+          "values_mw": [],
+          "resolved_value_mw": null,
+          "resolved_claim_id": null,
+          "has_conflict": false
+        }
+      }
+    },
+    {
+      "id": "781b42a6-251d-4f24-8499-0f31950f1472",
+      "canonical_name": "Thésée Aubergenville Campus",
+      "scope_type": "expansion",
+      "current_status": "planning",
+      "operator_name": "Thésée DataCenter",
+      "municipality": "Aubergenville",
+      "power_claim_coverage": {
+        "declared_it": {
+          "field_name": "announced_it_mw",
+          "claim_count": 1,
+          "claim_ids": [
+            "dab3b280-c25c-444f-9d93-684cb1885824"
+          ],
+          "source_document_ids": [
+            "aaa7a14a-20af-485a-aa97-07a132d0693a"
+          ],
+          "values_mw": [
+            50.0
+          ],
+          "resolved_value_mw": 50.0,
+          "resolved_claim_id": "dab3b280-c25c-444f-9d93-684cb1885824",
+          "has_conflict": false
+        },
+        "declared_total": {
+          "field_name": "announced_total_mw",
+          "claim_count": 0,
+          "claim_ids": [],
+          "source_document_ids": [],
+          "values_mw": [],
+          "resolved_value_mw": null,
+          "resolved_claim_id": null,
+          "has_conflict": false
+        },
+        "estimated_it": {
+          "field_name": "estimated_it_mw",
+          "claim_count": 0,
+          "claim_ids": [],
+          "source_document_ids": [],
+          "values_mw": [],
+          "resolved_value_mw": null,
+          "resolved_claim_id": null,
+          "has_conflict": false
+        }
+      }
+    },
+    {
+      "id": "9ba70f97-7b2d-4add-8a81-b4b6bb060983",
+      "canonical_name": "Vantage Bordeaux Region Campus",
+      "scope_type": "new_campus",
+      "current_status": "planning",
+      "operator_name": "Vantage Data Centers",
+      "municipality": null,
+      "power_claim_coverage": {
+        "declared_it": {
+          "field_name": "announced_it_mw",
+          "claim_count": 0,
+          "claim_ids": [],
+          "source_document_ids": [],
+          "values_mw": [],
+          "resolved_value_mw": null,
+          "resolved_claim_id": null,
+          "has_conflict": false
+        },
+        "declared_total": {
+          "field_name": "announced_total_mw",
+          "claim_count": 2,
+          "claim_ids": [
+            "277063eb-3302-4a78-ae0b-0d17346c5b04",
+            "b4ec56b8-7388-4ee4-89bb-37d1465f6068"
+          ],
+          "source_document_ids": [
+            "0d90831a-384f-41de-b3dc-e843cb1e126c",
+            "28d35788-a760-4971-98d6-842e1ae29aaa"
+          ],
+          "values_mw": [
+            400.0,
+            400.0
+          ],
+          "resolved_value_mw": 400.0,
+          "resolved_claim_id": "b4ec56b8-7388-4ee4-89bb-37d1465f6068",
+          "has_conflict": false
+        },
+        "estimated_it": {
+          "field_name": "estimated_it_mw",
+          "claim_count": 0,
+          "claim_ids": [],
+          "source_document_ids": [],
+          "values_mw": [],
+          "resolved_value_mw": null,
+          "resolved_claim_id": null,
+          "has_conflict": false
+        }
+      }
+    }
+  ]
+}

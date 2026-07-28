@@ -1,0 +1,168 @@
+{
+  "schema_version": "1.0",
+  "research_cutoff": "2026-07-28",
+  "cohort_file": "reports/project_intelligence_58_cohort_2026-07-28.json",
+  "families": [
+    {
+      "family_id": "campus_ai_fouju_nested_scopes",
+      "label": "Campus AI network, Fouju campus, phase, buildings, and tenant",
+      "project_ids": [
+        "e48c5004-f913-4646-a792-b88f3c6d1c27",
+        "992e4ce3-ffa7-4b30-bae8-36babcbc0e90",
+        "2cd0e399-0504-4580-aca3-961f646ecaf0",
+        "121f05ba-a85b-4020-a7d3-4be7d5ee8903",
+        "fd2632f0-5c79-431a-83a8-9b5fe9635c74",
+        "c407a1cd-6786-44d4-8261-2ce9eba08e82",
+        "ca90b4cf-4f9b-4815-ba3f-7f7953202159"
+      ],
+      "relationship_notes": [
+        "The database notes identify Fouju as part of the national Campus AI network programme.",
+        "Fouju Phase 1 is contained within the eventual Fouju campus scope.",
+        "DC1, DC2, and DC4 are the three buildings identified for Phase 1.",
+        "The Mistral AI deployment is a tenant scope inside Fouju and must not be added to host-campus capacity."
+      ],
+      "aggregation_rule": "unresolved",
+      "confidence": 0.99,
+      "unresolved_questions": [
+        "Which non-Fouju sites will complete the national programme boundary?",
+        "How should different power semantics at programme, campus, phase, building, and tenant scope be selected for a metric-specific aggregate?",
+        "No building-level capacity allocation is available for DC1, DC2, or DC4."
+      ]
+    },
+    {
+      "family_id": "softbank_france_programme_and_named_sites",
+      "label": "SoftBank France programme and its three named first-phase sites",
+      "project_ids": [
+        "2a0474ce-fa37-4677-a55f-f7785675f0b8",
+        "871fccb1-99e0-4f7c-a66a-4dd204955775",
+        "12df01d5-a976-4e59-add1-a7ae38d5e2b5",
+        "7360c6cd-611e-4939-a049-f64f99ea184b"
+      ],
+      "relationship_notes": [
+        "The database notes identify Bosquel, Bouchain, and Loon-Plage as the three named sites in SoftBank's first French phase.",
+        "The Bosquel record explicitly says that it is part of SoftBank's national commitment.",
+        "Programme capacity must not be added to site-specific capacity."
+      ],
+      "aggregation_rule": "exclude_parent",
+      "confidence": 0.98,
+      "unresolved_questions": [
+        "The national programme extends beyond the first-phase boundary, but no additional site allocation is established in the cohort.",
+        "Authoritative site-specific allocations are missing for Bouchain and Loon-Plage."
+      ]
+    },
+    {
+      "family_id": "colt_paris_expansion_programme",
+      "label": "Colt Paris expansion programme and five facilities",
+      "project_ids": [
+        "1e6435a3-6f26-469b-b08b-33c212215488",
+        "85f587e8-750a-4dd9-9fad-73ae2a828384",
+        "7e8d8d80-edca-4657-a3ed-e3faf2754313",
+        "45626e97-f111-4646-8e42-b9fd17b7fef8",
+        "b506c7a3-a0e9-470a-877f-c97396f98b42"
+      ],
+      "relationship_notes": [
+        "The programme record explicitly covers Paris 2, Paris 3, Paris 4, Paris 5, and Paris 6.",
+        "Paris 2, Paris 3, and Paris 4 are separate Villebon buildings.",
+        "Paris 5 and Paris 6 remain one combined Les Ulis development record because individual boundaries were not established."
+      ],
+      "aggregation_rule": "exclude_parent",
+      "confidence": 0.99,
+      "unresolved_questions": [
+        "Paris 5 and Paris 6 do not yet have authoritative individual capacity or phase allocations."
+      ]
+    },
+    {
+      "family_id": "digital_realty_dugny_campus_and_par15",
+      "label": "Digital Realty Dugny Digital Hub and PAR15",
+      "project_ids": [
+        "c1e314bb-84d3-487a-80db-2f34c90c8c80",
+        "d8d2949f-39d1-4b48-b35c-ac125930836e"
+      ],
+      "relationship_notes": [
+        "The Dugny campus total covers PAR15, PAR16, and PAR17 without allocating capacity among the buildings.",
+        "PAR15 is the first authorized building within that campus boundary."
+      ],
+      "aggregation_rule": "exclude_children",
+      "confidence": 0.99,
+      "unresolved_questions": [
+        "No building-level allocation for PAR15 is established."
+      ]
+    },
+    {
+      "family_id": "aws_paris_region_and_cyrusone_par1",
+      "label": "AWS Paris-region programme and CyrusOne PAR1 dedicated facility",
+      "project_ids": [
+        "dca75e91-ea32-49ea-8569-c3eb4f9df128",
+        "b6e53205-2d33-46f3-bb81-24cb66a19344"
+      ],
+      "relationship_notes": [
+        "The AWS record is a broad Europe (Paris) Region infrastructure programme rather than a single campus.",
+        "CyrusOne PAR1 is recorded as a Paris-region facility dedicated to AWS.",
+        "The existing database does not establish whether PAR1 is included in the programme's reported investment or infrastructure boundary, so overlap is possible but unproven."
+      ],
+      "aggregation_rule": "unresolved",
+      "confidence": 0.55,
+      "unresolved_questions": [
+        "Is the CyrusOne PAR1 expansion included in the AWS Europe (Paris) Region programme boundary?",
+        "Which physical facilities and tenant contracts are included in the programme?"
+      ]
+    },
+    {
+      "family_id": "microsoft_france_package_scopes",
+      "label": "Microsoft France package, regional expansions, and Petit-Landau campus",
+      "project_ids": [
+        "b39aa7b8-697d-4f87-b920-ca05a284451a",
+        "f76a9876-d815-4e75-a72a-f4ec8a44f31e",
+        "1b3fd5f7-65f8-4a30-a8f0-6b14c0fd6d86"
+      ],
+      "relationship_notes": [
+        "The database notes tie all three records to a nationwide Microsoft package while refusing to allocate that package's investment or GPU target to any one regional or campus scope.",
+        "The Marseille and Paris records describe existing regional infrastructure expansions; Petit-Landau is a distinct new campus.",
+        "National package figures copied into more than one record would overlap even though the physical project scopes are distinct."
+      ],
+      "aggregation_rule": "unresolved",
+      "confidence": 0.86,
+      "unresolved_questions": [
+        "How is the nationwide package allocated among Paris, Marseille, Petit-Landau, and any other French infrastructure?",
+        "Are the national hardware and investment commitments additive to, or inclusive of, the new campus scope?"
+      ]
+    }
+  ],
+  "standalone_project_ids": [
+    "4401e86c-8c52-483d-9fd7-13ab789d2d8a",
+    "e034aee9-c800-40e0-a889-57fdef8e9c0d",
+    "c79d7d50-b369-400d-89aa-b45abd6b7cf1",
+    "e1a1e92d-6c66-493d-9b89-53e0df111fed",
+    "7bfaffa1-535f-4cd8-b21e-bda8160607f6",
+    "794fb17d-2c2b-4cbc-9e37-71b71747b8f5",
+    "05f82b12-af14-4e26-a563-0325c0b527d0",
+    "7144093b-1c99-4d09-8a91-c9b7711f16a5",
+    "88093977-6436-4aeb-b8e5-248a4c558a66",
+    "6b593509-ba9e-46ab-9e8b-ad3c065a5eb3",
+    "89c6c675-1f0f-4903-8b5f-172a290d7828",
+    "b71ff6d8-9283-4962-9ff7-e167cf16c511",
+    "0d2fe756-0361-4464-b676-a9fc065ed521",
+    "36335868-eb7c-4c90-8aab-f73632262d0c",
+    "868f4ab2-3d99-45f2-8f62-b30df3dfc728",
+    "87ce7771-ace1-4b81-a175-426b500e6b82",
+    "e53aa880-f135-48b0-9203-3a598d417dac",
+    "543c7713-5a9b-4a63-a676-c1d27b31e642",
+    "a3c35b98-471c-4fdc-ada0-c29edb469840",
+    "3bfd160b-90d0-4393-8719-303d6790214b",
+    "ea5dc1a4-64ad-497e-b08e-41527a8ec2b7",
+    "dc03f3a2-5d2e-4f36-a5ec-2e7446be8dd3",
+    "b0342cc5-a4dd-48b2-8db7-8474e19ae465",
+    "8945bdf2-788d-42a6-a14d-f129b44daeba",
+    "6dac7d6f-6ddf-44f5-aab6-6e6dceb80f36",
+    "26d9b02d-49b3-4b27-8e74-343ff2bbc188",
+    "d067b490-4def-4f67-9356-7ea02b356131",
+    "0b50a3a5-1096-48ab-bc94-e027205a1f6f",
+    "d3df2991-1ccf-4c0b-93c3-78c36a40faf3",
+    "6fb62311-198e-4d30-91d8-cc7ebd0b8355",
+    "38980830-4536-4fe8-ab7b-78f2bc3bb310",
+    "b9c759c2-6043-4125-87bd-7f17d0df4bfa",
+    "0703afe2-4953-4b70-bb77-79f0d0f408bb",
+    "781b42a6-251d-4f24-8499-0f31950f1472",
+    "9ba70f97-7b2d-4add-8a81-b4b6bb060983"
+  ]
+}

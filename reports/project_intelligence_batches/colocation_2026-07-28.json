@@ -1,0 +1,2737 @@
+{
+  "schema_version": "1.0",
+  "batch_id": "colocation_2026-07-28",
+  "research_cutoff": "2026-07-28",
+  "projects": [
+    {
+      "project_id": "b6e53205-2d33-46f3-bb81-24cb66a19344",
+      "canonical_name": "CyrusOne PAR1 Wissous AWS Dedicated Data Center Expansion",
+      "scope_type": "expansion",
+      "current_status": "permitted",
+      "power_findings": [
+        {
+          "metric": "it_power_mw",
+          "evidence_level": "declared",
+          "value_mw": 27,
+          "low_mw": null,
+          "high_mw": null,
+          "scope": "building",
+          "method": "Direct source statement.",
+          "assumptions": [],
+          "confidence": 0.95,
+          "source_ids": [
+            "cyrus-par1"
+          ]
+        },
+        {
+          "metric": "it_power_mw",
+          "evidence_level": "declared",
+          "value_mw": 4.5,
+          "low_mw": null,
+          "high_mw": null,
+          "scope": "phase",
+          "method": "Direct source statement.",
+          "assumptions": [
+            "Phase 1 only; operational status is reported by CyrusOne."
+          ],
+          "confidence": 0.93,
+          "source_ids": [
+            "cyrus-par1"
+          ]
+        },
+        {
+          "metric": "it_power_mw",
+          "evidence_level": "declared",
+          "value_mw": 6.9,
+          "low_mw": null,
+          "high_mw": null,
+          "scope": "phase",
+          "method": "Direct source statement.",
+          "assumptions": [
+            "Phase 2 only; not operational at the cutoff."
+          ],
+          "confidence": 0.92,
+          "source_ids": [
+            "cyrus-par1"
+          ]
+        },
+        {
+          "metric": "it_power_mw",
+          "evidence_level": "declared",
+          "value_mw": 15.6,
+          "low_mw": null,
+          "high_mw": null,
+          "scope": "phase",
+          "method": "Direct source statement.",
+          "assumptions": [
+            "Phase 3 only; awaiting environmental and planning approvals on the operator page."
+          ],
+          "confidence": 0.92,
+          "source_ids": [
+            "cyrus-par1",
+            "cyrus-court"
+          ]
+        }
+      ],
+      "compute_findings": [
+        {
+          "component": "platform",
+          "value": {
+            "assertion_type": "deployment",
+            "description": "No project-specific CPU, GPU, TPU, FPGA, ASIC, rack count, rack density, vendor or model was publicly disclosed.",
+            "vendor": null,
+            "model": null,
+            "quantity": null,
+            "unit": null
+          },
+          "evidence_level": "unknown",
+          "confidence": 0.0,
+          "rationale": "The operator and court materials describe capacity and phasing, not deployed compute hardware.",
+          "source_ids": [
+            "cyrus-par1",
+            "cyrus-court"
+          ]
+        }
+      ],
+      "workload_findings": [
+        {
+          "evidence_level": "confirmed",
+          "confidence": 0.9,
+          "rationale": "The expansion is documented as AWS-dedicated; this confirms the tenant/use family, not a particular AWS service or AI workload.",
+          "source_ids": [
+            "aws-iso",
+            "cyrus-par1"
+          ],
+          "value": "cloud_general_purpose"
+        }
+      ],
+      "sources": [
+        {
+          "source_id": "cyrus-par1",
+          "url": "https://www.cyrusone.com/data-centers/emea/paris-france",
+          "publisher": "CyrusOne",
+          "title": "PAR1 Paris, France",
+          "source_type": "operator_page",
+          "published_at": null,
+          "retrieved_at": "2026-07-28",
+          "is_primary": true,
+          "scope_note": "27 MW total IT; phase IT capacities; phase status"
+        },
+        {
+          "source_id": "cyrus-court",
+          "url": "https://versailles.cour-administrative-appel.fr/decisions-de-justice/dernieres-decisions/la-cour-autorise-l-agrandissement-du-datacenter-de-wissous",
+          "publisher": "Cour administrative d'appel de Versailles",
+          "title": "La cour autorise l'agrandissement du datacenter de Wissous",
+          "source_type": "regulatory_filing",
+          "published_at": "2025-10-08",
+          "retrieved_at": "2026-07-28",
+          "is_primary": true,
+          "scope_note": "expansion authorization; project scope"
+        },
+        {
+          "source_id": "aws-iso",
+          "url": "https://d1.awsstatic.com/certifications/AWS_Certificate_ISO_14001.pdf",
+          "publisher": "Amazon Web Services",
+          "title": "ISO 14001 certificate",
+          "source_type": "certificate",
+          "published_at": null,
+          "retrieved_at": "2026-07-28",
+          "is_primary": true,
+          "scope_note": "AWS-dedicated site identity"
+        }
+      ],
+      "gaps": [
+        {
+          "topic": "power_scope_and_semantics",
+          "description": "The operator discloses 7 MVA incoming power for Phase 1, which is not converted to MW.",
+          "negative_searches": [
+            "Project name with MW/IT load/rack density/cooling/CPU/GPU/TPU/FPGA/ASIC/tenant terms across operator, regulator and targeted web sources."
+          ],
+          "as_of_date": "2026-07-28",
+          "next_trigger": "Recheck after a new operator datasheet, regulatory filing, investor disclosure, commissioning notice or named-tenant announcement."
+        },
+        {
+          "topic": "compute_and_tenant_deployment",
+          "description": "No public tenant hardware deployment, rack count, rack density or cooling topology was found.",
+          "negative_searches": [
+            "Project name with MW/IT load/rack density/cooling/CPU/GPU/TPU/FPGA/ASIC/tenant terms across operator, regulator and targeted web sources."
+          ],
+          "as_of_date": "2026-07-28",
+          "next_trigger": "Recheck after a new operator datasheet, regulatory filing, investor disclosure, commissioning notice or named-tenant announcement."
+        }
+      ]
+    },
+    {
+      "project_id": "d8d2949f-39d1-4b48-b35c-ac125930836e",
+      "canonical_name": "Digital Realty PAR15",
+      "scope_type": "new_building",
+      "current_status": "permitted",
+      "power_findings": [
+        {
+          "metric": "it_power_mw",
+          "evidence_level": "declared",
+          "value_mw": 176,
+          "low_mw": null,
+          "high_mw": null,
+          "scope": "campus",
+          "method": "Direct source statement.",
+          "assumptions": [
+            "This is the combined PAR15/PAR16/PAR17 campus figure and is not allocated to PAR15."
+          ],
+          "confidence": 0.98,
+          "source_ids": [
+            "dr-dugny"
+          ]
+        },
+        {
+          "metric": "estimated_it_power_mw",
+          "evidence_level": "unknown",
+          "value_mw": null,
+          "low_mw": null,
+          "high_mw": null,
+          "scope": "building",
+          "method": "No defensible estimation method because the reviewed evidence is insufficient.",
+          "assumptions": [],
+          "confidence": 0.0,
+          "source_ids": [
+            "dr-dugny",
+            "ssd-par15"
+          ]
+        }
+      ],
+      "compute_findings": [
+        {
+          "component": "platform",
+          "value": {
+            "assertion_type": "deployment",
+            "description": "No PAR15-specific CPU, GPU, TPU, FPGA, ASIC, rack count, rack density, vendor, model or cooling deployment is public.",
+            "vendor": null,
+            "model": null,
+            "quantity": null,
+            "unit": null
+          },
+          "evidence_level": "unknown",
+          "confidence": 0.0,
+          "rationale": "The hub is designed to support AI infrastructure, but that is a campus capability/purpose statement and not deployed hardware evidence.",
+          "source_ids": [
+            "dr-dugny",
+            "ssd-par15"
+          ]
+        }
+      ],
+      "workload_findings": [
+        {
+          "evidence_level": "confirmed",
+          "confidence": 0.86,
+          "rationale": "Digital Realty explicitly states the planned Dugny campus is intended to support sovereign-cloud hosting; no PAR15 tenant is named.",
+          "source_ids": [
+            "dr-dugny"
+          ],
+          "value": "sovereign_cloud"
+        },
+        {
+          "evidence_level": "inferred",
+          "confidence": 0.72,
+          "rationale": "Digital Realty's operator model supports colocation, but no PAR15 customer mix is disclosed.",
+          "source_ids": [
+            "dr-platform"
+          ],
+          "value": "colocation"
+        }
+      ],
+      "sources": [
+        {
+          "source_id": "dr-dugny",
+          "url": "https://www.digitalrealty.com/about/projects/dugny-digital-hub",
+          "publisher": "Digital Realty",
+          "title": "Dugny Digital Hub",
+          "source_type": "operator_page",
+          "published_at": null,
+          "retrieved_at": "2026-07-28",
+          "is_primary": true,
+          "scope_note": "176 MW IT campus scope; three buildings; PAR15 first delivery; AI and sovereign-cloud intended support"
+        },
+        {
+          "source_id": "ssd-par15",
+          "url": "https://www.seine-saint-denis.gouv.fr/contenu/telechargement/26830/215291/file/APA%202025-1024%20du%2006_03_2025_DigitalDugny_Annexes_vf.pdf",
+          "publisher": "Préfecture de la Seine-Saint-Denis",
+          "title": "Digital Dugny environmental authorization annexes",
+          "source_type": "regulatory_filing",
+          "published_at": "2025-03-06",
+          "retrieved_at": "2026-07-28",
+          "is_primary": true,
+          "scope_note": "PAR15 parcel and authorization scope"
+        },
+        {
+          "source_id": "dr-platform",
+          "url": "https://www.digitalrealty.com/fr/platform-digital",
+          "publisher": "Digital Realty",
+          "title": "PlatformDIGITAL",
+          "source_type": "operator_page",
+          "published_at": null,
+          "retrieved_at": "2026-07-28",
+          "is_primary": true,
+          "scope_note": "operator colocation offering"
+        }
+      ],
+      "gaps": [
+        {
+          "topic": "power_scope_and_semantics",
+          "description": "No defensible PAR15-only MW value; campus capacity must not be divided among the three buildings.",
+          "negative_searches": [
+            "Project name with MW/IT load/rack density/cooling/CPU/GPU/TPU/FPGA/ASIC/tenant terms across operator, regulator and targeted web sources."
+          ],
+          "as_of_date": "2026-07-28",
+          "next_trigger": "Recheck after a new operator datasheet, regulatory filing, investor disclosure, commissioning notice or named-tenant announcement."
+        },
+        {
+          "topic": "compute_and_tenant_deployment",
+          "description": "No PAR15 tenant, accelerator deployment, rack count or density is public.",
+          "negative_searches": [
+            "Project name with MW/IT load/rack density/cooling/CPU/GPU/TPU/FPGA/ASIC/tenant terms across operator, regulator and targeted web sources."
+          ],
+          "as_of_date": "2026-07-28",
+          "next_trigger": "Recheck after a new operator datasheet, regulatory filing, investor disclosure, commissioning notice or named-tenant announcement."
+        }
+      ]
+    },
+    {
+      "project_id": "868f4ab2-3d99-45f2-8f62-b30df3dfc728",
+      "canonical_name": "Equinix PA16 Argenteuil",
+      "scope_type": "new_building",
+      "current_status": "permitted",
+      "power_findings": [
+        {
+          "metric": "grid_connection_mw",
+          "evidence_level": "declared",
+          "value_mw": 55,
+          "low_mw": null,
+          "high_mw": null,
+          "scope": "building",
+          "method": "Direct source statement of the project-file grid-connection estimate; no analyst calculation and no conversion to IT power.",
+          "assumptions": [
+            "The 55 MW value remains an estimate made in the project file, but it is classified as declared evidence because the MRAe directly reports both the number and its grid-connection semantics."
+          ],
+          "confidence": 0.9,
+          "source_ids": [
+            "mrae-pa16"
+          ]
+        },
+        {
+          "metric": "grid_connection_mw",
+          "evidence_level": "declared",
+          "value_mw": 240,
+          "low_mw": null,
+          "high_mw": null,
+          "scope": "programme",
+          "method": "Direct source statement.",
+          "assumptions": [
+            "The RTE request could cover other Equinix projects in Argenteuil and is not PA16 IT load."
+          ],
+          "confidence": 0.95,
+          "source_ids": [
+            "mrae-pa16"
+          ]
+        },
+        {
+          "metric": "estimated_it_power_mw",
+          "evidence_level": "unknown",
+          "value_mw": null,
+          "low_mw": null,
+          "high_mw": null,
+          "scope": "building",
+          "method": "No defensible estimation method because the reviewed evidence is insufficient.",
+          "assumptions": [],
+          "confidence": 0.0,
+          "source_ids": [
+            "mrae-pa16",
+            "pref-pa16"
+          ]
+        }
+      ],
+      "compute_findings": [
+        {
+          "component": "platform",
+          "value": {
+            "assertion_type": "deployment",
+            "description": "No PA16-specific CPU, GPU, TPU, FPGA, ASIC, rack count, rack density, vendor or model is public.",
+            "vendor": null,
+            "model": null,
+            "quantity": null,
+            "unit": null
+          },
+          "evidence_level": "unknown",
+          "confidence": 0.0,
+          "rationale": "PA16 environmental documents concern facility infrastructure, energy and heat reuse, not tenant compute deployment.",
+          "source_ids": [
+            "mrae-pa16",
+            "pref-pa16"
+          ]
+        },
+        {
+          "component": "cooling",
+          "value": {
+            "assertion_type": "capability",
+            "description": "Facility design reports a forecast average PUE of 1.24 and a heat-recovery system; this is not evidence of liquid-cooled IT deployment.",
+            "vendor": null,
+            "model": null,
+            "quantity": null,
+            "unit": null
+          },
+          "evidence_level": "confirmed",
+          "confidence": 0.9,
+          "rationale": "Confirmed at building-design level in the environmental opinion.",
+          "source_ids": [
+            "mrae-pa16"
+          ]
+        }
+      ],
+      "workload_findings": [
+        {
+          "evidence_level": "inferred",
+          "confidence": 0.68,
+          "rationale": "Equinix is a colocation/interconnection operator, but no PA16 tenant or deployed workload is disclosed.",
+          "source_ids": [
+            "equinix-expansion"
+          ],
+          "value": "colocation"
+        }
+      ],
+      "sources": [
+        {
+          "source_id": "mrae-pa16",
+          "url": "https://www.mrae.developpement-durable.gouv.fr/IMG/pdf/2025-04-23-avis_projet_dc_pa_16_argenteuil_equinix_avis_delibere_.pdf",
+          "publisher": "MRAe Île-de-France",
+          "title": "Opinion APJIF-2025-042 on Equinix PA16",
+          "source_type": "regulatory_filing",
+          "published_at": "2025-04-23",
+          "retrieved_at": "2026-07-28",
+          "is_primary": true,
+          "scope_note": "55 MW project connection estimate; 240 MW RTE request scope; PUE and heat recovery"
+        },
+        {
+          "source_id": "pref-pa16",
+          "url": "https://www.val-doise.gouv.fr/contenu/telechargement/31611/232452/file/IC-25-140_EQUINIX%2BPT.pdf",
+          "publisher": "Préfecture du Val-d'Oise",
+          "title": "PA16 environmental authorization",
+          "source_type": "regulatory_filing",
+          "published_at": "2025-12-04",
+          "retrieved_at": "2026-07-28",
+          "is_primary": true,
+          "scope_note": "authorization status"
+        },
+        {
+          "source_id": "equinix-expansion",
+          "url": "https://www.equinix.com/fr/fr/data-centers/expansions",
+          "publisher": "Equinix",
+          "title": "Expanding global digital infrastructure",
+          "source_type": "operator_page",
+          "published_at": null,
+          "retrieved_at": "2026-07-28",
+          "is_primary": true,
+          "scope_note": "operator expansion context"
+        }
+      ],
+      "gaps": [
+        {
+          "topic": "power_scope_and_semantics",
+          "description": "The 55 MW and 240 MW figures are connection metrics, not IT power; the latter is multi-project.",
+          "negative_searches": [
+            "Project name with MW/IT load/rack density/cooling/CPU/GPU/TPU/FPGA/ASIC/tenant terms across operator, regulator and targeted web sources."
+          ],
+          "as_of_date": "2026-07-28",
+          "next_trigger": "Recheck after a new operator datasheet, regulatory filing, investor disclosure, commissioning notice or named-tenant announcement."
+        },
+        {
+          "topic": "compute_and_tenant_deployment",
+          "description": "No project-specific compute deployment or tenant workload was found.",
+          "negative_searches": [
+            "Project name with MW/IT load/rack density/cooling/CPU/GPU/TPU/FPGA/ASIC/tenant terms across operator, regulator and targeted web sources."
+          ],
+          "as_of_date": "2026-07-28",
+          "next_trigger": "Recheck after a new operator datasheet, regulatory filing, investor disclosure, commissioning notice or named-tenant announcement."
+        }
+      ]
+    },
+    {
+      "project_id": "0703afe2-4953-4b70-bb77-79f0d0f408bb",
+      "canonical_name": "Telehouse Cezanne Les Pennes-Mirabeau Campus",
+      "scope_type": "new_campus",
+      "current_status": "permitted",
+      "power_findings": [
+        {
+          "metric": "it_power_mw",
+          "evidence_level": "declared",
+          "value_mw": 6,
+          "low_mw": null,
+          "high_mw": null,
+          "scope": "building",
+          "method": "The regulatory filing directly assigns 6 MW IT to each planned data-center building.",
+          "assumptions": [
+            "This is the repeated per-building design value, not the campus total."
+          ],
+          "confidence": 0.95,
+          "source_ids": [
+            "cezanne-ets"
+          ]
+        },
+        {
+          "metric": "estimated_it_power_mw",
+          "evidence_level": "estimated",
+          "value_mw": 48,
+          "low_mw": 48,
+          "high_mw": 48,
+          "scope": "campus",
+          "method": "Eight explicitly described data-center buildings multiplied by the stated 6 MW IT per building.",
+          "assumptions": [
+            "The six northern and two southern buildings in the filing constitute the full planned campus configuration."
+          ],
+          "confidence": 0.95,
+          "source_ids": [
+            "cezanne-ets"
+          ]
+        },
+        {
+          "metric": "facility_power_mw",
+          "evidence_level": "declared",
+          "value_mw": 50,
+          "low_mw": null,
+          "high_mw": null,
+          "scope": "campus",
+          "method": "Direct source statement.",
+          "assumptions": [
+            "Secondary reporting calls this campus capacity without defining IT, facility or grid semantics."
+          ],
+          "confidence": 0.65,
+          "source_ids": [
+            "dcmag-cezanne"
+          ]
+        }
+      ],
+      "compute_findings": [
+        {
+          "component": "cooling",
+          "value": {
+            "assertion_type": "capability",
+            "description": "Each planned building includes rooftop cooling and air-treatment systems; no liquid-cooling deployment is specified.",
+            "vendor": null,
+            "model": null,
+            "quantity": null,
+            "unit": null
+          },
+          "evidence_level": "confirmed",
+          "confidence": 0.91,
+          "rationale": "Regulatory design evidence confirms facility cooling capability only.",
+          "source_ids": [
+            "cezanne-ets"
+          ]
+        },
+        {
+          "component": "platform",
+          "value": {
+            "assertion_type": "deployment",
+            "description": "No CPU, GPU, TPU, FPGA, ASIC, rack count, rack density, vendor or model is publicly disclosed.",
+            "vendor": null,
+            "model": null,
+            "quantity": null,
+            "unit": null
+          },
+          "evidence_level": "unknown",
+          "confidence": 0.0,
+          "rationale": "The filing describes hosted IT rooms and facility systems, not client hardware.",
+          "source_ids": [
+            "cezanne-ets",
+            "cezanne-capabilities"
+          ]
+        }
+      ],
+      "workload_findings": [
+        {
+          "evidence_level": "confirmed",
+          "confidence": 0.9,
+          "rationale": "Telehouse identifies itself in the project filing as a provider hosting customer IT infrastructure.",
+          "source_ids": [
+            "cezanne-capabilities"
+          ],
+          "value": "colocation"
+        }
+      ],
+      "sources": [
+        {
+          "source_id": "cezanne-ets",
+          "url": "https://www.registre-dematerialise.fr/6580/download/component/110207/4-2-daeu-th-cezanne-pj-53-54-55bis-plan-de-surveillances-emissions-ges-v2",
+          "publisher": "Telehouse / public consultation register",
+          "title": "CEZANNE greenhouse-gas monitoring plan and installation description",
+          "source_type": "regulatory_filing",
+          "published_at": "2025-08-20",
+          "retrieved_at": "2026-07-28",
+          "is_primary": true,
+          "scope_note": "eight buildings; 6 MW IT per building; air-treatment and cooling capability"
+        },
+        {
+          "source_id": "cezanne-capabilities",
+          "url": "https://www.registre-dematerialise.fr/6580/download/component/110203/3-2-daeu-th-cezanne-pj-47-capacites-techniques-et-financieres-v2",
+          "publisher": "Telehouse / public consultation register",
+          "title": "CEZANNE technical and financial capabilities",
+          "source_type": "regulatory_filing",
+          "published_at": null,
+          "retrieved_at": "2026-07-28",
+          "is_primary": true,
+          "scope_note": "colocation business; double 225 kV line; project identity"
+        },
+        {
+          "source_id": "dcmag-cezanne",
+          "url": "https://dcmag.fr/telehouse-un-campus-de-8-datacenters-entre-marseille-et-aix",
+          "publisher": "DCmag",
+          "title": "Telehouse : un campus de 8 datacenters entre Marseille et Aix",
+          "source_type": "news_article",
+          "published_at": "2025-09-09",
+          "retrieved_at": "2026-07-28",
+          "is_primary": false,
+          "scope_note": "50 MW broadly labelled campus capacity; eight-building scope"
+        }
+      ],
+      "gaps": [
+        {
+          "topic": "power_scope_and_semantics",
+          "description": "The reported 50 MW is semantically ambiguous; it is not treated as IT power.",
+          "negative_searches": [
+            "Project name with MW/IT load/rack density/cooling/CPU/GPU/TPU/FPGA/ASIC/tenant terms across operator, regulator and targeted web sources."
+          ],
+          "as_of_date": "2026-07-28",
+          "next_trigger": "Recheck after a new operator datasheet, regulatory filing, investor disclosure, commissioning notice or named-tenant announcement."
+        },
+        {
+          "topic": "power_scope_and_semantics",
+          "description": "The 48 MW IT value is a transparent plan-total estimate, not a commissioned load.",
+          "negative_searches": [
+            "Project name with MW/IT load/rack density/cooling/CPU/GPU/TPU/FPGA/ASIC/tenant terms across operator, regulator and targeted web sources."
+          ],
+          "as_of_date": "2026-07-28",
+          "next_trigger": "Recheck after a new operator datasheet, regulatory filing, investor disclosure, commissioning notice or named-tenant announcement."
+        },
+        {
+          "topic": "compute_and_tenant_deployment",
+          "description": "No customer hardware or rack-density disclosure was found.",
+          "negative_searches": [
+            "Project name with MW/IT load/rack density/cooling/CPU/GPU/TPU/FPGA/ASIC/tenant terms across operator, regulator and targeted web sources."
+          ],
+          "as_of_date": "2026-07-28",
+          "next_trigger": "Recheck after a new operator datasheet, regulatory filing, investor disclosure, commissioning notice or named-tenant announcement."
+        }
+      ]
+    },
+    {
+      "project_id": "7e8d8d80-edca-4657-a3ed-e3faf2754313",
+      "canonical_name": "Colt DCS Paris 3",
+      "scope_type": "new_building",
+      "current_status": "planning",
+      "power_findings": [
+        {
+          "metric": "it_power_mw",
+          "evidence_level": "declared",
+          "value_mw": 36,
+          "low_mw": null,
+          "high_mw": null,
+          "scope": "building",
+          "method": "Direct source statement.",
+          "assumptions": [],
+          "confidence": 0.94,
+          "source_ids": [
+            "idf-colt"
+          ]
+        },
+        {
+          "metric": "it_power_mw",
+          "evidence_level": "declared",
+          "value_mw": 32,
+          "low_mw": null,
+          "high_mw": null,
+          "scope": "building",
+          "method": "Direct source statement.",
+          "assumptions": [],
+          "confidence": 0.96,
+          "source_ids": [
+            "colt-map"
+          ]
+        }
+      ],
+      "compute_findings": [
+        {
+          "component": "cooling",
+          "value": {
+            "assertion_type": "capability",
+            "description": "Hybrid air cooling and direct liquid-to-chip cooling are advertised for Paris 3.",
+            "vendor": null,
+            "model": null,
+            "quantity": null,
+            "unit": null
+          },
+          "evidence_level": "confirmed",
+          "confidence": 0.95,
+          "rationale": "Operator site-level capability; it does not prove liquid-cooled racks or accelerator deployment.",
+          "source_ids": [
+            "colt-map"
+          ]
+        },
+        {
+          "component": "platform",
+          "value": {
+            "assertion_type": "deployment",
+            "description": "No CPU, GPU, TPU, FPGA, ASIC, rack count, rack density, vendor or model deployment is public.",
+            "vendor": null,
+            "model": null,
+            "quantity": null,
+            "unit": null
+          },
+          "evidence_level": "unknown",
+          "confidence": 0.0,
+          "rationale": "AI-ready cooling is not hardware-deployment evidence.",
+          "source_ids": [
+            "colt-map",
+            "idf-colt"
+          ]
+        }
+      ],
+      "workload_findings": [
+        {
+          "evidence_level": "confirmed",
+          "confidence": 0.85,
+          "rationale": "Colt DCS markets hyperscale and large-enterprise data-center solutions; no Paris 3 customer is named.",
+          "source_ids": [
+            "colt-programme"
+          ],
+          "value": "colocation"
+        }
+      ],
+      "sources": [
+        {
+          "source_id": "idf-colt",
+          "url": "https://www.prefectures-regions.gouv.fr/ile-de-france/irecontenu/telechargement/127406/940091/file/recueil-idf-062-2025-04-recueil-des-actes-administratifs-special%20du%2030.04.2025.pdf",
+          "publisher": "Préfecture de la région d'Île-de-France",
+          "title": "Recueil des actes administratifs spécial du 30 April 2025",
+          "source_type": "regulatory_filing",
+          "published_at": "2025-04-30",
+          "retrieved_at": "2026-07-28",
+          "is_primary": true,
+          "scope_note": "36 MW IT building figure"
+        },
+        {
+          "source_id": "colt-map",
+          "url": "https://www.coltdatacentres.net/map/europe",
+          "publisher": "Colt Data Centre Services",
+          "title": "Europe data centre locations",
+          "source_type": "operator_page",
+          "published_at": null,
+          "retrieved_at": "2026-07-28",
+          "is_primary": true,
+          "scope_note": "32 MW current operator figure; hybrid air and direct liquid-to-chip cooling"
+        },
+        {
+          "source_id": "colt-programme",
+          "url": "https://www.coltdatacentres.net/fr-FR/press-releases/data-centres/2025/05/paris-ground-breaking",
+          "publisher": "Colt Data Centre Services",
+          "title": "Colt DCS breaks ground on first of five new data centres in France",
+          "source_type": "press_release",
+          "published_at": "2025-05-14",
+          "retrieved_at": "2026-07-28",
+          "is_primary": true,
+          "scope_note": "operator market and programme context"
+        }
+      ],
+      "gaps": [
+        {
+          "topic": "power_scope_and_semantics",
+          "description": "Unresolved 36 MW versus 32 MW IT conflict between the 2025 administrative act and the current operator map; both are preserved.",
+          "negative_searches": [
+            "Project name with MW/IT load/rack density/cooling/CPU/GPU/TPU/FPGA/ASIC/tenant terms across operator, regulator and targeted web sources."
+          ],
+          "as_of_date": "2026-07-28",
+          "next_trigger": "Recheck after a new operator datasheet, regulatory filing, investor disclosure, commissioning notice or named-tenant announcement."
+        },
+        {
+          "topic": "compute_and_tenant_deployment",
+          "description": "No deployed hardware or tenant workload is public.",
+          "negative_searches": [
+            "Project name with MW/IT load/rack density/cooling/CPU/GPU/TPU/FPGA/ASIC/tenant terms across operator, regulator and targeted web sources."
+          ],
+          "as_of_date": "2026-07-28",
+          "next_trigger": "Recheck after a new operator datasheet, regulatory filing, investor disclosure, commissioning notice or named-tenant announcement."
+        }
+      ]
+    },
+    {
+      "project_id": "45626e97-f111-4646-8e42-b9fd17b7fef8",
+      "canonical_name": "Colt DCS Paris 4",
+      "scope_type": "new_building",
+      "current_status": "planning",
+      "power_findings": [
+        {
+          "metric": "it_power_mw",
+          "evidence_level": "declared",
+          "value_mw": 12,
+          "low_mw": null,
+          "high_mw": null,
+          "scope": "building",
+          "method": "Direct source statement.",
+          "assumptions": [],
+          "confidence": 0.94,
+          "source_ids": [
+            "idf-colt"
+          ]
+        },
+        {
+          "metric": "it_power_mw",
+          "evidence_level": "declared",
+          "value_mw": 9.6,
+          "low_mw": null,
+          "high_mw": null,
+          "scope": "building",
+          "method": "Direct source statement.",
+          "assumptions": [],
+          "confidence": 0.96,
+          "source_ids": [
+            "colt-map"
+          ]
+        }
+      ],
+      "compute_findings": [
+        {
+          "component": "cooling",
+          "value": {
+            "assertion_type": "capability",
+            "description": "The operator describes cooling designed for increasing workloads, without specifying liquid cooling or rack density.",
+            "vendor": null,
+            "model": null,
+            "quantity": null,
+            "unit": null
+          },
+          "evidence_level": "confirmed",
+          "confidence": 0.82,
+          "rationale": "Capability statement only.",
+          "source_ids": [
+            "colt-map"
+          ]
+        },
+        {
+          "component": "platform",
+          "value": {
+            "assertion_type": "deployment",
+            "description": "No CPU, GPU, TPU, FPGA, ASIC, rack count, rack density, vendor or model deployment is public.",
+            "vendor": null,
+            "model": null,
+            "quantity": null,
+            "unit": null
+          },
+          "evidence_level": "unknown",
+          "confidence": 0.0,
+          "rationale": "No tenant hardware evidence in the reviewed sources.",
+          "source_ids": [
+            "colt-map",
+            "idf-colt"
+          ]
+        }
+      ],
+      "workload_findings": [
+        {
+          "evidence_level": "confirmed",
+          "confidence": 0.85,
+          "rationale": "Colt DCS provides hyperscale and enterprise data-center services; no Paris 4 tenant mix is disclosed.",
+          "source_ids": [
+            "colt-programme"
+          ],
+          "value": "colocation"
+        }
+      ],
+      "sources": [
+        {
+          "source_id": "idf-colt",
+          "url": "https://www.prefectures-regions.gouv.fr/ile-de-france/irecontenu/telechargement/127406/940091/file/recueil-idf-062-2025-04-recueil-des-actes-administratifs-special%20du%2030.04.2025.pdf",
+          "publisher": "Préfecture de la région d'Île-de-France",
+          "title": "Recueil des actes administratifs spécial du 30 April 2025",
+          "source_type": "regulatory_filing",
+          "published_at": "2025-04-30",
+          "retrieved_at": "2026-07-28",
+          "is_primary": true,
+          "scope_note": "12 MW IT building figure"
+        },
+        {
+          "source_id": "colt-map",
+          "url": "https://www.coltdatacentres.net/map/europe",
+          "publisher": "Colt Data Centre Services",
+          "title": "Europe data centre locations",
+          "source_type": "operator_page",
+          "published_at": null,
+          "retrieved_at": "2026-07-28",
+          "is_primary": true,
+          "scope_note": "9.6 MW current operator figure; cooling capability"
+        },
+        {
+          "source_id": "colt-programme",
+          "url": "https://www.coltdatacentres.net/fr-FR/press-releases/data-centres/2025/05/paris-ground-breaking",
+          "publisher": "Colt Data Centre Services",
+          "title": "Colt DCS breaks ground on first of five new data centres in France",
+          "source_type": "press_release",
+          "published_at": "2025-05-14",
+          "retrieved_at": "2026-07-28",
+          "is_primary": true,
+          "scope_note": "operator programme context"
+        }
+      ],
+      "gaps": [
+        {
+          "topic": "power_scope_and_semantics",
+          "description": "Unresolved 12 MW versus 9.6 MW IT conflict; both claims remain visible.",
+          "negative_searches": [
+            "Project name with MW/IT load/rack density/cooling/CPU/GPU/TPU/FPGA/ASIC/tenant terms across operator, regulator and targeted web sources."
+          ],
+          "as_of_date": "2026-07-28",
+          "next_trigger": "Recheck after a new operator datasheet, regulatory filing, investor disclosure, commissioning notice or named-tenant announcement."
+        },
+        {
+          "topic": "compute_and_tenant_deployment",
+          "description": "No project-specific compute deployment or customer is disclosed.",
+          "negative_searches": [
+            "Project name with MW/IT load/rack density/cooling/CPU/GPU/TPU/FPGA/ASIC/tenant terms across operator, regulator and targeted web sources."
+          ],
+          "as_of_date": "2026-07-28",
+          "next_trigger": "Recheck after a new operator datasheet, regulatory filing, investor disclosure, commissioning notice or named-tenant announcement."
+        }
+      ]
+    },
+    {
+      "project_id": "b506c7a3-a0e9-470a-877f-c97396f98b42",
+      "canonical_name": "Colt DCS Paris 5 and Paris 6 Les Ulis Development",
+      "scope_type": "new_campus",
+      "current_status": "planning",
+      "power_findings": [
+        {
+          "metric": "it_power_mw",
+          "evidence_level": "declared",
+          "value_mw": 55,
+          "low_mw": null,
+          "high_mw": null,
+          "scope": "campus",
+          "method": "Direct source statement.",
+          "assumptions": [
+            "Combined Paris 5 and Paris 6 maximum IT capacity; not allocated by building."
+          ],
+          "confidence": 0.97,
+          "source_ids": [
+            "colt-par56"
+          ]
+        }
+      ],
+      "compute_findings": [
+        {
+          "component": "platform",
+          "value": {
+            "assertion_type": "deployment",
+            "description": "No CPU, GPU, TPU, FPGA, ASIC, rack count, rack density, vendor, model or site-specific cooling deployment is public.",
+            "vendor": null,
+            "model": null,
+            "quantity": null,
+            "unit": null
+          },
+          "evidence_level": "unknown",
+          "confidence": 0.0,
+          "rationale": "The operator page supplies combined capacity, not customer hardware.",
+          "source_ids": [
+            "colt-par56"
+          ]
+        }
+      ],
+      "workload_findings": [
+        {
+          "evidence_level": "confirmed",
+          "confidence": 0.86,
+          "rationale": "Colt DCS positions the development within its hyperscale and enterprise data-center portfolio.",
+          "source_ids": [
+            "colt-par56",
+            "colt-programme"
+          ],
+          "value": "colocation"
+        }
+      ],
+      "sources": [
+        {
+          "source_id": "colt-par56",
+          "url": "https://www.coltdatacentres.net/en-GB/our-locations/data-centre-locations-europe/paris-5-and-6",
+          "publisher": "Colt Data Centre Services",
+          "title": "Paris 5 and 6",
+          "source_type": "operator_page",
+          "published_at": null,
+          "retrieved_at": "2026-07-28",
+          "is_primary": true,
+          "scope_note": "55 MW combined IT capacity; two-building campus scope"
+        },
+        {
+          "source_id": "colt-programme",
+          "url": "https://www.coltdatacentres.net/fr-FR/press-releases/data-centres/2025/05/paris-ground-breaking",
+          "publisher": "Colt Data Centre Services",
+          "title": "Colt DCS breaks ground on first of five new data centres in France",
+          "source_type": "press_release",
+          "published_at": "2025-05-14",
+          "retrieved_at": "2026-07-28",
+          "is_primary": true,
+          "scope_note": "French expansion programme; hyperscale and enterprise positioning"
+        }
+      ],
+      "gaps": [
+        {
+          "topic": "power_scope_and_semantics",
+          "description": "No defensible split of the 55 MW between Paris 5 and Paris 6.",
+          "negative_searches": [
+            "Project name with MW/IT load/rack density/cooling/CPU/GPU/TPU/FPGA/ASIC/tenant terms across operator, regulator and targeted web sources."
+          ],
+          "as_of_date": "2026-07-28",
+          "next_trigger": "Recheck after a new operator datasheet, regulatory filing, investor disclosure, commissioning notice or named-tenant announcement."
+        },
+        {
+          "topic": "compute_and_tenant_deployment",
+          "description": "No tenant hardware, rack count, density or cooling topology is disclosed.",
+          "negative_searches": [
+            "Project name with MW/IT load/rack density/cooling/CPU/GPU/TPU/FPGA/ASIC/tenant terms across operator, regulator and targeted web sources."
+          ],
+          "as_of_date": "2026-07-28",
+          "next_trigger": "Recheck after a new operator datasheet, regulatory filing, investor disclosure, commissioning notice or named-tenant announcement."
+        }
+      ]
+    },
+    {
+      "project_id": "1e6435a3-6f26-469b-b08b-33c212215488",
+      "canonical_name": "Colt DCS Paris Expansion Programme",
+      "scope_type": "expansion",
+      "current_status": "planning",
+      "power_findings": [
+        {
+          "metric": "facility_power_mw",
+          "evidence_level": "declared",
+          "value_mw": 170,
+          "low_mw": null,
+          "high_mw": null,
+          "scope": "programme",
+          "method": "Direct source statement.",
+          "assumptions": [
+            "Operator-stated total Paris capacity by 2030/2031; not a single campus or incremental IT figure."
+          ],
+          "confidence": 0.9,
+          "source_ids": [
+            "colt-programme"
+          ]
+        }
+      ],
+      "compute_findings": [
+        {
+          "component": "cooling",
+          "value": {
+            "assertion_type": "capability",
+            "description": "Programme materials describe hybrid cooling including direct liquid-to-chip capability and zero-water-waste design.",
+            "vendor": null,
+            "model": null,
+            "quantity": null,
+            "unit": null
+          },
+          "evidence_level": "confirmed",
+          "confidence": 0.9,
+          "rationale": "Programme-level design capability; deployment varies by site.",
+          "source_ids": [
+            "colt-programme"
+          ]
+        },
+        {
+          "component": "platform",
+          "value": {
+            "assertion_type": "deployment",
+            "description": "No programme-wide CPU, GPU, TPU, FPGA, ASIC, rack count, rack density, vendor or model deployment is disclosed.",
+            "vendor": null,
+            "model": null,
+            "quantity": null,
+            "unit": null
+          },
+          "evidence_level": "unknown",
+          "confidence": 0.0,
+          "rationale": "Facility capability cannot establish deployed tenant hardware.",
+          "source_ids": [
+            "colt-programme"
+          ]
+        }
+      ],
+      "workload_findings": [
+        {
+          "evidence_level": "confirmed",
+          "confidence": 0.88,
+          "rationale": "Programme targets hyperscale and large-enterprise customers.",
+          "source_ids": [
+            "colt-programme"
+          ],
+          "value": "colocation"
+        },
+        {
+          "evidence_level": "confirmed",
+          "confidence": 0.78,
+          "rationale": "Large-enterprise solutions are explicitly part of the programme positioning; no customer is named.",
+          "source_ids": [
+            "colt-programme"
+          ],
+          "value": "enterprise_private"
+        }
+      ],
+      "sources": [
+        {
+          "source_id": "colt-programme",
+          "url": "https://www.coltdatacentres.net/fr-FR/press-releases/data-centres/2025/05/paris-ground-breaking",
+          "publisher": "Colt Data Centre Services",
+          "title": "Colt DCS breaks ground on first of five new data centres in France",
+          "source_type": "press_release",
+          "published_at": "2025-05-14",
+          "retrieved_at": "2026-07-28",
+          "is_primary": true,
+          "scope_note": "170 MW total programme capacity; five projects; cooling capability; customer positioning"
+        }
+      ],
+      "gaps": [
+        {
+          "topic": "power_scope_and_semantics",
+          "description": "The 170 MW programme total must not be allocated to individual buildings.",
+          "negative_searches": [
+            "Project name with MW/IT load/rack density/cooling/CPU/GPU/TPU/FPGA/ASIC/tenant terms across operator, regulator and targeted web sources."
+          ],
+          "as_of_date": "2026-07-28",
+          "next_trigger": "Recheck after a new operator datasheet, regulatory filing, investor disclosure, commissioning notice or named-tenant announcement."
+        },
+        {
+          "topic": "compute_and_tenant_deployment",
+          "description": "The operator's 2030/2031 endpoint wording varies; no single phase schedule or hardware deployment is public.",
+          "negative_searches": [
+            "Project name with MW/IT load/rack density/cooling/CPU/GPU/TPU/FPGA/ASIC/tenant terms across operator, regulator and targeted web sources."
+          ],
+          "as_of_date": "2026-07-28",
+          "next_trigger": "Recheck after a new operator datasheet, regulatory filing, investor disclosure, commissioning notice or named-tenant announcement."
+        }
+      ]
+    },
+    {
+      "project_id": "e1a1e92d-6c66-493d-9b89-53e0df111fed",
+      "canonical_name": "DATA4 Escaudain Campus",
+      "scope_type": "new_campus",
+      "current_status": "planning",
+      "power_findings": [
+        {
+          "metric": "facility_power_mw",
+          "evidence_level": "declared",
+          "value_mw": 700,
+          "low_mw": null,
+          "high_mw": null,
+          "scope": "campus",
+          "method": "Direct source statement.",
+          "assumptions": [
+            "DATA4 calls this campus capacity/power without explicitly labelling it IT load."
+          ],
+          "confidence": 0.91,
+          "source_ids": [
+            "data4-escaudain"
+          ]
+        },
+        {
+          "metric": "estimated_it_power_mw",
+          "evidence_level": "unknown",
+          "value_mw": null,
+          "low_mw": null,
+          "high_mw": null,
+          "scope": "campus",
+          "method": "No defensible estimation method because the reviewed evidence is insufficient.",
+          "assumptions": [],
+          "confidence": 0.0,
+          "source_ids": [
+            "data4-escaudain"
+          ]
+        }
+      ],
+      "compute_findings": [
+        {
+          "component": "platform",
+          "value": {
+            "assertion_type": "deployment",
+            "description": "No project-specific CPU, GPU, TPU, FPGA, ASIC, rack count, rack density, vendor or model is disclosed.",
+            "vendor": null,
+            "model": null,
+            "quantity": null,
+            "unit": null
+          },
+          "evidence_level": "unknown",
+          "confidence": 0.0,
+          "rationale": "A campus dedicated to AI development is an intended-use statement, not hardware deployment evidence.",
+          "source_ids": [
+            "data4-escaudain"
+          ]
+        }
+      ],
+      "workload_findings": [
+        {
+          "evidence_level": "inferred",
+          "confidence": 0.61,
+          "rationale": "DATA4 states the campus is dedicated to AI development, but does not distinguish training from inference or name tenants.",
+          "source_ids": [
+            "data4-escaudain"
+          ],
+          "value": "ai_training"
+        },
+        {
+          "evidence_level": "inferred",
+          "confidence": 0.55,
+          "rationale": "AI is explicit, but the workload subtype and deployed service are not.",
+          "source_ids": [
+            "data4-escaudain"
+          ],
+          "value": "ai_inference"
+        },
+        {
+          "evidence_level": "confirmed",
+          "confidence": 0.72,
+          "rationale": "DATA4 states the project aims to support cloud computing growth; this is intended use, not a named deployment.",
+          "source_ids": [
+            "data4-escaudain"
+          ],
+          "value": "cloud_general_purpose"
+        }
+      ],
+      "sources": [
+        {
+          "source_id": "data4-escaudain",
+          "url": "https://www.data4group.com/en/news-data4/in-northern-france-data4-launches-its-largest-data-center-campus-to-support-europes-ai-growth/",
+          "publisher": "DATA4",
+          "title": "In Northern France, DATA4 launches its largest data center campus to support Europe's AI growth",
+          "source_type": "press_release",
+          "published_at": "2026-06-12",
+          "retrieved_at": "2026-07-28",
+          "is_primary": true,
+          "scope_note": "700 MW campus capacity; four data centers; AI and cloud intended use; planning status"
+        }
+      ],
+      "gaps": [
+        {
+          "topic": "power_scope_and_semantics",
+          "description": "No explicit IT/facility/grid semantic for the 700 MW figure; it is retained as facility capacity.",
+          "negative_searches": [
+            "Project name with MW/IT load/rack density/cooling/CPU/GPU/TPU/FPGA/ASIC/tenant terms across operator, regulator and targeted web sources."
+          ],
+          "as_of_date": "2026-07-28",
+          "next_trigger": "Recheck after a new operator datasheet, regulatory filing, investor disclosure, commissioning notice or named-tenant announcement."
+        },
+        {
+          "topic": "compute_and_tenant_deployment",
+          "description": "No accelerator count, vendor, rack density or cooling design is public.",
+          "negative_searches": [
+            "Project name with MW/IT load/rack density/cooling/CPU/GPU/TPU/FPGA/ASIC/tenant terms across operator, regulator and targeted web sources."
+          ],
+          "as_of_date": "2026-07-28",
+          "next_trigger": "Recheck after a new operator datasheet, regulatory filing, investor disclosure, commissioning notice or named-tenant announcement."
+        }
+      ]
+    },
+    {
+      "project_id": "7bfaffa1-535f-4cd8-b21e-bda8160607f6",
+      "canonical_name": "DATA4 PAR3 Nozay Campus",
+      "scope_type": "new_campus",
+      "current_status": "planning",
+      "power_findings": [
+        {
+          "metric": "facility_power_mw",
+          "evidence_level": "declared",
+          "value_mw": 250,
+          "low_mw": null,
+          "high_mw": null,
+          "scope": "campus",
+          "method": "Direct source statement.",
+          "assumptions": [
+            "DATA4 describes 250 MW electrical power/capacity, not explicit IT load."
+          ],
+          "confidence": 0.93,
+          "source_ids": [
+            "data4-par3"
+          ]
+        },
+        {
+          "metric": "estimated_it_power_mw",
+          "evidence_level": "unknown",
+          "value_mw": null,
+          "low_mw": null,
+          "high_mw": null,
+          "scope": "campus",
+          "method": "No defensible estimation method because the reviewed evidence is insufficient.",
+          "assumptions": [],
+          "confidence": 0.0,
+          "source_ids": [
+            "data4-par3"
+          ]
+        }
+      ],
+      "compute_findings": [
+        {
+          "component": "gpu",
+          "value": {
+            "assertion_type": "capability",
+            "description": "Planned capacity to house nearly 200,000 GPUs; no vendor or model is stated.",
+            "vendor": null,
+            "model": null,
+            "quantity": 200000,
+            "unit": "GPU"
+          },
+          "evidence_level": "confirmed",
+          "confidence": 0.9,
+          "rationale": "This is an operator-declared future deployment ceiling, not evidence that GPUs are installed at the cutoff.",
+          "source_ids": [
+            "data4-par3"
+          ]
+        },
+        {
+          "component": "platform",
+          "value": {
+            "assertion_type": "deployment",
+            "description": "No CPU, TPU, FPGA, ASIC, rack count, rack density, GPU vendor or GPU model is disclosed.",
+            "vendor": null,
+            "model": null,
+            "quantity": null,
+            "unit": null
+          },
+          "evidence_level": "unknown",
+          "confidence": 0.0,
+          "rationale": "The operator gives aggregate planned GPU count and compute potential only.",
+          "source_ids": [
+            "data4-par3"
+          ]
+        }
+      ],
+      "workload_findings": [
+        {
+          "evidence_level": "inferred",
+          "confidence": 0.72,
+          "rationale": "PAR03 is explicitly designed as an AI campus with large planned GPU capacity, but training is not separately stated.",
+          "source_ids": [
+            "data4-par3"
+          ],
+          "value": "ai_training"
+        },
+        {
+          "evidence_level": "inferred",
+          "confidence": 0.6,
+          "rationale": "AI purpose is explicit; inference as a subtype is not.",
+          "source_ids": [
+            "data4-par3"
+          ],
+          "value": "ai_inference"
+        },
+        {
+          "evidence_level": "confirmed",
+          "confidence": 0.8,
+          "rationale": "DATA4 explicitly includes sovereign/trusted cloud in the Marcoussis-Nozay hub offer.",
+          "source_ids": [
+            "data4-par3"
+          ],
+          "value": "sovereign_cloud"
+        },
+        {
+          "evidence_level": "confirmed",
+          "confidence": 0.8,
+          "rationale": "The operator explicitly includes public and private cloud services in the planned hub.",
+          "source_ids": [
+            "data4-par3"
+          ],
+          "value": "cloud_general_purpose"
+        }
+      ],
+      "sources": [
+        {
+          "source_id": "data4-par3",
+          "url": "https://www.data4group.com/wp-content/uploads/2025/06/CP-PAR03-ENG.pdf",
+          "publisher": "DATA4",
+          "title": "DATA4 unveils plans for the largest artificial intelligence campus ever built in France",
+          "source_type": "press_release",
+          "published_at": "2025-05-16",
+          "retrieved_at": "2026-07-28",
+          "is_primary": true,
+          "scope_note": "250 MW electrical capacity; nearly 200,000 planned GPUs; AI purpose; cloud and sovereignty positioning"
+        }
+      ],
+      "gaps": [
+        {
+          "topic": "power_scope_and_semantics",
+          "description": "The 250 MW figure is not labelled IT power and is not converted.",
+          "negative_searches": [
+            "Project name with MW/IT load/rack density/cooling/CPU/GPU/TPU/FPGA/ASIC/tenant terms across operator, regulator and targeted web sources."
+          ],
+          "as_of_date": "2026-07-28",
+          "next_trigger": "Recheck after a new operator datasheet, regulatory filing, investor disclosure, commissioning notice or named-tenant announcement."
+        },
+        {
+          "topic": "power_scope_and_semantics",
+          "description": "The GPU count is future maximum housing capacity; installed count at cutoff is zero/unknown, and vendor/model/rack density are undisclosed.",
+          "negative_searches": [
+            "Project name with MW/IT load/rack density/cooling/CPU/GPU/TPU/FPGA/ASIC/tenant terms across operator, regulator and targeted web sources."
+          ],
+          "as_of_date": "2026-07-28",
+          "next_trigger": "Recheck after a new operator datasheet, regulatory filing, investor disclosure, commissioning notice or named-tenant announcement."
+        }
+      ]
+    },
+    {
+      "project_id": "05f82b12-af14-4e26-a563-0325c0b527d0",
+      "canonical_name": "Digital Realty MRS5",
+      "scope_type": "new_building",
+      "current_status": "planning",
+      "power_findings": [
+        {
+          "metric": "it_power_mw",
+          "evidence_level": "declared",
+          "value_mw": 22,
+          "low_mw": null,
+          "high_mw": null,
+          "scope": "building",
+          "method": "Direct source statement.",
+          "assumptions": [
+            "Approximately 22 MW IT load at full development."
+          ],
+          "confidence": 0.96,
+          "source_ids": [
+            "dr-q3-2023"
+          ]
+        }
+      ],
+      "compute_findings": [
+        {
+          "component": "cooling",
+          "value": {
+            "assertion_type": "capability",
+            "description": "N+1 cooling redundancy is published for the facility; cooling medium and rack density are not stated.",
+            "vendor": null,
+            "model": null,
+            "quantity": null,
+            "unit": null
+          },
+          "evidence_level": "confirmed",
+          "confidence": 0.91,
+          "rationale": "Facility specification only.",
+          "source_ids": [
+            "dr-mrs5"
+          ]
+        },
+        {
+          "component": "platform",
+          "value": {
+            "assertion_type": "deployment",
+            "description": "No CPU, GPU, TPU, FPGA, ASIC, rack count, rack density, vendor or model is disclosed.",
+            "vendor": null,
+            "model": null,
+            "quantity": null,
+            "unit": null
+          },
+          "evidence_level": "unknown",
+          "confidence": 0.0,
+          "rationale": "No customer hardware evidence in operator or authorization materials.",
+          "source_ids": [
+            "dr-mrs5",
+            "pref-mrs5"
+          ]
+        }
+      ],
+      "workload_findings": [
+        {
+          "evidence_level": "confirmed",
+          "confidence": 0.86,
+          "rationale": "The MRS5 facility page offers cabinets and suites as Digital Realty colocation space.",
+          "source_ids": [
+            "dr-mrs5"
+          ],
+          "value": "colocation"
+        }
+      ],
+      "sources": [
+        {
+          "source_id": "dr-q3-2023",
+          "url": "https://investor.digitalrealty.com/static-files/4e16f208-8e3d-42f0-86a2-860c85b57acf",
+          "publisher": "Digital Realty",
+          "title": "Digital Realty reports third quarter 2023 results",
+          "source_type": "investor_filing",
+          "published_at": "2023-10-26",
+          "retrieved_at": "2026-07-28",
+          "is_primary": true,
+          "scope_note": "approximately 22 MW IT load"
+        },
+        {
+          "source_id": "dr-mrs5",
+          "url": "https://www.digitalrealty.com/data-centers/emea/marseille/mrs5",
+          "publisher": "Digital Realty",
+          "title": "MRS5 Data Center",
+          "source_type": "operator_page",
+          "published_at": null,
+          "retrieved_at": "2026-07-28",
+          "is_primary": true,
+          "scope_note": "facility identity; N+1 cooling; colocation space"
+        },
+        {
+          "source_id": "pref-mrs5",
+          "url": "https://www.bouches-du-rhone.gouv.fr/contenu/telechargement/57962/413147/file/DigitalMrs5SansAnnexeConfidentielleMarseilleAPauto-20241209.pdf",
+          "publisher": "Préfecture des Bouches-du-Rhône",
+          "title": "MRS5 environmental authorization order",
+          "source_type": "regulatory_filing",
+          "published_at": "2024-12-09",
+          "retrieved_at": "2026-07-28",
+          "is_primary": true,
+          "scope_note": "authorization scope"
+        }
+      ],
+      "gaps": [
+        {
+          "topic": "source_coverage",
+          "description": "The reviewed sources do not establish current energized IT load or commissioning stage.",
+          "negative_searches": [
+            "Project name with MW/IT load/rack density/cooling/CPU/GPU/TPU/FPGA/ASIC/tenant terms across operator, regulator and targeted web sources."
+          ],
+          "as_of_date": "2026-07-28",
+          "next_trigger": "Recheck after a new operator datasheet, regulatory filing, investor disclosure, commissioning notice or named-tenant announcement."
+        },
+        {
+          "topic": "compute_and_tenant_deployment",
+          "description": "No project-specific tenant hardware, rack count or rack density is public.",
+          "negative_searches": [
+            "Project name with MW/IT load/rack density/cooling/CPU/GPU/TPU/FPGA/ASIC/tenant terms across operator, regulator and targeted web sources."
+          ],
+          "as_of_date": "2026-07-28",
+          "next_trigger": "Recheck after a new operator datasheet, regulatory filing, investor disclosure, commissioning notice or named-tenant announcement."
+        }
+      ]
+    },
+    {
+      "project_id": "7144093b-1c99-4d09-8a91-c9b7711f16a5",
+      "canonical_name": "Digital Realty MRS6",
+      "scope_type": "new_building",
+      "current_status": "planning",
+      "power_findings": [
+        {
+          "metric": "it_power_mw",
+          "evidence_level": "declared",
+          "value_mw": 50,
+          "low_mw": null,
+          "high_mw": null,
+          "scope": "building",
+          "method": "Direct source statement.",
+          "assumptions": [
+            "Maximum planned IT load."
+          ],
+          "confidence": 0.97,
+          "source_ids": [
+            "dr-q3-2023",
+            "dr-mrs6"
+          ]
+        }
+      ],
+      "compute_findings": [
+        {
+          "component": "platform",
+          "value": {
+            "assertion_type": "deployment",
+            "description": "No CPU, GPU, TPU, FPGA, ASIC, rack count, rack density, vendor, model or cooling topology is publicly disclosed.",
+            "vendor": null,
+            "model": null,
+            "quantity": null,
+            "unit": null
+          },
+          "evidence_level": "unknown",
+          "confidence": 0.0,
+          "rationale": "Project materials describe capacity, connectivity and intended markets, not customer hardware.",
+          "source_ids": [
+            "dr-mrs6"
+          ]
+        }
+      ],
+      "workload_findings": [
+        {
+          "evidence_level": "confirmed",
+          "confidence": 0.82,
+          "rationale": "Digital Realty's investor disclosure states that MRS6 supports increasing cloud-service-provider demand; this is intended use, not a named tenant.",
+          "source_ids": [
+            "dr-q3-2023"
+          ],
+          "value": "cloud_general_purpose"
+        },
+        {
+          "evidence_level": "confirmed",
+          "confidence": 0.8,
+          "rationale": "The current project page explicitly positions MRS6 to support sovereign cloud.",
+          "source_ids": [
+            "dr-mrs6"
+          ],
+          "value": "sovereign_cloud"
+        }
+      ],
+      "sources": [
+        {
+          "source_id": "dr-q3-2023",
+          "url": "https://investor.digitalrealty.com/static-files/4e16f208-8e3d-42f0-86a2-860c85b57acf",
+          "publisher": "Digital Realty",
+          "title": "Digital Realty reports third quarter 2023 results",
+          "source_type": "investor_filing",
+          "published_at": "2023-10-26",
+          "retrieved_at": "2026-07-28",
+          "is_primary": true,
+          "scope_note": "up to 50 MW IT load; cloud-provider demand"
+        },
+        {
+          "source_id": "dr-mrs6",
+          "url": "https://www.digitalrealty.com/fr/about/projects/mrs6",
+          "publisher": "Digital Realty",
+          "title": "MRS6 project",
+          "source_type": "operator_page",
+          "published_at": null,
+          "retrieved_at": "2026-07-28",
+          "is_primary": true,
+          "scope_note": "50 MW IT; 20,000 square metres IT space; sovereign-cloud purpose; construction timing"
+        }
+      ],
+      "gaps": [
+        {
+          "topic": "compute_and_tenant_deployment",
+          "description": "No tenant, installed IT load, processor/accelerator deployment, rack count, density or cooling topology is public.",
+          "negative_searches": [
+            "Project name with MW/IT load/rack density/cooling/CPU/GPU/TPU/FPGA/ASIC/tenant terms across operator, regulator and targeted web sources."
+          ],
+          "as_of_date": "2026-07-28",
+          "next_trigger": "Recheck after a new operator datasheet, regulatory filing, investor disclosure, commissioning notice or named-tenant announcement."
+        }
+      ]
+    },
+    {
+      "project_id": "d3df2991-1ccf-4c0b-93c3-78c36a40faf3",
+      "canonical_name": "Penta Infra Lyon Saint-Priest Data Center",
+      "scope_type": "new_building",
+      "current_status": "planning",
+      "power_findings": [
+        {
+          "metric": "grid_connection_mw",
+          "evidence_level": "declared",
+          "value_mw": 23,
+          "low_mw": null,
+          "high_mw": null,
+          "scope": "building",
+          "method": "Direct source statement.",
+          "assumptions": [
+            "Minimum capacity of the double underground electrical feed; not IT power."
+          ],
+          "confidence": 0.94,
+          "source_ids": [
+            "mrae-penta"
+          ]
+        },
+        {
+          "metric": "estimated_it_power_mw",
+          "evidence_level": "unknown",
+          "value_mw": null,
+          "low_mw": null,
+          "high_mw": null,
+          "scope": "building",
+          "method": "No defensible estimation method because the reviewed evidence is insufficient.",
+          "assumptions": [],
+          "confidence": 0.0,
+          "source_ids": [
+            "mrae-penta"
+          ]
+        }
+      ],
+      "compute_findings": [
+        {
+          "component": "platform",
+          "value": {
+            "assertion_type": "deployment",
+            "description": "No CPU, GPU, TPU, FPGA, ASIC, rack count, rack density, vendor, model or cooling deployment is public.",
+            "vendor": null,
+            "model": null,
+            "quantity": null,
+            "unit": null
+          },
+          "evidence_level": "unknown",
+          "confidence": 0.0,
+          "rationale": "The regulatory source describes infrastructure and connection, not tenant hardware.",
+          "source_ids": [
+            "mrae-penta"
+          ]
+        }
+      ],
+      "workload_findings": [
+        {
+          "evidence_level": "confirmed",
+          "confidence": 0.84,
+          "rationale": "Penta Infra identifies its business as European colocation and build-to-suit data centers; no Saint-Priest tenant is disclosed.",
+          "source_ids": [
+            "penta-home"
+          ],
+          "value": "colocation"
+        }
+      ],
+      "sources": [
+        {
+          "source_id": "mrae-penta",
+          "url": "https://www.mrae.developpement-durable.gouv.fr/IMG/pdf/20260611_apara2064-n16668_icpe_datacenter_saintpriest_69_delibere.pdf",
+          "publisher": "MRAe Auvergne-Rhône-Alpes",
+          "title": "Opinion APARA-2026-2064 on Penta Lyon data center in Saint-Priest",
+          "source_type": "regulatory_filing",
+          "published_at": "2026-06-11",
+          "retrieved_at": "2026-07-28",
+          "is_primary": true,
+          "scope_note": "23 MW minimum grid feed; project scope; planning status"
+        },
+        {
+          "source_id": "penta-home",
+          "url": "https://penta-infra.com/",
+          "publisher": "Penta Infra",
+          "title": "Flexible colocation solutions",
+          "source_type": "operator_page",
+          "published_at": null,
+          "retrieved_at": "2026-07-28",
+          "is_primary": true,
+          "scope_note": "operator colocation and build-to-suit model"
+        }
+      ],
+      "gaps": [
+        {
+          "topic": "power_scope_and_semantics",
+          "description": "No defensible IT-power estimate: no PUE or explicit facility/IT boundary was published.",
+          "negative_searches": [
+            "Project name with MW/IT load/rack density/cooling/CPU/GPU/TPU/FPGA/ASIC/tenant terms across operator, regulator and targeted web sources."
+          ],
+          "as_of_date": "2026-07-28",
+          "next_trigger": "Recheck after a new operator datasheet, regulatory filing, investor disclosure, commissioning notice or named-tenant announcement."
+        },
+        {
+          "topic": "source_coverage",
+          "description": "The operator location list did not yet expose a Saint-Priest facility specification at the cutoff.",
+          "negative_searches": [
+            "Project name with MW/IT load/rack density/cooling/CPU/GPU/TPU/FPGA/ASIC/tenant terms across operator, regulator and targeted web sources."
+          ],
+          "as_of_date": "2026-07-28",
+          "next_trigger": "Recheck after a new operator datasheet, regulatory filing, investor disclosure, commissioning notice or named-tenant announcement."
+        }
+      ]
+    },
+    {
+      "project_id": "781b42a6-251d-4f24-8499-0f31950f1472",
+      "canonical_name": "Thésée Aubergenville Campus",
+      "scope_type": "expansion",
+      "current_status": "planning",
+      "power_findings": [
+        {
+          "metric": "it_power_mw",
+          "evidence_level": "declared",
+          "value_mw": 33,
+          "low_mw": null,
+          "high_mw": null,
+          "scope": "campus",
+          "method": "Direct source statement.",
+          "assumptions": [
+            "Secondary report says land secured for 33 MW IT across six buildings."
+          ],
+          "confidence": 0.7,
+          "source_ids": [
+            "dcd-thesee-acq"
+          ]
+        },
+        {
+          "metric": "it_power_mw",
+          "evidence_level": "declared",
+          "value_mw": 50,
+          "low_mw": null,
+          "high_mw": null,
+          "scope": "campus",
+          "method": "Direct source statement.",
+          "assumptions": [
+            "Later reporting describes 50 MW target total campus capacity; it is not added to the 33 MW claim."
+          ],
+          "confidence": 0.78,
+          "source_ids": [
+            "dcd-thesee-50",
+            "gazette-thesee"
+          ]
+        }
+      ],
+      "compute_findings": [
+        {
+          "component": "cooling",
+          "value": {
+            "assertion_type": "capability",
+            "description": "The next building is reported to combine air and water-based cooling, while the first building used air only.",
+            "vendor": null,
+            "model": null,
+            "quantity": null,
+            "unit": null
+          },
+          "evidence_level": "confirmed",
+          "confidence": 0.7,
+          "rationale": "Secondary local reporting of planned facility design; no rack-level deployment is established.",
+          "source_ids": [
+            "gazette-thesee"
+          ]
+        },
+        {
+          "component": "platform",
+          "value": {
+            "assertion_type": "deployment",
+            "description": "No CPU, GPU, TPU, FPGA, ASIC, rack count, rack density, vendor or model is publicly disclosed.",
+            "vendor": null,
+            "model": null,
+            "quantity": null,
+            "unit": null
+          },
+          "evidence_level": "unknown",
+          "confidence": 0.0,
+          "rationale": "Capacity and cooling plans do not identify customer hardware.",
+          "source_ids": [
+            "dcd-thesee-50",
+            "gazette-thesee"
+          ]
+        }
+      ],
+      "workload_findings": [
+        {
+          "evidence_level": "confirmed",
+          "confidence": 0.86,
+          "rationale": "Thésée operates a sovereign colocation campus; reviewed reports do not identify customers.",
+          "source_ids": [
+            "dcd-thesee-acq"
+          ],
+          "value": "colocation"
+        },
+        {
+          "evidence_level": "inferred",
+          "confidence": 0.65,
+          "rationale": "The campus is marketed as sovereign, but a sovereign-cloud tenant or service is not named.",
+          "source_ids": [
+            "gazette-thesee"
+          ],
+          "value": "sovereign_cloud"
+        }
+      ],
+      "sources": [
+        {
+          "source_id": "dcd-thesee-acq",
+          "url": "https://www.datacenterdynamics.com/en/news/vesper-infrastructure-acquires-french-operator-thésée-datacenter",
+          "publisher": "Data Center Dynamics",
+          "title": "Vesper Infrastructure acquires French operator Thésée DataCenter",
+          "source_type": "news_article",
+          "published_at": "2025-07-11",
+          "retrieved_at": "2026-07-28",
+          "is_primary": false,
+          "scope_note": "33 MW IT secured-land claim; six-building scope; colocation operator"
+        },
+        {
+          "source_id": "dcd-thesee-50",
+          "url": "https://www.datacenterdynamics.com/en/news/th%C3%A9s%C3%A9e-datacenter-plans-50mw-expansion-of-campus-outside-paris-france",
+          "publisher": "Data Center Dynamics",
+          "title": "Thésée Datacenter plans 50MW expansion of campus outside Paris, France",
+          "source_type": "news_article",
+          "published_at": "2025-11-27",
+          "retrieved_at": "2026-07-28",
+          "is_primary": false,
+          "scope_note": "50 MW expansion/target claim; planning status"
+        },
+        {
+          "source_id": "gazette-thesee",
+          "url": "https://lagazette-yvelines.fr/wp-content/uploads/PDF/2025/GAZETTE-49-L0312-N462.pdf",
+          "publisher": "La Gazette en Yvelines",
+          "title": "Avec son campus de 3 hectares, Thésée Datacenter poursuit son investissement local",
+          "source_type": "news_article",
+          "published_at": "2025-12-03",
+          "retrieved_at": "2026-07-28",
+          "is_primary": false,
+          "scope_note": "50 MW target campus; planned water-based cooling in next building"
+        }
+      ],
+      "gaps": [
+        {
+          "topic": "power_scope_and_semantics",
+          "description": "The 33 MW and 50 MW reports have different dates and unclear overlap; they are not summed or treated as a clean supersession without a primary reconciliation.",
+          "negative_searches": [
+            "Project name with MW/IT load/rack density/cooling/CPU/GPU/TPU/FPGA/ASIC/tenant terms across operator, regulator and targeted web sources."
+          ],
+          "as_of_date": "2026-07-28",
+          "next_trigger": "Recheck after a new operator datasheet, regulatory filing, investor disclosure, commissioning notice or named-tenant announcement."
+        },
+        {
+          "topic": "compute_and_tenant_deployment",
+          "description": "No primary technical datasheet, rack density or customer hardware disclosure was found.",
+          "negative_searches": [
+            "Project name with MW/IT load/rack density/cooling/CPU/GPU/TPU/FPGA/ASIC/tenant terms across operator, regulator and targeted web sources."
+          ],
+          "as_of_date": "2026-07-28",
+          "next_trigger": "Recheck after a new operator datasheet, regulatory filing, investor disclosure, commissioning notice or named-tenant announcement."
+        }
+      ]
+    },
+    {
+      "project_id": "9ba70f97-7b2d-4add-8a81-b4b6bb060983",
+      "canonical_name": "Vantage Bordeaux Region Campus",
+      "scope_type": "new_campus",
+      "current_status": "planning",
+      "power_findings": [
+        {
+          "metric": "grid_connection_mw",
+          "evidence_level": "declared",
+          "value_mw": 400,
+          "low_mw": null,
+          "high_mw": null,
+          "scope": "campus",
+          "method": "Direct source statement.",
+          "assumptions": [
+            "Secured RTE/utility connection; not IT load."
+          ],
+          "confidence": 0.98,
+          "source_ids": [
+            "altarea-vantage",
+            "altarea-results"
+          ]
+        },
+        {
+          "metric": "grid_connection_mw",
+          "evidence_level": "declared",
+          "value_mw": 120,
+          "low_mw": null,
+          "high_mw": null,
+          "scope": "phase",
+          "method": "Direct source statement.",
+          "assumptions": [
+            "First connection tranche targeted for 2028."
+          ],
+          "confidence": 0.91,
+          "source_ids": [
+            "altarea-results"
+          ]
+        },
+        {
+          "metric": "estimated_it_power_mw",
+          "evidence_level": "unknown",
+          "value_mw": null,
+          "low_mw": null,
+          "high_mw": null,
+          "scope": "campus",
+          "method": "No defensible estimation method because the reviewed evidence is insufficient.",
+          "assumptions": [],
+          "confidence": 0.0,
+          "source_ids": [
+            "altarea-vantage"
+          ]
+        }
+      ],
+      "compute_findings": [
+        {
+          "component": "platform",
+          "value": {
+            "assertion_type": "deployment",
+            "description": "No CPU, GPU, TPU, FPGA, ASIC, rack count, rack density, vendor, model or cooling deployment is disclosed.",
+            "vendor": null,
+            "model": null,
+            "quantity": null,
+            "unit": null
+          },
+          "evidence_level": "unknown",
+          "confidence": 0.0,
+          "rationale": "AI/cloud purpose and hyperscale capability do not establish deployed hardware.",
+          "source_ids": [
+            "altarea-vantage"
+          ]
+        }
+      ],
+      "workload_findings": [
+        {
+          "evidence_level": "confirmed",
+          "confidence": 0.86,
+          "rationale": "The primary announcement explicitly defines the planned campus as dedicated to AI and cloud customer demand.",
+          "source_ids": [
+            "altarea-vantage"
+          ],
+          "value": "cloud_general_purpose"
+        },
+        {
+          "evidence_level": "inferred",
+          "confidence": 0.62,
+          "rationale": "AI is explicit, but training versus inference is not distinguished and no tenant is named.",
+          "source_ids": [
+            "altarea-vantage"
+          ],
+          "value": "ai_training"
+        },
+        {
+          "evidence_level": "inferred",
+          "confidence": 0.58,
+          "rationale": "AI is explicit, but the workload subtype and deployment are unknown.",
+          "source_ids": [
+            "altarea-vantage"
+          ],
+          "value": "ai_inference"
+        },
+        {
+          "evidence_level": "confirmed",
+          "confidence": 0.8,
+          "rationale": "Vantage identifies itself as a hyperscale data-center campus provider; customer tenancy is not public.",
+          "source_ids": [
+            "altarea-vantage"
+          ],
+          "value": "colocation"
+        }
+      ],
+      "sources": [
+        {
+          "source_id": "altarea-vantage",
+          "url": "https://www.altarea.com/en/altarea-and-vantage-data-centers-announce-strategicpartnership-to-develop-ai-and-cloud-data-center-campus-in-france/",
+          "publisher": "Altarea and Vantage Data Centers",
+          "title": "Strategic partnership to develop AI and cloud data center campus in France",
+          "source_type": "press_release",
+          "published_at": "2026-02-24",
+          "retrieved_at": "2026-07-28",
+          "is_primary": true,
+          "scope_note": "400 MW secured grid connection; AI and cloud purpose; hyperscale campus; planning status"
+        },
+        {
+          "source_id": "altarea-results",
+          "url": "https://cdn.prod.nntech.io/company-events/reports/9a65904f-8385-36b4-9bed-900e90275143/presentation.pdf",
+          "publisher": "Altarea",
+          "title": "2025 annual results presentation",
+          "source_type": "investor_filing",
+          "published_at": "2026-02-25",
+          "retrieved_at": "2026-07-28",
+          "is_primary": true,
+          "scope_note": "400 MW PTF connection; 120 MW targeted connection in 2028; 41 ha campus"
+        }
+      ],
+      "gaps": [
+        {
+          "topic": "power_scope_and_semantics",
+          "description": "No IT-power estimate is defensible from the 400 MW connection alone.",
+          "negative_searches": [
+            "Project name with MW/IT load/rack density/cooling/CPU/GPU/TPU/FPGA/ASIC/tenant terms across operator, regulator and targeted web sources."
+          ],
+          "as_of_date": "2026-07-28",
+          "next_trigger": "Recheck after a new operator datasheet, regulatory filing, investor disclosure, commissioning notice or named-tenant announcement."
+        },
+        {
+          "topic": "compute_and_tenant_deployment",
+          "description": "No tenant, accelerator deployment, rack density or cooling architecture is public.",
+          "negative_searches": [
+            "Project name with MW/IT load/rack density/cooling/CPU/GPU/TPU/FPGA/ASIC/tenant terms across operator, regulator and targeted web sources."
+          ],
+          "as_of_date": "2026-07-28",
+          "next_trigger": "Recheck after a new operator datasheet, regulatory filing, investor disclosure, commissioning notice or named-tenant announcement."
+        }
+      ]
+    },
+    {
+      "project_id": "85f587e8-750a-4dd9-9fad-73ae2a828384",
+      "canonical_name": "Colt DCS Paris 2",
+      "scope_type": "new_building",
+      "current_status": "under_construction",
+      "power_findings": [
+        {
+          "metric": "it_power_mw",
+          "evidence_level": "declared",
+          "value_mw": 40,
+          "low_mw": null,
+          "high_mw": null,
+          "scope": "building",
+          "method": "Direct source statement.",
+          "assumptions": [],
+          "confidence": 0.98,
+          "source_ids": [
+            "colt-par2",
+            "colt-map"
+          ]
+        }
+      ],
+      "compute_findings": [
+        {
+          "component": "cooling",
+          "value": {
+            "assertion_type": "capability",
+            "description": "Hybrid air and direct liquid-to-chip cooling is designed to support high-density AI-ready workloads.",
+            "vendor": null,
+            "model": null,
+            "quantity": null,
+            "unit": null
+          },
+          "evidence_level": "confirmed",
+          "confidence": 0.95,
+          "rationale": "Site capability only; it does not prove any liquid-cooled rack or AI hardware is installed.",
+          "source_ids": [
+            "colt-map"
+          ]
+        },
+        {
+          "component": "platform",
+          "value": {
+            "assertion_type": "deployment",
+            "description": "No CPU, GPU, TPU, FPGA, ASIC, rack count, rack density, vendor or model deployment is public.",
+            "vendor": null,
+            "model": null,
+            "quantity": null,
+            "unit": null
+          },
+          "evidence_level": "unknown",
+          "confidence": 0.0,
+          "rationale": "AI-ready design is not deployment evidence.",
+          "source_ids": [
+            "colt-par2",
+            "colt-map"
+          ]
+        }
+      ],
+      "workload_findings": [
+        {
+          "evidence_level": "confirmed",
+          "confidence": 0.86,
+          "rationale": "Colt DCS targets hyperscale and enterprise customers; no Paris 2 tenant is named.",
+          "source_ids": [
+            "colt-par2"
+          ],
+          "value": "colocation"
+        }
+      ],
+      "sources": [
+        {
+          "source_id": "colt-par2",
+          "url": "https://www.coltdatacentres.net/fr-FR/press-releases/data-centres/2025/05/paris-ground-breaking",
+          "publisher": "Colt Data Centre Services",
+          "title": "Colt DCS breaks ground on first of five new data centres in France",
+          "source_type": "press_release",
+          "published_at": "2025-05-14",
+          "retrieved_at": "2026-07-28",
+          "is_primary": true,
+          "scope_note": "40 MW IT; construction status; customer positioning"
+        },
+        {
+          "source_id": "colt-map",
+          "url": "https://www.coltdatacentres.net/map/europe",
+          "publisher": "Colt Data Centre Services",
+          "title": "Europe data centre locations",
+          "source_type": "operator_page",
+          "published_at": null,
+          "retrieved_at": "2026-07-28",
+          "is_primary": true,
+          "scope_note": "40 MW current listing; AI-ready hybrid cooling capability"
+        }
+      ],
+      "gaps": [
+        {
+          "topic": "compute_and_tenant_deployment",
+          "description": "No disclosed customer, deployed accelerator, rack count or density.",
+          "negative_searches": [
+            "Project name with MW/IT load/rack density/cooling/CPU/GPU/TPU/FPGA/ASIC/tenant terms across operator, regulator and targeted web sources."
+          ],
+          "as_of_date": "2026-07-28",
+          "next_trigger": "Recheck after a new operator datasheet, regulatory filing, investor disclosure, commissioning notice or named-tenant announcement."
+        },
+        {
+          "topic": "source_coverage",
+          "description": "Liquid-to-chip is a design capability, not evidence of current usage.",
+          "negative_searches": [
+            "Project name with MW/IT load/rack density/cooling/CPU/GPU/TPU/FPGA/ASIC/tenant terms across operator, regulator and targeted web sources."
+          ],
+          "as_of_date": "2026-07-28",
+          "next_trigger": "Recheck after a new operator datasheet, regulatory filing, investor disclosure, commissioning notice or named-tenant announcement."
+        }
+      ]
+    },
+    {
+      "project_id": "c1e314bb-84d3-487a-80db-2f34c90c8c80",
+      "canonical_name": "Digital Realty Dugny Digital Hub",
+      "scope_type": "new_campus",
+      "current_status": "under_construction",
+      "power_findings": [
+        {
+          "metric": "it_power_mw",
+          "evidence_level": "declared",
+          "value_mw": 176,
+          "low_mw": null,
+          "high_mw": null,
+          "scope": "campus",
+          "method": "Direct source statement.",
+          "assumptions": [
+            "Combined capacity of PAR15, PAR16 and PAR17."
+          ],
+          "confidence": 0.99,
+          "source_ids": [
+            "dr-dugny"
+          ]
+        }
+      ],
+      "compute_findings": [
+        {
+          "component": "platform",
+          "value": {
+            "assertion_type": "capability",
+            "description": "Campus designed to support AI infrastructure; no processor/accelerator, rack density or cooling specification is published.",
+            "vendor": null,
+            "model": null,
+            "quantity": null,
+            "unit": null
+          },
+          "evidence_level": "confirmed",
+          "confidence": 0.88,
+          "rationale": "This is a campus capability/purpose assertion, not a hardware deployment.",
+          "source_ids": [
+            "dr-dugny"
+          ]
+        },
+        {
+          "component": "platform",
+          "value": {
+            "assertion_type": "deployment",
+            "description": "No CPU, GPU, TPU, FPGA, ASIC, rack count, vendor or model deployment is public.",
+            "vendor": null,
+            "model": null,
+            "quantity": null,
+            "unit": null
+          },
+          "evidence_level": "unknown",
+          "confidence": 0.0,
+          "rationale": "No tenant deployment is named.",
+          "source_ids": [
+            "dr-dugny"
+          ]
+        }
+      ],
+      "workload_findings": [
+        {
+          "evidence_level": "confirmed",
+          "confidence": 0.88,
+          "rationale": "Sovereign-cloud hosting is an explicit planned campus use.",
+          "source_ids": [
+            "dr-dugny"
+          ],
+          "value": "sovereign_cloud"
+        },
+        {
+          "evidence_level": "inferred",
+          "confidence": 0.72,
+          "rationale": "Digital Realty's platform offers colocation, but campus tenant mix is not public.",
+          "source_ids": [
+            "dr-platform"
+          ],
+          "value": "colocation"
+        }
+      ],
+      "sources": [
+        {
+          "source_id": "dr-dugny",
+          "url": "https://www.digitalrealty.com/about/projects/dugny-digital-hub",
+          "publisher": "Digital Realty",
+          "title": "Dugny Digital Hub",
+          "source_type": "operator_page",
+          "published_at": null,
+          "retrieved_at": "2026-07-28",
+          "is_primary": true,
+          "scope_note": "176 MW IT campus; three-building scope; construction start; AI and sovereign-cloud intended use"
+        },
+        {
+          "source_id": "dr-platform",
+          "url": "https://www.digitalrealty.com/fr/platform-digital",
+          "publisher": "Digital Realty",
+          "title": "PlatformDIGITAL",
+          "source_type": "operator_page",
+          "published_at": null,
+          "retrieved_at": "2026-07-28",
+          "is_primary": true,
+          "scope_note": "operator colocation offering"
+        }
+      ],
+      "gaps": [
+        {
+          "topic": "power_scope_and_semantics",
+          "description": "No building-level allocation of the 176 MW is defensible.",
+          "negative_searches": [
+            "Project name with MW/IT load/rack density/cooling/CPU/GPU/TPU/FPGA/ASIC/tenant terms across operator, regulator and targeted web sources."
+          ],
+          "as_of_date": "2026-07-28",
+          "next_trigger": "Recheck after a new operator datasheet, regulatory filing, investor disclosure, commissioning notice or named-tenant announcement."
+        },
+        {
+          "topic": "compute_and_tenant_deployment",
+          "description": "No named tenant, deployed accelerator, rack count, rack density or cooling topology.",
+          "negative_searches": [
+            "Project name with MW/IT load/rack density/cooling/CPU/GPU/TPU/FPGA/ASIC/tenant terms across operator, regulator and targeted web sources."
+          ],
+          "as_of_date": "2026-07-28",
+          "next_trigger": "Recheck after a new operator datasheet, regulatory filing, investor disclosure, commissioning notice or named-tenant announcement."
+        }
+      ]
+    },
+    {
+      "project_id": "b71ff6d8-9283-4962-9ff7-e167cf16c511",
+      "canonical_name": "Equinix PA12x",
+      "scope_type": "new_building",
+      "current_status": "under_construction",
+      "power_findings": [
+        {
+          "metric": "estimated_it_power_mw",
+          "evidence_level": "unknown",
+          "value_mw": null,
+          "low_mw": null,
+          "high_mw": null,
+          "scope": "building",
+          "method": "No defensible estimation method because the reviewed evidence is insufficient.",
+          "assumptions": [],
+          "confidence": 0.0,
+          "source_ids": [
+            "equinix-expansion",
+            "mrae-pa16"
+          ]
+        }
+      ],
+      "compute_findings": [
+        {
+          "component": "platform",
+          "value": {
+            "assertion_type": "capability",
+            "description": "PA12x is an xScale facility intended for hyperscale deployments; no project-specific rack density or cooling topology is disclosed.",
+            "vendor": null,
+            "model": null,
+            "quantity": null,
+            "unit": null
+          },
+          "evidence_level": "confirmed",
+          "confidence": 0.89,
+          "rationale": "xScale is an operator product/capability classification, not a tenant hardware deployment.",
+          "source_ids": [
+            "equinix-expansion"
+          ]
+        },
+        {
+          "component": "platform",
+          "value": {
+            "assertion_type": "deployment",
+            "description": "No CPU, GPU, TPU, FPGA, ASIC, rack count, vendor or model deployment is public.",
+            "vendor": null,
+            "model": null,
+            "quantity": null,
+            "unit": null
+          },
+          "evidence_level": "unknown",
+          "confidence": 0.0,
+          "rationale": "No primary project-specific hardware disclosure was found.",
+          "source_ids": [
+            "equinix-expansion",
+            "mrae-pa16"
+          ]
+        }
+      ],
+      "workload_findings": [
+        {
+          "evidence_level": "inferred",
+          "confidence": 0.72,
+          "rationale": "xScale targets hyperscale providers, but no PA12x tenant or workload is disclosed.",
+          "source_ids": [
+            "equinix-expansion"
+          ],
+          "value": "cloud_general_purpose"
+        },
+        {
+          "evidence_level": "confirmed",
+          "confidence": 0.82,
+          "rationale": "Equinix identifies PA12x as part of its data-center platform; customer identity is private.",
+          "source_ids": [
+            "equinix-expansion"
+          ],
+          "value": "colocation"
+        }
+      ],
+      "sources": [
+        {
+          "source_id": "equinix-expansion",
+          "url": "https://www.equinix.com/fr/fr/data-centers/expansions",
+          "publisher": "Equinix",
+          "title": "Expanding global digital infrastructure",
+          "source_type": "operator_page",
+          "published_at": null,
+          "retrieved_at": "2026-07-28",
+          "is_primary": true,
+          "scope_note": "PA12x identity; xScale classification; Q2 2026 target"
+        },
+        {
+          "source_id": "mrae-pa16",
+          "url": "https://www.mrae.developpement-durable.gouv.fr/IMG/pdf/2025-04-23-avis_projet_dc_pa_16_argenteuil_equinix_avis_delibere_.pdf",
+          "publisher": "MRAe Île-de-France",
+          "title": "Opinion APJIF-2025-042 on Equinix PA16 and contiguous PA12x",
+          "source_type": "regulatory_filing",
+          "published_at": "2025-04-23",
+          "retrieved_at": "2026-07-28",
+          "is_primary": true,
+          "scope_note": "PA12x contiguous project; construction status; shared heat-recovery context"
+        }
+      ],
+      "gaps": [
+        {
+          "topic": "power_scope_and_semantics",
+          "description": "No primary PA12x IT or facility MW value was found; third-party 14 MW and 140 MW figures have incompatible/unclear semantics and are excluded.",
+          "negative_searches": [
+            "Project name with MW/IT load/rack density/cooling/CPU/GPU/TPU/FPGA/ASIC/tenant terms across operator, regulator and targeted web sources."
+          ],
+          "as_of_date": "2026-07-28",
+          "next_trigger": "Recheck after a new operator datasheet, regulatory filing, investor disclosure, commissioning notice or named-tenant announcement."
+        },
+        {
+          "topic": "status_and_timeline",
+          "description": "The operator timeline says Q2 2026 but no explicit opening confirmation was found by the cutoff.",
+          "negative_searches": [
+            "Project name with MW/IT load/rack density/cooling/CPU/GPU/TPU/FPGA/ASIC/tenant terms across operator, regulator and targeted web sources."
+          ],
+          "as_of_date": "2026-07-28",
+          "next_trigger": "Recheck after a new operator datasheet, regulatory filing, investor disclosure, commissioning notice or named-tenant announcement."
+        }
+      ]
+    },
+    {
+      "project_id": "0d2fe756-0361-4464-b676-a9fc065ed521",
+      "canonical_name": "Equinix PA14 Phase 1",
+      "scope_type": "new_building",
+      "current_status": "under_construction",
+      "power_findings": [
+        {
+          "metric": "estimated_it_power_mw",
+          "evidence_level": "unknown",
+          "value_mw": null,
+          "low_mw": null,
+          "high_mw": null,
+          "scope": "phase",
+          "method": "No defensible estimation method because the reviewed evidence is insufficient.",
+          "assumptions": [],
+          "confidence": 0.0,
+          "source_ids": [
+            "eqix-annual",
+            "icade-urd"
+          ]
+        }
+      ],
+      "compute_findings": [
+        {
+          "component": "platform",
+          "value": {
+            "assertion_type": "deployment",
+            "description": "No phase-specific CPU, GPU, TPU, FPGA, ASIC, rack count, rack density, vendor, model or cooling deployment is public.",
+            "vendor": null,
+            "model": null,
+            "quantity": null,
+            "unit": null
+          },
+          "evidence_level": "unknown",
+          "confidence": 0.0,
+          "rationale": "The annual report supplies phase timing and cabinet count, not power or installed compute hardware.",
+          "source_ids": [
+            "eqix-annual",
+            "icade-urd"
+          ]
+        }
+      ],
+      "workload_findings": [
+        {
+          "evidence_level": "confirmed",
+          "confidence": 0.83,
+          "rationale": "PA14 is an Equinix data center; no phase-specific tenant or workload is disclosed.",
+          "source_ids": [
+            "equinix-expansion",
+            "eqix-annual"
+          ],
+          "value": "colocation"
+        }
+      ],
+      "sources": [
+        {
+          "source_id": "eqix-annual",
+          "url": "https://investor.equinix.com/sec-filings/all-sec-filings/content/0001101239-26-000032/eqix-20251231.htm",
+          "publisher": "Equinix",
+          "title": "2025 Annual Report",
+          "source_type": "investor_filing",
+          "published_at": "2026-02-11",
+          "retrieved_at": "2026-07-28",
+          "is_primary": true,
+          "scope_note": "PA14 phase 1; Q2 2027 target; 675 cabinets"
+        },
+        {
+          "source_id": "icade-urd",
+          "url": "https://www.icade.fr/finance/publications/document-d-enregistrement-universel-2025.pdf",
+          "publisher": "Icade",
+          "title": "2025 Universal Registration Document",
+          "source_type": "investor_filing",
+          "published_at": null,
+          "retrieved_at": "2026-07-28",
+          "is_primary": true,
+          "scope_note": "Aubervilliers project; construction status"
+        },
+        {
+          "source_id": "equinix-expansion",
+          "url": "https://www.equinix.com/fr/fr/data-centers/expansions",
+          "publisher": "Equinix",
+          "title": "Expanding global digital infrastructure",
+          "source_type": "operator_page",
+          "published_at": null,
+          "retrieved_at": "2026-07-28",
+          "is_primary": true,
+          "scope_note": "PA14 Q2 2027 aggregate opening timeline"
+        }
+      ],
+      "gaps": [
+        {
+          "topic": "power_scope_and_semantics",
+          "description": "No MW value is disclosed for phase 1; cabinet count is not converted to MW.",
+          "negative_searches": [
+            "Project name with MW/IT load/rack density/cooling/CPU/GPU/TPU/FPGA/ASIC/tenant terms across operator, regulator and targeted web sources."
+          ],
+          "as_of_date": "2026-07-28",
+          "next_trigger": "Recheck after a new operator datasheet, regulatory filing, investor disclosure, commissioning notice or named-tenant announcement."
+        },
+        {
+          "topic": "compute_and_tenant_deployment",
+          "description": "No tenant, processor/accelerator deployment, rack density or cooling topology is public.",
+          "negative_searches": [
+            "Project name with MW/IT load/rack density/cooling/CPU/GPU/TPU/FPGA/ASIC/tenant terms across operator, regulator and targeted web sources."
+          ],
+          "as_of_date": "2026-07-28",
+          "next_trigger": "Recheck after a new operator datasheet, regulatory filing, investor disclosure, commissioning notice or named-tenant announcement."
+        }
+      ]
+    },
+    {
+      "project_id": "36335868-eb7c-4c90-8aab-f73632262d0c",
+      "canonical_name": "Equinix PA14 Phase 2",
+      "scope_type": "expansion",
+      "current_status": "under_construction",
+      "power_findings": [
+        {
+          "metric": "estimated_it_power_mw",
+          "evidence_level": "unknown",
+          "value_mw": null,
+          "low_mw": null,
+          "high_mw": null,
+          "scope": "phase",
+          "method": "No defensible estimation method because the reviewed evidence is insufficient.",
+          "assumptions": [],
+          "confidence": 0.0,
+          "source_ids": [
+            "eqix-annual"
+          ]
+        }
+      ],
+      "compute_findings": [
+        {
+          "component": "platform",
+          "value": {
+            "assertion_type": "deployment",
+            "description": "No phase-specific CPU, GPU, TPU, FPGA, ASIC, rack count, rack density, vendor, model or cooling deployment is public.",
+            "vendor": null,
+            "model": null,
+            "quantity": null,
+            "unit": null
+          },
+          "evidence_level": "unknown",
+          "confidence": 0.0,
+          "rationale": "The annual report identifies timing and cabinets, not power or deployed compute.",
+          "source_ids": [
+            "eqix-annual"
+          ]
+        }
+      ],
+      "workload_findings": [
+        {
+          "evidence_level": "confirmed",
+          "confidence": 0.83,
+          "rationale": "PA14 is an Equinix data center; no phase-specific customer workload is disclosed.",
+          "source_ids": [
+            "equinix-expansion",
+            "eqix-annual"
+          ],
+          "value": "colocation"
+        }
+      ],
+      "sources": [
+        {
+          "source_id": "eqix-annual",
+          "url": "https://investor.equinix.com/sec-filings/all-sec-filings/content/0001101239-26-000032/eqix-20251231.htm",
+          "publisher": "Equinix",
+          "title": "2025 Annual Report",
+          "source_type": "investor_filing",
+          "published_at": "2026-02-11",
+          "retrieved_at": "2026-07-28",
+          "is_primary": true,
+          "scope_note": "PA14 phase 2; Q2 2028 target; 600 cabinets; reported construction status"
+        },
+        {
+          "source_id": "equinix-expansion",
+          "url": "https://www.equinix.com/fr/fr/data-centers/expansions",
+          "publisher": "Equinix",
+          "title": "Expanding global digital infrastructure",
+          "source_type": "operator_page",
+          "published_at": null,
+          "retrieved_at": "2026-07-28",
+          "is_primary": true,
+          "scope_note": "PA14 facility expansion context"
+        }
+      ],
+      "gaps": [
+        {
+          "topic": "power_scope_and_semantics",
+          "description": "No MW value is disclosed for phase 2; cabinet count is not converted to MW.",
+          "negative_searches": [
+            "Project name with MW/IT load/rack density/cooling/CPU/GPU/TPU/FPGA/ASIC/tenant terms across operator, regulator and targeted web sources."
+          ],
+          "as_of_date": "2026-07-28",
+          "next_trigger": "Recheck after a new operator datasheet, regulatory filing, investor disclosure, commissioning notice or named-tenant announcement."
+        },
+        {
+          "topic": "source_coverage",
+          "description": "The current public expansion page aggregates PA14 around Q2 2027 while the annual report places phase 2 in Q2 2028; phase-specific annual-report scope is retained.",
+          "negative_searches": [
+            "Project name with MW/IT load/rack density/cooling/CPU/GPU/TPU/FPGA/ASIC/tenant terms across operator, regulator and targeted web sources."
+          ],
+          "as_of_date": "2026-07-28",
+          "next_trigger": "Recheck after a new operator datasheet, regulatory filing, investor disclosure, commissioning notice or named-tenant announcement."
+        }
+      ]
+    },
+    {
+      "project_id": "d067b490-4def-4f67-9356-7ea02b356131",
+      "canonical_name": "NTT Paris 1 Campus",
+      "scope_type": "new_campus",
+      "current_status": "under_construction",
+      "power_findings": [
+        {
+          "metric": "it_power_mw",
+          "evidence_level": "declared",
+          "value_mw": 84,
+          "low_mw": null,
+          "high_mw": null,
+          "scope": "campus",
+          "method": "Direct source statement.",
+          "assumptions": [
+            "Planned client IT capacity across three data centers."
+          ],
+          "confidence": 0.99,
+          "source_ids": [
+            "ntt-paris1",
+            "ntt-release"
+          ]
+        },
+        {
+          "metric": "it_power_mw",
+          "evidence_level": "declared",
+          "value_mw": 36,
+          "low_mw": null,
+          "high_mw": null,
+          "scope": "building",
+          "method": "Direct source statement.",
+          "assumptions": [
+            "First data-center building only."
+          ],
+          "confidence": 0.98,
+          "source_ids": [
+            "ntt-paris1"
+          ]
+        }
+      ],
+      "compute_findings": [
+        {
+          "component": "cooling",
+          "value": {
+            "assertion_type": "capability",
+            "description": "Highly efficient, continuously available N+1 mechanical cooling is designed for high-density deployments.",
+            "vendor": null,
+            "model": null,
+            "quantity": null,
+            "unit": null
+          },
+          "evidence_level": "confirmed",
+          "confidence": 0.93,
+          "rationale": "Campus/building capability; no rack-level cooling deployment is described.",
+          "source_ids": [
+            "ntt-paris1"
+          ]
+        },
+        {
+          "component": "platform",
+          "value": {
+            "assertion_type": "deployment",
+            "description": "No CPU, GPU, TPU, FPGA, ASIC, rack count, rack density, vendor or model deployment is public.",
+            "vendor": null,
+            "model": null,
+            "quantity": null,
+            "unit": null
+          },
+          "evidence_level": "unknown",
+          "confidence": 0.0,
+          "rationale": "Hyperscale-ready and high-density are capability terms, not hardware evidence.",
+          "source_ids": [
+            "ntt-paris1"
+          ]
+        }
+      ],
+      "workload_findings": [
+        {
+          "evidence_level": "confirmed",
+          "confidence": 0.86,
+          "rationale": "NTT offers carrier-neutral data-center capacity and connectivity; no tenant is named.",
+          "source_ids": [
+            "ntt-paris1"
+          ],
+          "value": "colocation"
+        },
+        {
+          "evidence_level": "inferred",
+          "confidence": 0.72,
+          "rationale": "The site connects to leading public, private and hybrid cloud providers, but no cloud tenant deployment is identified.",
+          "source_ids": [
+            "ntt-paris1"
+          ],
+          "value": "cloud_general_purpose"
+        }
+      ],
+      "sources": [
+        {
+          "source_id": "ntt-paris1",
+          "url": "https://services.global.ntt/en-us/services-and-products/global-data-centers/global-locations/emea/paris-1-data-center",
+          "publisher": "NTT DATA",
+          "title": "Paris 1 Data Center",
+          "source_type": "operator_page",
+          "published_at": null,
+          "retrieved_at": "2026-07-28",
+          "is_primary": true,
+          "scope_note": "84 MW campus IT; 36 MW first building; three buildings; high-density cooling capability; cloud connectivity"
+        },
+        {
+          "source_id": "ntt-release",
+          "url": "https://services.global.ntt/en-in/newsroom/ntt-ltd-to-enter-paris-market-with-agreement-for-significant-data-center-expansion",
+          "publisher": "NTT DATA",
+          "title": "NTT Ltd. to enter Paris market with agreement for significant data center expansion",
+          "source_type": "press_release",
+          "published_at": "2024-02-13",
+          "retrieved_at": "2026-07-28",
+          "is_primary": true,
+          "scope_note": "84 MW critical IT campus; 14.4 ha; three-building scope"
+        }
+      ],
+      "gaps": [
+        {
+          "topic": "compute_and_tenant_deployment",
+          "description": "No tenant hardware deployment, rack count, rack density or processor/accelerator vendor is public.",
+          "negative_searches": [
+            "Project name with MW/IT load/rack density/cooling/CPU/GPU/TPU/FPGA/ASIC/tenant terms across operator, regulator and targeted web sources."
+          ],
+          "as_of_date": "2026-07-28",
+          "next_trigger": "Recheck after a new operator datasheet, regulatory filing, investor disclosure, commissioning notice or named-tenant announcement."
+        },
+        {
+          "topic": "power_scope_and_semantics",
+          "description": "The 36 MW first-building figure must not be applied to either of the other two buildings.",
+          "negative_searches": [
+            "Project name with MW/IT load/rack density/cooling/CPU/GPU/TPU/FPGA/ASIC/tenant terms across operator, regulator and targeted web sources."
+          ],
+          "as_of_date": "2026-07-28",
+          "next_trigger": "Recheck after a new operator datasheet, regulatory filing, investor disclosure, commissioning notice or named-tenant announcement."
+        }
+      ]
+    }
+  ]
+}
