@@ -9,8 +9,10 @@ This MVP can initialize a local SQLite database, validate and import CSV evidenc
 possible duplicates for review, inspect project provenance, export resolved records, and generate
 a Markdown portfolio report. It also includes public PeeringDB and OpenStreetMap inventory
 collectors, a persistent human-review candidate queue, a validated discovery source registry, and a
-quarantined Hermes research contract. It does not include automatic canonical imports, frontend,
-API, authentication, satellite processing, or cloud deployment.
+quarantined Hermes research contract. A pilot collector can also discover free Sentinel-2 scenes
+and retain optional AOI previews without changing canonical claims. It does not include automatic
+canonical imports, frontend, API, authentication, automated satellite interpretation, or cloud
+deployment.
 
 Real-world data always requires human verification. An imported row is evidence submitted for
 review, not proof that a project or value is correct.
@@ -25,9 +27,12 @@ uv run fcw init
 uv run fcw sources validate
 uv run fcw sources list --enabled-only
 uv run fcw discover all
+uv run fcw satellite collect --help
 uv run fcw import-projects data/inbox/projects.csv --dry-run
 uv run fcw import-projects data/inbox/projects.csv
+uv run fcw import-relationships reports/france_compute_watch_relationships.csv --dry-run --strict
 uv run fcw list-projects
+uv run fcw export-relationships --format json
 uv run fcw report
 uv run pytest
 uv run ruff check .
@@ -95,6 +100,25 @@ Raw responses and normalized inbox files remain under `data/discovery/` and are 
 PeeringDB and OSM results are source records, not automatically verified operational sites. The
 review workflow never merges records or writes canonical claims automatically.
 
+### Satellite monitoring pilot
+
+Discover free Copernicus Sentinel-2 L2A observations and optionally retain true-colour AOI crops:
+
+```bash
+uv run fcw satellite collect \
+  --aoi research/satellite/fouju/aoi.geojson \
+  --start 2026-04-01 \
+  --end 2026-07-30 \
+  --max-cloud 20 \
+  --download-previews
+```
+
+Raw catalog responses, previews, hashes, and observation manifests remain under
+`data/satellite/` quarantine. The AOI must carry its own geometry provenance and uncertainty. The
+collector never interprets construction state or changes a project record. See
+[`docs/SATELLITE_METHOD.md`](docs/SATELLITE_METHOD.md) and the
+[`Fouju pilot assessment`](reports/strategic_projects/campus-ai-fouju-satellite-pilot.md).
+
 `apply-candidate-reviews` validates an all-or-nothing, SHA-256-bound schema-v1 decision manifest and
 records only candidate review status, canonical match target, and notes. Stable source identities
 and canonical project keys keep manifests reusable after a database rebuild; optional UUIDs act as
@@ -119,7 +143,8 @@ Collectors archive raw responses under `data/administrative/raw/` and write vali
 manifests under `data/administrative/inbox/`. API Carto supplies parcel and planning context; ICPE
 retains nearby regulated-installation leads; SITADEL downloads only the cadastral communes present
 in the Carto snapshot and scores permit links by parcel, applicant, and address. None of these
-collectors creates a canonical status claim. See
+collectors creates a canonical status claim. Administrative network reads are size-bounded and
+restricted to explicit HTTPS hosts, and evidence artifacts refuse overwrite collisions. See
 [`docs/ADMINISTRATIVE_ENRICHMENT.md`](docs/ADMINISTRATIVE_ENRICHMENT.md).
 
 `admin build-casefiles` accepts explicit snapshots only. It rechecks the cluster inventory,
@@ -215,19 +240,54 @@ uv run fcw show PROJECT_ID_OR_UNIQUE_PREFIX
 ```
 
 `show` displays selected values, scores, competing claims, sources, and observations. A selected
-value is a deterministic proposal, not a replacement for the stored claims.
+value is a deterministic proposal, not a replacement for the stored claims. It also displays
+incoming and outgoing canonical project relationships.
+
+Create only source-backed relationships. Both project arguments and the source accept a full UUID
+or unique prefix:
+
+```bash
+uv run fcw add-relationship PARENT_ID CHILD_ID \
+  --type campus_contains \
+  --capacity-rollup-policy count_parent_exclude_child \
+  --source-id SOURCE_ID \
+  --quoted-evidence "The source excerpt supporting this link." \
+  --confidence 0.9
+```
+
+Supported relationship types are `programme_contains`, `campus_contains`, `phase_contains`, and
+`hosts_tenant_deployment`. Capacity policies are `independent_capacity`,
+`count_parent_exclude_child`, `count_children_exclude_parent`, and
+`exclude_from_portfolio_until_review`. Writes reject self-relations, cycles, invalid validity
+ranges, and conflicting attempts to replace an existing immutable relationship.
+
+Relationship exports are also rebuild manifests: the importer resolves exact canonical project
+names and stable source content hashes, with normalized source URLs as an additional audit binding
+when present, rather than depending on database UUIDs. Run the versioned export through a strict
+dry-run before applying it:
+
+```bash
+uv run fcw import-relationships reports/france_compute_watch_relationships.csv --dry-run --strict
+uv run fcw import-relationships reports/france_compute_watch_relationships.csv --strict
+```
+
+A later source may add a dated assertion for an existing edge. Earlier assertions remain stored;
+reporting uses only assertions active on the report date.
 
 ## Exporting and reporting
 
 ```bash
 uv run fcw export --format json --output reports/projects.json
 uv run fcw export --format csv --output reports/projects.csv
+uv run fcw export-relationships --format json --output reports/relationships.json
+uv run fcw export-relationships --format csv --output reports/relationships.csv
 uv run fcw report --output reports/france_compute_watch.md
 ```
 
-Exports contain resolved power fields and conflict flags. Reports sum one resolved value per
-project and never treat unknown power as zero. Campus and phase modeling still depends on correct
-editorial scoping; the MVP cannot infer that two separately entered projects share one capacity.
+Project exports contain resolved power fields and conflict flags. Relationship exports contain
+both endpoints, the explicit rollup policy, and source provenance. Reports apply those policies per
+power field and never treat unknown power as zero. The application deliberately does not infer
+that two separately entered projects share one capacity.
 
 ## Development
 

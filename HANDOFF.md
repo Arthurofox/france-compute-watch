@@ -1,162 +1,113 @@
 # France Compute Watch Handoff
 
-Handoff date: 2026-07-15.
+Handoff refreshed: 2026-08-06.
 
-## Objective for the next conversation
+## Current objective
 
-Deepen the ten highest-priority French data-center and AI-infrastructure projects and reconstruct
-their evidence-backed timelines. Do not restart the national discovery sweep and do not build the
-complete French facility inventory in this mission.
+The repository has a working evidence-first local database, national discovery queue,
+administrative evidence pipeline, strategic-project research corpus, and a quarantine-only
+Sentinel-2 pilot. The P0 monitoring queue was refreshed through 2026-08-06. The next research
+session should follow the documented evidence triggers rather than repeat the national discovery
+sweep.
 
-Use `research/prompts/STRATEGIC_PROJECT_TIMELINE_DEEP_DIVE_PROMPT.md` as the working prompt.
+No status should change merely because a review date or announced target date has passed. Every
+factual update still requires a source-backed claim and explicit scope review.
 
 ## Repository state
 
 - Repository: `https://github.com/Arthurofox/france-compute-watch`
 - Visibility: private
 - Default branch: `main`
-- Last published commit at handoff creation: `2d17c1a`
-- Canonical database result: 68 projects, 92 sources, 1,146 claims, 82 aliases, 34 operators
-- Primary review record: `reports/REFERENCE_BASE_REVIEW_MANIFEST.md`
-- Consolidated export: `reports/france_compute_watch.json`
-- Research method: `docs/RESEARCH_METHODOLOGY.md`
-- Evidence and resolution rules: `docs/DATA_MODEL.md`
+- Published `main` at this handoff: `976181f`
+- Local database snapshot: 104 projects, 177 sources, 1,832 claims, 135 aliases, 8 canonical
+  project relationships
+- Discovery queue: 1,212 candidates and 1,224 immutable candidate snapshots
+- Satellite observations in the canonical database: 0; the pilot remains in quarantine
+- Source registry: 32 registered sources, 30 enabled, version 3
 
-The user requires conversation in French or English. All repository code, comments, filenames,
-configuration, CLI text, and documentation must remain in English.
+These counts describe the local snapshot after the 2026-08-06 P0 refresh, not a claim that the
+French market has been comprehensively refreshed through that date.
 
-## Discovery Engine state
+## Implemented capabilities
 
-The initial Discovery Engine foundation is complete:
+### Canonical evidence database
 
-- `data/config/source_registry.yaml`: 21 registered sources, 20 enabled
-- `src/france_compute_watch/source_registry.py`: deterministic registry validation
-- `research/prompts/HERMES_DISCOVERY_PROMPT.md`: evidence-first extraction contract
-- `research/schemas/discovery_candidate.schema.json`: quarantined candidate schema
-- `docs/DISCOVERY_ENGINE.md`: deployment and safety instructions
+- SQLAlchemy persistence for projects, sources, immutable claims, aliases, observations, discovery
+  candidates, and candidate snapshots.
+- Pydantic validation for CSV imports and review manifests.
+- Deterministic field-level resolution that preserves competing claims.
+- Source-backed programme, campus, phase, and tenant relationships with explicit capacity-rollup
+  policies, cycle protection, CLI inspection, and JSON/CSV export.
+- Scope-aware portfolio power aggregation, dry-run imports, and duplicate review.
 
-The user reports that the Hermes cron job is deployed and running twice per week, on Tuesday and
-Friday. This external deployment has not been independently inspected from the repository. Do not
-spend this mission rebuilding its candidate review queue unless the user changes priorities.
+### Discovery and administrative evidence
 
-## Strategic project set
+- Public inventory, operator, OVH evidence-pack, and national gap discovery workflows.
+- Persistent human-review queue with hash-bound review decisions.
+- API Carto, RNB/cadastre, Géorisques ICPE, and SITADEL quarantine collectors.
+- Unified administrative casefiles with separate location, existence, construction, completion,
+  and operation axes.
+- Network responses are bounded and restricted to explicit HTTPS hosts; evidence snapshots refuse
+  overwrite collisions.
 
-| Priority | Project ID | Canonical project | Current status | Stored capacity | Primary research gaps |
-| ---: | --- | --- | --- | --- | --- |
-| 1 | `7360c6cd-611e-4939-a049-f64f99ea184b` | SoftBank Loon-Plage AI Data Center | `planning` | Unknown | Exact parcel, project vehicle, site capacity, land rights, RTE agreement, permits, environmental procedure, delivery phases |
-| 2 | `871fccb1-99e0-4f7c-a66a-4dd204955775` | Sesterce SoftBank Bosquel AI Campus | `planning` | 1,000 MW total | Parcel, construction-lease status, legal vehicle, permit and environmental files, detailed grid milestones, observable works |
-| 3 | `12df01d5-a976-4e59-add1-a7ae38d5e2b5` | SoftBank Bouchain AI Data Center | `planning` | 400 MW total | Due-diligence outcome, preliminary/final lease, project vehicle, authorizations, grid scope, works start |
-| 4 | `992e4ce3-ffa7-4b30-bae8-36babcbc0e90` | Campus AI Fouju Campus | `planning` | 1,400 MW total | Final inquiry conclusions, permit and prefectural orders, phase boundaries, confirmed civil works, building-level allocations |
-| 5 | `1b3fd5f7-65f8-4a30-a8f0-6b14c0fd6d86` | Microsoft Petit-Landau–Hombourg Data Center Campus | `planning` | Unknown | Exact parcel and coordinates, PLU procedure outcome, permits, environmental authorization, grid capacity, construction schedule |
-| 6 | `e1a1e92d-6c66-493d-9b89-53e0df111fed` | DATA4 Escaudain Campus | `planning` | 700 MW total | Parcel, administrative identifiers, RTE milestone, phase plan, permit status, construction evidence, capacity semantics |
-| 7 | `dc03f3a2-5d2e-4f36-a5ec-2e7446be8dd3` | Google Ozans-Châteauroux Data Center Campus | `planning` | Unknown | Final investment and land decisions, consultation outcome, exact grid capacity, permits, construction, authoritative MW figure |
-| 8 | `e034aee9-c800-40e0-a889-57fdef8e9c0d` | CloudHQ CDG Campus Lisses | `permitted` | 150 MW IT | Permit identifiers, authorization chain, two-building allocation, construction start, current on-site progress |
-| 9 | `d067b490-4def-4f67-9356-7ea02b356131` | NTT Paris 1 Campus | `planning` | 84 MW IT | Municipality/site boundary across Le Coudray-Montceaux and Corbeil-Essonnes, permit status, phase plan, current construction evidence |
-| 10 | `9ba70f97-7b2d-4add-8a81-b4b6bb060983` | Vantage Bordeaux Region Campus | `planning` | 400 MW total | Exact municipality and parcel, Altarea/Vantage ownership structure, grid meaning, permits, campus phases, construction evidence |
+### Strategic research and project intelligence
 
-## Critical scope boundaries
+- Ten strategic-project dossiers and an interim structured timeline artifact.
+- A reviewed active-project cohort with power, hardware, cooling, and workload evidence boundaries.
+- Trigger-based priority monitoring for Campus AI Fouju and the SoftBank/Sesterce programme.
 
-### SoftBank
+### Satellite pilot
 
-- The national commitment, the 3.1 GW first phase, and the three physical sites are separate
-  scopes.
-- Bosquel has a sourced 1 GW site figure.
-- Bouchain has a sourced 400 MW site figure.
-- Do not assign the mathematical remainder of 3.1 GW to Loon-Plage.
-- The Schneider Electric Dunkirk industrial partnership is related infrastructure, not proof of
-  the Loon-Plage parcel or data-center capacity.
-- Read `reports/SoftBank France Strategic Programme.md` before researching.
+- Sentinel-2 L2A STAC discovery for provenance-bearing GeoJSON AOIs.
+- Optional true-colour AOI previews with hashes and immutable quarantine manifests.
+- No automated construction interpretation and no canonical status mutation.
 
-### Campus AI Fouju
+## Current priorities
 
-- The France programme, Fouju campus, Phase 1, DC1, DC2, DC4, and Mistral tenant deployment are
-  distinct scopes.
-- The campus target is 1,400 MW total electrical capacity.
-- The 700 MW Phase 1 connection is contained within the campus total.
-- Mistral's 96 MW initial and 200 MW eventual figures are tenant IT capacity and must not be added
-  to campus electrical capacity as an independent site.
-- Archaeological excavation supports `site_preparation`, not data-center civil construction.
-- Read `reports/Campus AI Fouju Strategic Dossier.md` before researching.
+1. **Review and publish the housekeeping worktree.** Keep the P0 evidence refresh, relationship
+   model, satellite pilot, network hardening, dependency updates, and documentation refresh as
+   reviewable commits before new feature work.
+2. **Extend relationship coverage cautiously.** Add links only where a source states the scope
+   relation and review unresolved rollup policies before publishing aggregate figures.
+3. **Define manual promotion from administrative casefiles.** Preserve quarantine and require
+   explicit claim mapping; never promote a casefile automatically.
 
-### General capacity rules
+## Critical evidence boundaries
 
-- Never convert grid or total power into IT power.
-- Never allocate aggregate programme capacity to sites mathematically.
-- Label every capacity as programme, campus, building, phase, tenant, or unknown scope.
-- Label every capacity as IT, grid, total, or unknown type.
-- Keep first-phase and eventual capacities separate.
+- Never convert grid or total electrical power into IT power.
+- Never allocate programme capacity to sites mathematically.
+- Keep programme, campus, phase, building, and tenant scopes separate.
 - Preserve older and contradictory claims instead of overwriting them.
+- A selected bidder, land promise, grid commitment, filing, or inquiry supports at most `planning`
+  unless stronger evidence exists.
+- `permitted` requires the relevant granted authorization.
+- Archaeology, demolition, remediation, and enabling works do not prove data-center construction.
+- `under_construction` requires project-specific civil, structural, or installation evidence.
+- A passed target date does not prove completion or commissioning.
 
-### General status rules
-
-- A selected bidder, land promise, grid commitment, permit filing, or public inquiry supports at
-  most `planning` unless stronger evidence exists.
-- `permitted` requires the relevant granted permit or authorization.
-- Archaeology, demolition, remediation, or enabling works may support `site_preparation`.
-- `under_construction` requires project-specific civil, structural, or installation work.
-- A passed target date does not prove the milestone occurred.
-- A press description of a future opening does not prove commissioning or operation.
-
-## Required local reading
-
-Before browsing, read:
+## Required reading for the next research refresh
 
 1. `AGENTS.md`
 2. `docs/RESEARCH_METHODOLOGY.md`
 3. `docs/DATA_MODEL.md`
-4. `reports/REFERENCE_BASE_REVIEW_MANIFEST.md`
-5. `reports/RESEARCH_COVERAGE.md`
-6. `reports/PRIORITY_MONITORING.md`
-7. `reports/SoftBank France Strategic Programme.md`
-8. `reports/Campus AI Fouju Strategic Dossier.md`
-9. `reports/Google France Sweep Checklist.md`
-10. Existing CSV rows and database evidence for each selected project
+4. `reports/RESEARCH_COVERAGE.md`
+5. `reports/PRIORITY_MONITORING.md`
+6. `reports/SoftBank France Strategic Programme.md`
+7. `reports/Campus AI Fouju Strategic Dossier.md`
+8. Existing strategic-project dossiers and canonical database evidence for the selected target
 
-## Mission outputs
-
-Produce:
-
-1. Ten English Markdown dossiers under `reports/strategic_projects/`.
-2. One English master comparison report:
-   `reports/STRATEGIC_PROJECTS_DEEP_DIVE_2026-07.md`.
-3. One structured interim timeline artifact:
-   `research/strategic_timelines/strategic_project_events_2026-07.json`.
-4. One evidence-bearing CSV containing only new or corrected source-backed project claims:
-   `reports/France Strategic Projects Deep Dive 2026-07.csv`.
-5. One review manifest documenting inclusions, corrections, rejected claims, unresolved conflicts,
-   capacity boundaries, and verification results.
-
-The current database has no dedicated timeline-event table. Do not force timeline events into
-unrelated claim fields. Use the interim JSON artifact for this research mission. A later schema
-change can import those events after the event model is designed and documented.
-
-## Research standard
-
-- Browse current sources; research is time-sensitive.
-- Prefer operator, government, administrative, grid, municipal, court, and contractor sources.
-- Use trade or local press for discovery and chronology, then seek primary confirmation.
-- Inspect relevant PDFs completely, including permit, MRAe, ICPE, public-inquiry, and council
-  documents.
-- Give every factual statement a URL and source-specific evidence excerpt.
-- Record exact dates only when an exact date is published; preserve month, quarter, and year
-  precision without inventing a day.
-- Record negative searches and unresolved gaps so later runs do not repeat the same dead ends.
-
-## Verification and completion
-
-Run strict dry-run validation before importing any new CSV. Review every potential duplicate and
-every material status change. Rebuild exports only after confirmed corrections.
-
-Required repository checks:
+## Verification commands
 
 ```bash
-uv sync
-uv run pytest
+uv sync --locked
+uv lock --check
+uv run pytest --cov=france_compute_watch --cov-report=term-missing --cov-fail-under=80
 uv run ruff format --check .
 uv run ruff check .
+uv run pip-audit
+uv run fcw sources validate
 uv run fcw init
 ```
 
-Do not consider the mission complete merely because ten dossiers exist. It is complete when each
-project has an evidence-backed identity, location assessment, timeline, capacity ledger, current
-status decision, next status-changing trigger, and explicit unresolved gaps.
+Use a temporary `FCW_DB_PATH` for verification when the existing local database must remain
+untouched.

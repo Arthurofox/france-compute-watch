@@ -4,7 +4,7 @@ from __future__ import annotations
 
 import csv
 import json
-from datetime import UTC, datetime
+from datetime import UTC, date, datetime
 from pathlib import Path
 from typing import Annotated
 
@@ -85,18 +85,40 @@ from france_compute_watch.importers.csv_importer import (
     ImportSummary,
     import_projects_csv,
 )
+from france_compute_watch.importers.relationship_importer import (
+    RelationshipImportError,
+    RelationshipImportSummary,
+    import_relationships_csv,
+)
 from france_compute_watch.lifecycle import communication_stage
-from france_compute_watch.models import CandidateReviewStatus, DiscoveryCandidate, Project
+from france_compute_watch.models import (
+    CandidateReviewStatus,
+    CapacityRollupPolicy,
+    DiscoveryCandidate,
+    Project,
+    ProjectRelationshipType,
+)
 from france_compute_watch.reporting import write_markdown_report
 from france_compute_watch.repositories import (
     AmbiguousProjectIdError,
+    AmbiguousSourceDocumentIdError,
     ProjectNotFoundError,
+    ProjectRelationshipError,
+    SourceDocumentNotFoundError,
+    add_project_relationship,
     get_project_by_id,
+    get_source_document_by_id,
     list_projects,
+    load_all_project_relationships,
     load_all_projects_with_evidence,
+    project_relationship_record,
     resolved_project_record,
 )
 from france_compute_watch.resolution import resolve_claims
+from france_compute_watch.satellite import (
+    SatelliteCollectionError,
+    collect_satellite_observations,
+)
 from france_compute_watch.source_registry import (
     DEFAULT_SOURCE_REGISTRY_PATH,
     SourceRegistryError,
@@ -117,9 +139,76 @@ discover_app = typer.Typer(
 admin_app = typer.Typer(
     help="Collect administrative evidence into quarantine.", no_args_is_help=True
 )
+satellite_app = typer.Typer(
+    help="Discover free satellite observations into evidence quarantine.", no_args_is_help=True
+)
 app.add_typer(sources_app, name="sources")
 app.add_typer(discover_app, name="discover")
 app.add_typer(admin_app, name="admin")
+app.add_typer(satellite_app, name="satellite")
+
+
+def _spreadsheet_safe_record(record: dict[str, object]) -> dict[str, object]:
+    """Neutralize formula-like strings in CSV output without changing canonical JSON."""
+    safe: dict[str, object] = {}
+    for field_name, value in record.items():
+        stripped = value.lstrip(" \t\r\n") if isinstance(value, str) else ""
+        formula_candidate = stripped.lstrip("'")
+        if formula_candidate.startswith(("=", "+", "-", "@")):
+            safe[field_name] = f"'{value}"
+        else:
+            safe[field_name] = value
+    return safe
+
+
+@satellite_app.command("collect")
+def collect_satellite_command(
+    aoi: Annotated[
+        Path,
+        typer.Option("--aoi", help="Provenance-bearing monitoring AOI GeoJSON Feature."),
+    ],
+    output_root: Annotated[
+        Path,
+        typer.Option(help="Satellite root containing raw/ and inbox/ directories."),
+    ] = Path("data/satellite"),
+    start: Annotated[str, typer.Option(help="First acquisition date (YYYY-MM-DD).")] = (
+        "2015-06-23"
+    ),
+    end: Annotated[
+        str | None,
+        typer.Option(help="Last acquisition date (YYYY-MM-DD); defaults to today in UTC."),
+    ] = None,
+    max_cloud: Annotated[
+        float,
+        typer.Option("--max-cloud", min=0, max=100, help="Maximum scene cloud cover percent."),
+    ] = 20,
+    limit: Annotated[int, typer.Option(min=1, max=100)] = 20,
+    download_previews: Annotated[
+        bool,
+        typer.Option("--download-previews", help="Download 1024x768 true-colour AOI crops."),
+    ] = False,
+) -> None:
+    """Collect Sentinel-2 L2A scene metadata and optional free AOI previews."""
+    try:
+        result = collect_satellite_observations(
+            aoi,
+            output_root,
+            start=start,
+            end=end or datetime.now(UTC).date().isoformat(),
+            max_cloud=max_cloud,
+            limit=limit,
+            download_previews=download_previews,
+        )
+    except SatelliteCollectionError as error:
+        error_console.print(str(error))
+        raise typer.Exit(code=1) from error
+    console.print(
+        f"Collected {result.observations} Sentinel-2 observations "
+        f"and {result.previews} AOI previews ({result.preview_failures} preview failures)."
+    )
+    console.print(f"Raw catalog snapshot: {result.raw_path.resolve()}")
+    console.print(f"Observation manifest: {result.manifest_path.resolve()}")
+    console.print("No canonical project status was changed.")
 
 
 def _engine_with_schema():
@@ -1099,7 +1188,7 @@ def export_candidates_command(
         with output.open("w", encoding="utf-8", newline="") as handle:
             writer = csv.DictWriter(handle, fieldnames=fieldnames, lineterminator="\n")
             writer.writeheader()
-            writer.writerows(records)
+            writer.writerows(_spreadsheet_safe_record(record) for record in records)
     console.print(f"Exported {len(records)} candidates to {output.resolve()}")
 
 
@@ -1294,6 +1383,37 @@ def import_projects(
     _display_import_summary(summary)
 
 
+def _display_relationship_import_summary(summary: RelationshipImportSummary) -> None:
+    console.print(
+        f"Rows: {summary.rows_read}; created: {summary.relationships_created}; "
+        f"duplicates: {summary.duplicates_ignored}; invalid: {summary.invalid_rows}; "
+        f"dry run: {'yes' if summary.dry_run else 'no'}."
+    )
+    for error in summary.errors:
+        error_console.print(error)
+
+
+@app.command("import-relationships")
+def import_relationships_command(
+    path: Annotated[Path, typer.Argument(help="Path to a canonical relationship CSV file.")],
+    dry_run: Annotated[bool, typer.Option("--dry-run", help="Validate without saving.")] = False,
+    strict: Annotated[
+        bool, typer.Option("--strict", help="Abort the complete import on any invalid row.")
+    ] = False,
+) -> None:
+    """Import source-backed relationships through stable project names and source URLs."""
+    engine = _engine_with_schema()
+    try:
+        with session_scope(engine) as session:
+            summary = import_relationships_csv(session, path, dry_run=dry_run, strict=strict)
+    except RelationshipImportError as error:
+        if error.summary:
+            _display_relationship_import_summary(error.summary)
+        error_console.print(f"Relationship import failed: {error}")
+        raise typer.Exit(code=1) from error
+    _display_relationship_import_summary(summary)
+
+
 @app.command("list-projects")
 def list_projects_command(
     status: Annotated[str | None, typer.Option(help="Filter by exact project status.")] = None,
@@ -1359,6 +1479,81 @@ def _project_or_exit(session, identifier: str) -> Project:
         raise typer.Exit(code=1) from error
 
 
+def _source_or_exit(session, identifier: str):
+    try:
+        return get_source_document_by_id(session, identifier)
+    except SourceDocumentNotFoundError as error:
+        error_console.print(f"No source document matches {identifier!r}.")
+        raise typer.Exit(code=1) from error
+    except AmbiguousSourceDocumentIdError as error:
+        error_console.print(f"Source document identifier {identifier!r} is ambiguous.")
+        raise typer.Exit(code=1) from error
+
+
+def _relationship_date_or_exit(value: str | None, option_name: str) -> date | None:
+    if value is None:
+        return None
+    try:
+        return date.fromisoformat(value)
+    except ValueError as error:
+        error_console.print(f"{option_name} must use YYYY-MM-DD format.")
+        raise typer.Exit(code=2) from error
+
+
+@app.command("add-relationship")
+def add_relationship_command(
+    parent_id: Annotated[str, typer.Argument(help="Parent project ID or unique prefix.")],
+    child_id: Annotated[str, typer.Argument(help="Child project ID or unique prefix.")],
+    relationship_type: Annotated[
+        ProjectRelationshipType,
+        typer.Option("--type", help="Directed relationship type."),
+    ],
+    capacity_rollup_policy: Annotated[
+        CapacityRollupPolicy,
+        typer.Option(help="How this edge affects portfolio capacity totals."),
+    ],
+    source_id: Annotated[
+        str,
+        typer.Option(help="Supporting source-document ID or unique prefix."),
+    ],
+    quoted_evidence: Annotated[
+        str | None,
+        typer.Option(help="Exact source excerpt supporting this relationship."),
+    ] = None,
+    confidence: Annotated[float, typer.Option(min=0, max=1)] = 0.5,
+    valid_from: Annotated[
+        str | None, typer.Option(help="Validity start date (YYYY-MM-DD).")
+    ] = None,
+    valid_until: Annotated[str | None, typer.Option(help="Validity end date (YYYY-MM-DD).")] = None,
+    analyst_notes: Annotated[str | None, typer.Option(help="Analyst context.")] = None,
+) -> None:
+    """Add one source-backed directed relationship between canonical projects."""
+    engine = _engine_with_schema()
+    with session_scope(engine) as session:
+        parent = _project_or_exit(session, parent_id)
+        child = _project_or_exit(session, child_id)
+        source = _source_or_exit(session, source_id)
+        try:
+            relationship, created = add_project_relationship(
+                session,
+                parent=parent,
+                child=child,
+                relationship_type=relationship_type,
+                capacity_rollup_policy=capacity_rollup_policy,
+                source_document=source,
+                quoted_evidence=quoted_evidence,
+                confidence=confidence,
+                valid_from=_relationship_date_or_exit(valid_from, "--valid-from"),
+                valid_until=_relationship_date_or_exit(valid_until, "--valid-until"),
+                analyst_notes=analyst_notes,
+            )
+        except ProjectRelationshipError as error:
+            error_console.print(str(error))
+            raise typer.Exit(code=1) from error
+    action = "created" if created else "already exists"
+    console.print(f"Relationship {action}: {relationship.id}")
+
+
 @app.command()
 def show(
     project_id: Annotated[str, typer.Argument(help="Full project ID or unique prefix.")],
@@ -1387,6 +1582,37 @@ def show(
         )
         if project.aliases:
             console.print("Aliases: " + ", ".join(alias.alias for alias in project.aliases))
+
+        relationships_table = Table(title="Project relationships")
+        for heading in ("Direction", "Related project", "Type", "Capacity policy", "Source"):
+            relationships_table.add_column(heading)
+        for relationship in project.parent_relationships:
+            relationships_table.add_row(
+                "Parent",
+                relationship.parent.canonical_name,
+                relationship.relationship_type.value,
+                relationship.capacity_rollup_policy.value,
+                relationship.source_document.title,
+            )
+        for relationship in project.child_relationships:
+            relationships_table.add_row(
+                "Child",
+                relationship.child.canonical_name,
+                relationship.relationship_type.value,
+                relationship.capacity_rollup_policy.value,
+                relationship.source_document.title,
+            )
+        console.print(relationships_table)
+        for relationship in project.parent_relationships:
+            console.print(
+                f"Parent: {relationship.parent.canonical_name} "
+                f"({relationship.relationship_type.value})"
+            )
+        for relationship in project.child_relationships:
+            console.print(
+                f"Child: {relationship.child.canonical_name} "
+                f"({relationship.relationship_type.value})"
+            )
 
         claims_table = Table(title="Resolved claims and competing evidence")
         for heading in ("Field", "Selected value", "Score", "Conflict", "Competing values"):
@@ -1487,8 +1713,64 @@ def export_projects(
         with output.open("w", encoding="utf-8", newline="") as handle:
             writer = csv.DictWriter(handle, fieldnames=fieldnames, lineterminator="\n")
             writer.writeheader()
-            writer.writerows(records)
+            writer.writerows(_spreadsheet_safe_record(record) for record in records)
     console.print(f"Exported {len(records)} projects to {output.resolve()}")
+
+
+@app.command("export-relationships")
+def export_relationships_command(
+    output_format: Annotated[
+        str, typer.Option("--format", help="Export format: csv or json.")
+    ] = "json",
+    output: Annotated[Path, typer.Option("--output", help="Destination file.")] = Path(
+        "reports/france_compute_watch_relationships.json"
+    ),
+) -> None:
+    """Export canonical project relationships with their source provenance."""
+    normalized_format = output_format.casefold()
+    if normalized_format not in {"csv", "json"}:
+        error_console.print("Relationship export format must be 'csv' or 'json'.")
+        raise typer.Exit(code=2)
+    engine = _engine_with_schema()
+    with session_scope(engine) as session:
+        records = [
+            project_relationship_record(relationship)
+            for relationship in load_all_project_relationships(session)
+        ]
+    output.parent.mkdir(parents=True, exist_ok=True)
+    if normalized_format == "json":
+        output.write_text(
+            json.dumps(records, indent=2, ensure_ascii=False) + "\n", encoding="utf-8"
+        )
+    else:
+        fieldnames = list(project_relationship_record_keys())
+        with output.open("w", encoding="utf-8", newline="") as handle:
+            writer = csv.DictWriter(handle, fieldnames=fieldnames, lineterminator="\n")
+            writer.writeheader()
+            writer.writerows(_spreadsheet_safe_record(record) for record in records)
+    console.print(f"Exported {len(records)} project relationships to {output.resolve()}")
+
+
+def project_relationship_record_keys() -> tuple[str, ...]:
+    """Return stable canonical-relationship CSV columns."""
+    return (
+        "id",
+        "parent_project_id",
+        "parent_project_name",
+        "child_project_id",
+        "child_project_name",
+        "relationship_type",
+        "capacity_rollup_policy",
+        "source_document_id",
+        "source_title",
+        "source_url",
+        "source_content_hash",
+        "quoted_evidence",
+        "confidence",
+        "valid_from",
+        "valid_until",
+        "analyst_notes",
+    )
 
 
 def resolved_project_record_keys() -> tuple[str, ...]:

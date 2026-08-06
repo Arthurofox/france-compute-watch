@@ -6,6 +6,7 @@ from collections import Counter
 from datetime import UTC, date, datetime, timedelta
 from pathlib import Path
 
+from france_compute_watch.aggregation import aggregate_capacity
 from france_compute_watch.lifecycle import CommunicationStage, communication_stage
 from france_compute_watch.models import Project
 from france_compute_watch.resolution import resolve_claims
@@ -23,8 +24,8 @@ def build_markdown_report(projects: list[Project], *, generated_at: datetime | N
     now = generated_at or datetime.now(UTC)
     status_counts = Counter(project.current_status.value for project in projects)
     operator_counts = Counter(project.operator_name or "Unknown" for project in projects)
-    announced_total = 0.0
-    estimated_total = 0.0
+    announced_aggregate = aggregate_capacity(projects, "announced_it_mw", as_of=now.date())
+    estimated_aggregate = aggregate_capacity(projects, "estimated_it_mw", as_of=now.date())
     unknown_power: list[Project] = []
     conflicts: list[Project] = []
     projects_by_stage: dict[CommunicationStage, list[Project]] = {
@@ -37,10 +38,6 @@ def build_markdown_report(projects: list[Project], *, generated_at: datetime | N
     for project in projects:
         announced, announced_conflict = _resolved_number(project, "announced_it_mw")
         estimated, estimated_conflict = _resolved_number(project, "estimated_it_mw")
-        if announced is not None:
-            announced_total += announced
-        if estimated is not None:
-            estimated_total += estimated
         if announced is None and estimated is None:
             unknown_power.append(project)
         claim_fields = {claim.field_name for claim in project.claims}
@@ -79,14 +76,21 @@ def build_markdown_report(projects: list[Project], *, generated_at: datetime | N
         "## Portfolio summary",
         "",
         f"- Total projects: {len(projects)}",
-        f"- Known resolved announced IT power: {announced_total:g} MW",
-        f"- Known resolved estimated IT power: {estimated_total:g} MW",
+        f"- Known scope-aware announced IT power: {announced_aggregate.total_mw:g} MW",
+        f"- Known scope-aware estimated IT power: {estimated_aggregate.total_mw:g} MW",
+        "- "
+        f"{len(announced_aggregate.excluded_project_ids)} projects excluded from announced IT "
+        "aggregation",
+        "- "
+        f"{len(estimated_aggregate.excluded_project_ids)} projects excluded from estimated IT "
+        "aggregation",
         f"- Projects with unknown IT power: {len(unknown_power)}",
         f"- Projects with contradictory claims: {len(conflicts)}",
         "",
-        "Resolved values are counted once per project. Unknown values are not included in sums. "
-        "When claims conflict, the highest-scoring candidate is used and the conflict remains "
-        "flagged.",
+        "Resolved values are aggregated according to source-backed project relationships and their "
+        "explicit rollup policies. Unknown values and scopes awaiting relationship review are not "
+        "included. When claims conflict, the highest-scoring candidate is used and the conflict "
+        "remains flagged.",
         "",
         "## Communication categories",
         "",

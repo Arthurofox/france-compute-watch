@@ -9,6 +9,9 @@ erDiagram
     SOURCE_DOCUMENT ||--o{ CLAIM : supports
     PROJECT ||--o{ OBSERVATION : receives
     SOURCE_DOCUMENT o|--o{ OBSERVATION : supports
+    PROJECT ||--o{ PROJECT_RELATIONSHIP : parent
+    PROJECT ||--o{ PROJECT_RELATIONSHIP : child
+    SOURCE_DOCUMENT ||--o{ PROJECT_RELATIONSHIP : supports
     CLAIM o|--o{ CLAIM : supersedes
     PROJECT o|--o{ DISCOVERY_CANDIDATE : possible_match
     DISCOVERY_CANDIDATE ||--o{ CANDIDATE_SNAPSHOT : preserves
@@ -28,6 +31,49 @@ claims are ignored by the importer; contradictory claims are retained.
 `Observation` prepares the database for manual, official, photographic, planning, grid, or future
 satellite updates. Progress is optional and constrained to 0 through 100. Confidence is constrained
 to 0 through 1.
+
+`ProjectRelationship` is a source-backed directed assertion between two canonical project scopes.
+It stores the parent and child, one relationship type, one capacity rollup policy, the supporting
+source, optional quoted evidence, confidence, validity dates, and analyst notes. The supported
+relationship types are `programme_contains`, `campus_contains`, `phase_contains`, and
+`hosts_tenant_deployment`.
+
+Every relationship requires a `SourceDocument`; scope links cannot be created as unattributed
+editorial metadata. A project cannot relate to itself, confidence must remain between 0 and 1, and
+the validity end cannot precede the start. The tuple
+`(parent, child, relationship_type, source_document)` is unique. An exact retry is idempotent, while
+a retry that changes an assertion from the same source is rejected instead of overwriting it. A
+later source may add a new dated assertion for the same edge, preserving relationship history. If
+active assertions disagree, aggregation applies every active policy conservatively rather than
+silently selecting one. Repository and CLI writes reject graph cycles; the database independently
+enforces the row-level constraints. Relationship foreign keys do not cascade-delete projects or
+sources.
+
+Capacity aggregation is field-specific and uses one explicit policy per edge:
+
+- `independent_capacity` counts both endpoints when each has a value for the aggregated field;
+- `count_parent_exclude_child` retains a parent value and excludes descendants represented by it;
+- `count_children_exclude_parent` excludes a parent when at least one child supplies that field;
+- `exclude_from_portfolio_until_review` excludes both valued endpoints until an editor resolves
+  the overlap.
+
+A parent-exclusion policy does not discard a child's IT value merely because the parent has only a
+different concept such as total electrical power. Unknown values are never converted to zero.
+Exports retain the relationship provenance and policy so downstream users can reproduce the
+portfolio treatment. Aggregation evaluates `valid_from` and `valid_until` against the report date;
+future and expired assertions do not affect that report. The relationship CSV is rebuildable from
+exact project names and the source content hash; a normalized source URL, when present, acts as an
+additional identity check. Spreadsheet-like leading characters are neutralized on CSV export and
+reversibly restored by the relationship importer.
+
+Satellite collection does not create an `Observation` row. A schema-v1 quarantine manifest records
+the source name and retrieval time, raw snapshot path and SHA-256, an explicit
+`canonical_status_changed: false` marker, the provenance-bearing AOI and its hash, dataset and
+license metadata, the bounded query, and normalized scene records. Scene records retain acquisition
+time, catalog item URL, scene cloud cover, optional preview path and SHA-256, download status,
+human-review status, and an empty physical interpretation. Reviewed reports must promote a
+versionable evidence packet with the selected URLs and hashes because raw satellite quarantine is
+ignored by Git. Neither artifact is a canonical claim or lifecycle decision.
 
 `DiscoveryCandidate` is a source-specific inventory lead and is never canonical evidence by
 itself. The pair `(source_name, source_external_id)` is unique. Current source fields are refreshed
@@ -118,10 +164,12 @@ least 5 percent are marked as material conflicts; any different text or date is 
 conflict. Smaller numeric differences remain visible as competitors without a conflict flag.
 Resolution never modifies claims and never describes the selected value as certain.
 
-The current schema does not attach an explicit campus-versus-phase dimension to each claim. Editors
-must use separate project scopes and evidence notes. Parent-child project relationships and
-scope-aware aggregation are planned schema additions; until then, reports count one selected value
-per project and must be reviewed before publication.
+Claims remain attached to one project scope rather than carrying a separate campus-versus-phase
+dimension. Editors must therefore keep programme, campus, phase, building, and tenant records
+separate and connect only source-supported scopes with `ProjectRelationship`. Portfolio reports
+apply the recorded rollup policy to each power field after deterministic claim resolution. Missing
+or ambiguous relations still require editorial review; the application never infers relationships
+from matching names, addresses, operators, or capacities.
 
 ## Deduplication
 

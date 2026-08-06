@@ -49,6 +49,36 @@ def test_import_creates_evidence_and_is_idempotent(
     assert table_count(db_session, Claim) == claim_count
 
 
+def test_new_evidence_refreshes_last_verified_but_exact_retry_does_not(
+    db_session: Session, fictional_csv_path: Path, tmp_path: Path
+) -> None:
+    import_projects_csv(db_session, fictional_csv_path)
+    project = db_session.scalar(select(Project))
+    assert project is not None
+    project.last_verified_at = datetime(2020, 1, 1, tzinfo=UTC)
+    db_session.flush()
+    followup_path = tmp_path / "followup.csv"
+    followup_path.write_text(
+        "canonical_name,operator_name,municipality,status,source_publisher,source_title,"
+        "source_url,source_type,source_published_at,quoted_evidence\n"
+        "Example Compute Campus Alpha,Example Compute SAS,Example-sur-Seine,permitted,"
+        "Fictional Authority,"
+        "Later decision,https://example.invalid/later-decision,planning_document,2026-08-01,"
+        "The fictional project received its permit.\n",
+        encoding="utf-8",
+    )
+
+    update = import_projects_csv(db_session, followup_path)
+    refreshed_at = project.last_verified_at
+    retry = import_projects_csv(db_session, followup_path)
+
+    assert update.claims_created > 0
+    assert refreshed_at is not None
+    assert refreshed_at.replace(tzinfo=UTC) > datetime(2020, 1, 1, tzinfo=UTC)
+    assert retry.claims_created == 0
+    assert project.last_verified_at == refreshed_at
+
+
 def test_dry_run_rolls_back_all_changes(db_session: Session, fictional_csv_path: Path) -> None:
     summary = import_projects_csv(db_session, fictional_csv_path, dry_run=True)
     assert summary.projects_created == 1

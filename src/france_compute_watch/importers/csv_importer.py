@@ -477,6 +477,7 @@ def import_projects_csv(
         summary.claims_created += claims_created
         summary.duplicates_ignored += duplicates
         if claims_created:
+            project.last_verified_at = datetime.now(UTC)
             session.expire(project, ["claims"])
 
     session.flush()

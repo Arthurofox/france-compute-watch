@@ -12,8 +12,9 @@ retrofit, or programme.
 
 Programmes and physical projects must remain distinct. A programme record may preserve a national
 investment or capacity commitment, but the same capacity must not also be summed across its child
-sites. Until the data model supports parent-child relationships, keep overlapping programme
-capacity in evidence notes rather than numeric fields.
+sites. Add a source-backed canonical relationship only when the parent/child or host/tenant link is
+explicitly evidenced, and select a capacity policy for that exact overlap. Do not infer a relation
+from a shared operator, address, name, or coincident capacity.
 
 ## 2. Run a layered source search
 
@@ -76,8 +77,13 @@ Before import, perform a capacity ledger check:
 1. list every numeric capacity claim;
 2. label it programme, campus, building, phase, or connection;
 3. mark parent-child overlap;
-4. remove overlapping numeric values from portfolio aggregation while retaining the source claim
-   in notes or a non-numeric programme record.
+4. record every evidenced overlap with `add-relationship` and an explicit rollup policy;
+5. leave uncertain edges unmodeled or use `exclude_from_portfolio_until_review` rather than
+   selecting a convenient total.
+
+Rollup is field-specific. A campus total-electrical value does not suppress a tenant's explicit IT
+value, and no capacity type may be converted to another. Export the relationship graph with the
+project data when publishing an aggregate so the exclusions remain auditable.
 
 ## 6. Import evidence, not conclusions
 
@@ -91,6 +97,8 @@ Required verification sequence:
 uv run fcw import-projects path/to/sweep.csv --dry-run --strict
 uv run fcw import-projects path/to/sweep.csv --strict
 uv run fcw import-projects path/to/sweep.csv --strict
+uv run fcw import-relationships path/to/relationships.csv --dry-run --strict
+uv run fcw import-relationships path/to/relationships.csv --strict
 uv run fcw report
 uv run pytest
 uv run ruff check .

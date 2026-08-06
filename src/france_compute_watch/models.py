@@ -91,6 +91,24 @@ class CandidateReviewStatus(StrEnum):
     REJECTED = "rejected"
 
 
+class ProjectRelationshipType(StrEnum):
+    """Directed scope relationship between two canonical project records."""
+
+    PROGRAMME_CONTAINS = "programme_contains"
+    CAMPUS_CONTAINS = "campus_contains"
+    PHASE_CONTAINS = "phase_contains"
+    HOSTS_TENANT_DEPLOYMENT = "hosts_tenant_deployment"
+
+
+class CapacityRollupPolicy(StrEnum):
+    """Explicit portfolio treatment for capacities joined by a relationship."""
+
+    INDEPENDENT_CAPACITY = "independent_capacity"
+    COUNT_PARENT_EXCLUDE_CHILD = "count_parent_exclude_child"
+    COUNT_CHILDREN_EXCLUDE_PARENT = "count_children_exclude_parent"
+    EXCLUDE_FROM_PORTFOLIO_UNTIL_REVIEW = "exclude_from_portfolio_until_review"
+
+
 enum_options = {"native_enum": False, "validate_strings": True}
 
 
@@ -135,6 +153,14 @@ class Project(Base):
     observations: Mapped[list[Observation]] = relationship(
         back_populates="project", cascade="all, delete-orphan"
     )
+    child_relationships: Mapped[list[ProjectRelationship]] = relationship(
+        back_populates="parent",
+        foreign_keys="ProjectRelationship.parent_project_id",
+    )
+    parent_relationships: Mapped[list[ProjectRelationship]] = relationship(
+        back_populates="child",
+        foreign_keys="ProjectRelationship.child_project_id",
+    )
 
 
 class ProjectAlias(Base):
@@ -175,6 +201,55 @@ class SourceDocument(Base):
 
     claims: Mapped[list[Claim]] = relationship(back_populates="source_document")
     observations: Mapped[list[Observation]] = relationship(back_populates="source_document")
+    project_relationships: Mapped[list[ProjectRelationship]] = relationship(
+        back_populates="source_document"
+    )
+
+
+class ProjectRelationship(Base):
+    """One source-backed directed assertion linking two canonical scopes."""
+
+    __tablename__ = "project_relationships"
+    __table_args__ = (
+        CheckConstraint("parent_project_id != child_project_id", name="ck_relationship_not_self"),
+        CheckConstraint("confidence >= 0 AND confidence <= 1", name="ck_relationship_confidence"),
+        CheckConstraint(
+            "valid_until IS NULL OR valid_from IS NULL OR valid_until >= valid_from",
+            name="ck_relationship_valid_range",
+        ),
+        UniqueConstraint(
+            "parent_project_id",
+            "child_project_id",
+            "relationship_type",
+            "source_document_id",
+            name="uq_project_relationship",
+        ),
+    )
+
+    id: Mapped[str] = mapped_column(String(36), primary_key=True, default=new_uuid)
+    parent_project_id: Mapped[str] = mapped_column(ForeignKey("projects.id"), index=True)
+    child_project_id: Mapped[str] = mapped_column(ForeignKey("projects.id"), index=True)
+    relationship_type: Mapped[ProjectRelationshipType] = mapped_column(
+        Enum(ProjectRelationshipType, **enum_options), index=True
+    )
+    capacity_rollup_policy: Mapped[CapacityRollupPolicy] = mapped_column(
+        Enum(CapacityRollupPolicy, **enum_options)
+    )
+    source_document_id: Mapped[str] = mapped_column(ForeignKey("source_documents.id"), index=True)
+    quoted_evidence: Mapped[str | None] = mapped_column(Text)
+    confidence: Mapped[float] = mapped_column(Float, default=0.5)
+    valid_from: Mapped[date | None] = mapped_column(Date)
+    valid_until: Mapped[date | None] = mapped_column(Date)
+    created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=utc_now)
+    analyst_notes: Mapped[str | None] = mapped_column(Text)
+
+    parent: Mapped[Project] = relationship(
+        back_populates="child_relationships", foreign_keys=[parent_project_id]
+    )
+    child: Mapped[Project] = relationship(
+        back_populates="parent_relationships", foreign_keys=[child_project_id]
+    )
+    source_document: Mapped[SourceDocument] = relationship(back_populates="project_relationships")
 
 
 class Claim(Base):

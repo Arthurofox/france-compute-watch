@@ -23,5 +23,11 @@ data/administrative/state/*
 !data/administrative/inbox/.gitkeep
 !data/administrative/raw/.gitkeep
 !data/administrative/state/.gitkeep
+data/satellite/inbox/*
+data/satellite/raw/*
+data/satellite/state/*
+!data/satellite/inbox/.gitkeep
+!data/satellite/raw/.gitkeep
+!data/satellite/state/.gitkeep
 reports/france_compute_watch.md
 !reports/.gitkeep

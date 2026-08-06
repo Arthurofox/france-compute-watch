@@ -1,0 +1,37 @@
+{
+  "type": "Feature",
+  "properties": {
+    "target_id": "campus-ai-fouju-campus",
+    "target_name": "Campus AI Fouju Campus",
+    "geometry_source_url": "https://www.seine-et-marne.gouv.fr/index.php/contenu/telechargement/71711/584271/file/EPA_ARCADIS_DataCenterFunju_77_Vdef0.pdf",
+    "geometry_source_locator": "Project location and agricultural parcel maps",
+    "geometry_method": "manual_georeferencing_of_official_project_maps_against_ign_orthophoto_and_rpg_2024",
+    "geometry_accuracy": "monitoring_only_not_cadastral_approximate_outline",
+    "geometry_created_at": "2026-07-30",
+    "coordinate_reference_system": "EPSG:4326",
+    "official_reported_project_area_ha": 89.35,
+    "derived_polygon_area_ha_approx": 94.25,
+    "derived_area_difference_percent_approx": 5.5,
+    "use_limitations": "Suitable for satellite catalog queries and change screening only. Do not use as a certified parcel boundary, legal footprint, or construction-status proof."
+  },
+  "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+      [
+        [2.747653, 48.586863],
+        [2.752056, 48.586835],
+        [2.756204, 48.586528],
+        [2.758791, 48.586863],
+        [2.761552, 48.586459],
+        [2.758698, 48.583454],
+        [2.760781, 48.580523],
+        [2.757945, 48.578045],
+        [2.754754, 48.579823],
+        [2.752458, 48.578186],
+        [2.74522, 48.580938],
+        [2.742291, 48.582855],
+        [2.747653, 48.586863]
+      ]
+    ]
+  }
+}
