@@ -12,9 +12,7 @@ from datetime import UTC, datetime
 from difflib import SequenceMatcher
 from pathlib import Path
 from typing import Any
-from urllib.error import HTTPError, URLError
 from urllib.parse import urlencode
-from urllib.request import Request, urlopen
 
 from pydantic import ValidationError
 
@@ -23,6 +21,8 @@ from france_compute_watch.administrative.schemas import (
     SitadelManifest,
 )
 from france_compute_watch.normalization import normalize_operator_family, normalize_text
+from france_compute_watch.safe_http import SafeHttpError, request_bytes
+from france_compute_watch.safe_io import UnsafeFileError, write_new_regular_file
 
 DIDO_API_BASE_URL = "https://data.statistiques.developpement-durable.gouv.fr/dido/api/v1"
 SITADEL_DATASET_ID = "6513f0189d7d312c80ec5b5b"
@@ -74,6 +74,7 @@ SURFACE_COLUMNS = {
     "industrial": "SURF_IND_CREEE",
     "warehouse": "SURF_ENT_CREEE",
 }
+MAX_RESPONSE_BYTES = 128 * 1024 * 1024
 
 
 class SitadelCollectionError(ValueError):
@@ -93,17 +94,16 @@ class SitadelCollectionResult:
 
 
 def _request_bytes(url: str, *, timeout: int = 180) -> bytes:
-    request = Request(
-        url,
-        headers={
-            "Accept": "application/json, text/csv",
-            "User-Agent": "FranceComputeWatch/0.1 administrative-research",
-        },
-    )
     try:
-        with urlopen(request, timeout=timeout) as response:  # noqa: S310 - fixed HTTPS host
-            return response.read()
-    except (HTTPError, URLError, TimeoutError) as error:
+        return request_bytes(
+            url,
+            allowed_hosts={"data.statistiques.developpement-durable.gouv.fr"},
+            accept="application/json, text/csv",
+            user_agent="FranceComputeWatch/0.1 administrative-research",
+            timeout=timeout,
+            max_bytes=MAX_RESPONSE_BYTES,
+        )
+    except SafeHttpError as error:
         raise SitadelCollectionError(f"SITADEL Dido request failed: {error}") from error
 
 
@@ -375,16 +375,19 @@ def collect_sitadel(
     metadata_path = raw_root / "datafile-metadata.json"
     csv_path = raw_root / "authorizations-filtered.csv"
     manifest_path = output_root / "inbox" / f"sitadel-{stamp}.json"
-    raw_root.mkdir(parents=True, exist_ok=True)
-    manifest_path.parent.mkdir(parents=True, exist_ok=True)
-
     metadata_raw = fetch(SITADEL_DATAFILE_URL)
-    metadata_path.write_bytes(metadata_raw)
+    try:
+        write_new_regular_file(metadata_path, metadata_raw, label="raw SITADEL metadata snapshot")
+    except UnsafeFileError as error:
+        raise SitadelCollectionError(str(error)) from error
     metadata = _parse_metadata(metadata_raw)
     millesime = str(metadata["millesime"])
     download_url = _filtered_download_url(millesime, commune_codes)
     csv_raw = fetch(download_url)
-    csv_path.write_bytes(csv_raw)
+    try:
+        write_new_regular_file(csv_path, csv_raw, label="raw SITADEL filtered CSV snapshot")
+    except UnsafeFileError as error:
+        raise SitadelCollectionError(str(error)) from error
 
     try:
         decoded = csv_raw.decode("utf-8-sig")
@@ -468,10 +471,13 @@ def collect_sitadel(
         manifest = SitadelManifest.model_validate(manifest_data)
     except ValidationError as error:
         raise SitadelCollectionError(f"Invalid SITADEL manifest: {error}") from error
-    manifest_path.write_text(
-        json.dumps(manifest.model_dump(mode="json"), indent=2, ensure_ascii=False) + "\n",
-        encoding="utf-8",
-    )
+    manifest_bytes = (
+        json.dumps(manifest.model_dump(mode="json"), indent=2, ensure_ascii=False) + "\n"
+    ).encode()
+    try:
+        write_new_regular_file(manifest_path, manifest_bytes, label="SITADEL manifest")
+    except UnsafeFileError as error:
+        raise SitadelCollectionError(str(error)) from error
     return SitadelCollectionResult(
         manifest_path=manifest_path,
         raw_csv_path=csv_path,

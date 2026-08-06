@@ -14,14 +14,22 @@ from france_compute_watch.administrative.carto import (
     AdministrativeCollectionError,
     collect_api_carto,
 )
-from france_compute_watch.administrative.icpe import collect_icpe, lambert93_to_wgs84
+from france_compute_watch.administrative.icpe import (
+    IcpeCollectionError,
+    collect_icpe,
+    lambert93_to_wgs84,
+)
 from france_compute_watch.administrative.reporting import (
     write_administrative_report,
     write_icpe_report,
     write_sitadel_report,
 )
 from france_compute_watch.administrative.schemas import AdministrativeManifest
-from france_compute_watch.administrative.sitadel import SITADEL_COLUMNS, collect_sitadel
+from france_compute_watch.administrative.sitadel import (
+    SITADEL_COLUMNS,
+    SitadelCollectionError,
+    collect_sitadel,
+)
 
 
 def _cluster_inventory(path: Path) -> Path:
@@ -152,6 +160,42 @@ def test_api_carto_collection_records_partial_failures_without_losing_successes(
     assert failed[0].raw_snapshot_path is None
 
 
+def test_api_carto_manifest_preserves_unparseable_raw_response_provenance(
+    tmp_path: Path,
+) -> None:
+    inventory_path = _cluster_inventory(tmp_path / "clusters.json")
+    result = collect_api_carto(
+        inventory_path,
+        tmp_path / "administrative",
+        layers=("cadastre_parcelle",),
+        fetch=lambda _url: b"not-json",
+        now=datetime(2026, 7, 16, 12, tzinfo=UTC),
+    )
+
+    manifest = AdministrativeManifest.model_validate_json(
+        result.manifest_path.read_text(encoding="utf-8")
+    )
+    query = manifest.clusters[0].queries[0]
+    assert query.error is not None
+    assert query.raw_snapshot_path is not None
+    assert Path(query.raw_snapshot_path).read_bytes() == b"not-json"
+    assert query.content_hash is not None
+
+
+def test_api_carto_collection_refuses_to_overwrite_an_existing_run(tmp_path: Path) -> None:
+    inventory_path = _cluster_inventory(tmp_path / "clusters.json")
+    output_root = tmp_path / "administrative"
+    now = datetime(2026, 7, 16, 12, tzinfo=UTC)
+
+    def fetch(_url: str) -> bytes:
+        return b'{"type":"FeatureCollection","features":[]}'
+
+    collect_api_carto(inventory_path, output_root, fetch=fetch, now=now)
+
+    with pytest.raises(AdministrativeCollectionError, match="Could not create"):
+        collect_api_carto(inventory_path, output_root, fetch=fetch, now=now)
+
+
 def test_api_carto_rejects_site_ids_that_could_escape_snapshot_directory(
     tmp_path: Path,
 ) -> None:
@@ -235,6 +279,17 @@ def test_icpe_bulk_match_preserves_regulated_status_boundary(tmp_path: Path) -> 
     report = report_path.read_text(encoding="utf-8")
     assert "was not converted into a data-center operational-status claim" in report
     assert "Fictional Operator" in report
+
+
+def test_icpe_collection_refuses_to_overwrite_an_existing_run(tmp_path: Path) -> None:
+    inventory_path = _cluster_inventory(tmp_path / "clusters.json")
+    output_root = tmp_path / "administrative"
+    now = datetime(2026, 7, 16, 12, tzinfo=UTC)
+    csv_bytes = b"code_aiot;x;y;code_epsg;nom_ets;url_fiche\n"
+    collect_icpe(inventory_path, output_root, fetch=lambda _url: csv_bytes, now=now)
+
+    with pytest.raises(IcpeCollectionError, match="Could not create"):
+        collect_icpe(inventory_path, output_root, fetch=lambda _url: csv_bytes, now=now)
 
 
 def _carto_manifest_with_fictional_parcel(inventory_path: Path, root: Path) -> Path:
@@ -351,3 +406,26 @@ def test_sitadel_filters_by_carto_commune_and_preserves_lifecycle_boundary(
     assert "were not converted into construction" in report
     assert "DOC 2025-04-15" in report
     assert "Missing events are not negative evidence" in report
+
+
+def test_sitadel_collection_refuses_to_overwrite_an_existing_run(tmp_path: Path) -> None:
+    inventory_path = _cluster_inventory(tmp_path / "clusters.json")
+    output_root = tmp_path / "administrative"
+    carto_manifest = _carto_manifest_with_fictional_parcel(inventory_path, output_root)
+    metadata = {
+        "rid": "f8f0700f-806c-40a7-83b1-f21cf507e7c4",
+        "title": "Fictional non-residential authorizations",
+        "millesime": "2026-07",
+        "rows": 0,
+        "columns": [{"name": name} for name in SITADEL_COLUMNS],
+    }
+    csv_bytes = _sitadel_csv([])
+
+    def fetch(url: str) -> bytes:
+        return json.dumps(metadata).encode() if url.endswith(metadata["rid"]) else csv_bytes
+
+    now = datetime(2026, 7, 16, 12, tzinfo=UTC)
+    collect_sitadel(inventory_path, carto_manifest, output_root, fetch=fetch, now=now)
+
+    with pytest.raises(SitadelCollectionError, match="Could not create"):
+        collect_sitadel(inventory_path, carto_manifest, output_root, fetch=fetch, now=now)

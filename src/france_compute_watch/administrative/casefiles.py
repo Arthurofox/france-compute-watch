@@ -91,8 +91,24 @@ def _validate_aggregate_invariants(
             and (
                 query.feature_count != 0
                 or bool(query.features)
-                or query.raw_snapshot_path is not None
-                or query.content_hash is not None
+                or (
+                    any(
+                        value is not None
+                        for value in (
+                            query.retrieved_at,
+                            query.raw_snapshot_path,
+                            query.content_hash,
+                        )
+                    )
+                    and not all(
+                        value is not None
+                        for value in (
+                            query.retrieved_at,
+                            query.raw_snapshot_path,
+                            query.content_hash,
+                        )
+                    )
+                )
             )
         )
         for query in carto_queries

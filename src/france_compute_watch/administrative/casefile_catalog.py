@@ -243,6 +243,13 @@ def _add_carto_records(
     for cluster in carto.clusters:
         for query in cluster.queries:
             if query.error:
+                if query.raw_snapshot_path and query.content_hash:
+                    _verify_snapshot(
+                        query.raw_snapshot_path,
+                        query.content_hash,
+                        carto_path,
+                        f"failed API Carto {query.layer}",
+                    )
                 continue
             if not query.raw_snapshot_path or not query.content_hash:
                 raise CasefileBuildError(

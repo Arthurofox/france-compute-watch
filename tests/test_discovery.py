@@ -185,7 +185,7 @@ def test_candidate_import_is_idempotent_and_preserves_changed_snapshots(
 
 def test_network_reader_rejects_oversized_bodies_and_unsafe_redirects(monkeypatch) -> None:
     monkeypatch.setattr(
-        "france_compute_watch.discovery.collectors.urlopen",
+        "france_compute_watch.safe_http._open_request",
         lambda *_args, **_kwargs: _FakeHttpResponse(
             b"too large",
             final_url="https://www.peeringdb.com/api/fac",
@@ -196,13 +196,13 @@ def test_network_reader_rejects_oversized_bodies_and_unsafe_redirects(monkeypatc
         _request_bytes("https://www.peeringdb.com/api/fac", max_bytes=5)
 
     monkeypatch.setattr(
-        "france_compute_watch.discovery.collectors.urlopen",
+        "france_compute_watch.safe_http._open_request",
         lambda *_args, **_kwargs: _FakeHttpResponse(
             b"{}",
             final_url="https://example.invalid/redirect",
         ),
     )
-    with pytest.raises(CollectionError, match="Unsafe redirect"):
+    with pytest.raises(CollectionError, match="Unsafe HTTP redirect"):
         _request_bytes("https://www.peeringdb.com/api/fac")
 
 

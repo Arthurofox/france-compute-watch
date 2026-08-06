@@ -708,6 +708,40 @@ def test_casefile_builder_rejects_inconsistent_carto_query_provenance(tmp_path: 
         )
 
 
+def test_casefile_builder_accepts_failed_carto_parse_with_raw_provenance(tmp_path: Path) -> None:
+    inputs = _fictional_inputs(tmp_path)
+    carto = json.loads(inputs["carto"].read_text(encoding="utf-8"))
+    failed_query = carto["clusters"][0]["queries"][1]
+    raw_path = Path(failed_query["raw_snapshot_path"])
+    invalid_raw = b"not valid GeoJSON"
+    raw_path.write_bytes(invalid_raw)
+    failed_query.update(
+        {
+            "content_hash": hashlib.sha256(invalid_raw).hexdigest(),
+            "feature_count": 0,
+            "features": [],
+            "error": "Invalid API Carto JSON",
+        }
+    )
+    carto["successful_query_count"] -= 1
+    carto["failed_query_count"] += 1
+    carto["feature_count"] -= 1
+    _write_json(inputs["carto"], carto)
+    sitadel = json.loads(inputs["sitadel"].read_text(encoding="utf-8"))
+    sitadel["carto_manifest_hash"] = hashlib.sha256(inputs["carto"].read_bytes()).hexdigest()
+    _write_json(inputs["sitadel"], sitadel)
+
+    result = build_casefiles(
+        inputs["inventory"],
+        inputs["carto"],
+        inputs["icpe"],
+        inputs["sitadel"],
+        tmp_path / "casefiles.json",
+    )
+
+    assert result.casefiles == 2
+
+
 def test_casefile_report_rejects_changed_raw_or_derived_content(tmp_path: Path) -> None:
     inputs = _fictional_inputs(tmp_path)
     output_path = tmp_path / "casefiles.json"

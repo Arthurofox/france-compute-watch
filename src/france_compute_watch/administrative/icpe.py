@@ -13,8 +13,6 @@ from datetime import UTC, datetime
 from difflib import SequenceMatcher
 from pathlib import Path
 from typing import Any
-from urllib.error import HTTPError, URLError
-from urllib.request import Request, urlopen
 
 from pydantic import ValidationError
 
@@ -24,6 +22,8 @@ from france_compute_watch.normalization import (
     normalize_operator_family,
     normalize_text,
 )
+from france_compute_watch.safe_http import SafeHttpError, request_bytes
+from france_compute_watch.safe_io import UnsafeFileError, write_new_regular_file
 
 ICPE_DOCUMENTATION_URL = (
     "https://www.georisques.gouv.fr/donnees/bases-de-donnees/installations-industrielles"
@@ -32,6 +32,7 @@ ICPE_DOWNLOAD_URL = (
     "https://mapsref.brgm.fr/wxs/georisques/georisques_dl?&service=wfs&version=2.0.0"
     "&request=getfeature&typename=InstallationsClassees&outputformat=CSVTEXT"
 )
+MAX_RESPONSE_BYTES = 128 * 1024 * 1024
 
 
 class IcpeCollectionError(ValueError):
@@ -50,17 +51,16 @@ class IcpeCollectionResult:
 
 
 def _request_bytes(url: str, *, timeout: int = 120) -> bytes:
-    request = Request(
-        url,
-        headers={
-            "Accept": "text/csv",
-            "User-Agent": "FranceComputeWatch/0.1 administrative-research",
-        },
-    )
     try:
-        with urlopen(request, timeout=timeout) as response:  # noqa: S310 - fixed HTTPS host
-            return response.read()
-    except (HTTPError, URLError, TimeoutError) as error:
+        return request_bytes(
+            url,
+            allowed_hosts={"mapsref.brgm.fr"},
+            accept="text/csv",
+            user_agent="FranceComputeWatch/0.1 administrative-research",
+            timeout=timeout,
+            max_bytes=MAX_RESPONSE_BYTES,
+        )
+    except SafeHttpError as error:
         raise IcpeCollectionError(f"Géorisques ICPE download failed: {error}") from error
 
 
@@ -284,11 +284,11 @@ def collect_icpe(
     run_id = f"{stamp}-georisques-icpe"
     raw_path = output_root / "raw" / "georisques-icpe" / stamp / "installations.csv"
     manifest_path = output_root / "inbox" / f"georisques-icpe-{stamp}.json"
-    raw_path.parent.mkdir(parents=True, exist_ok=True)
-    manifest_path.parent.mkdir(parents=True, exist_ok=True)
-
     raw = fetch(ICPE_DOWNLOAD_URL)
-    raw_path.write_bytes(raw)
+    try:
+        write_new_regular_file(raw_path, raw, label="raw Géorisques ICPE snapshot")
+    except UnsafeFileError as error:
+        raise IcpeCollectionError(str(error)) from error
     sites_by_id = {site["id"]: site for site in inventory["sites"]}
     contexts = [
         _site_context(priority, sites_by_id[priority["site_id"]])
@@ -367,10 +367,13 @@ def collect_icpe(
         manifest = IcpeManifest.model_validate(manifest_data)
     except ValidationError as error:
         raise IcpeCollectionError(f"Invalid ICPE manifest: {error}") from error
-    manifest_path.write_text(
-        json.dumps(manifest.model_dump(mode="json"), indent=2, ensure_ascii=False) + "\n",
-        encoding="utf-8",
-    )
+    manifest_bytes = (
+        json.dumps(manifest.model_dump(mode="json"), indent=2, ensure_ascii=False) + "\n"
+    ).encode()
+    try:
+        write_new_regular_file(manifest_path, manifest_bytes, label="Géorisques ICPE manifest")
+    except UnsafeFileError as error:
+        raise IcpeCollectionError(str(error)) from error
     return IcpeCollectionResult(
         manifest_path=manifest_path,
         raw_path=raw_path,

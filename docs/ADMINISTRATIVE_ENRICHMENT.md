@@ -128,6 +128,12 @@ before parsing. A request failure is recorded beside successful requests in the 
 The upstream priority queue places geocoded proposals first; ungeocoded source records remain
 review links on their geocoded anchors rather than consuming a spatial-query slot.
 
+Administrative collectors accept only explicitly allowlisted HTTPS hosts, validate every redirect
+before following it, bound response sizes, and cap retry delays. Evidence files are created once
+and never overwritten. The configured output root must nevertheless be a trusted, pre-created
+directory that is not writable by untrusted users: the local file checks reject symlinks and
+collisions, but they are not a sandbox for a hostile shared filesystem.
+
 ### SITADEL
 
 The SDES publishes detailed building and planning authorizations since 2013 through the Dido

@@ -11,9 +11,9 @@ from html import unescape
 from pathlib import Path
 from typing import Any
 from urllib.parse import urlencode, urlsplit
-from urllib.request import Request, urlopen
 
 from france_compute_watch.normalization import normalize_text
+from france_compute_watch.safe_http import SafeHttpError, request_http
 from france_compute_watch.safe_io import UnsafeFileError, write_new_regular_file
 from france_compute_watch.schemas import CandidateImportEnvelope
 
@@ -96,42 +96,20 @@ def _request_bytes(
     accept: str = "application/json",
     max_bytes: int = MAX_HTTP_RESPONSE_BYTES,
 ) -> HttpResponse:
-    request = Request(
-        url,
-        data=data,
-        headers={
-            "Accept": accept,
-            "Content-Type": "application/x-www-form-urlencoded",
-            "User-Agent": USER_AGENT,
-        },
-        method="POST" if data is not None else "GET",
-    )
     try:
-        with urlopen(request, timeout=timeout) as response:  # noqa: S310 - fixed HTTPS endpoints
-            final_url = response.geturl()
-            parsed_final_url = urlsplit(final_url)
-            if (
-                parsed_final_url.scheme != "https"
-                or parsed_final_url.hostname not in ALLOWED_RESPONSE_HOSTS
-            ):
-                raise CollectionError(f"Unsafe redirect destination for {url}: {final_url}")
-            content_length = response.headers.get("Content-Length")
-            if content_length is not None and int(content_length) > max_bytes:
-                raise CollectionError(f"Response from {url} exceeds the {max_bytes} byte limit")
-            chunks: list[bytes] = []
-            total = 0
-            while True:
-                chunk = response.read(min(64 * 1024, max_bytes + 1 - total))
-                if not chunk:
-                    return HttpResponse(content=b"".join(chunks), final_url=final_url)
-                chunks.append(chunk)
-                total += len(chunk)
-                if total > max_bytes:
-                    raise CollectionError(f"Response from {url} exceeds the {max_bytes} byte limit")
-    except (TypeError, ValueError) as error:
-        raise CollectionError(f"Invalid response metadata from {url}: {error}") from error
-    except OSError as error:
+        response = request_http(
+            url,
+            allowed_hosts=ALLOWED_RESPONSE_HOSTS,
+            accept=accept,
+            user_agent=USER_AGENT,
+            timeout=timeout,
+            max_bytes=max_bytes,
+            data=data,
+            content_type="application/x-www-form-urlencoded" if data is not None else None,
+        )
+    except SafeHttpError as error:
         raise CollectionError(f"Could not collect {url}: {error}") from error
+    return HttpResponse(content=response.content, final_url=response.final_url)
 
 
 def _request_json(url: str, *, data: bytes | None = None, timeout: int = 240) -> HttpResponse:

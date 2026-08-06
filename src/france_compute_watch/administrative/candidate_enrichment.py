@@ -13,9 +13,7 @@ from dataclasses import dataclass
 from datetime import UTC, datetime
 from pathlib import Path
 from typing import Any
-from urllib.error import HTTPError, URLError
 from urllib.parse import urlencode
-from urllib.request import Request, urlopen
 
 from pydantic import ValidationError
 
@@ -27,6 +25,7 @@ from france_compute_watch.administrative.carto import (
     _query_url,
 )
 from france_compute_watch.administrative.schemas import CandidateEnrichmentManifest
+from france_compute_watch.safe_http import SafeHttpError, request_bytes
 from france_compute_watch.safe_io import (
     UnsafeFileError,
     read_regular_file,
@@ -68,34 +67,18 @@ class CandidateEnrichmentResult:
 
 
 def _request_bytes(url: str, *, timeout: int = 45, attempts: int = 3) -> bytes:
-    request = Request(
-        url,
-        headers={
-            "Accept": "application/json, application/geo+json",
-            "User-Agent": "FranceComputeWatch/0.1 candidate-enrichment",
-        },
-    )
-    last_error: Exception | None = None
-    for attempt in range(1, attempts + 1):
-        try:
-            with urlopen(request, timeout=timeout) as response:  # noqa: S310 - fixed HTTPS hosts
-                return response.read()
-        except HTTPError as error:
-            last_error = error
-            retryable = error.code == 429 or 500 <= error.code < 600
-            if not retryable or attempt == attempts:
-                break
-            retry_after = error.headers.get("Retry-After")
-            delay = (
-                float(retry_after) if retry_after and retry_after.isdigit() else 2 ** (attempt - 1)
-            )
-            time.sleep(delay)
-        except (URLError, TimeoutError) as error:
-            last_error = error
-            if attempt == attempts:
-                break
-            time.sleep(2 ** (attempt - 1))
-    raise CandidateEnrichmentError(f"Enrichment request failed: {last_error}") from last_error
+    try:
+        return request_bytes(
+            url,
+            allowed_hosts={"rnb-api.beta.gouv.fr", "apicarto.ign.fr"},
+            accept="application/json, application/geo+json",
+            user_agent="FranceComputeWatch/0.1 candidate-enrichment",
+            timeout=timeout,
+            max_bytes=MAX_RESPONSE_BYTES,
+            attempts=attempts,
+        )
+    except SafeHttpError as error:
+        raise CandidateEnrichmentError(f"Enrichment request failed: {error}") from error
 
 
 def _read_inventory(path: Path) -> tuple[dict[str, Any], bytes]:

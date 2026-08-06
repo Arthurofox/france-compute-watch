@@ -10,13 +10,13 @@ from dataclasses import dataclass
 from datetime import UTC, datetime
 from pathlib import Path
 from typing import Any
-from urllib.error import HTTPError, URLError
 from urllib.parse import urlencode
-from urllib.request import Request, urlopen
 
 from pydantic import ValidationError
 
 from france_compute_watch.administrative.schemas import AdministrativeManifest
+from france_compute_watch.safe_http import SafeHttpError, request_bytes
+from france_compute_watch.safe_io import UnsafeFileError, write_new_regular_file
 
 API_CARTO_BASE_URL = "https://apicarto.ign.fr"
 API_CARTO_DOCUMENTATION_URL = "https://apicarto.ign.fr/api/doc/"
@@ -32,6 +32,7 @@ LAYER_ENDPOINTS = {
 }
 DEFAULT_LAYERS = ("cadastre_parcelle", "gpu_zone_urba")
 SAFE_SNAPSHOT_COMPONENT = re.compile(r"^[A-Za-z0-9][A-Za-z0-9._-]{0,127}$")
+MAX_RESPONSE_BYTES = 64 * 1024 * 1024
 
 
 class AdministrativeCollectionError(ValueError):
@@ -51,17 +52,16 @@ class AdministrativeCollectionResult:
 
 
 def _request_bytes(url: str, *, timeout: int = 30) -> bytes:
-    request = Request(
-        url,
-        headers={
-            "Accept": "application/geo+json, application/json",
-            "User-Agent": "FranceComputeWatch/0.1 administrative-research",
-        },
-    )
     try:
-        with urlopen(request, timeout=timeout) as response:  # noqa: S310 - fixed HTTPS host
-            return response.read()
-    except (HTTPError, URLError, TimeoutError) as error:
+        return request_bytes(
+            url,
+            allowed_hosts={"apicarto.ign.fr"},
+            accept="application/geo+json, application/json",
+            user_agent="FranceComputeWatch/0.1 administrative-research",
+            timeout=timeout,
+            max_bytes=MAX_RESPONSE_BYTES,
+        )
+    except SafeHttpError as error:
         raise AdministrativeCollectionError(f"API Carto request failed: {error}") from error
 
 
@@ -228,23 +228,40 @@ def collect_api_carto(
                 }
                 try:
                     raw = fetch(request_url)
+                except (AdministrativeCollectionError, OSError) as error:
+                    query_record["error"] = str(error)
+                    failed_queries += 1
+                else:
                     snapshot_path = raw_root / f"{site_id}-{point_index}-{layer}.json"
-                    snapshot_path.write_bytes(raw)
-                    features = _parse_feature_collection(raw)
+                    try:
+                        write_new_regular_file(
+                            snapshot_path,
+                            raw,
+                            label="raw API Carto snapshot",
+                        )
+                    except UnsafeFileError as error:
+                        raise AdministrativeCollectionError(str(error)) from error
                     query_record.update(
                         {
                             "retrieved_at": retrieved_at.isoformat(),
                             "raw_snapshot_path": str(snapshot_path),
                             "content_hash": hashlib.sha256(raw).hexdigest(),
-                            "feature_count": len(features),
-                            "features": [_feature_summary(feature) for feature in features],
                         }
                     )
-                    successful_queries += 1
-                    feature_count += len(features)
-                except (AdministrativeCollectionError, OSError) as error:
-                    query_record["error"] = str(error)
-                    failed_queries += 1
+                    try:
+                        features = _parse_feature_collection(raw)
+                    except AdministrativeCollectionError as error:
+                        query_record["error"] = str(error)
+                        failed_queries += 1
+                    else:
+                        query_record.update(
+                            {
+                                "feature_count": len(features),
+                                "features": [_feature_summary(feature) for feature in features],
+                            }
+                        )
+                        successful_queries += 1
+                        feature_count += len(features)
                 cluster_record["queries"].append(query_record)
         clusters.append(cluster_record)
 
@@ -272,10 +289,13 @@ def collect_api_carto(
         manifest = AdministrativeManifest.model_validate(manifest_data)
     except ValidationError as error:
         raise AdministrativeCollectionError(f"Invalid administrative manifest: {error}") from error
-    inbox_path.write_text(
-        json.dumps(manifest.model_dump(mode="json"), indent=2, ensure_ascii=False) + "\n",
-        encoding="utf-8",
-    )
+    manifest_bytes = (
+        json.dumps(manifest.model_dump(mode="json"), indent=2, ensure_ascii=False) + "\n"
+    ).encode()
+    try:
+        write_new_regular_file(inbox_path, manifest_bytes, label="API Carto manifest")
+    except UnsafeFileError as error:
+        raise AdministrativeCollectionError(str(error)) from error
     return AdministrativeCollectionResult(
         manifest_path=inbox_path,
         clusters=len(clusters),
