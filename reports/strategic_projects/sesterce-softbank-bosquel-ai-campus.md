@@ -1,6 +1,6 @@
 # Sesterce SoftBank Bosquel AI Campus — Strategic Timeline Dossier
 
-Research cut-off: 2026-07-26. Canonical project UUID: `871fccb1-99e0-4f7c-a66a-4dd204955775`.
+Research cut-off: 2026-08-06. Canonical project UUID: `871fccb1-99e0-4f7c-a66a-4dd204955775`.
 
 ## 1. Executive assessment
 
@@ -12,6 +12,10 @@ that the promise and an RTE connection commitment were signed by the consortium 
 These instruments do not establish a final construction lease, a granted building permit or
 environmental authorization, an energized connection, or project-specific physical works. No such
 evidence was located by the cut-off.
+
+The 6 August refresh found no later final lease, permit, environmental procedure, connection-works
+notice, or physical works. RTE's June SDDR response names Le Bosquel among five fast-track sites and
+says four unnamed sites had signed commitments; it does not identify Bosquel as one of the four.
 
 ## 2. Canonical identity and aliases
 
@@ -177,7 +181,7 @@ Coverage score: **95/100**, recalculated 2026-07-26.
 
 ## 17. Negative-search log
 
-Last checked 2026-07-26.
+Last checked 2026-08-06.
 
 | Search surface | Terms / identifiers checked | Result |
 |---|---|---|
@@ -188,6 +192,14 @@ Last checked 2026-07-26.
 | RTE corporate, services, and project pages | Bosquel, fast track, Sesterce, SoftBank, raccordement | Site pre-reservation and general fast-track evidence found; no public project-specific instrument or works file |
 | TED/BOAMP and general contractor searches | Bosquel campus IA, Silver Bands, travaux, chantier | AMI found; no construction procurement, named general contractor, or works notice located |
 | Company and partner searches | Silver Bands France Computcenter Bosquel, SoftBank, Sesterce | Vehicle registration found; public ownership link to the announced JV not established |
+
+The 6 August pass also checked CC2SO acts published through 16 July, the Somme prefecture inquiry
+and ICPE pages, the MRAe Hauts-de-France 2026 register, and current RTE project searches. The later
+CC2SO material contains ZAC budget and SCoT references, not a final construction lease, permit, or
+works approval. The prefectural L'Européenne logistics file remains unrelated. No Bosquel-specific
+connection route, substation-works notice, or energization record was found.
+
+Monitoring conclusion: `planning` remains supported; no qualifying status change was found.
 
 ## 18. Source register
 

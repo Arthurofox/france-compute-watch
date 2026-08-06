@@ -1,12 +1,16 @@
 # SoftBank Bouchain AI Data Center — Strategic Timeline Dossier
 
-Research cut-off: 2026-07-26. Canonical project UUID: `12df01d5-a976-4e59-add1-a7ae38d5e2b5`.
+Research cut-off: 2026-08-06. Canonical project UUID: `12df01d5-a976-4e59-add1-a7ae38d5e2b5`.
 
 ## 1. Executive assessment
 
 Bouchain remains **planning** (high confidence). The latest project-specific primary evidence is still EDF's 30 May 2026 selection of SoftBank Group as preferred bidder for a contemplated 400 MW data center under a construction lease. EDF said that due diligence was beginning, that a preliminary construction-lease agreement would be signed during that phase, and that the final lease would follow only after the necessary authorizations.
 
-No primary or administrative source checked through 26 July publishes completion of due diligence, an executed preliminary or final lease, a Bouchain project company, a project-specific grid instrument, an authorization filing or grant, or data-center works. The status therefore does not advance.
+No primary or administrative source checked through 6 August publishes completion of due diligence,
+an executed preliminary or final lease, a Bouchain project company, a project-specific grid
+instrument, an authorization filing or grant, or data-center works. EDF's 31 July half-year
+transcript repeats that Bouchain was awarded to SoftBank but publishes none of those missing
+milestones. The status therefore does not advance.
 
 ## 2. Canonical identity and aliases
 
@@ -139,3 +143,13 @@ Recommended cadence: retain P0 and review every two weeks, with an event-driven 
 - [Nord prefecture 2026 industrial authorizations, retrieved 2026-07-26](https://www.nord.gouv.fr/Actions-de-l-Etat/Environnement/Installations-classees-pour-la-protection-de-l-environnement-ICPE/Installations-industrielles/Autorisations/Autorisations-2026) — administrative negative-search layer; SNCZ case excluded.
 - [MRAe Hauts-de-France 2026 project opinions, updated 2026-04-24](https://www.mrae.developpement-durable.gouv.fr/avis-rendus-sur-projets-de-la-mrae-hauts-de-france-a1525.html) — pre-announcement official index and explicit coverage limitation.
 - [Ville de Bouchain council minutes, retrieved 2026-07-26](https://www.bouchain.fr/comptes-rendus-des-conseils/) — published municipal record checked through 28 April 2026.
+
+## 17. Monitoring addendum — 2026-08-06
+
+- [EDF half-year transcript, 2026-07-31](https://www.edf.fr/sites/groupe/files/2026-08/2026-07-31-edf-resultats-semestriels-transcript-presentation-2026.pdf) repeats the SoftBank award without confirming due-diligence completion, a preliminary or final lease, permits, grid contract, SPV, or works.
+- EDF, SoftBank, RTE, Nord prefecture ICPE pages, MRAe/DREAL, Bouchain, and Porte du Hainaut were
+  rechecked. No project-specific filing, grant, or physical works were located.
+- The operating gas plant's tests and the former coal unit's deconstruction remain separate from the
+  data-center project.
+
+Monitoring conclusion: `planning` remains supported; no qualifying status change was found.

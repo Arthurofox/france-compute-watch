@@ -1,10 +1,16 @@
 # Campus AI Fouju Campus — Strategic Timeline Dossier
 
-Research cut-off: 2026-07-26. Canonical project UUID: `992e4ce3-ffa7-4b30-bae8-36babcbc0e90`.
+Research cut-off: 2026-08-06. Canonical project UUID: `992e4ce3-ffa7-4b30-bae8-36babcbc0e90`.
 
 ## 1. Executive assessment
 
-The campus remains **planning** (high confidence). A MRAe opinion and completed single public inquiry document applications for the campus/RTE works, DC1/DC2/DC4, PLU compatibility, and permit `PC 077 195 250 0003`. The refreshed official-source search found no published inquiry report or conclusions, granted permit, environmental authorization, or final PLU decision through 2026-07-26. The separate Phase 1 record remains `site_preparation` because archaeological work is evidenced; neither the Eiffage contract nor a future works target proves project-specific civil works have started.
+The campus is now **permitted** (high confidence) at the environmental-authorization scope. On 29
+July 2026, the Seine-et-Marne prefecture authorized the campus/RTE works and separately authorized
+the operation of DC1, DC2, and DC4 under the ICPE regime. Fouju's municipal council had approved
+the project declaration making the PLU compatible on 23 July; the published act became visible
+after the prior review. No granted division building permit `PC 077 195 250 0003` or physical civil-
+construction start was located through 6 August. The separate Phase 1 record therefore remains
+`site_preparation`, while DC1, DC2, and DC4 advance to `permitted`.
 
 ## 2. Canonical identity and aliases
 
@@ -20,7 +26,11 @@ Approximately 90 hectares of agricultural land in the ZAC des Bordes area, Fouju
 
 ## 5. Current status decision and reasoning
 
-Previous/current campus decision (2026-07-15 -> 2026-07-26): `planning` -> `planning` (0.99). The public inquiry closed on 2026-05-30, but an inquiry is not an authorization. On 2026-07-26, the CNCE procedure page still exposed only the notice, opening order, and procedure register, while the prefectural project page still exposed the inquiry notice rather than post-inquiry decisions. Phase 1 archaeology does not upgrade the whole eleven-building campus.
+Previous/current campus decision (2026-07-26 -> 2026-08-06): `planning` -> `permitted` (0.99).
+The prefectural environmental authorization is a granted authorization relevant to the campus and
+RTE works. The three ICPE decrees support `permitted` only for DC1, DC2, and DC4. They do not prove
+that the division building permit was granted or that construction started. Phase 1 remains
+`site_preparation` because the evidenced archaeology is physical preparatory activity.
 
 ## 6. Chronological event table
 
@@ -34,10 +44,19 @@ Previous/current campus decision (2026-07-15 -> 2026-07-26): `planning` -> `plan
 | 2026-04-30–05-30 | Single public inquiry ran. | planning | Prefectural order `2026-01/DCSE/BPE/EPU` |
 | 2026-05-18 | INRAP began the deeper preventive-archaeology campaign announced by the municipality, expected to continue through July. | site_preparation (Phase 1 only) | Commune de Fouju |
 | 2026-06-02 | Eiffage was appointed general contractor for the 400/33 kV substation and shared infrastructure; the award did not evidence physical works. | site_preparation (Phase 1 only) | Eiffage |
+| 2026-07-23 | Fouju council approved the project declaration making the PLU compatible for Campus AI. | permitted planning framework | Commune de Fouju |
+| 2026-07-29 | The prefect granted the campus/RTE environmental authorization and separate ICPE authorizations for DC1, DC2, and DC4. | permitted (campus and named buildings) | Préfecture de Seine-et-Marne |
 
 ## 7. Administrative and permit chain
 
-The MRAe opinion covers environmental authorization and PLU compatibility. The inquiry covers IOTA AIOT `0100306181`; ICPE AIOT `0100306123` (DC1), `0100306122` (DC2), `0100306121` (DC4); project declaration/PLU compatibility; and division permit `PC 077 195 250 0003`. These are applications. The CNCE page, prefectural project page, inquiry register, municipal site, and exact application identifiers were rechecked through 2026-07-26. No published commission report/conclusions, mayoral permit decision, prefectural IOTA/ICPE order, or final PLU-compatibility decision was located.
+The inquiry covered IOTA AIOT `0100306181`; ICPE AIOT `0100306123` (DC1), `0100306122`
+(DC2), and `0100306121` (DC4); project declaration/PLU compatibility; and division permit
+`PC 077 195 250 0003`. The commission's report and favorable conclusions were published on
+15 July. Fouju council approved PLU compatibility on 23 July. On 29 July, prefectural decrees
+`2026-07/DCSE/BPE/E`, `2026-31/DCSE/BPE/IC`, `2026-32/DCSE/BPE/IC`, and
+`2026-33/DCSE/BPE/IC` granted the environmental and three ICPE authorizations. The DC1 decree
+explicitly says that its authorization is not a building permit or grid-connection authorization.
+No granted decision for division permit `PC 077 195 250 0003` was located through 6 August.
 
 ## 8. Grid and utilities
 
@@ -58,11 +77,21 @@ The campus design uses temporary then permanent 400 kV works, including a campus
 
 ## 10. Programme/site/phase overlap analysis
 
-Programme > Fouju campus > Phase 1 > DC1/DC2/DC4 (plus DC11 in the MRAe construction phasing). Tenant capacity sits within buildings. The 848 MW IT design, 1.4 GW campus electricity announcement, 700 MW Phase 1 grid connection, and Mistral deployment measure different scopes/types and are never summed.
+The canonical graph currently records Fouju campus > Phase 1 and, in parallel, Fouju campus >
+DC1/DC2/DC4. The administrative evidence supports all four as campus scopes but does not state a
+precise Phase 1 parent edge strongly enough to encode `phase_contains`; DC11 remains only in the
+MRAe construction phasing. Tenant capacity sits within the campus. The 848 MW IT design, 1.4 GW
+campus electricity announcement, 700 MW Phase 1 grid connection, and Mistral deployment measure
+different scopes or power types and are never summed without an explicit same-field rollup policy.
 
 ## 11. Construction evidence
 
-Archaeology supports `site_preparation` only for the Phase 1 child record. The municipality's 2026-05-17 notice expected the deeper excavation campaign to run through July, but no official completion notice was located by 2026-07-26. Eiffage's contract covers the substation, shared civil structures, roads, utilities, and landscaping; it does not state that those works have started. The currently available CCBRC project page still says the first works "should begin" at the end of 2026. The MRAe dossier gives target phases—2026–2029, 2030–2032, 2034–2038—and notes internal inconsistencies; targets do not prove construction. No campus-wide civil/structural works were confirmed.
+Archaeology supports `site_preparation` only for the Phase 1 child record. The municipality's
+2026-05-17 notice expected the deeper excavation campaign to run through July, but no official
+completion notice was located by 2026-08-06. Eiffage's contract covers the substation, shared civil
+structures, roads, utilities, and landscaping; it does not state that those works have started.
+Granted environmental and ICPE authorizations do not themselves evidence mobilization. No campus-
+wide or building-specific civil/structural works were confirmed.
 
 ## 12. Conflicts and rejected claims
 
@@ -73,11 +102,17 @@ Archaeology supports `site_preparation` only for the Phase 1 child record. The m
 
 ## 13. Remaining research gaps
 
-Commission report/conclusions, final PLU decision, permit and environmental orders, delivery of the RTE 240 MW and 700 MW tiers, land-title detail, archaeological completion, and observed project-specific civil works.
+Granted division building permit, delivery of the RTE 240 MW and 700 MW tiers, land-title detail,
+archaeological completion, and observed project-specific civil works.
 
 ## 14. Next status-changing triggers
 
-The immediate trigger is publication of the commission report/conclusions, followed by the mayoral decision on permit `PC 077 195 250 0003`, prefectural orders for AIOT `0100306181`, `0100306123`, `0100306122`, and `0100306121`, and the final PLU-compatibility decision. Granted decisions could support `permitted` at their exact scope. A dated INRAP completion notice would close the archaeology follow-up but would not prove construction. Dated, project-specific foundations, structures, roads/utilities, substation works, or electrical installation would support `under_construction` only at the evidenced scope. Continue weekly review while the post-inquiry chain remains unresolved.
+The immediate administrative trigger is the mayoral decision on division permit
+`PC 077 195 250 0003`. A dated archaeology-completion notice would close the preparatory-work
+follow-up but would not prove construction. Dated, project-specific foundations, structures,
+roads/utilities, substation works, or electrical installation would support `under_construction`
+only at the evidenced scope. Continue weekly review while the building-permit and works gates remain
+unresolved.
 
 ## 15. Source register
 
@@ -93,6 +128,8 @@ The immediate trigger is publication of the commission report/conclusions, follo
 - [Eiffage, 2026-06-02](https://www.eiffageenergiesystemes.com/newsroom/actualites/campus-ai--eiffage-retenu-pour-les-infrastructures-communes-du-campus-de-fouju) — contractor scope; short extract: "désignation d'Eiffage comme entreprise générale".
 - [CCBRC project page](https://www.briedesrivieresetchateaux.fr/les-grands-projets/projet-campus-ia/) — checked 2026-07-26; target wording: "les premiers travaux devraient débuter fin 2026".
 - [Commune de Fouju, 2026-07-08](https://www.fouju.fr/actualites/928735) — advertised a municipal bulletin issue containing a Campus AI section, but published no decision or physical-works evidence on the web page.
+- [Préfecture de Seine-et-Marne decisions, 2026-07-29](https://www.seine-et-marne.gouv.fr/Publications/Enquetes-publiques/FOUJU-PROJET-CAMPUS-IA/DECISIONS) — campus/RTE environmental authorization and ICPE authorizations for DC1, DC2, and DC4.
+- [Commune de Fouju PLU register, 2026-07-23](https://www.fouju.fr/page/plu) — published council approval of the project declaration making the PLU compatible.
 
 ## 16. Negative-search log — 2026-07-26
 
@@ -101,4 +138,14 @@ The immediate trigger is publication of the commission report/conclusions, follo
 - Local authorities: checked the current Fouju news and project pages and the CCBRC project/deliberation pages. The municipality advertised *Le Forjavien* no. 144 on 2026-07-08, but its web post supplies no status-changing document. No archaeology-completion notice or final PLU decision was located.
 - Sponsor, grid, and contractor: checked the current Campus AI consultation site, RTE project/news results, and Eiffage newsroom for post-2026-07-15 updates. No new connection delivery, construction-start, commissioning, or cancellation evidence was located.
 
-Monitoring conclusion: no post-cut-off canonical claim or status change is supported. Campus remains `planning`; Phase 1 remains `site_preparation`.
+## 17. Monitoring addendum — 2026-08-06
+
+- The prefectural decisions page and four decrees were checked for exact beneficiary and scope.
+- The municipal PLU page and 23 July council act were checked for the planning decision.
+- Exact permit and AIOT identifiers, current municipal news, the Campus AI, RTE, and Eiffage pages,
+  and construction-language searches were rechecked.
+- No granted division building permit, archaeology-completion notice, or project-specific physical
+  civil works were located.
+
+Monitoring conclusion: the campus and DC1/DC2/DC4 advance to `permitted`. Phase 1 remains
+`site_preparation`; no `under_construction` transition is supported.
