@@ -9,6 +9,9 @@ dist/
 build/
 *.egg-info/
 .DS_Store
+.env
+.env.*
+!.env.example
 data/processed/*.db
 data/processed/*.db-*
 data/discovery/inbox/*

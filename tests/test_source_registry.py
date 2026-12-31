@@ -16,8 +16,8 @@ runner = CliRunner()
 def test_repository_source_registry_is_valid_and_actionable() -> None:
     registry = load_source_registry(Path("data/config/source_registry.yaml"))
 
-    assert registry.version == 3
-    assert len(registry.sources) >= 20
+    assert registry.version == 4
+    assert len(registry.sources) >= 35
     assert all(source.watch_for for source in registry.sources)
     assert all(source.url.startswith("https://") for source in registry.sources)
     assert any(source.source_type is SourceType.PLANNING_DOCUMENT for source in registry.sources)
@@ -33,6 +33,11 @@ def test_repository_source_registry_is_valid_and_actionable() -> None:
             "cerema-enrezo-datacenters",
             "drieat-idf-datacenters",
             "datagouv-datacenter-catalog",
+            "fouju-prefecture-decisions",
+            "bosquel-cndp-consultation",
+            "ozans-cndp-consultation",
+            "dunkerque-port-ami",
+            "haut-rhin-microsoft-decision",
         }
     )
 

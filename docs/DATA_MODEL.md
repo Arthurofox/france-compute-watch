@@ -102,6 +102,14 @@ Automated match refreshes are hints for `new` candidates only. They must not ove
 or canonical target recorded by a finalized batch or interactive manual decision. Interactive
 rejection also clears any earlier automatic target and score.
 
+Jev candidate triage is stored only as an immutable schema-v1 JSON audit outside the database. The
+artifact declares `mode: shadow` and `canonical_mutations: false`, identifies candidates by UUID
+and stable source pair, hashes the exact state and questions, and preserves the pinned model's full
+typed response and token usage. It creates no database row and cannot update candidate review
+fields. The model receives only the compact current candidate view with bounded text fields, not
+raw source snapshots.
+Neither a Jev answer nor its probability is evidence, claim confidence, or a resolution score.
+
 Collector-managed EnRezo and DRIEAT candidates use separate evidence families:
 
 - `public_consolidated_inventory` for Cerema EnRezo, whose upstream source and geolocation
@@ -353,5 +361,40 @@ None triggers an automatic merge. The review priority score is an urgency rankin
 probability. It combines 0–40 points from the discovery priority, then boolean bonuses for cadastral
 context (5), a SITADEL match (15), DOC (10), DAACT (10), an ICPE identity signal (10), a shared
 administrative record (10), and an explicit upstream contradiction (10), capped at 100.
+
+## Recurring quarantine monitor manifest
+
+`fcw monitor run` writes immutable, file-backed schema-v1 JSON manifests under
+`data/discovery/state/` and raw fetched payloads under `data/discovery/raw/` without touching the
+canonical database (`canonical_mutations: false`).
+
+Each manifest records:
+
+- explicit UTC generation timestamp, registry version, and selection filters (`cadence`,
+  `priority_min`, `methods`, `source_ids`);
+- `registry_health` reporting enabled/disabled counts and any overdue or upcoming `review_after`
+  dates;
+- per-source results containing `raw_snapshot_path`, `raw_sha256`, and either RSS item fingerprints
+  (`seen_fingerprints`, `new_items`) or normalized webpage text hashes (`normalized_sha256`) and
+  regulatory/search-term link diffs (`seen_link_urls`, `new_matching_links`);
+- per-source `errors` recorded without aborting other sources, preserving prior baseline hashes or
+  seen fingerprints so transient fetch failures never hide later changes.
+
+XML RSS/Atom payloads containing `DOCTYPE` or `ENTITY` declarations are refused before parsing.
+Existing manifest and digest files are never overwritten.
+
+## Portfolio summary export
+
+`fcw export-summary` writes a deterministic schema-v1 JSON snapshot (`reports/portfolio_summary.json`
+by default) computed exclusively from resolved canonical claims and active project relationships:
+
+- `totals`: project, claim, distinct source, primary source, unknown-IT-power, conflict,
+  low-confidence, and stale (>90 day) counts;
+- `scope_aware_capacity`: separate `announced_it_mw`, `announced_total_mw`, and `estimated_it_mw`
+  aggregates with explicit exclusion counts; grid/total electrical power is never converted to IT
+  power;
+- `regulatory_friction`: operational, active-construction, pre-construction pipeline, and inactive
+  (`paused`/`cancelled`) counts plus pre-construction and attrition shares of non-existing entries;
+- `pipeline_by_stage`, `pipeline_by_status`, `regional_distribution`, and `operator_counts`.
 
 Schema or scoring changes must be documented here and accompanied by offline tests.

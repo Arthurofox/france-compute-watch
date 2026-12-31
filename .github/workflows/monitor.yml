@@ -1,0 +1,110 @@
+name: Recurring Source Monitor
+
+"on":
+  schedule:
+    # Twice weekly (Monday & Thursday at 06:00 UTC), matched to France's regulatory cadence.
+    - cron: "0 6 * * 1,4"
+  workflow_dispatch:
+    inputs:
+      cadence:
+        description: "Optional cadence filter (daily, weekly, monthly, or blank for all)"
+        required: false
+        default: ""
+      priority_min:
+        description: "Minimum source priority (1-5)"
+        required: false
+        default: "4"
+
+permissions:
+  contents: read
+
+concurrency:
+  group: monitor-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  monitor:
+    name: Quarantine source change monitor
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      UV_NO_PROGRESS: "1"
+
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Install uv and Python
+        uses: astral-sh/setup-uv@c771a70e6277c0a99b617c7a806ffedaca235ff9 # v9.0.0
+        with:
+          version: "0.12.2"
+          python-version: "3.11"
+          enable-cache: true
+          prune-cache: true
+          cache-dependency-glob: uv.lock
+
+      - name: Install locked dependencies
+        run: |
+          uv lock --check
+          uv sync --frozen --all-groups
+
+      - name: Validate source registry and check review dates
+        run: |
+          uv run --frozen fcw sources validate
+          uv run --frozen fcw monitor registry-health
+
+      - name: Restore previous monitor state cache
+        id: monitor-cache
+        uses: actions/cache/restore@v4
+        with:
+          path: .monitor-cache/latest-state.json
+          key: fcw-monitor-state-v1-${{ github.run_id }}
+          restore-keys: |
+            fcw-monitor-state-v1-
+
+      - name: Run quarantine monitor sweep
+        env:
+          INPUT_CADENCE: ${{ github.event.inputs.cadence || '' }}
+          INPUT_PRIORITY_MIN: ${{ github.event.inputs.priority_min || '4' }}
+        run: |
+          set -euo pipefail
+          mkdir -p .monitor-cache data/discovery/state
+          STAMP="$(date -u +%Y%m%dT%H%M%SZ)"
+          MANIFEST="data/discovery/state/monitor-run-${STAMP}.json"
+          DIGEST="data/discovery/state/monitor-digest-${STAMP}.md"
+
+          ARGS=(
+            fcw monitor run
+            --priority-min "${INPUT_PRIORITY_MIN}"
+            --output "${MANIFEST}"
+            --digest-output "${DIGEST}"
+          )
+          if [ -n "${INPUT_CADENCE}" ]; then
+            ARGS+=(--cadence "${INPUT_CADENCE}")
+          fi
+          if [ -f ".monitor-cache/latest-state.json" ]; then
+            ARGS+=(--previous-state ".monitor-cache/latest-state.json")
+          fi
+
+          uv run --frozen "${ARGS[@]}"
+          cp "${MANIFEST}" .monitor-cache/latest-state.json
+          cat "${DIGEST}" >> "${GITHUB_STEP_SUMMARY}"
+
+      - name: Save updated monitor state cache
+        if: always() && hashFiles('.monitor-cache/latest-state.json') != ''
+        uses: actions/cache/save@v4
+        with:
+          path: .monitor-cache/latest-state.json
+          key: fcw-monitor-state-v1-${{ github.run_id }}
+
+      - name: Upload quarantine monitor artifacts
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: fcw-monitor-${{ github.run_id }}
+          retention-days: 30
+          path: |
+            data/discovery/state/monitor-run-*.json
+            data/discovery/state/monitor-digest-*.md

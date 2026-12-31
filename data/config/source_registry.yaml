@@ -1,5 +1,5 @@
-version: 3
-updated_at: 2026-07-21
+version: 4
+updated_at: 2026-12-31
 scope: "Discovery of material French data-center and AI-compute infrastructure changes."
 sources:
   - id: cerema-enrezo-datacenters
@@ -549,3 +549,129 @@ sources:
     search_terms: ["operator name", "data center", "datacenter", "France"]
     watch_for: [new_project, new_phase, capacity_change, status_change, permit_event, grid_event, investment_change, delay, pause_or_cancellation]
     notes: "The feed is a lead generator. Resolve each item to the original publisher URL."
+
+  - id: fouju-prefecture-decisions
+    name: "Seine-et-Marne prefecture — Fouju Campus IA decisions"
+    publisher: "Préfecture de Seine-et-Marne"
+    source_type: planning_document
+    authority_score: 98
+    is_primary: true
+    collection_method: webpage
+    url: "https://www.seine-et-marne.gouv.fr/publications/enquetes-publiques/fouju-projet-campus-ia/decisions"
+    cadence: weekly
+    priority: 5
+    enabled: true
+    country: "France"
+    languages: ["fr"]
+    operators: ["Campus AI", "Mistral AI"]
+    search_terms: ["Fouju", "Campus IA", "DC1", "DC2", "DC3", "DC4", "DC5", "arrêté", "permis"]
+    watch_for: [new_phase, permit_event, status_change, capacity_change]
+    notes: "Primary prefectural decision index for Campus AI Fouju Phase 1 and subsequent Phase 2 (DC3/DC5) authorizations."
+
+  - id: fouju-ccbrc-project
+    name: "CCBRC — Campus IA Fouju project page and schedule"
+    publisher: "Communauté de Communes Brie des Rivières et Châteaux"
+    source_type: planning_document
+    authority_score: 95
+    is_primary: true
+    collection_method: webpage
+    url: "https://www.briedesrivieresetchateaux.fr/les-grands-projets/projet-campus-ia/"
+    cadence: weekly
+    priority: 5
+    enabled: true
+    country: "France"
+    languages: ["fr"]
+    operators: ["Campus AI", "Mistral AI"]
+    search_terms: ["Campus IA", "Calendrier", "permis", "travaux", "phase", "Fouju"]
+    watch_for: [permit_event, status_change, delay, new_phase]
+    notes: "Local-authority project page publishing dated PDF schedules and construction milestones for Fouju."
+
+  - id: bosquel-cndp-consultation
+    name: "CNDP — Le Bosquel AI Factory prior consultation"
+    publisher: "Commission nationale du débat public"
+    source_type: planning_document
+    authority_score: 96
+    is_primary: true
+    collection_method: webpage
+    url: "https://www.debatpublic.fr/le-bosquel-ai-factory-centre-de-calcul-et-son-raccordement-electrique-sur-la-commune-de-le-bosquel"
+    cadence: weekly
+    priority: 5
+    enabled: true
+    country: "France"
+    languages: ["fr"]
+    operators: ["SoftBank Group", "Sesterce"]
+    search_terms: ["Bosquel", "bilan", "garants", "concertation", "SoftBank", "Sesterce", "RTE"]
+    watch_for: [permit_event, grid_event, capacity_change, status_change, delay]
+    notes: "Tracks guarantors' consultation report (due Jan 2027) and post-consultation project-owner decisions."
+
+  - id: ozans-cndp-consultation
+    name: "Google Ozans-Châteauroux CNDP consultation portal"
+    publisher: "Google France / RTE (CNDP consultation)"
+    source_type: planning_document
+    authority_score: 95
+    is_primary: true
+    collection_method: webpage
+    url: "https://www.concertation-centrededonnees-ozans.fr/fr/"
+    cadence: weekly
+    priority: 5
+    enabled: true
+    country: "France"
+    languages: ["fr"]
+    operators: ["Google"]
+    search_terms: ["Ozans", "Etrechet", "Châteauroux", "concertation", "bilan", "garants", "RTE"]
+    watch_for: [permit_event, grid_event, capacity_change, status_change, delay]
+    notes: "Official CNDP consultation portal running 2026-11-02 through 2027-01-10."
+
+  - id: dunkerque-port-ami
+    name: "Dunkerque-Port AMI and MIS register"
+    publisher: "Grand Port Maritime de Dunkerque"
+    source_type: planning_document
+    authority_score: 96
+    is_primary: true
+    collection_method: webpage
+    url: "https://www.dunkerque-port.fr/ami-mis/"
+    cadence: weekly
+    priority: 5
+    enabled: true
+    country: "France"
+    languages: ["fr"]
+    operators: ["SoftBank Group"]
+    search_terms: ["data center", "datacenter", "supercalculateur", "attribution", "lauréat", "Bourbourg", "Loon-Plage"]
+    watch_for: [new_project, permit_event, grid_event, status_change]
+    notes: "Monitors the 700 MW Bourbourg/ZGI data-center AMI award notice; do not merge with SoftBank Loon-Plage without primary naming."
+
+  - id: edf-ami-datacenters
+    name: "EDF data-center land and high-power AMI portal"
+    publisher: "EDF"
+    source_type: company_document
+    authority_score: 95
+    is_primary: true
+    collection_method: webpage
+    url: "https://www.edf.fr/groupe-edf/accompagner-nos-clients/ami-data-centers"
+    cadence: weekly
+    priority: 5
+    enabled: true
+    country: "France"
+    languages: ["fr"]
+    operators: ["SoftBank Group", "OpCore"]
+    search_terms: ["Bouchain", "Montereau", "Creys-Mépieu", "data center", "attributaire", "bail"]
+    watch_for: [new_project, status_change, grid_event, permit_event]
+    notes: "Primary EDF portal tracking industrial-site AMI awards (Bouchain, Montereau, Creys-Mépieu, and future sites)."
+
+  - id: haut-rhin-microsoft-decision
+    name: "Haut-Rhin prefecture — Microsoft Petit-Landau–Hombourg decision"
+    publisher: "Préfecture du Haut-Rhin"
+    source_type: planning_document
+    authority_score: 98
+    is_primary: true
+    collection_method: webpage
+    url: "https://www.haut-rhin.gouv.fr/publications/consultation-du-public-et-installations-classees/decisions/2026-10-15-societe-microsoft-1985-sarl-petit-landau-et-hombourg-autorisation-environnementale"
+    cadence: weekly
+    priority: 5
+    enabled: true
+    country: "France"
+    languages: ["fr"]
+    operators: ["Microsoft"]
+    search_terms: ["Microsoft", "Petit-Landau", "Hombourg", "arrêté", "autorisation", "permis"]
+    watch_for: [permit_event, status_change, delay, pause_or_cancellation]
+    notes: "Primary prefectural decision page for the 2026-10-15 environmental authorization."

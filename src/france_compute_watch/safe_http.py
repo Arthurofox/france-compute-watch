@@ -2,7 +2,8 @@
 
 from __future__ import annotations
 
-from collections.abc import Collection
+import re
+from collections.abc import Collection, Mapping
 from dataclasses import dataclass
 from time import sleep
 from urllib.error import HTTPError, URLError
@@ -12,6 +13,10 @@ from urllib.request import HTTPRedirectHandler, Request, build_opener
 TRANSIENT_HTTP_STATUSES = frozenset({429, 500, 502, 503, 504})
 READ_CHUNK_BYTES = 64 * 1024
 MAX_RETRY_DELAY_SECONDS = 30
+RESERVED_REQUEST_HEADERS = frozenset(
+    {"accept", "content-length", "content-type", "host", "user-agent"}
+)
+HTTP_HEADER_NAME_PATTERN = re.compile(r"^[!#$%&'*+.^_`|~0-9A-Za-z-]+$")
 
 
 class SafeHttpError(RuntimeError):
@@ -93,6 +98,7 @@ def request_http(
     attempts: int = 1,
     data: bytes | None = None,
     content_type: str | None = None,
+    headers: Mapping[str, str] | None = None,
 ) -> SafeHttpResponse:
     """Read one allowlisted HTTPS response with retries and a hard byte limit."""
     normalized_hosts = frozenset(host.lower() for host in allowed_hosts)
@@ -101,13 +107,23 @@ def request_http(
     if attempts < 1:
         raise SafeHttpError("HTTP attempts must be at least one")
     _validated_host(url, normalized_hosts, redirect=False)
-    headers = {"Accept": accept, "User-Agent": user_agent}
+    request_headers = {"Accept": accept, "User-Agent": user_agent}
+    for name, value in (headers or {}).items():
+        if (
+            not isinstance(name, str)
+            or not HTTP_HEADER_NAME_PATTERN.fullmatch(name)
+            or name.casefold() in RESERVED_REQUEST_HEADERS
+        ):
+            raise SafeHttpError(f"Invalid or reserved HTTP header: {name!r}")
+        if not isinstance(value, str) or "\r" in value or "\n" in value:
+            raise SafeHttpError(f"Invalid value for HTTP header: {name!r}")
+        request_headers[name] = value
     if data is not None and content_type is not None:
-        headers["Content-Type"] = content_type
+        request_headers["Content-Type"] = content_type
     request = Request(
         url,
         data=data,
-        headers=headers,
+        headers=request_headers,
         method="POST" if data is not None else "GET",
     )
     last_error: Exception | None = None
@@ -156,6 +172,7 @@ def request_bytes(
     attempts: int = 1,
     data: bytes | None = None,
     content_type: str | None = None,
+    headers: Mapping[str, str] | None = None,
 ) -> bytes:
     """Read one allowlisted HTTPS response with retries and a hard byte limit."""
     return request_http(
@@ -168,4 +185,5 @@ def request_bytes(
         attempts=attempts,
         data=data,
         content_type=content_type,
+        headers=headers,
     ).content

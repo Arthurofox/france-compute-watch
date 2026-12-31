@@ -1,0 +1,1879 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <meta name="theme-color" content="#f7f6ef">
+  <title>France Compute Watch — Claims Audit Dashboard · Kroalist</title>
+  <meta name="description" content="Evidence-first claims audit of France’s data center and AI compute infrastructure pipeline.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Alegreya+Sans:ital,wght@0,400;0,500;0,700;1,400&family=Fira+Code:wght@400;500;600&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --canvas: #f7f6ef;
+      --canvas-deep: #eeeede;
+      --surface: #f2f1e7;
+      --surface-raised: #fbfaf5;
+      --ink: #293f33;
+      --ink-soft: #546355;
+      --ink-faint: #6c7a6d;
+      --line: rgba(41, 63, 51, 0.16);
+      --line-strong: rgba(41, 63, 51, 0.30);
+      --accent: #955047;
+      --accent-soft: rgba(149, 80, 71, 0.10);
+      --accent-ink: #fff9ef;
+      --forest: #2e5946;
+      --forest-soft: rgba(46, 89, 70, 0.11);
+      --ochre: #8a6423;
+      --ochre-soft: rgba(138, 100, 35, 0.11);
+      --slate: #435763;
+      --slate-soft: rgba(67, 87, 99, 0.11);
+      --radius: 4px;
+      --font-sans: "Alegreya Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      --font-mono: "Fira Code", ui-monospace, SFMono-Regular, Menlo, monospace;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html {
+      background: var(--canvas);
+      color: var(--ink);
+      font-family: var(--font-sans);
+      font-size: 16px;
+      line-height: 1.55;
+      text-rendering: optimizeLegibility;
+      -webkit-font-smoothing: antialiased;
+      -webkit-tap-highlight-color: rgba(149, 80, 71, 0.16);
+    }
+
+    @media (pointer: fine) {
+      html {
+        overscroll-behavior: none;
+      }
+    }
+
+    body {
+      margin: 0;
+      min-width: 320px;
+      background: var(--canvas);
+      color: var(--ink);
+    }
+
+    .skip-link {
+      position: absolute;
+      left: -9999px;
+      top: 0;
+      background: var(--ink);
+      color: var(--canvas);
+      padding: 10px 16px;
+      font-size: 0.875rem;
+      text-decoration: none;
+      z-index: 60;
+    }
+
+    .skip-link:focus {
+      left: 16px;
+      top: 16px;
+    }
+
+    .sr-only {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      padding: 0;
+      margin: -1px;
+      overflow: hidden;
+      clip: rect(0, 0, 0, 0);
+      white-space: nowrap;
+      border: 0;
+    }
+
+    a {
+      color: inherit;
+    }
+
+    :focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: 2px;
+    }
+
+    button, input, select {
+      font: inherit;
+      color: inherit;
+      touch-action: manipulation;
+    }
+
+    .shell {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 28px 24px 56px;
+    }
+
+    /* Masthead */
+    .masthead {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 20px;
+      padding-bottom: 20px;
+      border-bottom: 1px solid var(--line-strong);
+    }
+
+    .masthead-copy {
+      max-width: 640px;
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      letter-spacing: 0.09em;
+      text-transform: uppercase;
+      color: var(--ink-soft);
+      margin: 0 0 8px;
+    }
+
+    .eyebrow-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 999px;
+      background: var(--accent);
+      display: inline-block;
+    }
+
+    h1 {
+      margin: 0;
+      font-size: clamp(1.75rem, 2.8vw, 2.35rem);
+      font-weight: 700;
+      line-height: 1.12;
+      letter-spacing: -0.015em;
+      text-wrap: balance;
+    }
+
+    .subtitle {
+      margin: 8px 0 0;
+      font-size: 1.05rem;
+      color: var(--ink-soft);
+      max-width: 60ch;
+      text-wrap: pretty;
+    }
+
+    .masthead-meta {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-end;
+      gap: 10px;
+    }
+
+    .meta-strip {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      font-family: var(--font-mono);
+      font-size: 0.74rem;
+      color: var(--ink-soft);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .meta-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .text-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 11px;
+      border: 1px solid var(--line-strong);
+      border-radius: var(--radius);
+      background: var(--surface-raised);
+      text-decoration: none;
+      font-size: 0.875rem;
+      font-weight: 500;
+      cursor: pointer;
+      transition: background-color 180ms ease, border-color 180ms ease, color 180ms ease;
+    }
+
+    .text-link:hover {
+      background: var(--ink);
+      border-color: var(--ink);
+      color: var(--canvas);
+    }
+
+    /* Sections */
+    .section {
+      margin-top: 28px;
+    }
+
+    .section-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 8px 16px;
+      margin-bottom: 12px;
+    }
+
+    h2 {
+      margin: 0;
+      font-family: var(--font-mono);
+      font-size: 0.76rem;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--ink-soft);
+      scroll-margin-top: 24px;
+    }
+
+    .section-note {
+      margin: 0;
+      font-size: 0.86rem;
+      color: var(--ink-soft);
+    }
+
+    /* KPI Reality Strip */
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      background: var(--surface-raised);
+      overflow: hidden;
+    }
+
+    .kpi-cell {
+      padding: 16px 18px;
+      border-right: 1px solid var(--line);
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      text-align: left;
+      background: transparent;
+      border-top: 0;
+      border-bottom: 0;
+      border-left: 0;
+      cursor: pointer;
+      transition: background-color 180ms ease;
+    }
+
+    .kpi-cell:last-child {
+      border-right: 0;
+    }
+
+    .kpi-cell:hover {
+      background: var(--surface);
+    }
+
+    .kpi-cell[aria-pressed="true"] {
+      background: var(--canvas-deep);
+      box-shadow: inset 0 2px 0 var(--accent);
+    }
+
+    .kpi-label {
+      font-family: var(--font-mono);
+      font-size: 0.71rem;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      color: var(--ink-soft);
+    }
+
+    .kpi-value-row {
+      display: flex;
+      align-items: baseline;
+      gap: 8px;
+      margin-top: 2px;
+    }
+
+    .kpi-value {
+      font-family: var(--font-mono);
+      font-size: 1.75rem;
+      font-weight: 600;
+      line-height: 1.1;
+      font-variant-numeric: tabular-nums;
+      color: var(--ink);
+    }
+
+    .kpi-cell--accent .kpi-value {
+      color: var(--accent);
+    }
+
+    .kpi-share {
+      font-family: var(--font-mono);
+      font-size: 0.76rem;
+      color: var(--ink-soft);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .kpi-sub {
+      font-size: 0.83rem;
+      color: var(--ink-soft);
+      font-variant-numeric: tabular-nums;
+      margin-top: 2px;
+    }
+
+    .boundary-footnote {
+      margin: 10px 0 0;
+      font-size: 0.84rem;
+      color: var(--ink-soft);
+    }
+
+    /* Analytical 2-col band */
+    .panels-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr);
+      gap: 18px;
+    }
+
+    .panel {
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      background: var(--surface-raised);
+      padding: 18px 20px;
+      min-width: 0;
+    }
+
+    .panel-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+
+    .panel-title {
+      margin: 0;
+      font-size: 1.02rem;
+      font-weight: 700;
+      color: var(--ink);
+      text-wrap: balance;
+    }
+
+    .segmented {
+      display: inline-flex;
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      background: var(--canvas);
+      padding: 2px;
+      gap: 2px;
+    }
+
+    .segmented button {
+      border: 0;
+      background: transparent;
+      padding: 4px 9px;
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      color: var(--ink-soft);
+      border-radius: 3px;
+      cursor: pointer;
+      transition: background-color 160ms ease, color 160ms ease;
+    }
+
+    .segmented button:hover {
+      color: var(--ink);
+    }
+
+    .segmented button[aria-pressed="true"] {
+      background: var(--ink);
+      color: var(--canvas);
+    }
+
+    .bar-list {
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+    }
+
+    .bar-row {
+      display: grid;
+      grid-template-columns: minmax(112px, 148px) minmax(0, 1fr) 74px;
+      align-items: center;
+      gap: 10px;
+      padding: 4px 6px;
+      margin: 0 -6px;
+      border: 0;
+      border-radius: var(--radius);
+      background: transparent;
+      text-align: left;
+      cursor: pointer;
+      transition: background-color 150ms ease;
+    }
+
+    .bar-row:hover {
+      background: var(--surface);
+    }
+
+    .bar-row[aria-pressed="true"] {
+      background: var(--canvas-deep);
+    }
+
+    .bar-label {
+      font-size: 0.88rem;
+      color: var(--ink);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .bar-track {
+      display: block;
+      height: 10px;
+      background: var(--canvas-deep);
+      border-radius: 2px;
+      overflow: hidden;
+      position: relative;
+    }
+
+    .bar-fill {
+      display: block;
+      height: 100%;
+      min-width: 2px;
+      border-radius: 2px;
+      background: var(--ink);
+      transition: opacity 180ms ease;
+    }
+
+    .stacked-legend {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin: 0 0 12px;
+      font-family: var(--font-mono);
+      font-size: 0.69rem;
+      color: var(--ink-soft);
+    }
+
+    .legend-item {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+    }
+
+    .legend-swatch {
+      width: 8px;
+      height: 8px;
+      border-radius: 2px;
+      display: inline-block;
+    }
+
+    .bar-fill--existing { background: var(--forest); }
+    .bar-fill--building { background: var(--slate); }
+    .bar-fill--pipeline { background: var(--ochre); }
+    .bar-fill--inactive { background: var(--accent); }
+    .bar-fill--region { background: var(--ink); }
+
+    .bar-num {
+      font-family: var(--font-mono);
+      font-size: 0.77rem;
+      text-align: right;
+      color: var(--ink-soft);
+      font-variant-numeric: tabular-nums;
+      white-space: nowrap;
+    }
+
+    .stacked-bar {
+      display: flex;
+      height: 12px;
+      border-radius: 2px;
+      overflow: hidden;
+      background: var(--canvas-deep);
+      margin-bottom: 14px;
+      gap: 1px;
+    }
+
+    .stacked-seg {
+      height: 100%;
+    }
+
+    /* Priority Gates Strip */
+    .gates-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 12px;
+    }
+
+    .gate-card {
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      background: var(--surface-raised);
+      padding: 14px 15px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      text-align: left;
+      cursor: pointer;
+      transition: border-color 180ms ease, background-color 180ms ease;
+    }
+
+    .gate-card:hover {
+      border-color: var(--line-strong);
+      background: var(--surface);
+    }
+
+    .gate-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+    }
+
+    .gate-name {
+      margin: 0;
+      font-size: 0.96rem;
+      font-weight: 700;
+      line-height: 1.25;
+      color: var(--ink);
+    }
+
+    .gate-copy {
+      margin: 0;
+      font-size: 0.85rem;
+      color: var(--ink-soft);
+      line-height: 1.42;
+    }
+
+    .gate-next {
+      margin-top: auto;
+      padding-top: 6px;
+      border-top: 1px solid var(--line);
+      font-family: var(--font-mono);
+      font-size: 0.71rem;
+      color: var(--ink);
+    }
+
+    /* Status Pill */
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 2px 8px;
+      border-radius: 999px;
+      font-family: var(--font-mono);
+      font-size: 0.69rem;
+      font-weight: 500;
+      white-space: nowrap;
+      border: 1px solid transparent;
+    }
+
+    .badge-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 999px;
+      flex-shrink: 0;
+    }
+
+    .badge--existing {
+      background: var(--forest-soft);
+      color: var(--forest);
+      border-color: rgba(46, 89, 70, 0.22);
+    }
+    .badge--existing .badge-dot { background: var(--forest); }
+
+    .badge--under_construction {
+      background: var(--slate-soft);
+      color: var(--slate);
+      border-color: rgba(67, 87, 99, 0.24);
+    }
+    .badge--under_construction .badge-dot { background: var(--slate); }
+
+    .badge--project {
+      background: var(--ochre-soft);
+      color: var(--ochre);
+      border-color: rgba(138, 100, 35, 0.24);
+    }
+    .badge--project .badge-dot { background: var(--ochre); }
+
+    .badge--inactive {
+      background: var(--accent-soft);
+      color: var(--accent);
+      border-color: rgba(149, 80, 71, 0.26);
+    }
+    .badge--inactive .badge-dot { background: var(--accent); }
+
+    .badge--uncertain {
+      background: var(--canvas-deep);
+      color: var(--ink-soft);
+      border-color: var(--line);
+    }
+    .badge--uncertain .badge-dot { background: var(--ink-soft); }
+
+    /* Ledger Controls */
+    .toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
+      padding: 12px 14px;
+      border: 1px solid var(--line);
+      border-bottom: 0;
+      border-radius: var(--radius) var(--radius) 0 0;
+      background: var(--surface);
+    }
+
+    .search-wrap {
+      position: relative;
+      flex: 1 1 190px;
+      min-width: 170px;
+    }
+
+    .search-icon {
+      position: absolute;
+      left: 10px;
+      top: 50%;
+      transform: translateY(-50%);
+      color: var(--ink-soft);
+      pointer-events: none;
+    }
+
+    .search-input {
+      width: 100%;
+      height: 36px;
+      padding: 6px 10px 6px 32px;
+      border: 1px solid var(--line-strong);
+      border-radius: var(--radius);
+      background: var(--surface-raised);
+      font-size: 0.9rem;
+    }
+
+    .filter-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 4px;
+    }
+
+    .pill-btn {
+      height: 36px;
+      padding: 0 11px;
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      background: var(--surface-raised);
+      font-size: 0.84rem;
+      font-weight: 500;
+      color: var(--ink);
+      cursor: pointer;
+      transition: background-color 150ms ease, border-color 150ms ease, color 150ms ease;
+    }
+
+    .pill-btn:hover {
+      border-color: var(--line-strong);
+      background: var(--canvas-deep);
+    }
+
+    .pill-btn[aria-pressed="true"] {
+      background: var(--ink);
+      border-color: var(--ink);
+      color: var(--canvas);
+    }
+
+    .select-control {
+      height: 36px;
+      padding: 0 10px;
+      border: 1px solid var(--line-strong);
+      border-radius: var(--radius);
+      background-color: var(--surface-raised);
+      color: var(--ink);
+      font-size: 0.86rem;
+      cursor: pointer;
+    }
+
+    .toolbar-status {
+      margin-left: auto;
+      font-family: var(--font-mono);
+      font-size: 0.74rem;
+      color: var(--ink-soft);
+      font-variant-numeric: tabular-nums;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .reset-btn {
+      border: 0;
+      background: transparent;
+      color: var(--accent);
+      font-family: var(--font-mono);
+      font-size: 0.74rem;
+      text-decoration: underline;
+      cursor: pointer;
+      padding: 4px;
+    }
+
+    /* Table */
+    .table-wrap {
+      border: 1px solid var(--line);
+      border-radius: 0 0 var(--radius) var(--radius);
+      background: var(--surface-raised);
+      overflow-x: auto;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      min-width: 640px;
+    }
+
+    thead th {
+      text-align: left;
+      padding: 10px 10px;
+      border-bottom: 1px solid var(--line-strong);
+      background: var(--surface);
+      font-family: var(--font-mono);
+      font-size: 0.70rem;
+      font-weight: 600;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--ink-soft);
+      white-space: nowrap;
+    }
+
+    thead th.num, tbody td.num {
+      text-align: right;
+      font-variant-numeric: tabular-nums;
+      white-space: nowrap;
+    }
+
+    .sort-indicator {
+      display: inline-block;
+      margin-left: 2px;
+      opacity: 0.35;
+      font-size: 0.68rem;
+    }
+
+    th[aria-sort="ascending"] .sort-indicator,
+    th[aria-sort="descending"] .sort-indicator {
+      opacity: 1;
+      color: var(--accent);
+    }
+
+    .sort-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      border: 0;
+      background: transparent;
+      padding: 0;
+      font: inherit;
+      letter-spacing: inherit;
+      text-transform: inherit;
+      color: inherit;
+      cursor: pointer;
+    }
+
+    .sort-btn:hover {
+      color: var(--ink);
+    }
+
+    tbody tr {
+      border-bottom: 1px solid var(--line);
+      cursor: pointer;
+      transition: background-color 140ms ease;
+    }
+
+    tbody tr:last-child {
+      border-bottom: 0;
+    }
+
+    tbody tr:hover {
+      background: var(--surface);
+    }
+
+    tbody td {
+      padding: 10px 10px;
+      vertical-align: middle;
+      font-size: 0.90rem;
+    }
+
+    .date-cell {
+      white-space: nowrap;
+    }
+
+    .proj-name {
+      font-weight: 600;
+      color: var(--ink);
+      display: block;
+    }
+
+    .proj-loc {
+      font-size: 0.80rem;
+      color: var(--ink-soft);
+      display: block;
+      margin-top: 1px;
+    }
+
+    .mw-val {
+      font-family: var(--font-mono);
+      font-size: 0.82rem;
+    }
+
+    .mw-unknown {
+      color: var(--ink-faint);
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+    }
+
+    .conflict-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      font-family: var(--font-mono);
+      font-size: 0.69rem;
+      color: var(--accent);
+      background: var(--accent-soft);
+      padding: 1px 6px;
+      border-radius: 3px;
+      margin-left: 6px;
+    }
+
+    .empty-row {
+      text-align: center;
+      padding: 28px 16px;
+      color: var(--ink-soft);
+    }
+
+    .load-more-wrap {
+      padding: 12px;
+      text-align: center;
+      border-top: 1px solid var(--line);
+      background: var(--surface);
+    }
+
+    /* Provenance Drawer */
+    .drawer-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(32, 52, 46, 0.38);
+      z-index: 40;
+      display: none;
+    }
+
+    .drawer-backdrop.open {
+      display: block;
+    }
+
+    .drawer {
+      position: fixed;
+      top: 0;
+      right: 0;
+      bottom: 0;
+      width: min(520px, 100vw);
+      background: var(--canvas);
+      border-left: 1px solid var(--line-strong);
+      z-index: 50;
+      padding: 22px 24px 32px;
+      overflow-y: auto;
+      overscroll-behavior: contain;
+      transform: translateX(100%);
+      transition: transform 220ms ease;
+    }
+
+    .drawer.open {
+      transform: translateX(0);
+    }
+
+    .drawer-head {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 12px;
+      padding-bottom: 14px;
+      border-bottom: 1px solid var(--line-strong);
+    }
+
+    .drawer-title {
+      margin: 6px 0 0;
+      font-size: 1.35rem;
+      line-height: 1.2;
+      text-wrap: balance;
+    }
+
+    .close-btn {
+      width: 36px;
+      height: 36px;
+      flex-shrink: 0;
+      border: 1px solid var(--line-strong);
+      border-radius: var(--radius);
+      background: var(--surface-raised);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+    }
+
+    .close-btn:hover {
+      background: var(--ink);
+      color: var(--canvas);
+    }
+
+    .drawer-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px;
+      margin: 16px 0;
+    }
+
+    .fact-box {
+      padding: 10px 12px;
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      background: var(--surface-raised);
+    }
+
+    .fact-label {
+      font-family: var(--font-mono);
+      font-size: 0.68rem;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--ink-soft);
+    }
+
+    .fact-val {
+      margin-top: 3px;
+      font-family: var(--font-mono);
+      font-size: 0.90rem;
+      font-weight: 500;
+      font-variant-numeric: tabular-nums;
+      word-break: break-word;
+    }
+
+    .drawer-section {
+      margin-top: 18px;
+      padding-top: 14px;
+      border-top: 1px solid var(--line);
+    }
+
+    .drawer-section h3 {
+      margin: 0 0 8px;
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      letter-spacing: 0.07em;
+      text-transform: uppercase;
+      color: var(--ink-soft);
+    }
+
+    .source-list {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .source-item {
+      padding: 10px 12px;
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      background: var(--surface-raised);
+    }
+
+    .source-item-top {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px;
+      font-family: var(--font-mono);
+      font-size: 0.70rem;
+      color: var(--ink-soft);
+    }
+
+    .primary-tag {
+      color: var(--forest);
+      background: var(--forest-soft);
+      padding: 1px 6px;
+      border-radius: 3px;
+    }
+
+    .source-title {
+      display: block;
+      margin-top: 4px;
+      font-size: 0.92rem;
+      font-weight: 600;
+      text-decoration: underline;
+      text-underline-offset: 2px;
+    }
+
+    .source-excerpt {
+      margin: 6px 0 0;
+      font-size: 0.84rem;
+      color: var(--ink-soft);
+      font-style: italic;
+    }
+
+    /* Footer */
+    .colophon {
+      margin-top: 32px;
+      padding-top: 18px;
+      border-top: 1px solid var(--line);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      font-size: 0.84rem;
+      color: var(--ink-soft);
+    }
+
+    @media (max-width: 960px) {
+      .kpi-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+      .kpi-cell:nth-child(2) {
+        border-right: 0;
+      }
+      .kpi-cell:nth-child(1), .kpi-cell:nth-child(2) {
+        border-bottom: 1px solid var(--line);
+      }
+      .panels-grid {
+        grid-template-columns: 1fr;
+      }
+      .gates-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+      .masthead-meta {
+        align-items: flex-start;
+      }
+    }
+
+    @media (max-width: 780px) {
+      .col-verified {
+        display: none;
+      }
+      table {
+        min-width: 560px;
+      }
+    }
+
+    @media (max-width: 600px) {
+      .shell {
+        padding: 20px 14px 40px;
+      }
+      .kpi-grid, .gates-grid, .drawer-grid {
+        grid-template-columns: 1fr;
+      }
+      .kpi-cell {
+        border-right: 0;
+        border-bottom: 1px solid var(--line);
+      }
+      .kpi-cell:last-child {
+        border-bottom: 0;
+      }
+      .pill-btn, .select-control, .search-input {
+        min-height: 44px;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        transition-duration: 0.01ms !important;
+        animation-duration: 0.01ms !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+  <div class="shell">
+    <header class="masthead">
+      <div class="masthead-copy">
+        <p class="eyebrow"><span class="eyebrow-dot" aria-hidden="true"></span><span translate="no">Kroalist · Claims Audit</span></p>
+        <h1>France Compute Watch</h1>
+        <p class="subtitle">“Investment pledges show intent. Infrastructure proves execution.” An evidence-first ledger tracking whether French AI compute announcements clear permits, power, and physical build-out.</p>
+      </div>
+      <div class="masthead-meta">
+        <div class="meta-strip" translate="no">
+          <span>Snapshot __GENERATED_DAY__</span>
+          <span>·</span>
+          <span>__TOTAL_PROJECTS__ projects</span>
+          <span>·</span>
+          <span>__TOTAL_CLAIMS__ claims</span>
+          <span>·</span>
+          <span>__PRIMARY_SOURCES__/__TOTAL_SOURCES__ primary</span>
+        </div>
+        <div class="meta-links">
+          <a class="text-link" href="__ESSAY_URL__" target="_blank" rel="noopener noreferrer">
+            <span>Substack essay</span>
+            <svg width="13" height="13" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M5 11L11 5M6 5h5v5"/></svg>
+          </a>
+          <a class="text-link" href="__REPO_URL__" target="_blank" rel="noopener noreferrer">
+            <span>GitHub dataset</span>
+            <svg width="13" height="13" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M5 11L11 5M6 5h5v5"/></svg>
+          </a>
+        </div>
+      </div>
+    </header>
+
+    <main id="main-content">
+      <section class="section" aria-labelledby="reality-heading">
+        <div class="section-head">
+          <h2 id="reality-heading">01 · The Reality Gap</h2>
+          <p class="section-note">Click any stage to filter the audit ledger below.</p>
+        </div>
+        <div class="kpi-grid" id="kpi-grid"></div>
+        <p class="boundary-footnote" id="boundary-footnote"></p>
+      </section>
+
+      <section class="section" aria-labelledby="distribution-heading">
+        <div class="section-head">
+          <h2 id="distribution-heading">02 · Claims Ladder &amp; Geography</h2>
+          <p class="section-note">Every bar filters the table; IT load and total electrical capacity stay separate.</p>
+        </div>
+        <div class="panels-grid">
+          <div class="panel">
+            <div class="panel-head">
+              <h3 class="panel-title">Status progression ladder</h3>
+              <span class="meta-strip" id="ladder-meta" translate="no"></span>
+            </div>
+            <div class="stacked-bar" id="stacked-bar" aria-hidden="true"></div>
+            <div class="stacked-legend" aria-hidden="true">
+              <span class="legend-item"><span class="legend-swatch bar-fill--existing"></span>Operational</span>
+              <span class="legend-item"><span class="legend-swatch bar-fill--building"></span>Building</span>
+              <span class="legend-item"><span class="legend-swatch bar-fill--pipeline"></span>Pre-construction</span>
+              <span class="legend-item"><span class="legend-swatch bar-fill--inactive"></span>Paused / cancelled</span>
+            </div>
+            <div class="bar-list" id="status-bars"></div>
+          </div>
+
+          <div class="panel">
+            <div class="panel-head">
+              <h3 class="panel-title">Regional concentration</h3>
+              <div class="segmented" role="group" aria-label="Regional metric">
+                <button type="button" data-region-metric="count" aria-pressed="true">Projects</button>
+                <button type="button" data-region-metric="it_mw" aria-pressed="false" translate="no">IT&nbsp;MW</button>
+                <button type="button" data-region-metric="total_mw" aria-pressed="false" translate="no">Grid&nbsp;MW</button>
+              </div>
+            </div>
+            <div class="bar-list" id="region-bars"></div>
+          </div>
+        </div>
+      </section>
+
+      <section class="section" aria-labelledby="gates-heading">
+        <div class="section-head">
+          <h2 id="gates-heading">03 · Active Regulatory Bottlenecks</h2>
+          <p class="section-note">Key P0/P1 projects gated by permits, CNDP consultations, or appeals.</p>
+        </div>
+        <div class="gates-grid" id="gates-grid"></div>
+      </section>
+
+      <section class="section" aria-labelledby="ledger-heading">
+        <div class="section-head">
+          <h2 id="ledger-heading">04 · Evidence Ledger</h2>
+          <p class="section-note">Select any row to inspect preserved claims, conflicts, and primary source links.</p>
+        </div>
+
+        <div class="toolbar">
+          <div class="search-wrap">
+            <label class="sr-only" for="search-input">Search projects, operators, or municipalities</label>
+            <svg class="search-icon" width="15" height="15" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="7" cy="7" r="4.8"/><path d="M10.8 10.8L14 14"/></svg>
+            <input class="search-input" id="search-input" name="q" type="search" autocomplete="off" spellcheck="false" placeholder="Search project, operator, municipality…">
+          </div>
+
+          <div class="filter-pills" role="group" aria-label="Lifecycle stage filter">
+            <button type="button" class="pill-btn" data-stage="all" aria-pressed="true">All</button>
+            <button type="button" class="pill-btn" data-stage="existing" aria-pressed="false">Operational</button>
+            <button type="button" class="pill-btn" data-stage="under_construction" aria-pressed="false">Building</button>
+            <button type="button" class="pill-btn" data-stage="project" aria-pressed="false">Pre-construction</button>
+            <button type="button" class="pill-btn" data-stage="inactive" aria-pressed="false">Inactive</button>
+          </div>
+
+          <label class="sr-only" for="region-select">Filter by region</label>
+          <select class="select-control" id="region-select" name="region">
+            <option value="all">All regions</option>
+          </select>
+
+          <button type="button" class="pill-btn" id="conflict-toggle" aria-pressed="false">Conflicts only</button>
+
+          <div class="toolbar-status">
+            <span id="results-count" aria-live="polite"></span>
+            <button type="button" class="reset-btn" id="reset-filters" hidden>Reset</button>
+          </div>
+        </div>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th scope="col" aria-sort="none"><button type="button" class="sort-btn" data-sort="canonical_name">Project <span class="sort-indicator" aria-hidden="true">↕</span></button></th>
+                <th scope="col" aria-sort="none"><button type="button" class="sort-btn" data-sort="operator_name">Operator <span class="sort-indicator" aria-hidden="true">↕</span></button></th>
+                <th scope="col" aria-sort="none"><button type="button" class="sort-btn" data-sort="status">Status <span class="sort-indicator" aria-hidden="true">↕</span></button></th>
+                <th scope="col" class="num" aria-sort="descending"><button type="button" class="sort-btn" data-sort="announced_it_mw" translate="no">IT&nbsp;MW <span class="sort-indicator" aria-hidden="true">↓</span></button></th>
+                <th scope="col" class="num" aria-sort="none"><button type="button" class="sort-btn" data-sort="announced_total_mw" translate="no">Total&nbsp;MW <span class="sort-indicator" aria-hidden="true">↕</span></button></th>
+                <th scope="col" class="num" aria-sort="none"><button type="button" class="sort-btn" data-sort="claims_count">Claims <span class="sort-indicator" aria-hidden="true">↕</span></button></th>
+                <th scope="col" class="col-verified" aria-sort="none"><button type="button" class="sort-btn" data-sort="last_verified_at">Verified <span class="sort-indicator" aria-hidden="true">↕</span></button></th>
+              </tr>
+            </thead>
+            <tbody id="ledger-body"></tbody>
+          </table>
+          <div class="load-more-wrap" id="load-more-wrap" hidden>
+            <button type="button" class="pill-btn" id="load-more-btn">Show all matching rows</button>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="colophon">
+      <span>Evidence-first database · Competing claims are preserved, never overwritten · Twice-weekly quarantine monitor.</span>
+      <span translate="no">France Compute Watch · Kroalist</span>
+    </footer>
+  </div>
+
+  <div class="drawer-backdrop" id="drawer-backdrop" aria-hidden="true"></div>
+  <aside class="drawer" id="provenance-drawer" role="dialog" aria-modal="true" aria-labelledby="drawer-title" hidden>
+    <div class="drawer-head">
+      <div>
+        <div id="drawer-badge"></div>
+        <h2 class="drawer-title" id="drawer-title"></h2>
+      </div>
+      <button type="button" class="close-btn" id="drawer-close" aria-label="Close provenance panel">
+        <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M4 4l8 8M12 4l-8 8"/></svg>
+      </button>
+    </div>
+    <div id="drawer-body"></div>
+  </aside>
+
+  <script id="fcw-data" type="application/json">__EMBEDDED_JSON__</script>
+  <script>
+    (() => {
+      const DATA = JSON.parse(document.getElementById("fcw-data").textContent);
+      const SUMMARY = DATA.summary;
+      const PROJECTS = DATA.projects;
+      const numFmt = new Intl.NumberFormat("en-US", { maximumFractionDigits: 1 });
+      const intFmt = new Intl.NumberFormat("en-US");
+      const dateFmt = new Intl.DateTimeFormat("en-GB", { year: "numeric", month: "short", day: "2-digit" });
+
+      const STATUS_ORDER = [
+        { key: "operational", label: "Operational", tone: "existing", stage: "existing" },
+        { key: "under_construction", label: "Under construction", tone: "building", stage: "under_construction" },
+        { key: "site_preparation", label: "Site preparation", tone: "pipeline", stage: "project" },
+        { key: "permitted", label: "Permitted", tone: "pipeline", stage: "project" },
+        { key: "planning", label: "Planning", tone: "pipeline", stage: "project" },
+        { key: "announced", label: "Announced", tone: "pipeline", stage: "project" },
+        { key: "paused", label: "Paused", tone: "inactive", stage: "inactive" },
+        { key: "cancelled", label: "Cancelled", tone: "inactive", stage: "inactive" },
+      ];
+
+      const PRIORITY_GATES = [
+        {
+          match: "Campus AI Fouju Campus",
+          next: "Next gate: Sector 1 vertical DC works & Phase 2 (DC3/DC5) inquiry",
+          summary: "Phase 1 PC granted Aug 28; earthworks underway; MRAe Dec 23 raised campus scale to 944 MW IT / 1,402 MW total."
+        },
+        {
+          match: "Microsoft Petit-Landau–Hombourg Data Center Campus",
+          next: "Next gate: CAA Nancy rulings on Dec 14 appeals",
+          summary: "Environmental authorization granted Oct 15; two judicial appeals filed Dec 14 against permit and PLU."
+        },
+        {
+          match: "Sesterce SoftBank Bosquel AI Campus",
+          next: "Next gate: CNDP guarantors’ report due Jan 18, 2027",
+          summary: "CNDP consultation closed Dec 18; official filing details 64 ha, 1.4 GW electrical (920 + 460 MW) with RTE."
+        },
+        {
+          match: "Google Ozans-Châteauroux Data Center Campus",
+          next: "Next gate: CNDP consultation closes Jan 10, 2027",
+          summary: "Prior consultation active in Étrechet; separate Villedieu-sur-Indre mirror-site study halted Dec 4."
+        },
+      ];
+
+      const state = {
+        stage: "all",
+        status: "all",
+        region: "all",
+        query: "",
+        conflictsOnly: false,
+        regionMetric: "count",
+        sortBy: "announced_it_mw",
+        sortDir: "desc",
+        showAll: false,
+      };
+
+      const el = {
+        kpiGrid: document.getElementById("kpi-grid"),
+        boundaryFootnote: document.getElementById("boundary-footnote"),
+        stackedBar: document.getElementById("stacked-bar"),
+        statusBars: document.getElementById("status-bars"),
+        ladderMeta: document.getElementById("ladder-meta"),
+        regionBars: document.getElementById("region-bars"),
+        gatesGrid: document.getElementById("gates-grid"),
+        searchInput: document.getElementById("search-input"),
+        regionSelect: document.getElementById("region-select"),
+        conflictToggle: document.getElementById("conflict-toggle"),
+        resultsCount: document.getElementById("results-count"),
+        resetBtn: document.getElementById("reset-filters"),
+        ledgerBody: document.getElementById("ledger-body"),
+        loadMoreWrap: document.getElementById("load-more-wrap"),
+        loadMoreBtn: document.getElementById("load-more-btn"),
+        drawer: document.getElementById("provenance-drawer"),
+        backdrop: document.getElementById("drawer-backdrop"),
+        drawerBadge: document.getElementById("drawer-badge"),
+        drawerTitle: document.getElementById("drawer-title"),
+        drawerBody: document.getElementById("drawer-body"),
+        drawerClose: document.getElementById("drawer-close"),
+      };
+
+      let lastFocused = null;
+
+      function esc(value) {
+        return String(value ?? "").replace(/[&<>"']/g, (ch) => ({
+          "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
+        })[ch]);
+      }
+
+      function safeHref(url) {
+        if (typeof url !== "string") return null;
+        return /^https?:\/\//i.test(url) ? url : null;
+      }
+
+      function fmtDate(iso) {
+        if (!iso) return "—";
+        const parsed = new Date(iso);
+        if (Number.isNaN(parsed.getTime())) return iso.slice(0, 10);
+        return dateFmt.format(parsed);
+      }
+
+      function fmtMw(val) {
+        if (val === null || val === undefined) return '<span class="mw-unknown">Unknown</span>';
+        return `<span class="mw-val" translate="no">${esc(numFmt.format(val))}&nbsp;MW</span>`;
+      }
+
+      function statusBadge(status, stage) {
+        const label = status.replace(/_/g, " ");
+        return `<span class="badge badge--${esc(stage)}" translate="no"><span class="badge-dot" aria-hidden="true"></span>${esc(label)}</span>`;
+      }
+
+      function syncUrl() {
+        try {
+          const params = new URLSearchParams();
+          if (state.stage !== "all") params.set("stage", state.stage);
+          if (state.status !== "all") params.set("status", state.status);
+          if (state.region !== "all") params.set("region", state.region);
+          if (state.query) params.set("q", state.query);
+          if (state.conflictsOnly) params.set("conflicts", "1");
+          const query = params.toString();
+          const next = query ? `?${query}` : window.location.pathname;
+          window.history.replaceState(null, "", next);
+        } catch (_err) {
+          /* Ignored in sandboxed or srcdoc viewers */
+        }
+      }
+
+      function hydrateFromUrl() {
+        try {
+          const params = new URLSearchParams(window.location.search);
+          if (params.get("stage")) state.stage = params.get("stage");
+          if (params.get("status")) state.status = params.get("status");
+          if (params.get("region")) state.region = params.get("region");
+          if (params.get("q")) {
+            state.query = params.get("q");
+            el.searchInput.value = state.query;
+          }
+          if (params.get("conflicts") === "1") state.conflictsOnly = true;
+        } catch (_err) {
+          /* Ignored */
+        }
+      }
+
+      function renderKpis() {
+        const stages = SUMMARY.pipeline_by_stage;
+        const friction = SUMMARY.regulatory_friction;
+        const cards = [
+          {
+            stage: "existing",
+            label: "Operational",
+            count: stages.existing.project_count,
+            share: `${stages.existing.share_percent}% of total`,
+            sub: `${numFmt.format(stages.existing.scope_aware_announced_it_mw)} MW IT · ${numFmt.format(stages.existing.scope_aware_announced_total_mw)} MW total`,
+            accent: false,
+          },
+          {
+            stage: "under_construction",
+            label: "Under construction",
+            count: stages.under_construction.project_count,
+            share: `${stages.under_construction.share_percent}% of total`,
+            sub: `${numFmt.format(stages.under_construction.scope_aware_announced_it_mw)} MW IT · ${numFmt.format(stages.under_construction.scope_aware_announced_total_mw)} MW total`,
+            accent: false,
+          },
+          {
+            stage: "project",
+            label: "Pre-construction pipeline",
+            count: stages.project.project_count,
+            share: `${friction.pre_construction_share_of_non_existing_percent}% of pipeline`,
+            sub: `${numFmt.format(stages.project.scope_aware_announced_it_mw)} MW IT · ${numFmt.format(stages.project.scope_aware_announced_total_mw)} MW total`,
+            accent: true,
+          },
+          {
+            stage: "inactive",
+            label: "Paused or cancelled",
+            count: stages.inactive.project_count,
+            share: `${friction.attrition_share_of_non_existing_percent}% attrition`,
+            sub: `${numFmt.format(stages.inactive.scope_aware_announced_it_mw)} MW IT · ${numFmt.format(stages.inactive.scope_aware_announced_total_mw)} MW total`,
+            accent: true,
+          },
+        ];
+
+        el.kpiGrid.innerHTML = cards.map((card) => `
+          <button type="button" class="kpi-cell ${card.accent ? "kpi-cell--accent" : ""}" data-kpi-stage="${card.stage}" aria-pressed="${state.stage === card.stage && state.status === "all"}">
+            <span class="kpi-label">${esc(card.label)}</span>
+            <span class="kpi-value-row">
+              <span class="kpi-value">${intFmt.format(card.count)}</span>
+              <span class="kpi-share">${esc(card.share)}</span>
+            </span>
+            <span class="kpi-sub" translate="no">${esc(card.sub)}</span>
+          </button>
+        `).join("");
+
+        const cap = SUMMARY.scope_aware_capacity;
+        el.boundaryFootnote.textContent =
+          `Scope-aware totals: ${numFmt.format(cap.announced_it_mw)} MW announced IT (${cap.announced_it_excluded_projects} tenant excluded) and ${numFmt.format(cap.announced_total_mw)} MW announced total electrical capacity. ${cap.note}`;
+
+        el.kpiGrid.querySelectorAll("[data-kpi-stage]").forEach((btn) => {
+          btn.addEventListener("click", () => {
+            const target = btn.getAttribute("data-kpi-stage");
+            state.status = "all";
+            state.stage = state.stage === target ? "all" : target;
+            state.showAll = false;
+            renderAll();
+          });
+        });
+      }
+
+      function renderLadder() {
+        const byStatus = SUMMARY.pipeline_by_status;
+        const total = Math.max(1, SUMMARY.totals.projects);
+        const maxCount = Math.max(
+          1,
+          ...STATUS_ORDER.map((item) => (byStatus[item.key] ? byStatus[item.key].project_count : 0))
+        );
+
+        el.ladderMeta.textContent = `${SUMMARY.totals.projects_with_conflicts} conflicts preserved`;
+
+        el.stackedBar.innerHTML = STATUS_ORDER.map((item) => {
+          const count = byStatus[item.key] ? byStatus[item.key].project_count : 0;
+          if (!count) return "";
+          const pct = (count / total) * 100;
+          return `<span class="stacked-seg bar-fill--${item.tone}" style="width:${pct.toFixed(2)}%"></span>`;
+        }).join("");
+
+        el.statusBars.innerHTML = STATUS_ORDER.map((item) => {
+          const row = byStatus[item.key] || { project_count: 0 };
+          const width = (row.project_count / maxCount) * 100;
+          const active = state.status === item.key;
+          return `
+            <button type="button" class="bar-row" data-status-bar="${item.key}" aria-pressed="${active}">
+              <span class="bar-label">${esc(item.label)}</span>
+              <span class="bar-track"><span class="bar-fill bar-fill--${item.tone}" style="width:${width.toFixed(1)}%"></span></span>
+              <span class="bar-num">${intFmt.format(row.project_count)}</span>
+            </button>
+          `;
+        }).join("");
+
+        el.statusBars.querySelectorAll("[data-status-bar]").forEach((btn) => {
+          btn.addEventListener("click", () => {
+            const key = btn.getAttribute("data-status-bar");
+            state.status = state.status === key ? "all" : key;
+            state.stage = "all";
+            state.showAll = false;
+            renderAll();
+          });
+        });
+      }
+
+      function renderRegions() {
+        const metricKey = state.regionMetric;
+        const regions = SUMMARY.regional_distribution
+          .filter((r) => r.region !== "Unspecified / National")
+          .slice();
+
+        const getVal = (row) => {
+          if (metricKey === "it_mw") return row.scope_aware_announced_it_mw || 0;
+          if (metricKey === "total_mw") return row.scope_aware_announced_total_mw || 0;
+          return row.project_count;
+        };
+
+        regions.sort((a, b) => getVal(b) - getVal(a) || a.region.localeCompare(b.region));
+        const top = regions.slice(0, 8);
+        const maxVal = Math.max(1, ...top.map(getVal));
+
+        el.regionBars.innerHTML = top.map((row) => {
+          const val = getVal(row);
+          const width = (val / maxVal) * 100;
+          const active = state.region === row.region;
+          const label = metricKey === "count" ? intFmt.format(val) : `${numFmt.format(val)} MW`;
+          return `
+            <button type="button" class="bar-row" data-region-bar="${esc(row.region)}" aria-pressed="${active}">
+              <span class="bar-label">${esc(row.region)}</span>
+              <span class="bar-track"><span class="bar-fill bar-fill--region" style="width:${width.toFixed(1)}%"></span></span>
+              <span class="bar-num" translate="no">${esc(label)}</span>
+            </button>
+          `;
+        }).join("");
+
+        el.regionBars.querySelectorAll("[data-region-bar]").forEach((btn) => {
+          btn.addEventListener("click", () => {
+            const reg = btn.getAttribute("data-region-bar");
+            state.region = state.region === reg ? "all" : reg;
+            el.regionSelect.value = state.region;
+            state.showAll = false;
+            renderAll();
+          });
+        });
+      }
+
+      function renderGates() {
+        const cards = PRIORITY_GATES.map((gate) => {
+          const project = PROJECTS.find((p) => p.canonical_name === gate.match);
+          if (!project) return "";
+          return `
+            <button type="button" class="gate-card" data-open-id="${esc(project.id)}">
+              <span class="gate-top">
+                ${statusBadge(project.status, project.stage)}
+                <span class="mw-val" translate="no">${project.announced_it_mw ? `${numFmt.format(project.announced_it_mw)} MW IT` : (project.announced_total_mw ? `${numFmt.format(project.announced_total_mw)} MW` : "MW TBD")}</span>
+              </span>
+              <h3 class="gate-name">${esc(project.canonical_name)}</h3>
+              <p class="gate-copy">${esc(gate.summary)}</p>
+              <span class="gate-next">${esc(gate.next)}</span>
+            </button>
+          `;
+        }).join("");
+
+        el.gatesGrid.innerHTML = cards || `<p class="section-note">No priority gates matched this dataset.</p>`;
+        el.gatesGrid.querySelectorAll("[data-open-id]").forEach((btn) => {
+          btn.addEventListener("click", () => openDrawer(btn.getAttribute("data-open-id")));
+        });
+      }
+
+      function populateRegionSelect() {
+        const options = SUMMARY.regional_distribution
+          .map((row) => `<option value="${esc(row.region)}">${esc(row.region)} (${row.project_count})</option>`)
+          .join("");
+        el.regionSelect.innerHTML = `<option value="all">All regions</option>${options}`;
+        el.regionSelect.value = state.region;
+      }
+
+      function filteredProjects() {
+        const q = state.query.trim().toLowerCase();
+        const rows = PROJECTS.filter((p) => {
+          if (state.stage !== "all" && p.stage !== state.stage) return false;
+          if (state.status !== "all" && p.status !== state.status) return false;
+          if (state.region !== "all" && p.region !== state.region) return false;
+          if (state.conflictsOnly && !p.has_conflict) return false;
+          if (q) {
+            const hay = `${p.canonical_name} ${p.operator_name || ""} ${p.municipality || ""} ${p.region || ""} ${p.department || ""}`.toLowerCase();
+            if (!hay.includes(q)) return false;
+          }
+          return true;
+        });
+
+        const dir = state.sortDir === "asc" ? 1 : -1;
+        rows.sort((a, b) => {
+          const av = a[state.sortBy];
+          const bv = b[state.sortBy];
+          if (typeof av === "number" || typeof bv === "number") {
+            const an = typeof av === "number" ? av : -1;
+            const bn = typeof bv === "number" ? bv : -1;
+            if (an !== bn) return (an - bn) * dir;
+          } else {
+            const as = String(av || "");
+            const bs = String(bv || "");
+            const cmp = as.localeCompare(bs);
+            if (cmp !== 0) return cmp * dir;
+          }
+          return a.canonical_name.localeCompare(b.canonical_name);
+        });
+        return rows;
+      }
+
+      function renderTable() {
+        const rows = filteredProjects();
+        const limit = state.showAll ? rows.length : 15;
+        const visible = rows.slice(0, limit);
+
+        el.resultsCount.textContent = `${intFmt.format(rows.length)} of ${intFmt.format(PROJECTS.length)} projects`;
+        const isFiltered =
+          state.stage !== "all" ||
+          state.status !== "all" ||
+          state.region !== "all" ||
+          Boolean(state.query.trim()) ||
+          state.conflictsOnly;
+        el.resetBtn.hidden = !isFiltered;
+
+        document.querySelectorAll("[data-stage]").forEach((btn) => {
+          btn.setAttribute("aria-pressed", String(state.stage === btn.getAttribute("data-stage") && state.status === "all"));
+        });
+        el.conflictToggle.setAttribute("aria-pressed", String(state.conflictsOnly));
+        el.conflictToggle.textContent = `Conflicts only (${SUMMARY.totals.projects_with_conflicts})`;
+
+        if (!visible.length) {
+          el.ledgerBody.innerHTML = `<tr><td colspan="7" class="empty-row">No projects match the current filters.</td></tr>`;
+          el.loadMoreWrap.hidden = true;
+          return;
+        }
+
+        el.ledgerBody.innerHTML = visible.map((p) => {
+          const loc = [p.municipality, p.region !== "Unspecified / National" ? p.region : null].filter(Boolean).join(" · ") || "National / Unspecified";
+          const conflictPill = p.has_conflict ? `<span class="conflict-tag">conflict</span>` : "";
+          return `
+            <tr data-row-id="${esc(p.id)}" tabindex="0">
+              <td>
+                <span class="proj-name">${esc(p.canonical_name)}</span>
+                <span class="proj-loc">${esc(loc)}</span>
+              </td>
+              <td>${esc(p.operator_name || "Unknown")}</td>
+              <td>${statusBadge(p.status, p.stage)}</td>
+              <td class="num">${fmtMw(p.announced_it_mw)}</td>
+              <td class="num">${fmtMw(p.announced_total_mw)}</td>
+              <td class="num"><span class="mw-val">${intFmt.format(p.claims_count)}</span>${conflictPill}</td>
+              <td class="col-verified date-cell"><span class="mw-val">${esc(fmtDate(p.last_verified_at))}</span></td>
+            </tr>
+          `;
+        }).join("");
+
+        el.ledgerBody.querySelectorAll("[data-row-id]").forEach((tr) => {
+          const id = tr.getAttribute("data-row-id");
+          tr.addEventListener("click", () => openDrawer(id));
+          tr.addEventListener("keydown", (event) => {
+            if (event.key === "Enter" || event.key === " ") {
+              event.preventDefault();
+              openDrawer(id);
+            }
+          });
+        });
+
+        if (rows.length > visible.length) {
+          el.loadMoreWrap.hidden = false;
+          el.loadMoreBtn.textContent = `Show all ${intFmt.format(rows.length)} matching projects`;
+        } else {
+          el.loadMoreWrap.hidden = true;
+        }
+      }
+
+      function openDrawer(projectId) {
+        const p = PROJECTS.find((item) => item.id === projectId);
+        if (!p) return;
+        lastFocused = document.activeElement;
+        el.drawerBadge.innerHTML = statusBadge(p.status, p.stage);
+        el.drawerTitle.textContent = p.canonical_name;
+
+        const loc = [p.municipality, p.department, p.region].filter(Boolean).join(", ") || "Unspecified";
+        const facts = `
+          <div class="drawer-grid">
+            <div class="fact-box"><div class="fact-label">Operator</div><div class="fact-val">${esc(p.operator_name || "Unknown")}</div></div>
+            <div class="fact-box"><div class="fact-label">Location</div><div class="fact-val">${esc(loc)}</div></div>
+            <div class="fact-box"><div class="fact-label">Announced IT Power</div><div class="fact-val">${fmtMw(p.announced_it_mw)}</div></div>
+            <div class="fact-box"><div class="fact-label">Announced Total Power</div><div class="fact-val">${fmtMw(p.announced_total_mw)}</div></div>
+            <div class="fact-box"><div class="fact-label">Scope / Record ID</div><div class="fact-val" translate="no">${esc(p.scope_type)} · ${esc(p.id)}</div></div>
+            <div class="fact-box"><div class="fact-label">Evidence Base</div><div class="fact-val" translate="no">${intFmt.format(p.claims_count)} claims · ${p.primary_sources_count}/${p.sources_count} primary</div></div>
+          </div>
+        `;
+
+        const noteBlock = p.note ? `
+          <div class="drawer-section">
+            <h3>Latest verified note</h3>
+            <p class="gate-copy">${esc(p.note)}</p>
+          </div>
+        ` : "";
+
+        const relBlock = p.relationships.length ? `
+          <div class="drawer-section">
+            <h3>Scope relationships (anti-double-counting)</h3>
+            <ul class="source-list">
+              ${p.relationships.map((r) => `
+                <li class="source-item">
+                  <div class="source-item-top" translate="no">
+                    <span>${esc(r.direction.toUpperCase())}</span>
+                    <span>·</span>
+                    <span>${esc(r.type)}</span>
+                    <span>·</span>
+                    <span>${esc(r.policy)}</span>
+                  </div>
+                  <div class="proj-name" style="margin-top:4px">${esc(r.name)}</div>
+                </li>
+              `).join("")}
+            </ul>
+          </div>
+        ` : "";
+
+        const conflictBlock = p.conflicts.length ? `
+          <div class="drawer-section">
+            <h3>Preserved competing claims (${p.conflicts.length})</h3>
+            <ul class="source-list">
+              ${p.conflicts.map((c) => `
+                <li class="source-item">
+                  <div class="source-item-top" translate="no">
+                    <span>Field: ${esc(c.field)}</span>
+                    <span>·</span>
+                    <span>Selected: ${esc(c.selected)}</span>
+                  </div>
+                  <div class="gate-copy" style="margin-top:4px">
+                    Competing: ${c.competing.map((x) => `${esc(x.value)} (${esc(x.publisher)})`).join(" · ")}
+                  </div>
+                </li>
+              `).join("")}
+            </ul>
+          </div>
+        ` : "";
+
+        const sourcesBlock = `
+          <div class="drawer-section">
+            <h3>Archived sources (${p.sources.length})</h3>
+            <ul class="source-list">
+              ${p.sources.map((s) => {
+                const href = safeHref(s.url);
+                const titleHtml = href
+                  ? `<a class="source-title" href="${esc(href)}" target="_blank" rel="noopener noreferrer">${esc(s.title)}</a>`
+                  : `<span class="source-title" style="text-decoration:none">${esc(s.title)}</span>`;
+                return `
+                  <li class="source-item">
+                    <div class="source-item-top">
+                      ${s.is_primary ? '<span class="primary-tag">Primary</span>' : ""}
+                      <span>${esc(s.publisher)}</span>
+                      ${s.published_at ? `<span>· ${esc(s.published_at)}</span>` : ""}
+                      <span translate="no">· score ${esc(s.authority_score)}</span>
+                    </div>
+                    ${titleHtml}
+                    ${s.excerpt ? `<p class="source-excerpt">“${esc(s.excerpt)}”</p>` : ""}
+                  </li>
+                `;
+              }).join("")}
+            </ul>
+          </div>
+        `;
+
+        el.drawerBody.innerHTML = facts + noteBlock + relBlock + conflictBlock + sourcesBlock;
+        el.drawer.hidden = false;
+        el.backdrop.classList.add("open");
+        requestAnimationFrame(() => {
+          el.drawer.classList.add("open");
+          el.drawerClose.focus();
+        });
+      }
+
+      function closeDrawer() {
+        el.drawer.classList.remove("open");
+        el.backdrop.classList.remove("open");
+        setTimeout(() => {
+          if (!el.drawer.classList.contains("open")) el.drawer.hidden = true;
+        }, 220);
+        if (lastFocused && typeof lastFocused.focus === "function") {
+          lastFocused.focus();
+        }
+      }
+
+      function renderAll() {
+        syncUrl();
+        renderKpis();
+        renderLadder();
+        renderRegions();
+        renderTable();
+      }
+
+      document.querySelectorAll("[data-region-metric]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          state.regionMetric = btn.getAttribute("data-region-metric");
+          document.querySelectorAll("[data-region-metric]").forEach((other) => {
+            other.setAttribute("aria-pressed", String(other === btn));
+          });
+          renderRegions();
+        });
+      });
+
+      document.querySelectorAll("[data-stage]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          state.stage = btn.getAttribute("data-stage");
+          state.status = "all";
+          state.showAll = false;
+          renderAll();
+        });
+      });
+
+      el.searchInput.addEventListener("input", (event) => {
+        state.query = event.target.value;
+        state.showAll = false;
+        renderTable();
+        syncUrl();
+      });
+
+      el.regionSelect.addEventListener("change", (event) => {
+        state.region = event.target.value;
+        state.showAll = false;
+        renderAll();
+      });
+
+      el.conflictToggle.addEventListener("click", () => {
+        state.conflictsOnly = !state.conflictsOnly;
+        state.showAll = false;
+        renderAll();
+      });
+
+      el.resetBtn.addEventListener("click", () => {
+        state.stage = "all";
+        state.status = "all";
+        state.region = "all";
+        state.query = "";
+        state.conflictsOnly = false;
+        state.showAll = false;
+        el.searchInput.value = "";
+        el.regionSelect.value = "all";
+        renderAll();
+      });
+
+      el.loadMoreBtn.addEventListener("click", () => {
+        state.showAll = true;
+        renderTable();
+      });
+
+      function updateSortIndicators() {
+        document.querySelectorAll("[data-sort]").forEach((btn) => {
+          const field = btn.getAttribute("data-sort");
+          const th = btn.closest("th");
+          const ind = btn.querySelector(".sort-indicator");
+          if (!th || !ind) return;
+          if (state.sortBy === field) {
+            th.setAttribute("aria-sort", state.sortDir === "asc" ? "ascending" : "descending");
+            ind.textContent = state.sortDir === "asc" ? "↑" : "↓";
+          } else {
+            th.setAttribute("aria-sort", "none");
+            ind.textContent = "↕";
+          }
+        });
+      }
+
+      document.querySelectorAll("[data-sort]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const field = btn.getAttribute("data-sort");
+          if (state.sortBy === field) {
+            state.sortDir = state.sortDir === "desc" ? "asc" : "desc";
+          } else {
+            state.sortBy = field;
+            state.sortDir =
+              field === "canonical_name" || field === "operator_name" ? "asc" : "desc";
+          }
+          updateSortIndicators();
+          renderTable();
+        });
+      });
+
+      el.drawerClose.addEventListener("click", closeDrawer);
+      el.backdrop.addEventListener("click", closeDrawer);
+      document.addEventListener("keydown", (event) => {
+        if (event.key === "Escape" && !el.drawer.hidden) closeDrawer();
+      });
+
+      hydrateFromUrl();
+      populateRegionSelect();
+      renderGates();
+      renderAll();
+    })();
+  </script>
+</body>
+</html>

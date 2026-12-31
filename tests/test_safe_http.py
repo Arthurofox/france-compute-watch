@@ -144,3 +144,49 @@ def test_retry_after_delay_has_a_hard_cap(monkeypatch) -> None:
         == b"{}"
     )
     assert delays == [MAX_RETRY_DELAY_SECONDS]
+
+
+def test_request_bytes_adds_scoped_headers_without_allowing_transport_overrides(
+    monkeypatch,
+) -> None:
+    observed_headers: dict[str, str] = {}
+
+    def open_request(request, **_kwargs):
+        observed_headers.update(dict(request.header_items()))
+        return _FakeHttpResponse(b"{}", final_url="https://evidence.example/api")
+
+    monkeypatch.setattr("france_compute_watch.safe_http._open_request", open_request)
+
+    result = request_bytes(
+        "https://evidence.example/api",
+        allowed_hosts={"evidence.example"},
+        accept="application/json",
+        user_agent="FranceComputeWatch/test",
+        timeout=5,
+        max_bytes=8,
+        headers={"Authorization": "Bearer fictional-test-key"},
+    )
+
+    assert result == b"{}"
+    assert observed_headers["Authorization"] == "Bearer fictional-test-key"
+    with pytest.raises(SafeHttpError, match="reserved HTTP header"):
+        request_bytes(
+            "https://evidence.example/api",
+            allowed_hosts={"evidence.example"},
+            accept="application/json",
+            user_agent="FranceComputeWatch/test",
+            timeout=5,
+            max_bytes=8,
+            headers={"Host": "untrusted.example"},
+        )
+
+    with pytest.raises(SafeHttpError, match="Invalid or reserved HTTP header"):
+        request_bytes(
+            "https://evidence.example/api",
+            allowed_hosts={"evidence.example"},
+            accept="application/json",
+            user_agent="FranceComputeWatch/test",
+            timeout=5,
+            max_bytes=8,
+            headers={object(): "value"},  # type: ignore[dict-item]
+        )

@@ -27,6 +27,36 @@ The registry contains discovery endpoints, not proof that every endpoint current
 relevant project. A Google News item is only a lead; the original publisher must be preserved and
 scored independently.
 
+## Automated recurring source monitoring
+
+`fcw monitor` implements deterministic, zero-token change detection across enabled RSS and webpage
+entries in `data/config/source_registry.yaml` while preserving the quarantine boundary:
+
+```bash
+uv run fcw monitor registry-health --as-of 2026-12-31
+uv run fcw monitor run \
+  --priority-min 4 \
+  --previous-state data/discovery/state/monitor-previous.json \
+  --output data/discovery/state/monitor-run-TIMESTAMP.json \
+  --digest-output data/discovery/state/monitor-digest-TIMESTAMP.md
+```
+
+- **Registry health (`monitor registry-health`):** inspects enabled/disabled source counts and
+  alerts on overdue or upcoming `review_after` dates (such as annual MRAe index rollovers).
+- **Change detection (`monitor run`):** fetches each selected source through `safe_http` with a
+  strict single-host allowlist and 4 MB response ceiling, archives every raw payload under
+  `data/discovery/raw/monitor-...`, strips scripts/styles/whitespace to compute a stable
+  `normalized_sha256` on HTML pages, extracts regulatory and search-term-matched links, and
+  deduplicates RSS items by fingerprint against `--previous-state`.
+- **Resilience and immutability:** transient fetch errors on one source are recorded in `errors`
+  without aborting other sources, and prior baseline state is carried forward so no unseen change
+  is lost. Manifests and digests refuse overwrite collisions and never touch canonical tables.
+- **Scheduled GitHub Actions workflow (`.github/workflows/monitor.yml`):** runs twice weekly
+  (`cron: "0 6 * * 1,4"`, aligned to France's slow administrative permitting cadence) and supports
+  manual `workflow_dispatch`. It restores the previous run manifest from Actions cache, appends the
+  Markdown digest to `GITHUB_STEP_SUMMARY`, and uploads quarantine artifacts with read-only
+  repository permissions (`contents: read`).
+
 ## Public site inventory sweep
 
 PeeringDB, OpenStreetMap, Cerema EnRezo, and the DRIEAT Île-de-France inventory have deterministic
@@ -50,12 +80,72 @@ uv run fcw discover all
 uv run fcw import-candidates data/discovery/inbox/FILE.json --dry-run
 uv run fcw import-candidates data/discovery/inbox/FILE.json
 uv run fcw duplicates --threshold 45
+uv run fcw triage-candidates \
+  --prepare-only \
+  --output data/discovery/state/jev-triage-preview.json
 uv run fcw cluster-candidates --output reports/france_data_center_cluster_review.json
 uv run fcw review-candidates
 uv run fcw apply-candidate-reviews reports/candidate-review-decisions.json --dry-run
 uv run fcw apply-candidate-reviews reports/candidate-review-decisions.json
 uv run fcw export-candidates --output reports/france_data_center_candidates.csv
 ```
+
+## Jev shadow triage
+
+TypeSafe Jev can classify the source-specific candidate view before human review. First inspect an
+offline, deterministic request bundle:
+
+```bash
+uv run fcw triage-candidates \
+  --prepare-only \
+  --status new \
+  --limit 100 \
+  --output data/discovery/state/jev-triage-preview.json
+```
+
+For a live run, create a TypeSafe API key outside the repository, expose it only through the
+process environment, and select a new output path. On macOS, store the key in the login Keychain
+instead of a shell profile or project file. This prompts for the value without echoing it, and
+the value is never written to the repository:
+
+```bash
+printf 'Paste TypeSafe API key: ' >&2
+IFS= read -r -s fcw_typesafe_key
+printf '\n' >&2
+security add-generic-password -U \
+  -a "$USER" \
+  -s "france-compute-watch/TYPESAFE_API_KEY" \
+  -w "$fcw_typesafe_key"
+unset fcw_typesafe_key
+```
+
+Retrieve it only for the child process that performs the live run:
+
+```bash
+TYPESAFE_API_KEY="$(security find-generic-password \
+  -a "$USER" \
+  -s "france-compute-watch/TYPESAFE_API_KEY" \
+  -w)" uv run fcw triage-candidates \
+  --status new \
+  --limit 100 \
+  --output data/discovery/state/jev-triage-RUN_TIMESTAMP.json
+```
+
+Do not put the key in `.env`, a shell profile, command history, a test fixture, or an audit
+artifact. `.env` files are ignored as a defense in depth measure, but the application does not
+load them.
+
+The client calls only `https://api.typesafe.ai/v1/systemone`, uses the pinned
+`jev-1.13.0` model, bounds response size and retries, and validates the complete typed response.
+The key is never written to the audit. Each immutable schema-v1 audit retains the exact compact
+state, atomic question specification, input hash, model response, probabilities, and token usage.
+Candidate fields are untrusted evidence data, text fields are truncated before the API boundary,
+and raw snapshots are not sent.
+
+This stage is deliberately shadow-only. It does not change `review_status`, match hints, projects,
+sources, claims, or snapshots, and it cannot generate an applyable candidate-review manifest.
+Jev output is a prioritization signal for an analyst, not evidence and not a factual claim. Keep
+tests offline by mocking the TypeSafe boundary.
 
 EnRezo is a national consolidated lead inventory. Its upstream `source` and `confiance` fields are
 preserved in each raw candidate payload, but the layer may include community maps, directories,

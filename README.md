@@ -26,6 +26,8 @@ uv sync
 uv run fcw init
 uv run fcw sources validate
 uv run fcw sources list --enabled-only
+uv run fcw monitor registry-health
+uv run fcw monitor run --priority-min 4 --dry-run
 uv run fcw discover all
 uv run fcw satellite collect --help
 uv run fcw import-projects data/inbox/projects.csv --dry-run
@@ -75,6 +77,8 @@ uv run fcw import-candidates data/discovery/inbox/peeringdb-TIMESTAMP.json
 uv run fcw import-candidates data/discovery/inbox/openstreetmap-TIMESTAMP.json
 uv run fcw import-candidates data/discovery/inbox/official-operator-portfolios-TIMESTAMP.json
 uv run fcw duplicates --threshold 45
+uv run fcw triage-candidates --prepare-only \
+  --output data/discovery/state/jev-triage-preview.json
 uv run fcw cluster-candidates --output reports/france_data_center_cluster_review.json
 uv run fcw admin enrich-candidates \
   --inventory reports/france_data_center_cluster_review_with_public_inventories.json
@@ -99,6 +103,11 @@ uv run fcw export-candidates --output reports/france_data_center_candidates.csv
 Raw responses and normalized inbox files remain under `data/discovery/` and are ignored by Git.
 PeeringDB and OSM results are source records, not automatically verified operational sites. The
 review workflow never merges records or writes canonical claims automatically.
+
+Optional Jev triage is shadow-only. `--prepare-only` writes the exact request bundle without a key
+or network call. A live run reads `TYPESAFE_API_KEY` from the process environment and writes a new,
+non-overwritable audit file; it never changes candidate review state or canonical evidence. See
+[`docs/DISCOVERY_ENGINE.md`](docs/DISCOVERY_ENGINE.md#jev-shadow-triage).
 
 ### Satellite monitoring pilot
 
@@ -279,6 +288,8 @@ reporting uses only assertions active on the report date.
 ```bash
 uv run fcw export --format json --output reports/projects.json
 uv run fcw export --format csv --output reports/projects.csv
+uv run fcw export-summary --output reports/portfolio_summary.json
+uv run fcw build-dashboard --output dashboard/index.html
 uv run fcw export-relationships --format json --output reports/relationships.json
 uv run fcw export-relationships --format csv --output reports/relationships.csv
 uv run fcw report --output reports/france_compute_watch.md

@@ -45,6 +45,7 @@ from france_compute_watch.administrative.sitadel import (
     collect_sitadel,
 )
 from france_compute_watch.config import get_database_path
+from france_compute_watch.dashboard import write_dashboard_html
 from france_compute_watch.database import create_database_engine, initialize_database, session_scope
 from france_compute_watch.discovery.candidate_importer import (
     CandidateImportError,
@@ -63,7 +64,24 @@ from france_compute_watch.discovery.gap_queue import (
     GapQueueError,
     build_national_gap_queue_from_files,
 )
+from france_compute_watch.discovery.jev import (
+    JevClient,
+    JevError,
+    prepare_triage_batch,
+    triage_candidates,
+    write_audit_json,
+)
 from france_compute_watch.discovery.matching import candidate_pairs, refresh_project_matches
+from france_compute_watch.discovery.monitor import (
+    MONITOR_DEFAULT_METHODS,
+    MonitorError,
+    assess_registry_health,
+    build_monitor_digest_markdown,
+    load_previous_monitor_state,
+    run_source_monitor,
+    write_monitor_digest,
+    write_monitor_manifest,
+)
 from france_compute_watch.discovery.ovh import (
     DEFAULT_OVH_EVIDENCE_PACK,
     OvhEvidenceError,
@@ -98,7 +116,7 @@ from france_compute_watch.models import (
     Project,
     ProjectRelationshipType,
 )
-from france_compute_watch.reporting import write_markdown_report
+from france_compute_watch.reporting import write_markdown_report, write_portfolio_summary_json
 from france_compute_watch.repositories import (
     AmbiguousProjectIdError,
     AmbiguousSourceDocumentIdError,
@@ -121,6 +139,8 @@ from france_compute_watch.satellite import (
 )
 from france_compute_watch.source_registry import (
     DEFAULT_SOURCE_REGISTRY_PATH,
+    CollectionMethod,
+    DiscoveryCadence,
     SourceRegistryError,
     load_source_registry,
 )
@@ -142,10 +162,15 @@ admin_app = typer.Typer(
 satellite_app = typer.Typer(
     help="Discover free satellite observations into evidence quarantine.", no_args_is_help=True
 )
+monitor_app = typer.Typer(
+    help="Run recurring, quarantine-only source monitoring and registry health checks.",
+    no_args_is_help=True,
+)
 app.add_typer(sources_app, name="sources")
 app.add_typer(discover_app, name="discover")
 app.add_typer(admin_app, name="admin")
 app.add_typer(satellite_app, name="satellite")
+app.add_typer(monitor_app, name="monitor")
 
 
 def _spreadsheet_safe_record(record: dict[str, object]) -> dict[str, object]:
@@ -978,6 +1003,74 @@ def duplicates_command(
         )
 
 
+@app.command("triage-candidates")
+def triage_candidates_command(
+    output: Annotated[
+        Path, typer.Option("--output", help="New immutable Jev shadow-audit JSON file.")
+    ],
+    status: Annotated[
+        str, typer.Option(help="Candidate review status to triage.")
+    ] = CandidateReviewStatus.NEW.value,
+    limit: Annotated[int, typer.Option(min=1, max=10000)] = 100,
+    prepare_only: Annotated[
+        bool,
+        typer.Option(
+            "--prepare-only",
+            help="Write requests without an API key or network calls.",
+        ),
+    ] = False,
+    as_of: Annotated[
+        str | None,
+        typer.Option(
+            "--as-of",
+            help="Audit timestamp in ISO 8601; defaults to the current UTC time.",
+        ),
+    ] = None,
+) -> None:
+    """Classify quarantined candidates with Jev without changing database records."""
+    try:
+        selected_status = CandidateReviewStatus(status)
+    except ValueError as error:
+        error_console.print(f"Unknown candidate review status: {status}")
+        raise typer.Exit(code=2) from error
+    try:
+        generated_at = datetime.fromisoformat(as_of.replace("Z", "+00:00")) if as_of else None
+        if generated_at is not None and generated_at.tzinfo is None:
+            raise ValueError("timestamp must include a timezone")
+    except ValueError as error:
+        error_console.print(f"Invalid --as-of timestamp: {as_of}")
+        raise typer.Exit(code=2) from error
+
+    try:
+        if output.exists():
+            raise JevError(f"Jev audit already exists: {output}")
+        engine = _engine_with_schema()
+        with session_scope(engine) as session:
+            if prepare_only:
+                audit = prepare_triage_batch(
+                    session,
+                    status=selected_status,
+                    limit=limit,
+                    generated_at=generated_at,
+                )
+            else:
+                audit = triage_candidates(
+                    session,
+                    client=JevClient.from_environment(),
+                    status=selected_status,
+                    limit=limit,
+                    generated_at=generated_at,
+                )
+        write_audit_json(output, audit)
+    except JevError as error:
+        error_console.print(str(error))
+        raise typer.Exit(code=1) from error
+    console.print(
+        f"Wrote {len(audit['candidates'])} Jev shadow triage records to {output.resolve()}. "
+        "No canonical projects, claims, candidate reviews, or statuses were changed."
+    )
+
+
 @app.command("cluster-candidates")
 def cluster_candidates_command(
     output: Annotated[
@@ -1799,6 +1892,211 @@ def resolved_project_record_keys() -> tuple[str, ...]:
         "announced_total_mw_conflict",
         "estimated_it_mw_conflict",
         "has_conflict",
+    )
+
+
+@monitor_app.command("registry-health")
+def monitor_registry_health_command(
+    registry_path: Annotated[
+        Path,
+        typer.Option("--registry", help="Path to the discovery source registry YAML."),
+    ] = DEFAULT_SOURCE_REGISTRY_PATH,
+    as_of: Annotated[
+        str | None,
+        typer.Option("--as-of", help="Reference date (YYYY-MM-DD); defaults to today UTC."),
+    ] = None,
+    warn_days: Annotated[
+        int,
+        typer.Option("--warn-days", min=0, help="Warn when review_after is within this many days."),
+    ] = 30,
+    output_format: Annotated[
+        str,
+        typer.Option("--format", help="Output format: table or json."),
+    ] = "table",
+) -> None:
+    """Check source registry coverage and overdue or upcoming review_after dates."""
+    normalized_format = output_format.casefold()
+    if normalized_format not in {"table", "json"}:
+        error_console.print("Output format must be 'table' or 'json'.")
+        raise typer.Exit(code=2)
+    try:
+        reference_date = date.fromisoformat(as_of) if as_of else None
+    except ValueError as error:
+        error_console.print(f"Invalid --as-of date: {as_of}")
+        raise typer.Exit(code=2) from error
+    try:
+        registry = load_source_registry(registry_path)
+        health = assess_registry_health(registry, as_of=reference_date, warn_days=warn_days)
+    except (SourceRegistryError, MonitorError) as error:
+        error_console.print(str(error))
+        raise typer.Exit(code=1) from error
+
+    if normalized_format == "json":
+        console.print(json.dumps(health, indent=2, ensure_ascii=False))
+        return
+
+    table = Table(title=f"Registry health (v{health['registry_version']} as of {health['as_of']})")
+    table.add_column("Metric")
+    table.add_column("Value", justify="right")
+    table.add_row("Total sources", str(health["total_sources"]))
+    table.add_row("Enabled sources", str(health["enabled_sources"]))
+    table.add_row("Disabled sources", str(health["disabled_sources"]))
+    table.add_row("Overdue review_after", str(len(health["overdue_review"])))
+    table.add_row(f"Due within {warn_days} days", str(len(health["due_soon_review"])))
+    console.print(table)
+    for item in health["overdue_review"]:
+        error_console.print(
+            f"OVERDUE: {item['id']} (review_after {item['review_after']}, "
+            f"{abs(item['days_remaining'])}d overdue)"
+        )
+    for item in health["due_soon_review"]:
+        console.print(
+            f"DUE SOON: {item['id']} (review_after {item['review_after']}, "
+            f"{item['days_remaining']}d remaining)"
+        )
+
+
+@monitor_app.command("run")
+def monitor_run_command(
+    registry_path: Annotated[
+        Path,
+        typer.Option("--registry", help="Path to the discovery source registry YAML."),
+    ] = DEFAULT_SOURCE_REGISTRY_PATH,
+    output_root: Annotated[
+        Path,
+        typer.Option(help="Quarantine root containing raw/ and state/ directories."),
+    ] = Path("data/discovery"),
+    cadence: Annotated[
+        str | None,
+        typer.Option("--cadence", help="Filter by cadence: daily, weekly, or monthly."),
+    ] = None,
+    priority_min: Annotated[
+        int,
+        typer.Option("--priority-min", min=1, max=5, help="Minimum source priority (1-5)."),
+    ] = 1,
+    method: Annotated[
+        list[str] | None,
+        typer.Option("--method", help="Collection method filter (rss, webpage). Repeatable."),
+    ] = None,
+    source_id: Annotated[
+        list[str] | None,
+        typer.Option("--source-id", help="Specific source id to monitor. Repeatable."),
+    ] = None,
+    previous_state: Annotated[
+        Path | None,
+        typer.Option("--previous-state", help="Prior monitor manifest JSON for diffing."),
+    ] = None,
+    output: Annotated[
+        Path | None,
+        typer.Option("--output", help="Destination path for the immutable monitor manifest JSON."),
+    ] = None,
+    digest_output: Annotated[
+        Path | None,
+        typer.Option("--digest-output", help="Optional destination path for the Markdown digest."),
+    ] = None,
+    as_of: Annotated[
+        str | None,
+        typer.Option("--as-of", help="Explicit UTC ISO-8601 timestamp for reproducible runs."),
+    ] = None,
+    dry_run: Annotated[
+        bool,
+        typer.Option("--dry-run", help="Plan monitored sources without performing network calls."),
+    ] = False,
+) -> None:
+    """Poll enabled registry sources into quarantine and report only verified changes."""
+    try:
+        selected_cadence = DiscoveryCadence(cadence) if cadence else None
+    except ValueError as error:
+        error_console.print(f"Unknown cadence: {cadence}")
+        raise typer.Exit(code=2) from error
+    try:
+        selected_methods = (
+            tuple(CollectionMethod(item) for item in method) if method else MONITOR_DEFAULT_METHODS
+        )
+    except ValueError as error:
+        error_console.print(f"Unknown collection method: {error}")
+        raise typer.Exit(code=2) from error
+    try:
+        generated_at = datetime.fromisoformat(as_of.replace("Z", "+00:00")) if as_of else None
+        if generated_at is not None and generated_at.tzinfo is None:
+            raise ValueError("timestamp must include a timezone")
+    except ValueError as error:
+        error_console.print(f"Invalid --as-of timestamp: {as_of}")
+        raise typer.Exit(code=2) from error
+
+    try:
+        registry = load_source_registry(registry_path)
+        baseline = load_previous_monitor_state(previous_state) if previous_state else None
+        timestamp = (generated_at or datetime.now(UTC)).astimezone(UTC)
+        stamp = timestamp.strftime("%Y%m%dT%H%M%SZ")
+        manifest_path = output or (output_root / "state" / f"monitor-run-{stamp}.json")
+        if manifest_path.exists():
+            raise MonitorError(f"Monitor manifest already exists: {manifest_path}")
+        if digest_output is not None and digest_output.exists():
+            raise MonitorError(f"Monitor digest already exists: {digest_output}")
+
+        manifest = run_source_monitor(
+            registry,
+            output_root=output_root,
+            cadence=selected_cadence,
+            priority_min=priority_min,
+            methods=selected_methods,
+            source_ids=tuple(source_id) if source_id else None,
+            previous_state=baseline,
+            generated_at=timestamp,
+            dry_run=dry_run,
+        )
+        write_monitor_manifest(manifest_path, manifest)
+        if digest_output is not None:
+            write_monitor_digest(digest_output, build_monitor_digest_markdown(manifest))
+    except (SourceRegistryError, MonitorError) as error:
+        error_console.print(str(error))
+        raise typer.Exit(code=1) from error
+
+    summary = manifest["summary"]
+    console.print(
+        f"Monitor run complete: {summary['sources_checked']}/{summary['sources_selected']} "
+        f"checked, {summary['sources_changed']} changed, {summary['sources_failed']} failed, "
+        f"{summary['new_rss_items']} new RSS leads, "
+        f"{summary['new_matching_links']} new matching links."
+    )
+    console.print(f"Manifest written to {manifest_path.resolve()}")
+    if digest_output is not None:
+        console.print(f"Digest written to {digest_output.resolve()}")
+    console.print("No canonical project, source, or claim was changed.")
+
+
+@app.command("export-summary")
+def export_summary_command(
+    output: Annotated[
+        Path, typer.Option("--output", help="Portfolio summary JSON destination.")
+    ] = Path("reports/portfolio_summary.json"),
+) -> None:
+    """Export a scope-aware portfolio funnel and regulatory-friction JSON summary."""
+    engine = _engine_with_schema()
+    with session_scope(engine) as session:
+        projects = list(load_all_projects_with_evidence(session))
+        summary = write_portfolio_summary_json(projects, output)
+    console.print(
+        f"Exported portfolio summary for {summary['totals']['projects']} projects "
+        f"to {output.resolve()}"
+    )
+
+
+@app.command("build-dashboard")
+def build_dashboard_command(
+    output: Annotated[
+        Path, typer.Option("--output", help="Static HTML dashboard destination.")
+    ] = Path("dashboard/index.html"),
+) -> None:
+    """Build the self-contained Kroalist editorial dashboard HTML from canonical evidence."""
+    engine = _engine_with_schema()
+    with session_scope(engine) as session:
+        projects = list(load_all_projects_with_evidence(session))
+        payload = write_dashboard_html(projects, output)
+    console.print(
+        f"Built static dashboard for {payload['summary']['totals']['projects']} projects "
+        f"at {output.resolve()}"
     )
 
 
