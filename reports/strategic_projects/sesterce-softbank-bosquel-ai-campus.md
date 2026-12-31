@@ -243,3 +243,22 @@ Monitoring conclusion: `planning` remains supported; no qualifying status change
   interview; not used as authoritative permit or works evidence.
 - [Mediacités, 2026-06-19](https://www.mediacites.fr/enquete/lille/2026/06/19/data-center-a-10-milliards-au-bosquel-pres-damiens-derriere-lannonce-spectaculaire-des-petits-arrangements-et-des-doutes/)
   — local chronology and EUR 10 billion lead; explicitly describes the project as still to be realized.
+
+## Monitoring addendum — 2026-08-24
+
+CC2SO acts, Somme administrative and ICPE registers, RTE, SITADEL, company records, SoftBank, and
+Sesterce were rechecked. No final construction lease, permit or environmental filing, public
+project-specific RTE instrument, or physical works were located. The campus remains `planning`.
+
+## Monitoring addendum — 2026-12-31
+
+- **CNDP prior consultation completed (2026-11-02 to 2026-12-18):** Under CNDP-appointed guarantors
+  Jean-Michel Stievenard and Jean-Raymond Wattiez,
+  [*Le Bosquel AI Factory*](https://www.debatpublic.fr/le-bosquel-ai-factory-centre-de-calcul-et-son-raccordement-electrique-sur-la-commune-de-le-bosquel)
+  ([consultation portal](https://www.site-ia-bosquel.fr/fr/)) formally documented the project as
+  co-led by *Silver Bands France Computcenter Bosquel* (*AI Factory Bosquel*, SoftBank Group +
+  Sesterce JV) and RTE.
+- **Updated primary scope:** 64 hectares across two phases — Tranche 1 (47 ha, 8–10 pods, 920 MW)
+  and Tranche 2 (17 ha, 4–6 pods, 460 MW) for up to **1.4 GW electrical capacity** and EUR 15–20B
+  investment. Guarantors' report is due **2027-01-18**. Prior consultation does not grant permits;
+  the campus remains `planning`.

@@ -77,3 +77,21 @@ Consultation launch/conclusion, land closing, permit/environmental filing or gra
 - [Multinationals Observatory, 2026-03-10](https://multinationales.org/en/investigations/behind-the-data-center-boom-in-france/google-in-chateauroux-the-inside-story-of-a-massive-data-center-project) — secondary investigative lead; not used alone for status/capacity.
 
 Negative-search last checked 2026-07-15: no final land/investment decision, permit, inquiry, MW capacity, or works evidence located.
+
+## Monitoring addendum — 2026-08-24
+
+The [CNDP project page](https://www.debatpublic.fr/data-center-ozans-chateauroux-de-google-et-son-raccordement-electrique-8996)
+still marks the prior consultation as forthcoming. RTE's September–November Eguzon–Marmagne
+consultation is an independent grid project and does not advance the Google campus. No final land
+or investment decision, permit, data-center capacity, or works were located. Status remains
+`planning`.
+
+## Monitoring addendum — 2026-12-31
+
+- **CNDP prior consultation active (2026-11-02 to 2027-01-10):** The official
+  [Ozans consultation portal](https://www.concertation-centrededonnees-ozans.fr/fr/) confirms active
+  public consultation for Google's *Tricolore Computing* / *Violet Computing* campus and RTE grid
+  connection, with the closing public meeting scheduled for **2027-01-08**.
+- **Separate Villedieu-sur-Indre mirror-site lead halted:** In early December 2026, Google informed
+  the mayor of Villedieu-sur-Indre that it was stopping studies for a separate exploratory mirror
+  site there; that lead is kept strictly separate from Ozans–Châteauroux. Ozans remains `planning`.

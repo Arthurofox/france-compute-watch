@@ -1,0 +1,283 @@
+{
+  "schema_version": 1,
+  "generated_at": "2026-12-31T16:42:40.195093+00:00",
+  "totals": {
+    "projects": 106,
+    "claims": 2023,
+    "sources": 194,
+    "primary_sources": 165,
+    "projects_with_unknown_it_power": 86,
+    "projects_with_conflicts": 36,
+    "projects_low_confidence": 0,
+    "projects_stale_over_90_days": 97
+  },
+  "scope_aware_capacity": {
+    "announced_it_mw": 2243.8,
+    "announced_it_excluded_projects": 1,
+    "announced_total_mw": 7256.0,
+    "announced_total_excluded_projects": 0,
+    "estimated_it_mw": 0,
+    "estimated_it_excluded_projects": 0,
+    "note": "IT load and total electrical capacity are tracked separately and never converted into one another. Unknown capacities are never treated as zero."
+  },
+  "regulatory_friction": {
+    "existing_operational_projects": 37,
+    "active_construction_projects": 12,
+    "pre_construction_pipeline_projects": 47,
+    "inactive_paused_or_cancelled_projects": 9,
+    "pre_construction_share_of_non_existing_percent": 69.1,
+    "attrition_share_of_non_existing_percent": 13.2
+  },
+  "pipeline_by_stage": {
+    "existing": {
+      "project_count": 37,
+      "share_percent": 34.9,
+      "scope_aware_announced_it_mw": 48.8,
+      "scope_aware_announced_total_mw": 370.0
+    },
+    "under_construction": {
+      "project_count": 12,
+      "share_percent": 11.3,
+      "scope_aware_announced_it_mw": 472.0,
+      "scope_aware_announced_total_mw": 336.0
+    },
+    "project": {
+      "project_count": 47,
+      "share_percent": 44.3,
+      "scope_aware_announced_it_mw": 1473.0,
+      "scope_aware_announced_total_mw": 6395.0
+    },
+    "inactive": {
+      "project_count": 9,
+      "share_percent": 8.5,
+      "scope_aware_announced_it_mw": 250.0,
+      "scope_aware_announced_total_mw": 155.0
+    },
+    "uncertain": {
+      "project_count": 1,
+      "share_percent": 0.9,
+      "scope_aware_announced_it_mw": 0,
+      "scope_aware_announced_total_mw": 0
+    }
+  },
+  "pipeline_by_status": {
+    "announced": {
+      "project_count": 8,
+      "share_percent": 7.5,
+      "scope_aware_announced_it_mw": 0,
+      "scope_aware_announced_total_mw": 300.0
+    },
+    "planning": {
+      "project_count": 24,
+      "share_percent": 22.6,
+      "scope_aware_announced_it_mw": 378.0,
+      "scope_aware_announced_total_mw": 4443.0
+    },
+    "permitted": {
+      "project_count": 13,
+      "share_percent": 12.3,
+      "scope_aware_announced_it_mw": 1295.0,
+      "scope_aware_announced_total_mw": 1652.0
+    },
+    "site_preparation": {
+      "project_count": 2,
+      "share_percent": 1.9,
+      "scope_aware_announced_it_mw": 0,
+      "scope_aware_announced_total_mw": 0
+    },
+    "under_construction": {
+      "project_count": 12,
+      "share_percent": 11.3,
+      "scope_aware_announced_it_mw": 472.0,
+      "scope_aware_announced_total_mw": 336.0
+    },
+    "operational": {
+      "project_count": 37,
+      "share_percent": 34.9,
+      "scope_aware_announced_it_mw": 48.8,
+      "scope_aware_announced_total_mw": 370.0
+    },
+    "paused": {
+      "project_count": 4,
+      "share_percent": 3.8,
+      "scope_aware_announced_it_mw": 0,
+      "scope_aware_announced_total_mw": 155.0
+    },
+    "cancelled": {
+      "project_count": 5,
+      "share_percent": 4.7,
+      "scope_aware_announced_it_mw": 250.0,
+      "scope_aware_announced_total_mw": 0
+    },
+    "unknown": {
+      "project_count": 1,
+      "share_percent": 0.9,
+      "scope_aware_announced_it_mw": 0,
+      "scope_aware_announced_total_mw": 0
+    }
+  },
+  "regional_distribution": [
+    {
+      "region": "Île-de-France",
+      "project_count": 48,
+      "existing_count": 9,
+      "under_construction_count": 9,
+      "pipeline_project_count": 27,
+      "inactive_count": 3,
+      "scope_aware_announced_it_mw": 1921.8,
+      "scope_aware_announced_total_mw": 3052.0
+    },
+    {
+      "region": "Unspecified / National",
+      "project_count": 30,
+      "existing_count": 26,
+      "under_construction_count": 0,
+      "pipeline_project_count": 3,
+      "inactive_count": 0,
+      "scope_aware_announced_it_mw": 0,
+      "scope_aware_announced_total_mw": 0
+    },
+    {
+      "region": "Hauts-de-France",
+      "project_count": 8,
+      "existing_count": 0,
+      "under_construction_count": 1,
+      "pipeline_project_count": 4,
+      "inactive_count": 3,
+      "scope_aware_announced_it_mw": 0,
+      "scope_aware_announced_total_mw": 2740.0
+    },
+    {
+      "region": "Auvergne-Rhône-Alpes",
+      "project_count": 5,
+      "existing_count": 2,
+      "under_construction_count": 0,
+      "pipeline_project_count": 2,
+      "inactive_count": 1,
+      "scope_aware_announced_it_mw": 0,
+      "scope_aware_announced_total_mw": 103.0
+    },
+    {
+      "region": "Provence-Alpes-Côte d'Azur",
+      "project_count": 5,
+      "existing_count": 0,
+      "under_construction_count": 2,
+      "pipeline_project_count": 3,
+      "inactive_count": 0,
+      "scope_aware_announced_it_mw": 72.0,
+      "scope_aware_announced_total_mw": 146.0
+    },
+    {
+      "region": "Grand Est",
+      "project_count": 4,
+      "existing_count": 0,
+      "under_construction_count": 0,
+      "pipeline_project_count": 4,
+      "inactive_count": 0,
+      "scope_aware_announced_it_mw": 0,
+      "scope_aware_announced_total_mw": 700.0
+    },
+    {
+      "region": "Nouvelle-Aquitaine",
+      "project_count": 2,
+      "existing_count": 0,
+      "under_construction_count": 0,
+      "pipeline_project_count": 1,
+      "inactive_count": 1,
+      "scope_aware_announced_it_mw": 250.0,
+      "scope_aware_announced_total_mw": 400.0
+    },
+    {
+      "region": "Bourgogne-Franche-Comté",
+      "project_count": 1,
+      "existing_count": 0,
+      "under_construction_count": 0,
+      "pipeline_project_count": 1,
+      "inactive_count": 0,
+      "scope_aware_announced_it_mw": 0,
+      "scope_aware_announced_total_mw": 40.0
+    },
+    {
+      "region": "Bretagne",
+      "project_count": 1,
+      "existing_count": 0,
+      "under_construction_count": 0,
+      "pipeline_project_count": 0,
+      "inactive_count": 1,
+      "scope_aware_announced_it_mw": 0,
+      "scope_aware_announced_total_mw": 0
+    },
+    {
+      "region": "Centre-Val de Loire",
+      "project_count": 1,
+      "existing_count": 0,
+      "under_construction_count": 0,
+      "pipeline_project_count": 1,
+      "inactive_count": 0,
+      "scope_aware_announced_it_mw": 0,
+      "scope_aware_announced_total_mw": 0
+    },
+    {
+      "region": "Pays de la Loire",
+      "project_count": 1,
+      "existing_count": 0,
+      "under_construction_count": 0,
+      "pipeline_project_count": 1,
+      "inactive_count": 0,
+      "scope_aware_announced_it_mw": 0,
+      "scope_aware_announced_total_mw": 75.0
+    }
+  ],
+  "operator_counts": {
+    "Amazon Data Services France": 2,
+    "Amazon Web Services": 1,
+    "BLUE": 1,
+    "CELESTE": 1,
+    "Campus AI": 3,
+    "Campus AI SPV1": 1,
+    "Campus AI SPV2": 1,
+    "Campus AI SPV4": 1,
+    "CloudHQ": 1,
+    "Colt Data Centre Services": 5,
+    "CyrusOne": 1,
+    "DATA4": 3,
+    "DTiX": 2,
+    "DataOne": 2,
+    "Datacampus": 1,
+    "Datavest Capital": 1,
+    "Digital Realty": 12,
+    "EQUADEX": 1,
+    "Eclairion": 4,
+    "Equinix": 8,
+    "European Union Agency for the Space Programme": 1,
+    "Fluidstack": 1,
+    "GazelEnergie": 1,
+    "Google": 1,
+    "Icade": 1,
+    "Maxnod": 1,
+    "Microsoft": 7,
+    "Mistral AI": 3,
+    "NFU Digital": 1,
+    "NTT Global Data Centers": 1,
+    "Nautile": 1,
+    "Nebius Group": 1,
+    "OPCORE": 1,
+    "OVHcloud": 1,
+    "OpCore": 1,
+    "Orange": 1,
+    "Penta Infra": 2,
+    "RUBIX DATACENTER": 1,
+    "SNC Data Hills": 1,
+    "Segro France": 2,
+    "Sesterce": 2,
+    "SoftBank Group": 3,
+    "Somme Numérique": 1,
+    "Telehouse": 6,
+    "Thésée DataCenter": 1,
+    "TotaLinuX": 1,
+    "UltraEdge": 2,
+    "Unknown": 6,
+    "Vantage Data Centers": 1,
+    "evroc": 1
+  }
+}

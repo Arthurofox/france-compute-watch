@@ -74,3 +74,11 @@ End-user agreement/project launch, exact site disclosure, permit/environmental f
 - [Altarea Q1 2026 financial information, 2026-04-28](https://www.altarea.com/wp-content/uploads/publications-financieres/Altarea-Information-financiere-trimestrielle-au-31-mars-2026-28-04-2026-17h45.pdf) — four pages fully inspected; land, grid semantics, alias, and launch condition.
 
 Negative-search last checked 2026-07-15: no exact municipality, permit, environmental record, end-user signature, or works evidence located.
+
+## Monitoring addendum — 2026-08-24
+
+Altarea's 29 July half-year results narrow Project Citadel to north of Bordeaux while repeating
+Altarea-owned land, a 400 MW connection authorization, and launch conditional on an end-user
+agreement. Gauriaguet/Peujard remains an unconfirmed identity hypothesis; nearby logistics works
+are not data-center construction. No permit, end-user, IT capacity, or project works were located.
+Status remains `planning`.

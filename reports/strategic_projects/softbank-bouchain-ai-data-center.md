@@ -153,3 +153,10 @@ Recommended cadence: retain P0 and review every two weeks, with an event-driven 
   data-center project.
 
 Monitoring conclusion: `planning` remains supported; no qualifying status change was found.
+
+## Monitoring addendum — 2026-08-24
+
+SoftBank's 6 August investor Q&A still withholds the France investment breakdown and confirms no
+Bouchain due-diligence close, preliminary or final lease, SPV, permit, grid instrument, or works.
+EDF, Nord ICPE, MRAe, RTE, municipal, and company registers were rechecked. Power-plant tests and
+legacy deconstruction remain separate activities. Status remains `planning`.

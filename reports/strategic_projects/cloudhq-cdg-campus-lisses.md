@@ -81,3 +81,10 @@ Building 2 civil/fit-out evidence refines phase tracking; documented commissioni
 - [CloudHQ CDG campus](https://cloudhq.com/campus/cdg-campus) — current operator IT/availability specification.
 
 Negative-search last checked 2026-07-15: no authoritative proof that building 2 is commissioned or that the entire campus is operational.
+
+## Monitoring addendum — 2026-08-24
+
+The [DRIEAT/Géorisques inspection of 2025-12-10](https://www.georisques.gouv.fr/webappReport/ws/installations/inspection/rO5meU7ZRBl3wSMON8yUSyaMrduZt7fn)
+confirms progressive operation of some server rooms while campus construction remained underway.
+It narrows the earlier inauguration wording: neither CDG1 nor the full two-building campus is
+proven fully operational. The campus remains `under_construction` with partial operation.

@@ -75,3 +75,11 @@ An executed lease/sale, planning filing, environmental dossier, RTE connection i
 - [Schneider Electric, 2026-05-30](https://www.se.com/fr/fr/about-us/newsroom/news/press-releases/Schneider-Electric-partenaire-technologique-et-industriel-strat%C3%A9gique-du-projet-d%E2%80%99investissement-de-SoftBank-pour-acc%C3%A9l%C3%A9rer-les-infrastructures-d%E2%80%99intelligence-artificielle-en-France-6a1b2cdded5d7c21ae0f3dbc) — primary partnership evidence; industrial activity kept separate.
 
 Negative-search last checked 2026-07-15: no project-specific permit, inquiry, grid, land, or works record located in the layers listed above.
+
+## Monitoring addendum — 2026-08-24
+
+No Loon-Plage parcel, SPV, title, allocation, permit, inquiry, or works were located. A separate
+[Dunkerque-Port AMI](https://www.dunkerque-port.fr/ami-mis/) entered a shortlist phase on 17 August;
+RTE places its 700 MW pre-reserved ZGI site in Bourbourg. No source names SoftBank or links this
+process to Loon-Plage. The lead remains separate pending a named winner and occupation title;
+Loon-Plage remains `planning`.

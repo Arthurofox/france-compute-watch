@@ -79,3 +79,11 @@ B/C grants and works refine phase status; building A commissioning does not make
 - [LCP Data Village Paris-Essonne](https://www.logisticscapitalpartners.com/projects/data-village-paris-essonne/) — developer remediation and 125 MW/utility envelope; kept separate from NTT specification.
 
 Negative-search last checked 2026-07-15: no final B/C authorization or authoritative building A commissioning record located.
+
+## Monitoring addendum — 2026-08-24
+
+The Essonne prefect granted the phase-two environmental authorization on 2025-10-16 for the
+three-building campus. This supports the environmental-permit gate for BAT-B and BAT-C, but their
+municipal permit decisions and physical starts remain unverified. NTT still presents availability
+in future tense for end-2027, so BAT-A is not promoted to operational. The campus remains
+`under_construction`. Source: [Essonne decision page](https://www.essonne.gouv.fr/Publications/Participation-du-public-par-voie-electronique/LE-COUDRAY-MONTCEAUX-CORBEIL-ESSONNES-Ste-LCP-FR-DC1).

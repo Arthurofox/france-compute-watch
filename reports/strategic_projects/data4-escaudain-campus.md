@@ -74,3 +74,11 @@ Published land agreement, permit/environmental filing, RTE instrument, granted a
 - [DATA4, 2026-06-12](https://www.data4group.com/en/news-data4/in-northern-france-data4-launches-its-largest-data-center-campus-to-support-europes-ai-growth) — primary selection, feasibility, site, four-building, 700 MW, and EUR 5bn evidence; downloadable three-page release fully inspected.
 
 Negative-search last checked 2026-07-15: no administrative, grid, land-transfer, or construction record located.
+
+## Monitoring addendum — 2026-08-24
+
+No permit, final grid instrument, land transfer, or directly evidenced preliminary works were
+located. The [Porte du Hainaut project page](https://www.agglo-porteduhainaut.fr/campus-data-centers/)
+backfills 700 MW as gross capacity, first service from 2030, and approximately EUR 5 billion at
+site scope. Broader EUR 10 billion wording is treated as programme-level and is not assigned wholly
+to Escaudain. Status remains `planning`.

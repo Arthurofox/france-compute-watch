@@ -82,3 +82,23 @@ Commission conclusions, final m2A PLU decision, permit grants, environmental aut
 - [Inquiry register](https://www.registre-numerique.fr/centre-donnee-petitlandau-hombourg) — dossier index.
 
 Negative-search last checked 2026-07-15: no report/conclusions, permit grant, environmental order, or final PLU decision located.
+
+## Monitoring addendum — 2026-08-24
+
+[m2A deliberation 2026/161C](https://www.m2a.fr/wp-content/uploads/2026/06/2026_06_22_99_DE-2026-161C.pdf)
+records a favourable consultative opinion, the environmental-authorization and two building-permit
+applications, three technical units, approximately 36 hectares, and approximately EUR 2 billion
+of site investment. The opinion is not an authorization. No inquiry conclusions, final PLU
+decision, permit grant, environmental order, or works were located. Status remains `planning`.
+
+## Monitoring addendum — 2026-12-31
+
+- **Environmental authorization granted (2026-10-15):** The Prefect of Haut-Rhin signed the
+  environmental authorization for *Microsoft 1985 France Sàrl* on 2026-10-15 (published
+  2026-10-16; [Haut-Rhin Prefecture](https://www.haut-rhin.gouv.fr/publications/consultation-du-public-et-installations-classees/decisions/2026-10-15-societe-microsoft-1985-sarl-petit-landau-et-hombourg-autorisation-environnementale)).
+  Status advances from `planning` to **`permitted`**.
+- **Judicial appeals filed (2026-12-14):** Alsace Nature and Confédération paysanne filed two
+  appeals before the Cour administrative d'appel de Nancy challenging the 2026-10-15 environmental
+  authorization and m2A's 2026-10-12 PLU modification ([Batiweb, 2026-12-15](https://www.batiweb.com/actualites/construction/data-center-microsoft-mulhouse-recours-49772)).
+  Appeals are tracked as active legal friction and do not revoke `permitted` status unless a court
+  suspends or annuls the authorization.

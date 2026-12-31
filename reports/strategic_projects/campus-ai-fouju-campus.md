@@ -149,3 +149,28 @@ unresolved.
 
 Monitoring conclusion: the campus and DC1/DC2/DC4 advance to `permitted`. Phase 1 remains
 `site_preparation`; no `under_construction` transition is supported.
+
+## Monitoring addendum — 2026-08-24
+
+The [CCBRC project page](https://www.briedesrivieresetchateaux.fr/les-grands-projets/projet-campus-ia/)
+now publishes a schedule extending archaeology through October 2026, targeting Phase 1 works for
+September 2026, and estimating early-2028 delivery. These are future schedule statements, not
+construction evidence. No granted division building permit or project-specific data-center civil
+works were located. Statuses remain unchanged.
+
+## Monitoring addendum — 2026-12-31
+
+- **Phase 1 building permit granted (2026-08-28):** The September 2026
+  [CCBRC project schedule PDF](https://www.briedesrivieresetchateaux.fr/wp-content/uploads/2026/09/Calendrier_du_projet_Campus_IA_.pdf)
+  records *"28 août 2026 : Obtention du Permis de Construire Valant Division de la phase 1"* and
+  *"Septembre 2026 : Début des travaux phase 1"*.
+- **Phase 2 (DC3/DC5) MRAe opinion and capacity revision (2026-12-23):**
+  [Avis délibéré n° 025516/AP et 025747/AP](https://gatew-evaluation-environnementale.developpement-durable.gouv.fr/api/Attachment/PublishedDownload?ctsFileId=530115)
+  reviews the updated October 2026 EIA for Sector 2 (**DC3 and DC5**), raising full-campus IT
+  capacity from 848 MW IT to **944 MW IT** (DC3 doubled from 96 to 192 MW IT) and total electrical
+  capacity from 1,282 MW to **1,402 MW** (~10.21 TWh/year at full load across ~89.6 ha). It also
+  confirms Sector 1 earthworks and site servicing (*terrassement et viabilisation*) began at the
+  end of August 2026.
+- **Status boundary:** Campus remains `permitted` (now resolving **944 MW IT** / **1,402 MW total**
+  with earlier figures retained as competing claims). Phase 1 remains `site_preparation` until
+  direct evidence confirms vertical data-center structural construction.

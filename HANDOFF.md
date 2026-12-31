@@ -1,14 +1,21 @@
 # France Compute Watch Handoff
 
-Handoff refreshed: 2026-08-06.
+Handoff refreshed: 2026-12-31.
 
 ## Current objective
 
 The repository has a working evidence-first local database, national discovery queue,
-administrative evidence pipeline, strategic-project research corpus, and a quarantine-only
-Sentinel-2 pilot. The P0 monitoring queue was refreshed through 2026-08-06. The next research
-session should follow the documented evidence triggers rather than repeat the national discovery
-sweep.
+administrative evidence pipeline, strategic-project research corpus, shadow-only Jev triage,
+quarantine-only Sentinel-2 pilot, and automated recurring source monitoring (`fcw monitor` +
+twice-weekly `.github/workflows/monitor.yml`).
+
+The 2026-12-31 refresh updated all P0/P1 triggers and major strategic dossiers through year-end
+2026: Microsoft Petit-Landau–Hombourg advanced to `permitted` (2026-10-15 prefectural
+environmental authorization, with CAA Nancy appeals filed 2026-12-14), BXIA Bordeaux-Lac moved to
+`cancelled` (September 2026 municipal land refusal), Campus AI Fouju Phase 1 obtained its
+divisional building permit (2026-08-28) and began Sector 1 earthworks/site servicing while MRAe's
+2026-12-23 Phase 2 (DC3/DC5) opinion revised campus capacity to 944 MW IT / 1,402 MW electrical,
+and both SoftBank–Sesterce Bosquel and Google Ozans–Châteauroux entered CNDP prior consultations.
 
 No status should change merely because a review date or announced target date has passed. Every
 factual update still requires a source-backed claim and explicit scope review.
@@ -18,15 +25,19 @@ factual update still requires a source-backed claim and explicit scope review.
 - Repository: `https://github.com/Arthurofox/france-compute-watch`
 - Visibility: private
 - Default branch: `main`
-- Published `main` at this handoff: `976181f`
-- Local database snapshot: 104 projects, 177 sources, 1,832 claims, 135 aliases, 8 canonical
-  project relationships
+- Published `main` before the current refresh worktree: `2161048`
+- Local database snapshot: 106 projects, 194 sources (165 primary), 2,023 claims, 139 aliases,
+  8 canonical project relationships
+- Portfolio funnel (2026-12-31): 37 operational, 12 under construction, 47 in pre-construction
+  pipeline (69.1% of non-existing entries), 9 paused/cancelled (13.2% attrition), 1 unknown
+- Scope-aware known power: 2,243.8 MW announced IT (1 tenant excluded), 7,256 MW announced total
+  electrical (kept strictly separate from IT power)
 - Discovery queue: 1,212 candidates and 1,224 immutable candidate snapshots
 - Satellite observations in the canonical database: 0; the pilot remains in quarantine
-- Source registry: 32 registered sources, 30 enabled, version 3
+- Source registry: 39 registered sources, 37 enabled, version 4 (includes 7 P0/P1 regulatory pages)
 
-These counts describe the local snapshot after the 2026-08-06 P0 refresh, not a claim that the
-French market has been comprehensively refreshed through that date.
+These counts describe the local snapshot after the 2026-12-31 change-oriented portfolio refresh,
+not a claim that every French project has been exhaustively re-researched through that date.
 
 ## Implemented capabilities
 
@@ -64,12 +75,15 @@ French market has been comprehensively refreshed through that date.
 
 ## Current priorities
 
-1. **Review and publish the housekeeping worktree.** Keep the P0 evidence refresh, relationship
-   model, satellite pilot, network hardening, dependency updates, and documentation refresh as
-   reviewable commits before new feature work.
-2. **Extend relationship coverage cautiously.** Add links only where a source states the scope
+1. **Monitor the next evidence gates.** Fouju's building permit and targeted September works,
+   Dunkerque-Port's unnamed shortlist, Microsoft inquiry and authorization decisions, and the
+   Bosquel/Bouchain lease and grid chains are the highest-value triggers.
+2. **Resolve Dunkerque/Bourbourg identity before linking it.** RTE's 700 MW ZGI site is in
+   Bourbourg, while SoftBank announced Loon-Plage. Do not merge or create a relationship until a
+   primary source names the selected AMI candidate and site perimeter.
+3. **Extend relationship coverage cautiously.** Add links only where a source states the scope
    relation and review unresolved rollup policies before publishing aggregate figures.
-3. **Define manual promotion from administrative casefiles.** Preserve quarantine and require
+4. **Define manual promotion from administrative casefiles.** Preserve quarantine and require
    explicit claim mapping; never promote a casefile automatically.
 
 ## Critical evidence boundaries
