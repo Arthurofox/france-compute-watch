@@ -23,7 +23,7 @@ factual update still requires a source-backed claim and explicit scope review.
 ## Repository state
 
 - Repository: `https://github.com/Arthurofox/france-compute-watch`
-- Visibility: private
+- Visibility: public
 - Default branch: `main`
 - Published `main` before the current refresh worktree: `2161048`
 - Local database snapshot: 106 projects, 194 sources (165 primary), 2,023 claims, 139 aliases,

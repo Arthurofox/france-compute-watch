@@ -68,7 +68,7 @@
       "source_url": "https://apicarto.ign.fr/api/cadastre/parcelle?geom=%7B%22type%22%3A%22Point%22%2C%22coordinates%22%3A%5B7.0388718%2C43.6233474%5D%7D",
       "source_manifest_path": "data/administrative/inbox/api-carto-20260716T163637Z.json",
       "source_manifest_hash": "4a15ee21b012779dc46c6d46ed79c2f36a74b76e81ae2b56b05995a5f7dbdb43",
-      "raw_snapshot_path": "/Users/arthursavary/Desktop/Code_AI/france-compute-watch/data/administrative/raw/api-carto/20260716T163637Z/site-8e97b52e6fa5-1-cadastre_parcelle.json",
+      "raw_snapshot_path": "data/administrative/raw/api-carto/20260716T163637Z/site-8e97b52e6fa5-1-cadastre_parcelle.json",
       "raw_snapshot_hash": "2a476a06a004f5a0874388d845e4c771cc85af0562b697a354c6b16cc99ef511",
       "provenance_status": "verified",
       "associations": [
@@ -111,7 +111,7 @@
       "source_url": "https://apicarto.ign.fr/api/cadastre/parcelle?geom=%7B%22type%22%3A%22Point%22%2C%22coordinates%22%3A%5B7.0385494%2C43.6244014%5D%7D",
       "source_manifest_path": "data/administrative/inbox/api-carto-20260716T163637Z.json",
       "source_manifest_hash": "4a15ee21b012779dc46c6d46ed79c2f36a74b76e81ae2b56b05995a5f7dbdb43",
-      "raw_snapshot_path": "/Users/arthursavary/Desktop/Code_AI/france-compute-watch/data/administrative/raw/api-carto/20260716T163637Z/site-8e97b52e6fa5-3-cadastre_parcelle.json",
+      "raw_snapshot_path": "data/administrative/raw/api-carto/20260716T163637Z/site-8e97b52e6fa5-3-cadastre_parcelle.json",
       "raw_snapshot_hash": "267bb34bfe3a70eba22f23e69ea3773eb84417173e879feb73d5e12ba90b3561",
       "provenance_status": "verified",
       "associations": [
@@ -155,7 +155,7 @@
       "source_url": "https://apicarto.ign.fr/api/cadastre/parcelle?geom=%7B%22type%22%3A%22Point%22%2C%22coordinates%22%3A%5B5.3739134%2C43.3110164%5D%7D",
       "source_manifest_path": "data/administrative/inbox/api-carto-20260716T163637Z.json",
       "source_manifest_hash": "4a15ee21b012779dc46c6d46ed79c2f36a74b76e81ae2b56b05995a5f7dbdb43",
-      "raw_snapshot_path": "/Users/arthursavary/Desktop/Code_AI/france-compute-watch/data/administrative/raw/api-carto/20260716T163637Z/site-1a6059d1149d-2-cadastre_parcelle.json",
+      "raw_snapshot_path": "data/administrative/raw/api-carto/20260716T163637Z/site-1a6059d1149d-2-cadastre_parcelle.json",
       "raw_snapshot_hash": "a3b7835b54a7312d150701adbeeb13fe5df5a8ed639f9da202d096dea854278a",
       "provenance_status": "verified",
       "associations": [
@@ -199,7 +199,7 @@
       "source_url": "https://apicarto.ign.fr/api/cadastre/parcelle?geom=%7B%22type%22%3A%22Point%22%2C%22coordinates%22%3A%5B5.3471225%2C43.338645%5D%7D",
       "source_manifest_path": "data/administrative/inbox/api-carto-20260716T163637Z.json",
       "source_manifest_hash": "4a15ee21b012779dc46c6d46ed79c2f36a74b76e81ae2b56b05995a5f7dbdb43",
-      "raw_snapshot_path": "/Users/arthursavary/Desktop/Code_AI/france-compute-watch/data/administrative/raw/api-carto/20260716T163637Z/site-9f4bc0a3e319-2-cadastre_parcelle.json",
+      "raw_snapshot_path": "data/administrative/raw/api-carto/20260716T163637Z/site-9f4bc0a3e319-2-cadastre_parcelle.json",
       "raw_snapshot_hash": "e650d8765f7ef3ebf7fe28bf22ee892bc66a2e2293b3617a662b59e253b7182a",
       "provenance_status": "verified",
       "associations": [
@@ -242,7 +242,7 @@
       "source_url": "https://apicarto.ign.fr/api/cadastre/parcelle?geom=%7B%22type%22%3A%22Point%22%2C%22coordinates%22%3A%5B5.346458%2C43.3386535%5D%7D",
       "source_manifest_path": "data/administrative/inbox/api-carto-20260716T163637Z.json",
       "source_manifest_hash": "4a15ee21b012779dc46c6d46ed79c2f36a74b76e81ae2b56b05995a5f7dbdb43",
-      "raw_snapshot_path": "/Users/arthursavary/Desktop/Code_AI/france-compute-watch/data/administrative/raw/api-carto/20260716T163637Z/site-9f4bc0a3e319-3-cadastre_parcelle.json",
+      "raw_snapshot_path": "data/administrative/raw/api-carto/20260716T163637Z/site-9f4bc0a3e319-3-cadastre_parcelle.json",
       "raw_snapshot_hash": "37b8881a1b6800d748ed564adfddcc45796e2b6b5808d82773b33727826e35ea",
       "provenance_status": "verified",
       "associations": [
@@ -286,7 +286,7 @@
       "source_url": "https://apicarto.ign.fr/api/cadastre/parcelle?geom=%7B%22type%22%3A%22Point%22%2C%22coordinates%22%3A%5B5.3467418%2C43.3396808%5D%7D",
       "source_manifest_path": "data/administrative/inbox/api-carto-20260716T163637Z.json",
       "source_manifest_hash": "4a15ee21b012779dc46c6d46ed79c2f36a74b76e81ae2b56b05995a5f7dbdb43",
-      "raw_snapshot_path": "/Users/arthursavary/Desktop/Code_AI/france-compute-watch/data/administrative/raw/api-carto/20260716T163637Z/site-9f4bc0a3e319-4-cadastre_parcelle.json",
+      "raw_snapshot_path": "data/administrative/raw/api-carto/20260716T163637Z/site-9f4bc0a3e319-4-cadastre_parcelle.json",
       "raw_snapshot_hash": "03ef68f6feb944b11df0396d16d5d12d46249be3fb64059dd67553ee76de7ffc",
       "provenance_status": "verified",
       "associations": [
@@ -331,7 +331,7 @@
       "source_url": "https://apicarto.ign.fr/api/cadastre/parcelle?geom=%7B%22type%22%3A%22Point%22%2C%22coordinates%22%3A%5B5.3379305%2C43.3612033%5D%7D",
       "source_manifest_path": "data/administrative/inbox/api-carto-20260716T163637Z.json",
       "source_manifest_hash": "4a15ee21b012779dc46c6d46ed79c2f36a74b76e81ae2b56b05995a5f7dbdb43",
-      "raw_snapshot_path": "/Users/arthursavary/Desktop/Code_AI/france-compute-watch/data/administrative/raw/api-carto/20260716T163637Z/site-7bc3686612e1-2-cadastre_parcelle.json",
+      "raw_snapshot_path": "data/administrative/raw/api-carto/20260716T163637Z/site-7bc3686612e1-2-cadastre_parcelle.json",
       "raw_snapshot_hash": "bc1d85e61308e2958176e61504ad79f5ba42aa5145b25af6532efd0131c572b0",
       "provenance_status": "verified",
       "associations": [
@@ -375,7 +375,7 @@
       "source_url": "https://apicarto.ign.fr/api/cadastre/parcelle?geom=%7B%22type%22%3A%22Point%22%2C%22coordinates%22%3A%5B5.03019%2C47.308867%5D%7D",
       "source_manifest_path": "data/administrative/inbox/api-carto-20260716T163637Z.json",
       "source_manifest_hash": "4a15ee21b012779dc46c6d46ed79c2f36a74b76e81ae2b56b05995a5f7dbdb43",
-      "raw_snapshot_path": "/Users/arthursavary/Desktop/Code_AI/france-compute-watch/data/administrative/raw/api-carto/20260716T163637Z/site-7e5d5f53d1d2-2-cadastre_parcelle.json",
+      "raw_snapshot_path": "data/administrative/raw/api-carto/20260716T163637Z/site-7e5d5f53d1d2-2-cadastre_parcelle.json",
       "raw_snapshot_hash": "dfb88c163a77fc51db6d15abe671e3ae060600295387fd9f23b4262c80e3c588",
       "provenance_status": "verified",
       "associations": [
@@ -419,7 +419,7 @@
       "source_url": "https://apicarto.ign.fr/api/cadastre/parcelle?geom=%7B%22type%22%3A%22Point%22%2C%22coordinates%22%3A%5B1.487312%2C43.626642%5D%7D",
       "source_manifest_path": "data/administrative/inbox/api-carto-20260716T163637Z.json",
       "source_manifest_hash": "4a15ee21b012779dc46c6d46ed79c2f36a74b76e81ae2b56b05995a5f7dbdb43",
-      "raw_snapshot_path": "/Users/arthursavary/Desktop/Code_AI/france-compute-watch/data/administrative/raw/api-carto/20260716T163637Z/site-d3133ca2ec52-3-cadastre_parcelle.json",
+      "raw_snapshot_path": "data/administrative/raw/api-carto/20260716T163637Z/site-d3133ca2ec52-3-cadastre_parcelle.json",
       "raw_snapshot_hash": "49c80c6e19c1fe8387ea6a31cf7bec80f2f1af89b393996b26106bbebda58c85",
       "provenance_status": "verified",
       "associations": [
@@ -462,7 +462,7 @@
       "source_url": "https://apicarto.ign.fr/api/cadastre/parcelle?geom=%7B%22type%22%3A%22Point%22%2C%22coordinates%22%3A%5B1.487055%2C43.625503%5D%7D",
       "source_manifest_path": "data/administrative/inbox/api-carto-20260716T163637Z.json",
       "source_manifest_hash": "4a15ee21b012779dc46c6d46ed79c2f36a74b76e81ae2b56b05995a5f7dbdb43",
-      "raw_snapshot_path": "/Users/arthursavary/Desktop/Code_AI/france-compute-watch/data/administrative/raw/api-carto/20260716T163637Z/site-d3133ca2ec52-2-cadastre_parcelle.json",
+      "raw_snapshot_path": "data/administrative/raw/api-carto/20260716T163637Z/site-d3133ca2ec52-2-cadastre_parcelle.json",
       "raw_snapshot_hash": "e71e0880a476a9029045a0b9b6dfbea152f0c21505eda52a68f087e6c18631e5",
       "provenance_status": "verified",
       "associations": [
@@ -507,7 +507,7 @@
       "source_url": "https://apicarto.ign.fr/api/cadastre/parcelle?geom=%7B%22type%22%3A%22Point%22%2C%22coordinates%22%3A%5B1.5097259%2C43.5426719%5D%7D",
       "source_manifest_path": "data/administrative/inbox/api-carto-20260716T163637Z.json",
       "source_manifest_hash": "4a15ee21b012779dc46c6d46ed79c2f36a74b76e81ae2b56b05995a5f7dbdb43",
-      "raw_snapshot_path": "/Users/arthursavary/Desktop/Code_AI/france-compute-watch/data/administrative/raw/api-carto/20260716T163637Z/site-23202c8003d3-2-cadastre_parcelle.json",
+      "raw_snapshot_path": "data/administrative/raw/api-carto/20260716T163637Z/site-23202c8003d3-2-cadastre_parcelle.json",
       "raw_snapshot_hash": "7cb62fb522d50d57078cc2e04cc85e29962abf2f357ca3fa8618f72ed5fddae6",
       "provenance_status": "verified",
       "associations": [
@@ -550,7 +550,7 @@
       "source_url": "https://apicarto.ign.fr/api/cadastre/parcelle?geom=%7B%22type%22%3A%22Point%22%2C%22coordinates%22%3A%5B1.509438%2C43.542557%5D%7D",
       "source_manifest_path": "data/administrative/inbox/api-carto-20260716T163637Z.json",
       "source_manifest_hash": "4a15ee21b012779dc46c6d46ed79c2f36a74b76e81ae2b56b05995a5f7dbdb43",
-      "raw_snapshot_path": "/Users/arthursavary/Desktop/Code_AI/france-compute-watch/data/administrative/raw/api-carto/20260716T163637Z/site-23202c8003d3-1-cadastre_parcelle.json",
+      "raw_snapshot_path": "data/administrative/raw/api-carto/20260716T163637Z/site-23202c8003d3-1-cadastre_parcelle.json",
       "raw_snapshot_hash": "dda61b20d7e9e76f1d3362f40a157b2272bfac5d8329470ce040413ebd2625c3",
       "provenance_status": "verified",
       "associations": [
@@ -593,7 +593,7 @@
       "source_url": "https://apicarto.ign.fr/api/cadastre/parcelle?geom=%7B%22type%22%3A%22Point%22%2C%22coordinates%22%3A%5B-0.6122317%2C44.8961262%5D%7D",
       "source_manifest_path": "data/administrative/inbox/api-carto-20260716T163637Z.json",
       "source_manifest_hash": "4a15ee21b012779dc46c6d46ed79c2f36a74b76e81ae2b56b05995a5f7dbdb43",
-      "raw_snapshot_path": "/Users/arthursavary/Desktop/Code_AI/france-compute-watch/data/administrative/raw/api-carto/20260716T163637Z/site-1005316203ec-2-cadastre_parcelle.json",
+      "raw_snapshot_path": "data/administrative/raw/api-carto/20260716T163637Z/site-1005316203ec-2-cadastre_parcelle.json",
       "raw_snapshot_hash": "f59f34921514d5ac48581e370f87d2695c630af74e2df4d4cd023e26eef71863",
       "provenance_status": "verified",
       "associations": [
@@ -637,7 +637,7 @@
       "source_url": "https://apicarto.ign.fr/api/cadastre/parcelle?geom=%7B%22type%22%3A%22Point%22%2C%22coordinates%22%3A%5B-0.6117206%2C44.8962313%5D%7D",
       "source_manifest_path": "data/administrative/inbox/api-carto-20260716T163637Z.json",
       "source_manifest_hash": "4a15ee21b012779dc46c6d46ed79c2f36a74b76e81ae2b56b05995a5f7dbdb43",
-      "raw_snapshot_path": "/Users/arthursavary/Desktop/Code_AI/france-compute-watch/data/administrative/raw/api-carto/20260716T163637Z/site-1005316203ec-3-cadastre_parcelle.json",
+      "raw_snapshot_path": "data/administrative/raw/api-carto/20260716T163637Z/site-1005316203ec-3-cadastre_parcelle.json",
       "raw_snapshot_hash": "5c94583620c69045c7e00859bd607ebee6fd6b676132a7a8fee113df7f693e35",
       "provenance_status": "verified",
       "associations": [
@@ -680,7 +680,7 @@
       "source_url": "https://apicarto.ign.fr/api/cadastre/parcelle?geom=%7B%22type%22%3A%22Point%22%2C%22coordinates%22%3A%5B0.686648%2C47.432609%5D%7D",
       "source_manifest_path": "data/administrative/inbox/api-carto-20260716T163637Z.json",
       "source_manifest_hash": "4a15ee21b012779dc46c6d46ed79c2f36a74b76e81ae2b56b05995a5f7dbdb43",
-      "raw_snapshot_path": "/Users/arthursavary/Desktop/Code_AI/france-compute-watch/data/administrative/raw/api-carto/20260716T163637Z/site-b38fea738639-2-cadastre_parcelle.json",
+      "raw_snapshot_path": "data/administrative/raw/api-carto/20260716T163637Z/site-b38fea738639-2-cadastre_parcelle.json",
       "raw_snapshot_hash": "8ddbe4fb0f1811fae19b36daf333acbb93f54345f901a394b4fa47dfbc2886c4",
       "provenance_status": "verified",
       "associations": [
@@ -724,7 +724,7 @@
       "source_url": "https://apicarto.ign.fr/api/cadastre/parcelle?geom=%7B%22type%22%3A%22Point%22%2C%22coordinates%22%3A%5B5.715129%2C45.1684989%5D%7D",
       "source_manifest_path": "data/administrative/inbox/api-carto-20260716T163637Z.json",
       "source_manifest_hash": "4a15ee21b012779dc46c6d46ed79c2f36a74b76e81ae2b56b05995a5f7dbdb43",
-      "raw_snapshot_path": "/Users/arthursavary/Desktop/Code_AI/france-compute-watch/data/administrative/raw/api-carto/20260716T163637Z/site-241ec1e97dcb-2-cadastre_parcelle.json",
+      "raw_snapshot_path": "data/administrative/raw/api-carto/20260716T163637Z/site-241ec1e97dcb-2-cadastre_parcelle.json",
       "raw_snapshot_hash": "10463a99e871ee2477da2d26c4168db507ca99fe29c777391d4fc4e59d0c71eb",
       "provenance_status": "verified",
       "associations": [
@@ -768,7 +768,7 @@
       "source_url": "https://apicarto.ign.fr/api/cadastre/parcelle?geom=%7B%22type%22%3A%22Point%22%2C%22coordinates%22%3A%5B-1.469806%2C47.277391%5D%7D",
       "source_manifest_path": "data/administrative/inbox/api-carto-20260716T163637Z.json",
       "source_manifest_hash": "4a15ee21b012779dc46c6d46ed79c2f36a74b76e81ae2b56b05995a5f7dbdb43",
-      "raw_snapshot_path": "/Users/arthursavary/Desktop/Code_AI/france-compute-watch/data/administrative/raw/api-carto/20260716T163637Z/site-14a91a2635c7-1-cadastre_parcelle.json",
+      "raw_snapshot_path": "data/administrative/raw/api-carto/20260716T163637Z/site-14a91a2635c7-1-cadastre_parcelle.json",
       "raw_snapshot_hash": "bbb5eda2ef509f0deb41b297314bc86a6478d964735229e240a83a766824d885",
       "provenance_status": "verified",
       "associations": [
@@ -811,7 +811,7 @@
       "source_url": "https://apicarto.ign.fr/api/cadastre/parcelle?geom=%7B%22type%22%3A%22Point%22%2C%22coordinates%22%3A%5B-1.4692613%2C47.2778301%5D%7D",
       "source_manifest_path": "data/administrative/inbox/api-carto-20260716T163637Z.json",
       "source_manifest_hash": "4a15ee21b012779dc46c6d46ed79c2f36a74b76e81ae2b56b05995a5f7dbdb43",
-      "raw_snapshot_path": "/Users/arthursavary/Desktop/Code_AI/france-compute-watch/data/administrative/raw/api-carto/20260716T163637Z/site-14a91a2635c7-3-cadastre_parcelle.json",
+      "raw_snapshot_path": "data/administrative/raw/api-carto/20260716T163637Z/site-14a91a2635c7-3-cadastre_parcelle.json",
       "raw_snapshot_hash": "89a697c8def94c1cb6f8b75cde633f4222b3e8f520daab36f3a9acdb217379f3",
       "provenance_status": "verified",
       "associations": [
@@ -855,7 +855,7 @@
       "source_url": "https://apicarto.ign.fr/api/cadastre/parcelle?geom=%7B%22type%22%3A%22Point%22%2C%22coordinates%22%3A%5B-1.6676156%2C47.2381247%5D%7D",
       "source_manifest_path": "data/administrative/inbox/api-carto-20260716T163637Z.json",
       "source_manifest_hash": "4a15ee21b012779dc46c6d46ed79c2f36a74b76e81ae2b56b05995a5f7dbdb43",
-      "raw_snapshot_path": "/Users/arthursavary/Desktop/Code_AI/france-compute-watch/data/administrative/raw/api-carto/20260716T163637Z/site-67df8f6703df-1-cadastre_parcelle.json",
+      "raw_snapshot_path": "data/administrative/raw/api-carto/20260716T163637Z/site-67df8f6703df-1-cadastre_parcelle.json",
       "raw_snapshot_hash": "9b9c0145c178494b9911cf9f01aabe18008d55a942d71e2217c1ac716ce5ad81",
       "provenance_status": "verified",
       "associations": [
@@ -898,7 +898,7 @@
       "source_url": "https://apicarto.ign.fr/api/cadastre/parcelle?geom=%7B%22type%22%3A%22Point%22%2C%22coordinates%22%3A%5B-1.667363%2C47.23842%5D%7D",
       "source_manifest_path": "data/administrative/inbox/api-carto-20260716T163637Z.json",
       "source_manifest_hash": "4a15ee21b012779dc46c6d46ed79c2f36a74b76e81ae2b56b05995a5f7dbdb43",
-      "raw_snapshot_path": "/Users/arthursavary/Desktop/Code_AI/france-compute-watch/data/administrative/raw/api-carto/20260716T163637Z/site-67df8f6703df-2-cadastre_parcelle.json",
+      "raw_snapshot_path": "data/administrative/raw/api-carto/20260716T163637Z/site-67df8f6703df-2-cadastre_parcelle.json",
       "raw_snapshot_hash": "9a55633d3ba87010e0d0ec372937149e6900e0e38e6fa6a1e31abd7d6f2bc259",
       "provenance_status": "verified",
       "associations": [
@@ -941,7 +941,7 @@
       "source_url": "https://apicarto.ign.fr/api/cadastre/parcelle?geom=%7B%22type%22%3A%22Point%22%2C%22coordinates%22%3A%5B-1.6310155%2C47.2314685%5D%7D",
       "source_manifest_path": "data/administrative/inbox/api-carto-20260716T163637Z.json",
       "source_manifest_hash": "4a15ee21b012779dc46c6d46ed79c2f36a74b76e81ae2b56b05995a5f7dbdb43",
-      "raw_snapshot_path": "/Users/arthursavary/Desktop/Code_AI/france-compute-watch/data/administrative/raw/api-carto/20260716T163637Z/site-7582bcc8ef70-3-cadastre_parcelle.json",
+      "raw_snapshot_path": "data/administrative/raw/api-carto/20260716T163637Z/site-7582bcc8ef70-3-cadastre_parcelle.json",
       "raw_snapshot_hash": "66470216515777b4d7f5a2176db2a561dcabf8bcf7a1b0627242b7c087252179",
       "provenance_status": "verified",
       "associations": [
@@ -987,7 +987,7 @@
       "source_url": "https://apicarto.ign.fr/api/cadastre/parcelle?geom=%7B%22type%22%3A%22Point%22%2C%22coordinates%22%3A%5B3.090551%2C50.63768%5D%7D",
       "source_manifest_path": "data/administrative/inbox/api-carto-20260716T163637Z.json",
       "source_manifest_hash": "4a15ee21b012779dc46c6d46ed79c2f36a74b76e81ae2b56b05995a5f7dbdb43",
-      "raw_snapshot_path": "/Users/arthursavary/Desktop/Code_AI/france-compute-watch/data/administrative/raw/api-carto/20260716T163637Z/site-7f0bf0943f9c-2-cadastre_parcelle.json",
+      "raw_snapshot_path": "data/administrative/raw/api-carto/20260716T163637Z/site-7f0bf0943f9c-2-cadastre_parcelle.json",
       "raw_snapshot_hash": "1278502954ce07588a9135c2b87bab265ab1426cc08bea75ef7b192e802d35a3",
       "provenance_status": "verified",
       "associations": [
@@ -1031,7 +1031,7 @@
       "source_url": "https://apicarto.ign.fr/api/cadastre/parcelle?geom=%7B%22type%22%3A%22Point%22%2C%22coordinates%22%3A%5B7.781145%2C48.569149%5D%7D",
       "source_manifest_path": "data/administrative/inbox/api-carto-20260716T163637Z.json",
       "source_manifest_hash": "4a15ee21b012779dc46c6d46ed79c2f36a74b76e81ae2b56b05995a5f7dbdb43",
-      "raw_snapshot_path": "/Users/arthursavary/Desktop/Code_AI/france-compute-watch/data/administrative/raw/api-carto/20260716T163637Z/site-1145aedc3101-3-cadastre_parcelle.json",
+      "raw_snapshot_path": "data/administrative/raw/api-carto/20260716T163637Z/site-1145aedc3101-3-cadastre_parcelle.json",
       "raw_snapshot_hash": "0edffc294ba77e6fbbf61dd4506866b8cb03a410d7b14c017ebd39e7f23e93d6",
       "provenance_status": "verified",
       "associations": [
@@ -1074,7 +1074,7 @@
       "source_url": "https://apicarto.ign.fr/api/cadastre/parcelle?geom=%7B%22type%22%3A%22Point%22%2C%22coordinates%22%3A%5B7.7824804%2C48.5686581%5D%7D",
       "source_manifest_path": "data/administrative/inbox/api-carto-20260716T163637Z.json",
       "source_manifest_hash": "4a15ee21b012779dc46c6d46ed79c2f36a74b76e81ae2b56b05995a5f7dbdb43",
-      "raw_snapshot_path": "/Users/arthursavary/Desktop/Code_AI/france-compute-watch/data/administrative/raw/api-carto/20260716T163637Z/site-1145aedc3101-2-cadastre_parcelle.json",
+      "raw_snapshot_path": "data/administrative/raw/api-carto/20260716T163637Z/site-1145aedc3101-2-cadastre_parcelle.json",
       "raw_snapshot_hash": "47c9bb76928b1c67987fcb6e31cf383a12aa15737be683278366c384298b95ff",
       "provenance_status": "verified",
       "associations": [
@@ -1117,7 +1117,7 @@
       "source_url": "https://apicarto.ign.fr/api/cadastre/parcelle?geom=%7B%22type%22%3A%22Point%22%2C%22coordinates%22%3A%5B7.7821507%2C48.5686359%5D%7D",
       "source_manifest_path": "data/administrative/inbox/api-carto-20260716T163637Z.json",
       "source_manifest_hash": "4a15ee21b012779dc46c6d46ed79c2f36a74b76e81ae2b56b05995a5f7dbdb43",
-      "raw_snapshot_path": "/Users/arthursavary/Desktop/Code_AI/france-compute-watch/data/administrative/raw/api-carto/20260716T163637Z/site-1145aedc3101-1-cadastre_parcelle.json",
+      "raw_snapshot_path": "data/administrative/raw/api-carto/20260716T163637Z/site-1145aedc3101-1-cadastre_parcelle.json",
       "raw_snapshot_hash": "948d097a6e37e320c310801a0aeeb5fb4a36f1599ea2225f9383c74ddb969983",
       "provenance_status": "verified",
       "associations": [
@@ -1160,7 +1160,7 @@
       "source_url": "https://apicarto.ign.fr/api/cadastre/parcelle?geom=%7B%22type%22%3A%22Point%22%2C%22coordinates%22%3A%5B2.347689%2C48.869599%5D%7D",
       "source_manifest_path": "data/administrative/inbox/api-carto-20260716T163637Z.json",
       "source_manifest_hash": "4a15ee21b012779dc46c6d46ed79c2f36a74b76e81ae2b56b05995a5f7dbdb43",
-      "raw_snapshot_path": "/Users/arthursavary/Desktop/Code_AI/france-compute-watch/data/administrative/raw/api-carto/20260716T163637Z/site-85724b419670-2-cadastre_parcelle.json",
+      "raw_snapshot_path": "data/administrative/raw/api-carto/20260716T163637Z/site-85724b419670-2-cadastre_parcelle.json",
       "raw_snapshot_hash": "3d9085d911d4f88f4e65e9e6cca9113de96fde103d4bb205e9d10d7be7f6d274",
       "provenance_status": "verified",
       "associations": [
@@ -1204,7 +1204,7 @@
       "source_url": "https://apicarto.ign.fr/api/cadastre/parcelle?geom=%7B%22type%22%3A%22Point%22%2C%22coordinates%22%3A%5B2.725104%2C48.8243997%5D%7D",
       "source_manifest_path": "data/administrative/inbox/api-carto-20260716T163637Z.json",
       "source_manifest_hash": "4a15ee21b012779dc46c6d46ed79c2f36a74b76e81ae2b56b05995a5f7dbdb43",
-      "raw_snapshot_path": "/Users/arthursavary/Desktop/Code_AI/france-compute-watch/data/administrative/raw/api-carto/20260716T163637Z/site-689285b2a41b-1-cadastre_parcelle.json",
+      "raw_snapshot_path": "data/administrative/raw/api-carto/20260716T163637Z/site-689285b2a41b-1-cadastre_parcelle.json",
       "raw_snapshot_hash": "f64252a6f58e1218e26b4db4df0810f8955f293d0b16edaf64a384fcd46d9663",
       "provenance_status": "verified",
       "associations": [
@@ -1247,7 +1247,7 @@
       "source_url": "https://apicarto.ign.fr/api/cadastre/parcelle?geom=%7B%22type%22%3A%22Point%22%2C%22coordinates%22%3A%5B2.722201%2C48.823273%5D%7D",
       "source_manifest_path": "data/administrative/inbox/api-carto-20260716T163637Z.json",
       "source_manifest_hash": "4a15ee21b012779dc46c6d46ed79c2f36a74b76e81ae2b56b05995a5f7dbdb43",
-      "raw_snapshot_path": "/Users/arthursavary/Desktop/Code_AI/france-compute-watch/data/administrative/raw/api-carto/20260716T163637Z/site-2ef42a5863f4-1-cadastre_parcelle.json",
+      "raw_snapshot_path": "data/administrative/raw/api-carto/20260716T163637Z/site-2ef42a5863f4-1-cadastre_parcelle.json",
       "raw_snapshot_hash": "c9a89562c9c1435b45f46c3ebeaa374bac84e3dea244f8552935f65e1ca1c09a",
       "provenance_status": "verified",
       "associations": [
@@ -1290,7 +1290,7 @@
       "source_url": "https://apicarto.ign.fr/api/cadastre/parcelle?geom=%7B%22type%22%3A%22Point%22%2C%22coordinates%22%3A%5B2.6419075%2C48.8369795%5D%7D",
       "source_manifest_path": "data/administrative/inbox/api-carto-20260716T163637Z.json",
       "source_manifest_hash": "4a15ee21b012779dc46c6d46ed79c2f36a74b76e81ae2b56b05995a5f7dbdb43",
-      "raw_snapshot_path": "/Users/arthursavary/Desktop/Code_AI/france-compute-watch/data/administrative/raw/api-carto/20260716T163637Z/site-cfcb11c856db-3-cadastre_parcelle.json",
+      "raw_snapshot_path": "data/administrative/raw/api-carto/20260716T163637Z/site-cfcb11c856db-3-cadastre_parcelle.json",
       "raw_snapshot_hash": "02213c2f7766857538a3d7016782ea557c7472bf49a7205f266ad8642e163b1f",
       "provenance_status": "verified",
       "associations": [
@@ -1334,7 +1334,7 @@
       "source_url": "https://apicarto.ign.fr/api/cadastre/parcelle?geom=%7B%22type%22%3A%22Point%22%2C%22coordinates%22%3A%5B2.6410135%2C48.837167%5D%7D",
       "source_manifest_path": "data/administrative/inbox/api-carto-20260716T163637Z.json",
       "source_manifest_hash": "4a15ee21b012779dc46c6d46ed79c2f36a74b76e81ae2b56b05995a5f7dbdb43",
-      "raw_snapshot_path": "/Users/arthursavary/Desktop/Code_AI/france-compute-watch/data/administrative/raw/api-carto/20260716T163637Z/site-cfcb11c856db-4-cadastre_parcelle.json",
+      "raw_snapshot_path": "data/administrative/raw/api-carto/20260716T163637Z/site-cfcb11c856db-4-cadastre_parcelle.json",
       "raw_snapshot_hash": "6c3f45ae58171bcfd1e094f553381c5c56ec398d5f232023ebe376ef1035ee0b",
       "provenance_status": "verified",
       "associations": [
@@ -1378,7 +1378,7 @@
       "source_url": "https://apicarto.ign.fr/api/cadastre/parcelle?geom=%7B%22type%22%3A%22Point%22%2C%22coordinates%22%3A%5B2.209917%2C48.785043%5D%7D",
       "source_manifest_path": "data/administrative/inbox/api-carto-20260716T163637Z.json",
       "source_manifest_hash": "4a15ee21b012779dc46c6d46ed79c2f36a74b76e81ae2b56b05995a5f7dbdb43",
-      "raw_snapshot_path": "/Users/arthursavary/Desktop/Code_AI/france-compute-watch/data/administrative/raw/api-carto/20260716T163637Z/site-620753e0c23f-3-cadastre_parcelle.json",
+      "raw_snapshot_path": "data/administrative/raw/api-carto/20260716T163637Z/site-620753e0c23f-3-cadastre_parcelle.json",
       "raw_snapshot_hash": "472c91b184ef5f705dac26f191015e7218e2547e5b58c9a6d0f4c2f533291408",
       "provenance_status": "verified",
       "associations": [
@@ -1421,7 +1421,7 @@
       "source_url": "https://apicarto.ign.fr/api/cadastre/parcelle?geom=%7B%22type%22%3A%22Point%22%2C%22coordinates%22%3A%5B2.2091631%2C48.7842565%5D%7D",
       "source_manifest_path": "data/administrative/inbox/api-carto-20260716T163637Z.json",
       "source_manifest_hash": "4a15ee21b012779dc46c6d46ed79c2f36a74b76e81ae2b56b05995a5f7dbdb43",
-      "raw_snapshot_path": "/Users/arthursavary/Desktop/Code_AI/france-compute-watch/data/administrative/raw/api-carto/20260716T163637Z/site-620753e0c23f-2-cadastre_parcelle.json",
+      "raw_snapshot_path": "data/administrative/raw/api-carto/20260716T163637Z/site-620753e0c23f-2-cadastre_parcelle.json",
       "raw_snapshot_hash": "592159bd333b367813b6051f2c0e6335e6946961fa332f30212b92f4d63b2096",
       "provenance_status": "verified",
       "associations": [
@@ -1465,7 +1465,7 @@
       "source_url": "https://apicarto.ign.fr/api/cadastre/parcelle?geom=%7B%22type%22%3A%22Point%22%2C%22coordinates%22%3A%5B2.2080871%2C48.7837888%5D%7D",
       "source_manifest_path": "data/administrative/inbox/api-carto-20260716T163637Z.json",
       "source_manifest_hash": "4a15ee21b012779dc46c6d46ed79c2f36a74b76e81ae2b56b05995a5f7dbdb43",
-      "raw_snapshot_path": "/Users/arthursavary/Desktop/Code_AI/france-compute-watch/data/administrative/raw/api-carto/20260716T163637Z/site-4e56674e1693-3-cadastre_parcelle.json",
+      "raw_snapshot_path": "data/administrative/raw/api-carto/20260716T163637Z/site-4e56674e1693-3-cadastre_parcelle.json",
       "raw_snapshot_hash": "ff267b8a4e590c2651cc347d79e45eadf035b541c19e954bb18416255e9d6ecd",
       "provenance_status": "verified",
       "associations": [
@@ -1511,7 +1511,7 @@
       "source_url": "https://apicarto.ign.fr/api/cadastre/parcelle?geom=%7B%22type%22%3A%22Point%22%2C%22coordinates%22%3A%5B2.2069451%2C48.7842025%5D%7D",
       "source_manifest_path": "data/administrative/inbox/api-carto-20260716T163637Z.json",
       "source_manifest_hash": "4a15ee21b012779dc46c6d46ed79c2f36a74b76e81ae2b56b05995a5f7dbdb43",
-      "raw_snapshot_path": "/Users/arthursavary/Desktop/Code_AI/france-compute-watch/data/administrative/raw/api-carto/20260716T163637Z/site-4e56674e1693-4-cadastre_parcelle.json",
+      "raw_snapshot_path": "data/administrative/raw/api-carto/20260716T163637Z/site-4e56674e1693-4-cadastre_parcelle.json",
       "raw_snapshot_hash": "500917741d2f58d07f6215c73ccae083e306e4fcdf4e09ec8d8a079c9d58c6d9",
       "provenance_status": "verified",
       "associations": [
@@ -1554,7 +1554,7 @@
       "source_url": "https://apicarto.ign.fr/api/cadastre/parcelle?geom=%7B%22type%22%3A%22Point%22%2C%22coordinates%22%3A%5B5.9329227%2C43.1278434%5D%7D",
       "source_manifest_path": "data/administrative/inbox/api-carto-20260716T163637Z.json",
       "source_manifest_hash": "4a15ee21b012779dc46c6d46ed79c2f36a74b76e81ae2b56b05995a5f7dbdb43",
-      "raw_snapshot_path": "/Users/arthursavary/Desktop/Code_AI/france-compute-watch/data/administrative/raw/api-carto/20260716T163637Z/site-2351313c530a-2-cadastre_parcelle.json",
+      "raw_snapshot_path": "data/administrative/raw/api-carto/20260716T163637Z/site-2351313c530a-2-cadastre_parcelle.json",
       "raw_snapshot_hash": "10fb4e7fedf0b894d5fd43a6d77589edf5e98453462a17141118d7dfd7f2fe54",
       "provenance_status": "verified",
       "associations": [
@@ -1598,7 +1598,7 @@
       "source_url": "https://apicarto.ign.fr/api/cadastre/parcelle?geom=%7B%22type%22%3A%22Point%22%2C%22coordinates%22%3A%5B2.2083235%2C48.6642946%5D%7D",
       "source_manifest_path": "data/administrative/inbox/api-carto-20260716T163637Z.json",
       "source_manifest_hash": "4a15ee21b012779dc46c6d46ed79c2f36a74b76e81ae2b56b05995a5f7dbdb43",
-      "raw_snapshot_path": "/Users/arthursavary/Desktop/Code_AI/france-compute-watch/data/administrative/raw/api-carto/20260716T163637Z/site-cf4578fbc34d-1-cadastre_parcelle.json",
+      "raw_snapshot_path": "data/administrative/raw/api-carto/20260716T163637Z/site-cf4578fbc34d-1-cadastre_parcelle.json",
       "raw_snapshot_hash": "419ae9e25ab66bbf00fff5f974fec9cf4f245c63831f1c25276702f6468273f2",
       "provenance_status": "verified",
       "associations": [
@@ -1641,7 +1641,7 @@
       "source_url": "https://apicarto.ign.fr/api/cadastre/parcelle?geom=%7B%22type%22%3A%22Point%22%2C%22coordinates%22%3A%5B2.212298%2C48.663145%5D%7D",
       "source_manifest_path": "data/administrative/inbox/api-carto-20260716T163637Z.json",
       "source_manifest_hash": "4a15ee21b012779dc46c6d46ed79c2f36a74b76e81ae2b56b05995a5f7dbdb43",
-      "raw_snapshot_path": "/Users/arthursavary/Desktop/Code_AI/france-compute-watch/data/administrative/raw/api-carto/20260716T163637Z/site-540235fa0f5c-1-cadastre_parcelle.json",
+      "raw_snapshot_path": "data/administrative/raw/api-carto/20260716T163637Z/site-540235fa0f5c-1-cadastre_parcelle.json",
       "raw_snapshot_hash": "d4fbbe656199486d674b4508318e8752452f44d9c643eaebcc5d4ea4dd2d3184",
       "provenance_status": "verified",
       "associations": [
@@ -1684,7 +1684,7 @@
       "source_url": "https://apicarto.ign.fr/api/cadastre/parcelle?geom=%7B%22type%22%3A%22Point%22%2C%22coordinates%22%3A%5B2.203185%2C48.675347%5D%7D",
       "source_manifest_path": "data/administrative/inbox/api-carto-20260716T163637Z.json",
       "source_manifest_hash": "4a15ee21b012779dc46c6d46ed79c2f36a74b76e81ae2b56b05995a5f7dbdb43",
-      "raw_snapshot_path": "/Users/arthursavary/Desktop/Code_AI/france-compute-watch/data/administrative/raw/api-carto/20260716T163637Z/site-3bdd02917283-1-cadastre_parcelle.json",
+      "raw_snapshot_path": "data/administrative/raw/api-carto/20260716T163637Z/site-3bdd02917283-1-cadastre_parcelle.json",
       "raw_snapshot_hash": "bd2fe2c48edfd72e9d7002d343f508a898c356ec528bfe330bf04f29e2366475",
       "provenance_status": "verified",
       "associations": [
@@ -1727,7 +1727,7 @@
       "source_url": "https://apicarto.ign.fr/api/cadastre/parcelle?geom=%7B%22type%22%3A%22Point%22%2C%22coordinates%22%3A%5B2.258464%2C48.90607%5D%7D",
       "source_manifest_path": "data/administrative/inbox/api-carto-20260716T163637Z.json",
       "source_manifest_hash": "4a15ee21b012779dc46c6d46ed79c2f36a74b76e81ae2b56b05995a5f7dbdb43",
-      "raw_snapshot_path": "/Users/arthursavary/Desktop/Code_AI/france-compute-watch/data/administrative/raw/api-carto/20260716T163637Z/site-c306b590f41d-4-cadastre_parcelle.json",
+      "raw_snapshot_path": "data/administrative/raw/api-carto/20260716T163637Z/site-c306b590f41d-4-cadastre_parcelle.json",
       "raw_snapshot_hash": "f8c53fdfb68293195fa16db4c472916606bea097e62a13b1af5faf0fe27ab2c3",
       "provenance_status": "verified",
       "associations": [
@@ -1771,7 +1771,7 @@
       "source_url": "https://apicarto.ign.fr/api/cadastre/parcelle?geom=%7B%22type%22%3A%22Point%22%2C%22coordinates%22%3A%5B2.257694%2C48.903746%5D%7D",
       "source_manifest_path": "data/administrative/inbox/api-carto-20260716T163637Z.json",
       "source_manifest_hash": "4a15ee21b012779dc46c6d46ed79c2f36a74b76e81ae2b56b05995a5f7dbdb43",
-      "raw_snapshot_path": "/Users/arthursavary/Desktop/Code_AI/france-compute-watch/data/administrative/raw/api-carto/20260716T163637Z/site-8afa6dbac07e-1-cadastre_parcelle.json",
+      "raw_snapshot_path": "data/administrative/raw/api-carto/20260716T163637Z/site-8afa6dbac07e-1-cadastre_parcelle.json",
       "raw_snapshot_hash": "7ea28940fa6e1857bdf6e042e86a4b8e62aa256103d370904a8fa7ef8e40e2e0",
       "provenance_status": "verified",
       "associations": [
@@ -1814,7 +1814,7 @@
       "source_url": "https://apicarto.ign.fr/api/cadastre/parcelle?geom=%7B%22type%22%3A%22Point%22%2C%22coordinates%22%3A%5B2.2592217%2C48.9042766%5D%7D",
       "source_manifest_path": "data/administrative/inbox/api-carto-20260716T163637Z.json",
       "source_manifest_hash": "4a15ee21b012779dc46c6d46ed79c2f36a74b76e81ae2b56b05995a5f7dbdb43",
-      "raw_snapshot_path": "/Users/arthursavary/Desktop/Code_AI/france-compute-watch/data/administrative/raw/api-carto/20260716T163637Z/site-8afa6dbac07e-3-cadastre_parcelle.json",
+      "raw_snapshot_path": "data/administrative/raw/api-carto/20260716T163637Z/site-8afa6dbac07e-3-cadastre_parcelle.json",
       "raw_snapshot_hash": "562792a6f8e979e86fe0bd451ccf17636315984d5ac9cd5d0c4fc9196e02840c",
       "provenance_status": "verified",
       "associations": [
@@ -1858,7 +1858,7 @@
       "source_url": "https://apicarto.ign.fr/api/cadastre/parcelle?geom=%7B%22type%22%3A%22Point%22%2C%22coordinates%22%3A%5B2.2579494%2C48.9046324%5D%7D",
       "source_manifest_path": "data/administrative/inbox/api-carto-20260716T163637Z.json",
       "source_manifest_hash": "4a15ee21b012779dc46c6d46ed79c2f36a74b76e81ae2b56b05995a5f7dbdb43",
-      "raw_snapshot_path": "/Users/arthursavary/Desktop/Code_AI/france-compute-watch/data/administrative/raw/api-carto/20260716T163637Z/site-8afa6dbac07e-4-cadastre_parcelle.json",
+      "raw_snapshot_path": "data/administrative/raw/api-carto/20260716T163637Z/site-8afa6dbac07e-4-cadastre_parcelle.json",
       "raw_snapshot_hash": "a7da0e8116150fb7f47a697330e95bba0ac87c3a6575566053fcb8c232f5dccd",
       "provenance_status": "verified",
       "associations": [
@@ -1901,7 +1901,7 @@
       "source_url": "https://apicarto.ign.fr/api/cadastre/parcelle?geom=%7B%22type%22%3A%22Point%22%2C%22coordinates%22%3A%5B2.259461%2C48.904988%5D%7D",
       "source_manifest_path": "data/administrative/inbox/api-carto-20260716T163637Z.json",
       "source_manifest_hash": "4a15ee21b012779dc46c6d46ed79c2f36a74b76e81ae2b56b05995a5f7dbdb43",
-      "raw_snapshot_path": "/Users/arthursavary/Desktop/Code_AI/france-compute-watch/data/administrative/raw/api-carto/20260716T163637Z/site-c306b590f41d-2-cadastre_parcelle.json",
+      "raw_snapshot_path": "data/administrative/raw/api-carto/20260716T163637Z/site-c306b590f41d-2-cadastre_parcelle.json",
       "raw_snapshot_hash": "5bd12f5106a30c7bbb235cce2816e8d56c10b9f274af3c1055432f8db75cbf09",
       "provenance_status": "verified",
       "associations": [
@@ -1945,7 +1945,7 @@
       "source_url": "https://apicarto.ign.fr/api/cadastre/parcelle?geom=%7B%22type%22%3A%22Point%22%2C%22coordinates%22%3A%5B2.2165885%2C48.7891073%5D%7D",
       "source_manifest_path": "data/administrative/inbox/api-carto-20260716T163637Z.json",
       "source_manifest_hash": "4a15ee21b012779dc46c6d46ed79c2f36a74b76e81ae2b56b05995a5f7dbdb43",
-      "raw_snapshot_path": "/Users/arthursavary/Desktop/Code_AI/france-compute-watch/data/administrative/raw/api-carto/20260716T163637Z/site-1277b182dc91-1-cadastre_parcelle.json",
+      "raw_snapshot_path": "data/administrative/raw/api-carto/20260716T163637Z/site-1277b182dc91-1-cadastre_parcelle.json",
       "raw_snapshot_hash": "28bea1ef16bbf48ca2957eadc3993a8700edcd0e528944c2f7c5f767ad040cdc",
       "provenance_status": "verified",
       "associations": [
@@ -1988,7 +1988,7 @@
       "source_url": "https://apicarto.ign.fr/api/cadastre/parcelle?geom=%7B%22type%22%3A%22Point%22%2C%22coordinates%22%3A%5B2.1750597%2C48.8939541%5D%7D",
       "source_manifest_path": "data/administrative/inbox/api-carto-20260716T163637Z.json",
       "source_manifest_hash": "4a15ee21b012779dc46c6d46ed79c2f36a74b76e81ae2b56b05995a5f7dbdb43",
-      "raw_snapshot_path": "/Users/arthursavary/Desktop/Code_AI/france-compute-watch/data/administrative/raw/api-carto/20260716T163637Z/site-8a6fbf0e3fc7-1-cadastre_parcelle.json",
+      "raw_snapshot_path": "data/administrative/raw/api-carto/20260716T163637Z/site-8a6fbf0e3fc7-1-cadastre_parcelle.json",
       "raw_snapshot_hash": "be3b9df351a236dd08273ed30fae3f2d46cc70956cfe3820152174497a5841bc",
       "provenance_status": "verified",
       "associations": [
@@ -2031,7 +2031,7 @@
       "source_url": "https://apicarto.ign.fr/api/cadastre/parcelle?geom=%7B%22type%22%3A%22Point%22%2C%22coordinates%22%3A%5B2.2142352%2C48.8878271%5D%7D",
       "source_manifest_path": "data/administrative/inbox/api-carto-20260716T163637Z.json",
       "source_manifest_hash": "4a15ee21b012779dc46c6d46ed79c2f36a74b76e81ae2b56b05995a5f7dbdb43",
-      "raw_snapshot_path": "/Users/arthursavary/Desktop/Code_AI/france-compute-watch/data/administrative/raw/api-carto/20260716T163637Z/site-9fb1b9503526-3-cadastre_parcelle.json",
+      "raw_snapshot_path": "data/administrative/raw/api-carto/20260716T163637Z/site-9fb1b9503526-3-cadastre_parcelle.json",
       "raw_snapshot_hash": "2b4367832092138a8300a4872f86646cfff62f36b193b16f1a4afe03a752be39",
       "provenance_status": "verified",
       "associations": [
@@ -2076,7 +2076,7 @@
       "source_url": "https://apicarto.ign.fr/api/cadastre/parcelle?geom=%7B%22type%22%3A%22Point%22%2C%22coordinates%22%3A%5B2.3695394%2C48.9072064%5D%7D",
       "source_manifest_path": "data/administrative/inbox/api-carto-20260716T163637Z.json",
       "source_manifest_hash": "4a15ee21b012779dc46c6d46ed79c2f36a74b76e81ae2b56b05995a5f7dbdb43",
-      "raw_snapshot_path": "/Users/arthursavary/Desktop/Code_AI/france-compute-watch/data/administrative/raw/api-carto/20260716T163637Z/site-0d85f7f197e6-3-cadastre_parcelle.json",
+      "raw_snapshot_path": "data/administrative/raw/api-carto/20260716T163637Z/site-0d85f7f197e6-3-cadastre_parcelle.json",
       "raw_snapshot_hash": "86418187fa8b4d0c6da4fb182af85cd40e634f8ba4647a673526a76091668420",
       "provenance_status": "verified",
       "associations": [
@@ -2119,7 +2119,7 @@
       "source_url": "https://apicarto.ign.fr/api/cadastre/parcelle?geom=%7B%22type%22%3A%22Point%22%2C%22coordinates%22%3A%5B2.368248%2C48.910255%5D%7D",
       "source_manifest_path": "data/administrative/inbox/api-carto-20260716T163637Z.json",
       "source_manifest_hash": "4a15ee21b012779dc46c6d46ed79c2f36a74b76e81ae2b56b05995a5f7dbdb43",
-      "raw_snapshot_path": "/Users/arthursavary/Desktop/Code_AI/france-compute-watch/data/administrative/raw/api-carto/20260716T163637Z/site-caa7f5993cbd-2-cadastre_parcelle.json",
+      "raw_snapshot_path": "data/administrative/raw/api-carto/20260716T163637Z/site-caa7f5993cbd-2-cadastre_parcelle.json",
       "raw_snapshot_hash": "c09c998553eb9a7878116868ccaa6900f2044ac60f657f32253d62821394218b",
       "provenance_status": "verified",
       "associations": [
@@ -2163,7 +2163,7 @@
       "source_url": "https://apicarto.ign.fr/api/cadastre/parcelle?geom=%7B%22type%22%3A%22Point%22%2C%22coordinates%22%3A%5B2.3680768%2C48.9070343%5D%7D",
       "source_manifest_path": "data/administrative/inbox/api-carto-20260716T163637Z.json",
       "source_manifest_hash": "4a15ee21b012779dc46c6d46ed79c2f36a74b76e81ae2b56b05995a5f7dbdb43",
-      "raw_snapshot_path": "/Users/arthursavary/Desktop/Code_AI/france-compute-watch/data/administrative/raw/api-carto/20260716T163637Z/site-0d85f7f197e6-2-cadastre_parcelle.json",
+      "raw_snapshot_path": "data/administrative/raw/api-carto/20260716T163637Z/site-0d85f7f197e6-2-cadastre_parcelle.json",
       "raw_snapshot_hash": "8c71181d6f40ffadb8af326945c2cd13a3816b37f0a270a7c9e02fa491c4ba21",
       "provenance_status": "verified",
       "associations": [
@@ -2206,7 +2206,7 @@
       "source_url": "https://apicarto.ign.fr/api/cadastre/parcelle?geom=%7B%22type%22%3A%22Point%22%2C%22coordinates%22%3A%5B2.3695304%2C48.9022393%5D%7D",
       "source_manifest_path": "data/administrative/inbox/api-carto-20260716T163637Z.json",
       "source_manifest_hash": "4a15ee21b012779dc46c6d46ed79c2f36a74b76e81ae2b56b05995a5f7dbdb43",
-      "raw_snapshot_path": "/Users/arthursavary/Desktop/Code_AI/france-compute-watch/data/administrative/raw/api-carto/20260716T163637Z/site-189a62d37229-2-cadastre_parcelle.json",
+      "raw_snapshot_path": "data/administrative/raw/api-carto/20260716T163637Z/site-189a62d37229-2-cadastre_parcelle.json",
       "raw_snapshot_hash": "75e36d5806bdde4a4512359b9afb17f8d01edf4efc3b8dc180fc202e23e6edf6",
       "provenance_status": "verified",
       "associations": [
@@ -2250,7 +2250,7 @@
       "source_url": "https://apicarto.ign.fr/api/cadastre/parcelle?geom=%7B%22type%22%3A%22Point%22%2C%22coordinates%22%3A%5B2.3697913%2C48.9052934%5D%7D",
       "source_manifest_path": "data/administrative/inbox/api-carto-20260716T163637Z.json",
       "source_manifest_hash": "4a15ee21b012779dc46c6d46ed79c2f36a74b76e81ae2b56b05995a5f7dbdb43",
-      "raw_snapshot_path": "/Users/arthursavary/Desktop/Code_AI/france-compute-watch/data/administrative/raw/api-carto/20260716T163637Z/site-f5f0a8ce3df0-3-cadastre_parcelle.json",
+      "raw_snapshot_path": "data/administrative/raw/api-carto/20260716T163637Z/site-f5f0a8ce3df0-3-cadastre_parcelle.json",
       "raw_snapshot_hash": "33b0af6202843230908388d5ccba825832deb355d4430368037c1da5efc950e7",
       "provenance_status": "verified",
       "associations": [
@@ -2295,7 +2295,7 @@
       "source_url": "https://apicarto.ign.fr/api/cadastre/parcelle?geom=%7B%22type%22%3A%22Point%22%2C%22coordinates%22%3A%5B2.4021474%2C48.9254248%5D%7D",
       "source_manifest_path": "data/administrative/inbox/api-carto-20260716T163637Z.json",
       "source_manifest_hash": "4a15ee21b012779dc46c6d46ed79c2f36a74b76e81ae2b56b05995a5f7dbdb43",
-      "raw_snapshot_path": "/Users/arthursavary/Desktop/Code_AI/france-compute-watch/data/administrative/raw/api-carto/20260716T163637Z/site-c94594c4a0fd-2-cadastre_parcelle.json",
+      "raw_snapshot_path": "data/administrative/raw/api-carto/20260716T163637Z/site-c94594c4a0fd-2-cadastre_parcelle.json",
       "raw_snapshot_hash": "4e0b1f65a40c98cb0d8670b5f7c773fb11d0bc2e6782822010e4f5d51d7fcac3",
       "provenance_status": "verified",
       "associations": [
@@ -2338,7 +2338,7 @@
       "source_url": "https://apicarto.ign.fr/api/cadastre/parcelle?geom=%7B%22type%22%3A%22Point%22%2C%22coordinates%22%3A%5B2.397279%2C48.928564%5D%7D",
       "source_manifest_path": "data/administrative/inbox/api-carto-20260716T163637Z.json",
       "source_manifest_hash": "4a15ee21b012779dc46c6d46ed79c2f36a74b76e81ae2b56b05995a5f7dbdb43",
-      "raw_snapshot_path": "/Users/arthursavary/Desktop/Code_AI/france-compute-watch/data/administrative/raw/api-carto/20260716T163637Z/site-4268a6a3f51c-1-cadastre_parcelle.json",
+      "raw_snapshot_path": "data/administrative/raw/api-carto/20260716T163637Z/site-4268a6a3f51c-1-cadastre_parcelle.json",
       "raw_snapshot_hash": "17f30602afc780a0c5acb8bb634dea2c4a105bfd8621db2968f1ab4d09a1e14b",
       "provenance_status": "verified",
       "associations": [
@@ -2396,7 +2396,7 @@
       "source_url": "https://apicarto.ign.fr/api/cadastre/parcelle?geom=%7B%22type%22%3A%22Point%22%2C%22coordinates%22%3A%5B2.412643%2C48.901133%5D%7D",
       "source_manifest_path": "data/administrative/inbox/api-carto-20260716T163637Z.json",
       "source_manifest_hash": "4a15ee21b012779dc46c6d46ed79c2f36a74b76e81ae2b56b05995a5f7dbdb43",
-      "raw_snapshot_path": "/Users/arthursavary/Desktop/Code_AI/france-compute-watch/data/administrative/raw/api-carto/20260716T163637Z/site-5c647eaeb3fe-1-cadastre_parcelle.json",
+      "raw_snapshot_path": "data/administrative/raw/api-carto/20260716T163637Z/site-5c647eaeb3fe-1-cadastre_parcelle.json",
       "raw_snapshot_hash": "06a76cab861e2b54c20a2ff28720a7e7b74ef8f48738363177d2ddbd83c9c046",
       "provenance_status": "verified",
       "associations": [
@@ -2439,7 +2439,7 @@
       "source_url": "https://apicarto.ign.fr/api/cadastre/parcelle?geom=%7B%22type%22%3A%22Point%22%2C%22coordinates%22%3A%5B2.4220276%2C48.9003282%5D%7D",
       "source_manifest_path": "data/administrative/inbox/api-carto-20260716T163637Z.json",
       "source_manifest_hash": "4a15ee21b012779dc46c6d46ed79c2f36a74b76e81ae2b56b05995a5f7dbdb43",
-      "raw_snapshot_path": "/Users/arthursavary/Desktop/Code_AI/france-compute-watch/data/administrative/raw/api-carto/20260716T163637Z/site-28c13d081bcf-1-cadastre_parcelle.json",
+      "raw_snapshot_path": "data/administrative/raw/api-carto/20260716T163637Z/site-28c13d081bcf-1-cadastre_parcelle.json",
       "raw_snapshot_hash": "c08100b34cf1c770e4daaac30bae07cc5506e7769015e501c856e416de90d3c1",
       "provenance_status": "verified",
       "associations": [
@@ -2482,7 +2482,7 @@
       "source_url": "https://apicarto.ign.fr/api/cadastre/parcelle?geom=%7B%22type%22%3A%22Point%22%2C%22coordinates%22%3A%5B2.4219855%2C48.9007018%5D%7D",
       "source_manifest_path": "data/administrative/inbox/api-carto-20260716T163637Z.json",
       "source_manifest_hash": "4a15ee21b012779dc46c6d46ed79c2f36a74b76e81ae2b56b05995a5f7dbdb43",
-      "raw_snapshot_path": "/Users/arthursavary/Desktop/Code_AI/france-compute-watch/data/administrative/raw/api-carto/20260716T163637Z/site-28c13d081bcf-2-cadastre_parcelle.json",
+      "raw_snapshot_path": "data/administrative/raw/api-carto/20260716T163637Z/site-28c13d081bcf-2-cadastre_parcelle.json",
       "raw_snapshot_hash": "123cd26fea0463959bcbf3dbba552e5465518219e3f190a4f341ef5fd604a070",
       "provenance_status": "verified",
       "associations": [
@@ -2525,7 +2525,7 @@
       "source_url": "https://apicarto.ign.fr/api/cadastre/parcelle?geom=%7B%22type%22%3A%22Point%22%2C%22coordinates%22%3A%5B2.3489505%2C48.9275575%5D%7D",
       "source_manifest_path": "data/administrative/inbox/api-carto-20260716T163637Z.json",
       "source_manifest_hash": "4a15ee21b012779dc46c6d46ed79c2f36a74b76e81ae2b56b05995a5f7dbdb43",
-      "raw_snapshot_path": "/Users/arthursavary/Desktop/Code_AI/france-compute-watch/data/administrative/raw/api-carto/20260716T163637Z/site-6623aac9853c-4-cadastre_parcelle.json",
+      "raw_snapshot_path": "data/administrative/raw/api-carto/20260716T163637Z/site-6623aac9853c-4-cadastre_parcelle.json",
       "raw_snapshot_hash": "cd2154e5aed28b39a7da16f951650174b636fdda2f9a52b0f2579b07c3e0b114",
       "provenance_status": "verified",
       "associations": [
@@ -2584,7 +2584,7 @@
       "source_url": "https://apicarto.ign.fr/api/cadastre/parcelle?geom=%7B%22type%22%3A%22Point%22%2C%22coordinates%22%3A%5B2.3623904%2C48.9147278%5D%7D",
       "source_manifest_path": "data/administrative/inbox/api-carto-20260716T163637Z.json",
       "source_manifest_hash": "4a15ee21b012779dc46c6d46ed79c2f36a74b76e81ae2b56b05995a5f7dbdb43",
-      "raw_snapshot_path": "/Users/arthursavary/Desktop/Code_AI/france-compute-watch/data/administrative/raw/api-carto/20260716T163637Z/site-38f52e54a89e-4-cadastre_parcelle.json",
+      "raw_snapshot_path": "data/administrative/raw/api-carto/20260716T163637Z/site-38f52e54a89e-4-cadastre_parcelle.json",
       "raw_snapshot_hash": "7a1029cd79c241ab004652bcf51e5e0fb254fbc34c49012bcfc21f65f59a0dfd",
       "provenance_status": "verified",
       "associations": [
@@ -2628,7 +2628,7 @@
       "source_url": "https://apicarto.ign.fr/api/cadastre/parcelle?geom=%7B%22type%22%3A%22Point%22%2C%22coordinates%22%3A%5B2.3623754%2C48.9141843%5D%7D",
       "source_manifest_path": "data/administrative/inbox/api-carto-20260716T163637Z.json",
       "source_manifest_hash": "4a15ee21b012779dc46c6d46ed79c2f36a74b76e81ae2b56b05995a5f7dbdb43",
-      "raw_snapshot_path": "/Users/arthursavary/Desktop/Code_AI/france-compute-watch/data/administrative/raw/api-carto/20260716T163637Z/site-38f52e54a89e-2-cadastre_parcelle.json",
+      "raw_snapshot_path": "data/administrative/raw/api-carto/20260716T163637Z/site-38f52e54a89e-2-cadastre_parcelle.json",
       "raw_snapshot_hash": "d666e2e2c0f801cac2e1579d12dc3ec8d8a847b482ea1e04fd1fbdc203e545fb",
       "provenance_status": "verified",
       "associations": [
@@ -2672,7 +2672,7 @@
       "source_url": "https://apicarto.ign.fr/api/cadastre/parcelle?geom=%7B%22type%22%3A%22Point%22%2C%22coordinates%22%3A%5B2.393685%2C48.820065%5D%7D",
       "source_manifest_path": "data/administrative/inbox/api-carto-20260716T163637Z.json",
       "source_manifest_hash": "4a15ee21b012779dc46c6d46ed79c2f36a74b76e81ae2b56b05995a5f7dbdb43",
-      "raw_snapshot_path": "/Users/arthursavary/Desktop/Code_AI/france-compute-watch/data/administrative/raw/api-carto/20260716T163637Z/site-88f764b7e8fe-2-cadastre_parcelle.json",
+      "raw_snapshot_path": "data/administrative/raw/api-carto/20260716T163637Z/site-88f764b7e8fe-2-cadastre_parcelle.json",
       "raw_snapshot_hash": "0bf738b57b3d6f92e21e8e123a6839e27a015458a846999732bf17f1a7812095",
       "provenance_status": "verified",
       "associations": [
@@ -2716,7 +2716,7 @@
       "source_url": "https://apicarto.ign.fr/api/cadastre/parcelle?geom=%7B%22type%22%3A%22Point%22%2C%22coordinates%22%3A%5B2.402842%2C48.815272%5D%7D",
       "source_manifest_path": "data/administrative/inbox/api-carto-20260716T163637Z.json",
       "source_manifest_hash": "4a15ee21b012779dc46c6d46ed79c2f36a74b76e81ae2b56b05995a5f7dbdb43",
-      "raw_snapshot_path": "/Users/arthursavary/Desktop/Code_AI/france-compute-watch/data/administrative/raw/api-carto/20260716T163637Z/site-ae5fb520ec32-2-cadastre_parcelle.json",
+      "raw_snapshot_path": "data/administrative/raw/api-carto/20260716T163637Z/site-ae5fb520ec32-2-cadastre_parcelle.json",
       "raw_snapshot_hash": "3faa178182f8da680958eb392c5cc916b2157fa6dae1c37710b9de728555e445",
       "provenance_status": "verified",
       "associations": [
@@ -2760,7 +2760,7 @@
       "source_url": "https://apicarto.ign.fr/api/cadastre/parcelle?geom=%7B%22type%22%3A%22Point%22%2C%22coordinates%22%3A%5B2.4048225%2C48.817032%5D%7D",
       "source_manifest_path": "data/administrative/inbox/api-carto-20260716T163637Z.json",
       "source_manifest_hash": "4a15ee21b012779dc46c6d46ed79c2f36a74b76e81ae2b56b05995a5f7dbdb43",
-      "raw_snapshot_path": "/Users/arthursavary/Desktop/Code_AI/france-compute-watch/data/administrative/raw/api-carto/20260716T163637Z/site-8baecbfe687b-1-cadastre_parcelle.json",
+      "raw_snapshot_path": "data/administrative/raw/api-carto/20260716T163637Z/site-8baecbfe687b-1-cadastre_parcelle.json",
       "raw_snapshot_hash": "ecf69f47f9baff1803316a882998282c3e8d4b315e143164bee9d37f7ddd1f96",
       "provenance_status": "verified",
       "associations": [
@@ -2803,7 +2803,7 @@
       "source_url": "https://apicarto.ign.fr/api/cadastre/parcelle?geom=%7B%22type%22%3A%22Point%22%2C%22coordinates%22%3A%5B2.379971%2C48.775278%5D%7D",
       "source_manifest_path": "data/administrative/inbox/api-carto-20260716T163637Z.json",
       "source_manifest_hash": "4a15ee21b012779dc46c6d46ed79c2f36a74b76e81ae2b56b05995a5f7dbdb43",
-      "raw_snapshot_path": "/Users/arthursavary/Desktop/Code_AI/france-compute-watch/data/administrative/raw/api-carto/20260716T163637Z/site-89cdd50b33ea-2-cadastre_parcelle.json",
+      "raw_snapshot_path": "data/administrative/raw/api-carto/20260716T163637Z/site-89cdd50b33ea-2-cadastre_parcelle.json",
       "raw_snapshot_hash": "45ce344e8bbec65f0ca03270986c7fb21749944fc719e39bf75326e6ac9d4344",
       "provenance_status": "verified",
       "associations": [
@@ -2847,7 +2847,7 @@
       "source_url": "https://apicarto.ign.fr/api/cadastre/parcelle?geom=%7B%22type%22%3A%22Point%22%2C%22coordinates%22%3A%5B2.411851%2C48.794768%5D%7D",
       "source_manifest_path": "data/administrative/inbox/api-carto-20260716T163637Z.json",
       "source_manifest_hash": "4a15ee21b012779dc46c6d46ed79c2f36a74b76e81ae2b56b05995a5f7dbdb43",
-      "raw_snapshot_path": "/Users/arthursavary/Desktop/Code_AI/france-compute-watch/data/administrative/raw/api-carto/20260716T163637Z/site-6de4fb151fc4-2-cadastre_parcelle.json",
+      "raw_snapshot_path": "data/administrative/raw/api-carto/20260716T163637Z/site-6de4fb151fc4-2-cadastre_parcelle.json",
       "raw_snapshot_hash": "aec5a4a06eb437a6e2e3c05f67f490d90942e437527e1eb0f00fe45206f31c87",
       "provenance_status": "verified",
       "associations": [
@@ -2891,7 +2891,7 @@
       "source_url": "https://apicarto.ign.fr/api/cadastre/parcelle?geom=%7B%22type%22%3A%22Point%22%2C%22coordinates%22%3A%5B2.2236652%2C48.9253839%5D%7D",
       "source_manifest_path": "data/administrative/inbox/api-carto-20260716T163637Z.json",
       "source_manifest_hash": "4a15ee21b012779dc46c6d46ed79c2f36a74b76e81ae2b56b05995a5f7dbdb43",
-      "raw_snapshot_path": "/Users/arthursavary/Desktop/Code_AI/france-compute-watch/data/administrative/raw/api-carto/20260716T163637Z/site-5b71c0e8ac5a-1-cadastre_parcelle.json",
+      "raw_snapshot_path": "data/administrative/raw/api-carto/20260716T163637Z/site-5b71c0e8ac5a-1-cadastre_parcelle.json",
       "raw_snapshot_hash": "ec68a9e32e7bcc544d09d3fd0a214bcb817a0edced486464c8de608ca03f559f",
       "provenance_status": "verified",
       "associations": [
@@ -2934,7 +2934,7 @@
       "source_url": "https://apicarto.ign.fr/api/cadastre/parcelle?geom=%7B%22type%22%3A%22Point%22%2C%22coordinates%22%3A%5B2.137898%2C49.0537655%5D%7D",
       "source_manifest_path": "data/administrative/inbox/api-carto-20260716T163637Z.json",
       "source_manifest_hash": "4a15ee21b012779dc46c6d46ed79c2f36a74b76e81ae2b56b05995a5f7dbdb43",
-      "raw_snapshot_path": "/Users/arthursavary/Desktop/Code_AI/france-compute-watch/data/administrative/raw/api-carto/20260716T163637Z/site-4eba63e76619-2-cadastre_parcelle.json",
+      "raw_snapshot_path": "data/administrative/raw/api-carto/20260716T163637Z/site-4eba63e76619-2-cadastre_parcelle.json",
       "raw_snapshot_hash": "d010f7f75b84031131151c0c3393c0ca8e311fef45e33e40ddeea174d8032480",
       "provenance_status": "verified",
       "associations": [
@@ -2988,7 +2988,7 @@
       "source_url": "https://apicarto.ign.fr/api/gpu/zone-urba?geom=%7B%22type%22%3A%22Point%22%2C%22coordinates%22%3A%5B5.715129%2C45.1684989%5D%7D",
       "source_manifest_path": "data/administrative/inbox/api-carto-20260716T163637Z.json",
       "source_manifest_hash": "4a15ee21b012779dc46c6d46ed79c2f36a74b76e81ae2b56b05995a5f7dbdb43",
-      "raw_snapshot_path": "/Users/arthursavary/Desktop/Code_AI/france-compute-watch/data/administrative/raw/api-carto/20260716T163637Z/site-241ec1e97dcb-2-gpu_zone_urba.json",
+      "raw_snapshot_path": "data/administrative/raw/api-carto/20260716T163637Z/site-241ec1e97dcb-2-gpu_zone_urba.json",
       "raw_snapshot_hash": "152f297b1ad71d05b18565d9164bce9c5c2d0472a6d780dffbf12bdf5c9b957b",
       "provenance_status": "verified",
       "associations": [
@@ -3042,7 +3042,7 @@
       "source_url": "https://apicarto.ign.fr/api/gpu/zone-urba?geom=%7B%22type%22%3A%22Point%22%2C%22coordinates%22%3A%5B-0.6117206%2C44.8962313%5D%7D",
       "source_manifest_path": "data/administrative/inbox/api-carto-20260716T163637Z.json",
       "source_manifest_hash": "4a15ee21b012779dc46c6d46ed79c2f36a74b76e81ae2b56b05995a5f7dbdb43",
-      "raw_snapshot_path": "/Users/arthursavary/Desktop/Code_AI/france-compute-watch/data/administrative/raw/api-carto/20260716T163637Z/site-1005316203ec-3-gpu_zone_urba.json",
+      "raw_snapshot_path": "data/administrative/raw/api-carto/20260716T163637Z/site-1005316203ec-3-gpu_zone_urba.json",
       "raw_snapshot_hash": "53d8c82761a5eaa3f69bf37c2c99a7cdcac88429452290203fafb7c8b42fe486",
       "provenance_status": "verified",
       "associations": [
@@ -3097,7 +3097,7 @@
       "source_url": "https://apicarto.ign.fr/api/gpu/zone-urba?geom=%7B%22type%22%3A%22Point%22%2C%22coordinates%22%3A%5B2.412643%2C48.901133%5D%7D",
       "source_manifest_path": "data/administrative/inbox/api-carto-20260716T163637Z.json",
       "source_manifest_hash": "4a15ee21b012779dc46c6d46ed79c2f36a74b76e81ae2b56b05995a5f7dbdb43",
-      "raw_snapshot_path": "/Users/arthursavary/Desktop/Code_AI/france-compute-watch/data/administrative/raw/api-carto/20260716T163637Z/site-5c647eaeb3fe-1-gpu_zone_urba.json",
+      "raw_snapshot_path": "data/administrative/raw/api-carto/20260716T163637Z/site-5c647eaeb3fe-1-gpu_zone_urba.json",
       "raw_snapshot_hash": "59acbdf70ffe9b8e5b21fbff5ac1c9ae5fcec5d456e5d646893d5cc0828b28af",
       "provenance_status": "verified",
       "associations": [
@@ -3150,7 +3150,7 @@
       "source_url": "https://apicarto.ign.fr/api/gpu/zone-urba?geom=%7B%22type%22%3A%22Point%22%2C%22coordinates%22%3A%5B2.4219855%2C48.9007018%5D%7D",
       "source_manifest_path": "data/administrative/inbox/api-carto-20260716T163637Z.json",
       "source_manifest_hash": "4a15ee21b012779dc46c6d46ed79c2f36a74b76e81ae2b56b05995a5f7dbdb43",
-      "raw_snapshot_path": "/Users/arthursavary/Desktop/Code_AI/france-compute-watch/data/administrative/raw/api-carto/20260716T163637Z/site-28c13d081bcf-2-gpu_zone_urba.json",
+      "raw_snapshot_path": "data/administrative/raw/api-carto/20260716T163637Z/site-28c13d081bcf-2-gpu_zone_urba.json",
       "raw_snapshot_hash": "d8f1202c7e74aabac947eb7e04dfc95615f6f22d9450b68f0644e6ba8dd3a440",
       "provenance_status": "verified",
       "associations": [
@@ -3204,7 +3204,7 @@
       "source_url": "https://apicarto.ign.fr/api/gpu/zone-urba?geom=%7B%22type%22%3A%22Point%22%2C%22coordinates%22%3A%5B7.0388718%2C43.6233474%5D%7D",
       "source_manifest_path": "data/administrative/inbox/api-carto-20260716T163637Z.json",
       "source_manifest_hash": "4a15ee21b012779dc46c6d46ed79c2f36a74b76e81ae2b56b05995a5f7dbdb43",
-      "raw_snapshot_path": "/Users/arthursavary/Desktop/Code_AI/france-compute-watch/data/administrative/raw/api-carto/20260716T163637Z/site-8e97b52e6fa5-1-gpu_zone_urba.json",
+      "raw_snapshot_path": "data/administrative/raw/api-carto/20260716T163637Z/site-8e97b52e6fa5-1-gpu_zone_urba.json",
       "raw_snapshot_hash": "aa33a40879cf3435704ab26294e36faa0c8b46c9875b60b24c82a3b903503bff",
       "provenance_status": "verified",
       "associations": [
@@ -3257,7 +3257,7 @@
       "source_url": "https://apicarto.ign.fr/api/gpu/zone-urba?geom=%7B%22type%22%3A%22Point%22%2C%22coordinates%22%3A%5B7.0385494%2C43.6244014%5D%7D",
       "source_manifest_path": "data/administrative/inbox/api-carto-20260716T163637Z.json",
       "source_manifest_hash": "4a15ee21b012779dc46c6d46ed79c2f36a74b76e81ae2b56b05995a5f7dbdb43",
-      "raw_snapshot_path": "/Users/arthursavary/Desktop/Code_AI/france-compute-watch/data/administrative/raw/api-carto/20260716T163637Z/site-8e97b52e6fa5-3-gpu_zone_urba.json",
+      "raw_snapshot_path": "data/administrative/raw/api-carto/20260716T163637Z/site-8e97b52e6fa5-3-gpu_zone_urba.json",
       "raw_snapshot_hash": "27a059602cee22228f01a91c492739fd05aab409be87a79ac5838e44a65ac49b",
       "provenance_status": "verified",
       "associations": [
@@ -3311,7 +3311,7 @@
       "source_url": "https://apicarto.ign.fr/api/gpu/zone-urba?geom=%7B%22type%22%3A%22Point%22%2C%22coordinates%22%3A%5B2.393685%2C48.820065%5D%7D",
       "source_manifest_path": "data/administrative/inbox/api-carto-20260716T163637Z.json",
       "source_manifest_hash": "4a15ee21b012779dc46c6d46ed79c2f36a74b76e81ae2b56b05995a5f7dbdb43",
-      "raw_snapshot_path": "/Users/arthursavary/Desktop/Code_AI/france-compute-watch/data/administrative/raw/api-carto/20260716T163637Z/site-88f764b7e8fe-2-gpu_zone_urba.json",
+      "raw_snapshot_path": "data/administrative/raw/api-carto/20260716T163637Z/site-88f764b7e8fe-2-gpu_zone_urba.json",
       "raw_snapshot_hash": "02136c0f41b3732993ef2679b05622d18ec629ab39e3debbd4d361d10d56320f",
       "provenance_status": "verified",
       "associations": [
@@ -3365,7 +3365,7 @@
       "source_url": "https://apicarto.ign.fr/api/gpu/zone-urba?geom=%7B%22type%22%3A%22Point%22%2C%22coordinates%22%3A%5B2.4048225%2C48.817032%5D%7D",
       "source_manifest_path": "data/administrative/inbox/api-carto-20260716T163637Z.json",
       "source_manifest_hash": "4a15ee21b012779dc46c6d46ed79c2f36a74b76e81ae2b56b05995a5f7dbdb43",
-      "raw_snapshot_path": "/Users/arthursavary/Desktop/Code_AI/france-compute-watch/data/administrative/raw/api-carto/20260716T163637Z/site-8baecbfe687b-1-gpu_zone_urba.json",
+      "raw_snapshot_path": "data/administrative/raw/api-carto/20260716T163637Z/site-8baecbfe687b-1-gpu_zone_urba.json",
       "raw_snapshot_hash": "5529d3843d88efd6bc54679eff452ae6b3fee459342e470f9ab0ba612270bde3",
       "provenance_status": "verified",
       "associations": [
@@ -3418,7 +3418,7 @@
       "source_url": "https://apicarto.ign.fr/api/gpu/zone-urba?geom=%7B%22type%22%3A%22Point%22%2C%22coordinates%22%3A%5B2.411851%2C48.794768%5D%7D",
       "source_manifest_path": "data/administrative/inbox/api-carto-20260716T163637Z.json",
       "source_manifest_hash": "4a15ee21b012779dc46c6d46ed79c2f36a74b76e81ae2b56b05995a5f7dbdb43",
-      "raw_snapshot_path": "/Users/arthursavary/Desktop/Code_AI/france-compute-watch/data/administrative/raw/api-carto/20260716T163637Z/site-6de4fb151fc4-2-gpu_zone_urba.json",
+      "raw_snapshot_path": "data/administrative/raw/api-carto/20260716T163637Z/site-6de4fb151fc4-2-gpu_zone_urba.json",
       "raw_snapshot_hash": "051e0fa4e55220016279c1796356e0f08d68feef10b9ba24f9ca0b172be0c866",
       "provenance_status": "verified",
       "associations": [
@@ -3472,7 +3472,7 @@
       "source_url": "https://apicarto.ign.fr/api/gpu/zone-urba?geom=%7B%22type%22%3A%22Point%22%2C%22coordinates%22%3A%5B2.379971%2C48.775278%5D%7D",
       "source_manifest_path": "data/administrative/inbox/api-carto-20260716T163637Z.json",
       "source_manifest_hash": "4a15ee21b012779dc46c6d46ed79c2f36a74b76e81ae2b56b05995a5f7dbdb43",
-      "raw_snapshot_path": "/Users/arthursavary/Desktop/Code_AI/france-compute-watch/data/administrative/raw/api-carto/20260716T163637Z/site-89cdd50b33ea-2-gpu_zone_urba.json",
+      "raw_snapshot_path": "data/administrative/raw/api-carto/20260716T163637Z/site-89cdd50b33ea-2-gpu_zone_urba.json",
       "raw_snapshot_hash": "062d9529cdd086a224e87d8d5e5fe25c37fec485037be1e21722d71699d81188",
       "provenance_status": "verified",
       "associations": [
@@ -3526,7 +3526,7 @@
       "source_url": "https://apicarto.ign.fr/api/gpu/zone-urba?geom=%7B%22type%22%3A%22Point%22%2C%22coordinates%22%3A%5B2.402842%2C48.815272%5D%7D",
       "source_manifest_path": "data/administrative/inbox/api-carto-20260716T163637Z.json",
       "source_manifest_hash": "4a15ee21b012779dc46c6d46ed79c2f36a74b76e81ae2b56b05995a5f7dbdb43",
-      "raw_snapshot_path": "/Users/arthursavary/Desktop/Code_AI/france-compute-watch/data/administrative/raw/api-carto/20260716T163637Z/site-ae5fb520ec32-2-gpu_zone_urba.json",
+      "raw_snapshot_path": "data/administrative/raw/api-carto/20260716T163637Z/site-ae5fb520ec32-2-gpu_zone_urba.json",
       "raw_snapshot_hash": "9d8097f8355e27627e767ead6fd089077f9e6b51e1f44fc8b6be4623ecfa3812",
       "provenance_status": "verified",
       "associations": [
@@ -3580,7 +3580,7 @@
       "source_url": "https://apicarto.ign.fr/api/gpu/zone-urba?geom=%7B%22type%22%3A%22Point%22%2C%22coordinates%22%3A%5B2.2083235%2C48.6642946%5D%7D",
       "source_manifest_path": "data/administrative/inbox/api-carto-20260716T163637Z.json",
       "source_manifest_hash": "4a15ee21b012779dc46c6d46ed79c2f36a74b76e81ae2b56b05995a5f7dbdb43",
-      "raw_snapshot_path": "/Users/arthursavary/Desktop/Code_AI/france-compute-watch/data/administrative/raw/api-carto/20260716T163637Z/site-cf4578fbc34d-1-gpu_zone_urba.json",
+      "raw_snapshot_path": "data/administrative/raw/api-carto/20260716T163637Z/site-cf4578fbc34d-1-gpu_zone_urba.json",
       "raw_snapshot_hash": "6764693030b0a0b7147e30daccfd22b18f80231364474aa4c8cd9e0c4c3f62ce",
       "provenance_status": "verified",
       "associations": [
@@ -3644,7 +3644,7 @@
       "source_url": "https://apicarto.ign.fr/api/gpu/zone-urba?geom=%7B%22type%22%3A%22Point%22%2C%22coordinates%22%3A%5B0.686648%2C47.432609%5D%7D",
       "source_manifest_path": "data/administrative/inbox/api-carto-20260716T163637Z.json",
       "source_manifest_hash": "4a15ee21b012779dc46c6d46ed79c2f36a74b76e81ae2b56b05995a5f7dbdb43",
-      "raw_snapshot_path": "/Users/arthursavary/Desktop/Code_AI/france-compute-watch/data/administrative/raw/api-carto/20260716T163637Z/site-b38fea738639-2-gpu_zone_urba.json",
+      "raw_snapshot_path": "data/administrative/raw/api-carto/20260716T163637Z/site-b38fea738639-2-gpu_zone_urba.json",
       "raw_snapshot_hash": "a99660d1f3d4d8d9c733ee535e6d621745092fbb46d7836636720bf7ff25461c",
       "provenance_status": "verified",
       "associations": [
@@ -3698,7 +3698,7 @@
       "source_url": "https://apicarto.ign.fr/api/gpu/zone-urba?geom=%7B%22type%22%3A%22Point%22%2C%22coordinates%22%3A%5B2.1750597%2C48.8939541%5D%7D",
       "source_manifest_path": "data/administrative/inbox/api-carto-20260716T163637Z.json",
       "source_manifest_hash": "4a15ee21b012779dc46c6d46ed79c2f36a74b76e81ae2b56b05995a5f7dbdb43",
-      "raw_snapshot_path": "/Users/arthursavary/Desktop/Code_AI/france-compute-watch/data/administrative/raw/api-carto/20260716T163637Z/site-8a6fbf0e3fc7-1-gpu_zone_urba.json",
+      "raw_snapshot_path": "data/administrative/raw/api-carto/20260716T163637Z/site-8a6fbf0e3fc7-1-gpu_zone_urba.json",
       "raw_snapshot_hash": "fff57f79fbb2aa384a077f45cd694bd17cf59753908dd4c8f798483df362ca99",
       "provenance_status": "verified",
       "associations": [
@@ -3751,7 +3751,7 @@
       "source_url": "https://apicarto.ign.fr/api/gpu/zone-urba?geom=%7B%22type%22%3A%22Point%22%2C%22coordinates%22%3A%5B2.2142352%2C48.8878271%5D%7D",
       "source_manifest_path": "data/administrative/inbox/api-carto-20260716T163637Z.json",
       "source_manifest_hash": "4a15ee21b012779dc46c6d46ed79c2f36a74b76e81ae2b56b05995a5f7dbdb43",
-      "raw_snapshot_path": "/Users/arthursavary/Desktop/Code_AI/france-compute-watch/data/administrative/raw/api-carto/20260716T163637Z/site-9fb1b9503526-3-gpu_zone_urba.json",
+      "raw_snapshot_path": "data/administrative/raw/api-carto/20260716T163637Z/site-9fb1b9503526-3-gpu_zone_urba.json",
       "raw_snapshot_hash": "eb0f65ccac3f2d1e69b7c5d126846f33c08beb3cac230e80d2f2abf17da3e2a7",
       "provenance_status": "verified",
       "associations": [
@@ -3806,7 +3806,7 @@
       "source_url": "https://apicarto.ign.fr/api/gpu/zone-urba?geom=%7B%22type%22%3A%22Point%22%2C%22coordinates%22%3A%5B3.090551%2C50.63768%5D%7D",
       "source_manifest_path": "data/administrative/inbox/api-carto-20260716T163637Z.json",
       "source_manifest_hash": "4a15ee21b012779dc46c6d46ed79c2f36a74b76e81ae2b56b05995a5f7dbdb43",
-      "raw_snapshot_path": "/Users/arthursavary/Desktop/Code_AI/france-compute-watch/data/administrative/raw/api-carto/20260716T163637Z/site-7f0bf0943f9c-2-gpu_zone_urba.json",
+      "raw_snapshot_path": "data/administrative/raw/api-carto/20260716T163637Z/site-7f0bf0943f9c-2-gpu_zone_urba.json",
       "raw_snapshot_hash": "1a0a2ee8292317a7d0743eb59963d9e1ed6c74c6dcddffec4b1477bf56efdc6f",
       "provenance_status": "verified",
       "associations": [
@@ -3860,7 +3860,7 @@
       "source_url": "https://apicarto.ign.fr/api/gpu/zone-urba?geom=%7B%22type%22%3A%22Point%22%2C%22coordinates%22%3A%5B2.137898%2C49.0537655%5D%7D",
       "source_manifest_path": "data/administrative/inbox/api-carto-20260716T163637Z.json",
       "source_manifest_hash": "4a15ee21b012779dc46c6d46ed79c2f36a74b76e81ae2b56b05995a5f7dbdb43",
-      "raw_snapshot_path": "/Users/arthursavary/Desktop/Code_AI/france-compute-watch/data/administrative/raw/api-carto/20260716T163637Z/site-4eba63e76619-2-gpu_zone_urba.json",
+      "raw_snapshot_path": "data/administrative/raw/api-carto/20260716T163637Z/site-4eba63e76619-2-gpu_zone_urba.json",
       "raw_snapshot_hash": "431d733d746971e37faf61238ccb610fc9ac40792ef8967b4df374679ecac904",
       "provenance_status": "verified",
       "associations": [
@@ -3914,7 +3914,7 @@
       "source_url": "https://apicarto.ign.fr/api/gpu/zone-urba?geom=%7B%22type%22%3A%22Point%22%2C%22coordinates%22%3A%5B7.781145%2C48.569149%5D%7D",
       "source_manifest_path": "data/administrative/inbox/api-carto-20260716T163637Z.json",
       "source_manifest_hash": "4a15ee21b012779dc46c6d46ed79c2f36a74b76e81ae2b56b05995a5f7dbdb43",
-      "raw_snapshot_path": "/Users/arthursavary/Desktop/Code_AI/france-compute-watch/data/administrative/raw/api-carto/20260716T163637Z/site-1145aedc3101-3-gpu_zone_urba.json",
+      "raw_snapshot_path": "data/administrative/raw/api-carto/20260716T163637Z/site-1145aedc3101-3-gpu_zone_urba.json",
       "raw_snapshot_hash": "ab6bfcce8b58b98c13debefe872b75790126fbe2802b5fa24e29457b34ae283a",
       "provenance_status": "verified",
       "associations": [
@@ -3969,7 +3969,7 @@
       "source_url": "https://apicarto.ign.fr/api/gpu/zone-urba?geom=%7B%22type%22%3A%22Point%22%2C%22coordinates%22%3A%5B2.4021474%2C48.9254248%5D%7D",
       "source_manifest_path": "data/administrative/inbox/api-carto-20260716T163637Z.json",
       "source_manifest_hash": "4a15ee21b012779dc46c6d46ed79c2f36a74b76e81ae2b56b05995a5f7dbdb43",
-      "raw_snapshot_path": "/Users/arthursavary/Desktop/Code_AI/france-compute-watch/data/administrative/raw/api-carto/20260716T163637Z/site-c94594c4a0fd-2-gpu_zone_urba.json",
+      "raw_snapshot_path": "data/administrative/raw/api-carto/20260716T163637Z/site-c94594c4a0fd-2-gpu_zone_urba.json",
       "raw_snapshot_hash": "ca495a0a92c4a3649300566f3942d4466bbc03dad923548b6ffac41d478fe91f",
       "provenance_status": "verified",
       "associations": [
@@ -4023,7 +4023,7 @@
       "source_url": "https://apicarto.ign.fr/api/gpu/zone-urba?geom=%7B%22type%22%3A%22Point%22%2C%22coordinates%22%3A%5B2.368248%2C48.910255%5D%7D",
       "source_manifest_path": "data/administrative/inbox/api-carto-20260716T163637Z.json",
       "source_manifest_hash": "4a15ee21b012779dc46c6d46ed79c2f36a74b76e81ae2b56b05995a5f7dbdb43",
-      "raw_snapshot_path": "/Users/arthursavary/Desktop/Code_AI/france-compute-watch/data/administrative/raw/api-carto/20260716T163637Z/site-caa7f5993cbd-2-gpu_zone_urba.json",
+      "raw_snapshot_path": "data/administrative/raw/api-carto/20260716T163637Z/site-caa7f5993cbd-2-gpu_zone_urba.json",
       "raw_snapshot_hash": "a72e42f8f94490b5e00053cc13b9f89ed4a50883cd7742c53864dadc651a698f",
       "provenance_status": "verified",
       "associations": [
@@ -4077,7 +4077,7 @@
       "source_url": "https://apicarto.ign.fr/api/gpu/zone-urba?geom=%7B%22type%22%3A%22Point%22%2C%22coordinates%22%3A%5B2.397279%2C48.928564%5D%7D",
       "source_manifest_path": "data/administrative/inbox/api-carto-20260716T163637Z.json",
       "source_manifest_hash": "4a15ee21b012779dc46c6d46ed79c2f36a74b76e81ae2b56b05995a5f7dbdb43",
-      "raw_snapshot_path": "/Users/arthursavary/Desktop/Code_AI/france-compute-watch/data/administrative/raw/api-carto/20260716T163637Z/site-4268a6a3f51c-1-gpu_zone_urba.json",
+      "raw_snapshot_path": "data/administrative/raw/api-carto/20260716T163637Z/site-4268a6a3f51c-1-gpu_zone_urba.json",
       "raw_snapshot_hash": "24aa0648a79af2e26976c6cd3826f993ba25507dd6dc82ef960be386be5b7fb7",
       "provenance_status": "verified",
       "associations": [
@@ -4145,7 +4145,7 @@
       "source_url": "https://apicarto.ign.fr/api/gpu/zone-urba?geom=%7B%22type%22%3A%22Point%22%2C%22coordinates%22%3A%5B2.3489505%2C48.9275575%5D%7D",
       "source_manifest_path": "data/administrative/inbox/api-carto-20260716T163637Z.json",
       "source_manifest_hash": "4a15ee21b012779dc46c6d46ed79c2f36a74b76e81ae2b56b05995a5f7dbdb43",
-      "raw_snapshot_path": "/Users/arthursavary/Desktop/Code_AI/france-compute-watch/data/administrative/raw/api-carto/20260716T163637Z/site-6623aac9853c-4-gpu_zone_urba.json",
+      "raw_snapshot_path": "data/administrative/raw/api-carto/20260716T163637Z/site-6623aac9853c-4-gpu_zone_urba.json",
       "raw_snapshot_hash": "732d651bedf3f1e64bb0d9cade58aa92469335c52b483702d246b017cce4f987",
       "provenance_status": "verified",
       "associations": [
@@ -4215,7 +4215,7 @@
       "source_url": "https://apicarto.ign.fr/api/gpu/zone-urba?geom=%7B%22type%22%3A%22Point%22%2C%22coordinates%22%3A%5B2.370417%2C48.906617%5D%7D",
       "source_manifest_path": "data/administrative/inbox/api-carto-20260716T163637Z.json",
       "source_manifest_hash": "4a15ee21b012779dc46c6d46ed79c2f36a74b76e81ae2b56b05995a5f7dbdb43",
-      "raw_snapshot_path": "/Users/arthursavary/Desktop/Code_AI/france-compute-watch/data/administrative/raw/api-carto/20260716T163637Z/site-d814911be06f-1-gpu_zone_urba.json",
+      "raw_snapshot_path": "data/administrative/raw/api-carto/20260716T163637Z/site-d814911be06f-1-gpu_zone_urba.json",
       "raw_snapshot_hash": "14ac4283c52ad8f95db7b3116f9d73a2411ba08d5fa2635c34e24160653a1804",
       "provenance_status": "verified",
       "associations": [
@@ -4279,7 +4279,7 @@
       "source_url": "https://apicarto.ign.fr/api/gpu/zone-urba?geom=%7B%22type%22%3A%22Point%22%2C%22coordinates%22%3A%5B2.3697913%2C48.9052934%5D%7D",
       "source_manifest_path": "data/administrative/inbox/api-carto-20260716T163637Z.json",
       "source_manifest_hash": "4a15ee21b012779dc46c6d46ed79c2f36a74b76e81ae2b56b05995a5f7dbdb43",
-      "raw_snapshot_path": "/Users/arthursavary/Desktop/Code_AI/france-compute-watch/data/administrative/raw/api-carto/20260716T163637Z/site-f5f0a8ce3df0-3-gpu_zone_urba.json",
+      "raw_snapshot_path": "data/administrative/raw/api-carto/20260716T163637Z/site-f5f0a8ce3df0-3-gpu_zone_urba.json",
       "raw_snapshot_hash": "ac30edcb35bc499f18e48b12481b65ff1e69b811c6642ad04233fffed0c0e9f9",
       "provenance_status": "verified",
       "associations": [
@@ -4334,7 +4334,7 @@
       "source_url": "https://apicarto.ign.fr/api/gpu/zone-urba?geom=%7B%22type%22%3A%22Point%22%2C%22coordinates%22%3A%5B2.3695304%2C48.9022393%5D%7D",
       "source_manifest_path": "data/administrative/inbox/api-carto-20260716T163637Z.json",
       "source_manifest_hash": "4a15ee21b012779dc46c6d46ed79c2f36a74b76e81ae2b56b05995a5f7dbdb43",
-      "raw_snapshot_path": "/Users/arthursavary/Desktop/Code_AI/france-compute-watch/data/administrative/raw/api-carto/20260716T163637Z/site-189a62d37229-2-gpu_zone_urba.json",
+      "raw_snapshot_path": "data/administrative/raw/api-carto/20260716T163637Z/site-189a62d37229-2-gpu_zone_urba.json",
       "raw_snapshot_hash": "08c4600a25600316ba0a3376e8f20984672b72f0ed0ced1bef3580460410eb38",
       "provenance_status": "verified",
       "associations": [
@@ -4388,7 +4388,7 @@
       "source_url": "https://apicarto.ign.fr/api/gpu/zone-urba?geom=%7B%22type%22%3A%22Point%22%2C%22coordinates%22%3A%5B2.3680768%2C48.9070343%5D%7D",
       "source_manifest_path": "data/administrative/inbox/api-carto-20260716T163637Z.json",
       "source_manifest_hash": "4a15ee21b012779dc46c6d46ed79c2f36a74b76e81ae2b56b05995a5f7dbdb43",
-      "raw_snapshot_path": "/Users/arthursavary/Desktop/Code_AI/france-compute-watch/data/administrative/raw/api-carto/20260716T163637Z/site-0d85f7f197e6-2-gpu_zone_urba.json",
+      "raw_snapshot_path": "data/administrative/raw/api-carto/20260716T163637Z/site-0d85f7f197e6-2-gpu_zone_urba.json",
       "raw_snapshot_hash": "515f202b22993c77393367eb864a255b4b46bcdf91bc65e2f963fd2e1b80457c",
       "provenance_status": "verified",
       "associations": [
@@ -4442,7 +4442,7 @@
       "source_url": "https://apicarto.ign.fr/api/gpu/zone-urba?geom=%7B%22type%22%3A%22Point%22%2C%22coordinates%22%3A%5B2.3623904%2C48.9147278%5D%7D",
       "source_manifest_path": "data/administrative/inbox/api-carto-20260716T163637Z.json",
       "source_manifest_hash": "4a15ee21b012779dc46c6d46ed79c2f36a74b76e81ae2b56b05995a5f7dbdb43",
-      "raw_snapshot_path": "/Users/arthursavary/Desktop/Code_AI/france-compute-watch/data/administrative/raw/api-carto/20260716T163637Z/site-38f52e54a89e-4-gpu_zone_urba.json",
+      "raw_snapshot_path": "data/administrative/raw/api-carto/20260716T163637Z/site-38f52e54a89e-4-gpu_zone_urba.json",
       "raw_snapshot_hash": "7fbcfcb281fc03be1885d73140c9f4112c5bfe702b102a421cffe24268432779",
       "provenance_status": "verified",
       "associations": [
@@ -4498,7 +4498,7 @@
       "source_url": "https://apicarto.ign.fr/api/gpu/zone-urba?geom=%7B%22type%22%3A%22Point%22%2C%22coordinates%22%3A%5B2.2236652%2C48.9253839%5D%7D",
       "source_manifest_path": "data/administrative/inbox/api-carto-20260716T163637Z.json",
       "source_manifest_hash": "4a15ee21b012779dc46c6d46ed79c2f36a74b76e81ae2b56b05995a5f7dbdb43",
-      "raw_snapshot_path": "/Users/arthursavary/Desktop/Code_AI/france-compute-watch/data/administrative/raw/api-carto/20260716T163637Z/site-5b71c0e8ac5a-1-gpu_zone_urba.json",
+      "raw_snapshot_path": "data/administrative/raw/api-carto/20260716T163637Z/site-5b71c0e8ac5a-1-gpu_zone_urba.json",
       "raw_snapshot_hash": "beed5a75836c6e3f991cd11764dcc337c491b0bb7bc51ee77eb5cde1768b551c",
       "provenance_status": "verified",
       "associations": [
@@ -4551,7 +4551,7 @@
       "source_url": "https://apicarto.ign.fr/api/gpu/zone-urba?geom=%7B%22type%22%3A%22Point%22%2C%22coordinates%22%3A%5B2.347732%2C48.869629%5D%7D",
       "source_manifest_path": "data/administrative/inbox/api-carto-20260716T163637Z.json",
       "source_manifest_hash": "4a15ee21b012779dc46c6d46ed79c2f36a74b76e81ae2b56b05995a5f7dbdb43",
-      "raw_snapshot_path": "/Users/arthursavary/Desktop/Code_AI/france-compute-watch/data/administrative/raw/api-carto/20260716T163637Z/site-85724b419670-3-gpu_zone_urba.json",
+      "raw_snapshot_path": "data/administrative/raw/api-carto/20260716T163637Z/site-85724b419670-3-gpu_zone_urba.json",
       "raw_snapshot_hash": "10a5a530c8ce2f598c405fddd1b4fd02373607d228c8acfc68680c50935508a8",
       "provenance_status": "verified",
       "associations": [
@@ -4606,7 +4606,7 @@
       "source_url": "https://apicarto.ign.fr/api/gpu/zone-urba?geom=%7B%22type%22%3A%22Point%22%2C%22coordinates%22%3A%5B-1.4692613%2C47.2778301%5D%7D",
       "source_manifest_path": "data/administrative/inbox/api-carto-20260716T163637Z.json",
       "source_manifest_hash": "4a15ee21b012779dc46c6d46ed79c2f36a74b76e81ae2b56b05995a5f7dbdb43",
-      "raw_snapshot_path": "/Users/arthursavary/Desktop/Code_AI/france-compute-watch/data/administrative/raw/api-carto/20260716T163637Z/site-14a91a2635c7-3-gpu_zone_urba.json",
+      "raw_snapshot_path": "data/administrative/raw/api-carto/20260716T163637Z/site-14a91a2635c7-3-gpu_zone_urba.json",
       "raw_snapshot_hash": "de94b6aad12bc0014fe38ede86ee569fd2856b98da5e633e332fbddb4318ca70",
       "provenance_status": "verified",
       "associations": [
@@ -4661,7 +4661,7 @@
       "source_url": "https://apicarto.ign.fr/api/gpu/zone-urba?geom=%7B%22type%22%3A%22Point%22%2C%22coordinates%22%3A%5B-1.667363%2C47.23842%5D%7D",
       "source_manifest_path": "data/administrative/inbox/api-carto-20260716T163637Z.json",
       "source_manifest_hash": "4a15ee21b012779dc46c6d46ed79c2f36a74b76e81ae2b56b05995a5f7dbdb43",
-      "raw_snapshot_path": "/Users/arthursavary/Desktop/Code_AI/france-compute-watch/data/administrative/raw/api-carto/20260716T163637Z/site-67df8f6703df-2-gpu_zone_urba.json",
+      "raw_snapshot_path": "data/administrative/raw/api-carto/20260716T163637Z/site-67df8f6703df-2-gpu_zone_urba.json",
       "raw_snapshot_hash": "2095fd3fd41b1f834e60dad1f37ba50d3a5d3df3824b3f86ff47ac313cc0bcc2",
       "provenance_status": "verified",
       "associations": [
@@ -4729,7 +4729,7 @@
       "source_url": "https://apicarto.ign.fr/api/gpu/zone-urba?geom=%7B%22type%22%3A%22Point%22%2C%22coordinates%22%3A%5B5.03019%2C47.308867%5D%7D",
       "source_manifest_path": "data/administrative/inbox/api-carto-20260716T163637Z.json",
       "source_manifest_hash": "4a15ee21b012779dc46c6d46ed79c2f36a74b76e81ae2b56b05995a5f7dbdb43",
-      "raw_snapshot_path": "/Users/arthursavary/Desktop/Code_AI/france-compute-watch/data/administrative/raw/api-carto/20260716T163637Z/site-7e5d5f53d1d2-2-gpu_zone_urba.json",
+      "raw_snapshot_path": "data/administrative/raw/api-carto/20260716T163637Z/site-7e5d5f53d1d2-2-gpu_zone_urba.json",
       "raw_snapshot_hash": "9c72b0c5cc2acc30a603a84cba5c3531a73ad1e27adf4c58d9f716a84eddd16e",
       "provenance_status": "verified",
       "associations": [
@@ -4783,7 +4783,7 @@
       "source_url": "https://apicarto.ign.fr/api/gpu/zone-urba?geom=%7B%22type%22%3A%22Point%22%2C%22coordinates%22%3A%5B2.2579494%2C48.9046324%5D%7D",
       "source_manifest_path": "data/administrative/inbox/api-carto-20260716T163637Z.json",
       "source_manifest_hash": "4a15ee21b012779dc46c6d46ed79c2f36a74b76e81ae2b56b05995a5f7dbdb43",
-      "raw_snapshot_path": "/Users/arthursavary/Desktop/Code_AI/france-compute-watch/data/administrative/raw/api-carto/20260716T163637Z/site-8afa6dbac07e-4-gpu_zone_urba.json",
+      "raw_snapshot_path": "data/administrative/raw/api-carto/20260716T163637Z/site-8afa6dbac07e-4-gpu_zone_urba.json",
       "raw_snapshot_hash": "76a7d8249e7abb2e6683f953cfe415de73f5db64daa5e851ef715a7d08ad5f49",
       "provenance_status": "verified",
       "associations": [
@@ -4853,7 +4853,7 @@
       "source_url": "https://apicarto.ign.fr/api/gpu/zone-urba?geom=%7B%22type%22%3A%22Point%22%2C%22coordinates%22%3A%5B2.209917%2C48.785043%5D%7D",
       "source_manifest_path": "data/administrative/inbox/api-carto-20260716T163637Z.json",
       "source_manifest_hash": "4a15ee21b012779dc46c6d46ed79c2f36a74b76e81ae2b56b05995a5f7dbdb43",
-      "raw_snapshot_path": "/Users/arthursavary/Desktop/Code_AI/france-compute-watch/data/administrative/raw/api-carto/20260716T163637Z/site-620753e0c23f-3-gpu_zone_urba.json",
+      "raw_snapshot_path": "data/administrative/raw/api-carto/20260716T163637Z/site-620753e0c23f-3-gpu_zone_urba.json",
       "raw_snapshot_hash": "b0135c9fcb7353a461bca95872ab5f1e47e75166943a9610b50e4ceceb3273a0",
       "provenance_status": "verified",
       "associations": [
@@ -4923,7 +4923,7 @@
       "source_url": "https://apicarto.ign.fr/api/gpu/zone-urba?geom=%7B%22type%22%3A%22Point%22%2C%22coordinates%22%3A%5B2.203185%2C48.675347%5D%7D",
       "source_manifest_path": "data/administrative/inbox/api-carto-20260716T163637Z.json",
       "source_manifest_hash": "4a15ee21b012779dc46c6d46ed79c2f36a74b76e81ae2b56b05995a5f7dbdb43",
-      "raw_snapshot_path": "/Users/arthursavary/Desktop/Code_AI/france-compute-watch/data/administrative/raw/api-carto/20260716T163637Z/site-3bdd02917283-1-gpu_zone_urba.json",
+      "raw_snapshot_path": "data/administrative/raw/api-carto/20260716T163637Z/site-3bdd02917283-1-gpu_zone_urba.json",
       "raw_snapshot_hash": "4e1feba3f5fd33b948ac3202c28e878fcacaa456e9469526f4b176faf59d61b0",
       "provenance_status": "verified",
       "associations": [
@@ -4976,7 +4976,7 @@
       "source_url": "https://apicarto.ign.fr/api/gpu/zone-urba?geom=%7B%22type%22%3A%22Point%22%2C%22coordinates%22%3A%5B2.2165885%2C48.7891073%5D%7D",
       "source_manifest_path": "data/administrative/inbox/api-carto-20260716T163637Z.json",
       "source_manifest_hash": "4a15ee21b012779dc46c6d46ed79c2f36a74b76e81ae2b56b05995a5f7dbdb43",
-      "raw_snapshot_path": "/Users/arthursavary/Desktop/Code_AI/france-compute-watch/data/administrative/raw/api-carto/20260716T163637Z/site-1277b182dc91-1-gpu_zone_urba.json",
+      "raw_snapshot_path": "data/administrative/raw/api-carto/20260716T163637Z/site-1277b182dc91-1-gpu_zone_urba.json",
       "raw_snapshot_hash": "0411b4687c9b86e8e9cc50cb1e4fb36d5ab74a442903d84f09b57a6b03f9523a",
       "provenance_status": "verified",
       "associations": [
@@ -5029,7 +5029,7 @@
       "source_url": "https://apicarto.ign.fr/api/gpu/zone-urba?geom=%7B%22type%22%3A%22Point%22%2C%22coordinates%22%3A%5B1.5097259%2C43.5426719%5D%7D",
       "source_manifest_path": "data/administrative/inbox/api-carto-20260716T163637Z.json",
       "source_manifest_hash": "4a15ee21b012779dc46c6d46ed79c2f36a74b76e81ae2b56b05995a5f7dbdb43",
-      "raw_snapshot_path": "/Users/arthursavary/Desktop/Code_AI/france-compute-watch/data/administrative/raw/api-carto/20260716T163637Z/site-23202c8003d3-2-gpu_zone_urba.json",
+      "raw_snapshot_path": "data/administrative/raw/api-carto/20260716T163637Z/site-23202c8003d3-2-gpu_zone_urba.json",
       "raw_snapshot_hash": "0ec1ca9de345cbc180e2a1e1bcefba1b6a8a16ecf32add58b8e997bfea15b7f9",
       "provenance_status": "verified",
       "associations": [
@@ -5083,7 +5083,7 @@
       "source_url": "https://apicarto.ign.fr/api/gpu/zone-urba?geom=%7B%22type%22%3A%22Point%22%2C%22coordinates%22%3A%5B5.3739134%2C43.3110164%5D%7D",
       "source_manifest_path": "data/administrative/inbox/api-carto-20260716T163637Z.json",
       "source_manifest_hash": "4a15ee21b012779dc46c6d46ed79c2f36a74b76e81ae2b56b05995a5f7dbdb43",
-      "raw_snapshot_path": "/Users/arthursavary/Desktop/Code_AI/france-compute-watch/data/administrative/raw/api-carto/20260716T163637Z/site-1a6059d1149d-2-gpu_zone_urba.json",
+      "raw_snapshot_path": "data/administrative/raw/api-carto/20260716T163637Z/site-1a6059d1149d-2-gpu_zone_urba.json",
       "raw_snapshot_hash": "7203d3244a38a58dd5f53d500d640f67cf72458690e5c1b6bdb89e4bcdc422ac",
       "provenance_status": "verified",
       "associations": [
@@ -5137,7 +5137,7 @@
       "source_url": "https://apicarto.ign.fr/api/gpu/zone-urba?geom=%7B%22type%22%3A%22Point%22%2C%22coordinates%22%3A%5B5.3379305%2C43.3612033%5D%7D",
       "source_manifest_path": "data/administrative/inbox/api-carto-20260716T163637Z.json",
       "source_manifest_hash": "4a15ee21b012779dc46c6d46ed79c2f36a74b76e81ae2b56b05995a5f7dbdb43",
-      "raw_snapshot_path": "/Users/arthursavary/Desktop/Code_AI/france-compute-watch/data/administrative/raw/api-carto/20260716T163637Z/site-7bc3686612e1-2-gpu_zone_urba.json",
+      "raw_snapshot_path": "data/administrative/raw/api-carto/20260716T163637Z/site-7bc3686612e1-2-gpu_zone_urba.json",
       "raw_snapshot_hash": "28e662fdd7dd0dbcca7bb9f67c942685844840e1ab2987774a3adf6ed91be947",
       "provenance_status": "verified",
       "associations": [
@@ -5191,7 +5191,7 @@
       "source_url": "https://apicarto.ign.fr/api/gpu/zone-urba?geom=%7B%22type%22%3A%22Point%22%2C%22coordinates%22%3A%5B5.3467418%2C43.3396808%5D%7D",
       "source_manifest_path": "data/administrative/inbox/api-carto-20260716T163637Z.json",
       "source_manifest_hash": "4a15ee21b012779dc46c6d46ed79c2f36a74b76e81ae2b56b05995a5f7dbdb43",
-      "raw_snapshot_path": "/Users/arthursavary/Desktop/Code_AI/france-compute-watch/data/administrative/raw/api-carto/20260716T163637Z/site-9f4bc0a3e319-4-gpu_zone_urba.json",
+      "raw_snapshot_path": "data/administrative/raw/api-carto/20260716T163637Z/site-9f4bc0a3e319-4-gpu_zone_urba.json",
       "raw_snapshot_hash": "7b65bf6e728792ae6d3262ad9c58ef87ba73f3f270268b0c4e2ada954649c4d4",
       "provenance_status": "verified",
       "associations": [
@@ -5247,7 +5247,7 @@
       "source_url": "https://apicarto.ign.fr/api/gpu/zone-urba?geom=%7B%22type%22%3A%22Point%22%2C%22coordinates%22%3A%5B1.487312%2C43.626642%5D%7D",
       "source_manifest_path": "data/administrative/inbox/api-carto-20260716T163637Z.json",
       "source_manifest_hash": "4a15ee21b012779dc46c6d46ed79c2f36a74b76e81ae2b56b05995a5f7dbdb43",
-      "raw_snapshot_path": "/Users/arthursavary/Desktop/Code_AI/france-compute-watch/data/administrative/raw/api-carto/20260716T163637Z/site-d3133ca2ec52-3-gpu_zone_urba.json",
+      "raw_snapshot_path": "data/administrative/raw/api-carto/20260716T163637Z/site-d3133ca2ec52-3-gpu_zone_urba.json",
       "raw_snapshot_hash": "0727167fd92f9397d1a3a06567f8b9fd094fad4689129eeb45ee1d9e3d00e5bc",
       "provenance_status": "verified",
       "associations": [
@@ -5303,7 +5303,7 @@
       "source_url": "https://apicarto.ign.fr/api/gpu/zone-urba?geom=%7B%22type%22%3A%22Point%22%2C%22coordinates%22%3A%5B5.9329227%2C43.1278434%5D%7D",
       "source_manifest_path": "data/administrative/inbox/api-carto-20260716T163637Z.json",
       "source_manifest_hash": "4a15ee21b012779dc46c6d46ed79c2f36a74b76e81ae2b56b05995a5f7dbdb43",
-      "raw_snapshot_path": "/Users/arthursavary/Desktop/Code_AI/france-compute-watch/data/administrative/raw/api-carto/20260716T163637Z/site-2351313c530a-2-gpu_zone_urba.json",
+      "raw_snapshot_path": "data/administrative/raw/api-carto/20260716T163637Z/site-2351313c530a-2-gpu_zone_urba.json",
       "raw_snapshot_hash": "57bfb5aea3278f9ddcbdde1134dedf532131ed654f64648e3333cd4d3556f5ca",
       "provenance_status": "verified",
       "associations": [
@@ -5357,7 +5357,7 @@
       "source_url": "https://apicarto.ign.fr/api/gpu/zone-urba?geom=%7B%22type%22%3A%22Point%22%2C%22coordinates%22%3A%5B2.725104%2C48.8243997%5D%7D",
       "source_manifest_path": "data/administrative/inbox/api-carto-20260716T163637Z.json",
       "source_manifest_hash": "4a15ee21b012779dc46c6d46ed79c2f36a74b76e81ae2b56b05995a5f7dbdb43",
-      "raw_snapshot_path": "/Users/arthursavary/Desktop/Code_AI/france-compute-watch/data/administrative/raw/api-carto/20260716T163637Z/site-689285b2a41b-1-gpu_zone_urba.json",
+      "raw_snapshot_path": "data/administrative/raw/api-carto/20260716T163637Z/site-689285b2a41b-1-gpu_zone_urba.json",
       "raw_snapshot_hash": "5ba4dc33c1bb056bfc8aa0f3fbd01f5b0998a5c4d92eef89da2a189d88489669",
       "provenance_status": "verified",
       "associations": [
@@ -10467,7 +10467,7 @@
       "source_url": "https://www.georisques.gouv.fr/risques/installations/donnees/details/0005205479",
       "source_manifest_path": "data/administrative/inbox/georisques-icpe-20260716T164112Z.json",
       "source_manifest_hash": "b09057ec23f9a7ebfbe655ae9008d5af4a2797b157ed3349b653c9a9d0b351d3",
-      "raw_snapshot_path": "/Users/arthursavary/Desktop/Code_AI/france-compute-watch/data/administrative/raw/georisques-icpe/20260716T164112Z/installations.csv",
+      "raw_snapshot_path": "data/administrative/raw/georisques-icpe/20260716T164112Z/installations.csv",
       "raw_snapshot_hash": "ff47c7e9a99865109c0114f8bb4c87a6fcd735c76fee070085fb989ef7767378",
       "provenance_status": "verified",
       "associations": [
@@ -10507,7 +10507,7 @@
       "source_url": "https://www.georisques.gouv.fr/risques/installations/donnees/details/0006309337",
       "source_manifest_path": "data/administrative/inbox/georisques-icpe-20260716T164112Z.json",
       "source_manifest_hash": "b09057ec23f9a7ebfbe655ae9008d5af4a2797b157ed3349b653c9a9d0b351d3",
-      "raw_snapshot_path": "/Users/arthursavary/Desktop/Code_AI/france-compute-watch/data/administrative/raw/georisques-icpe/20260716T164112Z/installations.csv",
+      "raw_snapshot_path": "data/administrative/raw/georisques-icpe/20260716T164112Z/installations.csv",
       "raw_snapshot_hash": "ff47c7e9a99865109c0114f8bb4c87a6fcd735c76fee070085fb989ef7767378",
       "provenance_status": "verified",
       "associations": [
@@ -10549,7 +10549,7 @@
       "source_url": "https://www.georisques.gouv.fr/risques/installations/donnees/details/0006402237",
       "source_manifest_path": "data/administrative/inbox/georisques-icpe-20260716T164112Z.json",
       "source_manifest_hash": "b09057ec23f9a7ebfbe655ae9008d5af4a2797b157ed3349b653c9a9d0b351d3",
-      "raw_snapshot_path": "/Users/arthursavary/Desktop/Code_AI/france-compute-watch/data/administrative/raw/georisques-icpe/20260716T164112Z/installations.csv",
+      "raw_snapshot_path": "data/administrative/raw/georisques-icpe/20260716T164112Z/installations.csv",
       "raw_snapshot_hash": "ff47c7e9a99865109c0114f8bb4c87a6fcd735c76fee070085fb989ef7767378",
       "provenance_status": "verified",
       "associations": [
@@ -10590,7 +10590,7 @@
       "source_url": "https://www.georisques.gouv.fr/risques/installations/donnees/details/0006406525",
       "source_manifest_path": "data/administrative/inbox/georisques-icpe-20260716T164112Z.json",
       "source_manifest_hash": "b09057ec23f9a7ebfbe655ae9008d5af4a2797b157ed3349b653c9a9d0b351d3",
-      "raw_snapshot_path": "/Users/arthursavary/Desktop/Code_AI/france-compute-watch/data/administrative/raw/georisques-icpe/20260716T164112Z/installations.csv",
+      "raw_snapshot_path": "data/administrative/raw/georisques-icpe/20260716T164112Z/installations.csv",
       "raw_snapshot_hash": "ff47c7e9a99865109c0114f8bb4c87a6fcd735c76fee070085fb989ef7767378",
       "provenance_status": "verified",
       "associations": [
@@ -10630,7 +10630,7 @@
       "source_url": "https://www.georisques.gouv.fr/risques/installations/donnees/details/0006406612",
       "source_manifest_path": "data/administrative/inbox/georisques-icpe-20260716T164112Z.json",
       "source_manifest_hash": "b09057ec23f9a7ebfbe655ae9008d5af4a2797b157ed3349b653c9a9d0b351d3",
-      "raw_snapshot_path": "/Users/arthursavary/Desktop/Code_AI/france-compute-watch/data/administrative/raw/georisques-icpe/20260716T164112Z/installations.csv",
+      "raw_snapshot_path": "data/administrative/raw/georisques-icpe/20260716T164112Z/installations.csv",
       "raw_snapshot_hash": "ff47c7e9a99865109c0114f8bb4c87a6fcd735c76fee070085fb989ef7767378",
       "provenance_status": "verified",
       "associations": [
@@ -10670,7 +10670,7 @@
       "source_url": "https://www.georisques.gouv.fr/risques/installations/donnees/details/0006409457",
       "source_manifest_path": "data/administrative/inbox/georisques-icpe-20260716T164112Z.json",
       "source_manifest_hash": "b09057ec23f9a7ebfbe655ae9008d5af4a2797b157ed3349b653c9a9d0b351d3",
-      "raw_snapshot_path": "/Users/arthursavary/Desktop/Code_AI/france-compute-watch/data/administrative/raw/georisques-icpe/20260716T164112Z/installations.csv",
+      "raw_snapshot_path": "data/administrative/raw/georisques-icpe/20260716T164112Z/installations.csv",
       "raw_snapshot_hash": "ff47c7e9a99865109c0114f8bb4c87a6fcd735c76fee070085fb989ef7767378",
       "provenance_status": "verified",
       "associations": [
@@ -10710,7 +10710,7 @@
       "source_url": "https://www.georisques.gouv.fr/risques/installations/donnees/details/0006413104",
       "source_manifest_path": "data/administrative/inbox/georisques-icpe-20260716T164112Z.json",
       "source_manifest_hash": "b09057ec23f9a7ebfbe655ae9008d5af4a2797b157ed3349b653c9a9d0b351d3",
-      "raw_snapshot_path": "/Users/arthursavary/Desktop/Code_AI/france-compute-watch/data/administrative/raw/georisques-icpe/20260716T164112Z/installations.csv",
+      "raw_snapshot_path": "data/administrative/raw/georisques-icpe/20260716T164112Z/installations.csv",
       "raw_snapshot_hash": "ff47c7e9a99865109c0114f8bb4c87a6fcd735c76fee070085fb989ef7767378",
       "provenance_status": "verified",
       "associations": [
@@ -10752,7 +10752,7 @@
       "source_url": "https://www.georisques.gouv.fr/risques/installations/donnees/details/0006413566",
       "source_manifest_path": "data/administrative/inbox/georisques-icpe-20260716T164112Z.json",
       "source_manifest_hash": "b09057ec23f9a7ebfbe655ae9008d5af4a2797b157ed3349b653c9a9d0b351d3",
-      "raw_snapshot_path": "/Users/arthursavary/Desktop/Code_AI/france-compute-watch/data/administrative/raw/georisques-icpe/20260716T164112Z/installations.csv",
+      "raw_snapshot_path": "data/administrative/raw/georisques-icpe/20260716T164112Z/installations.csv",
       "raw_snapshot_hash": "ff47c7e9a99865109c0114f8bb4c87a6fcd735c76fee070085fb989ef7767378",
       "provenance_status": "verified",
       "associations": [
@@ -10793,7 +10793,7 @@
       "source_url": "https://www.georisques.gouv.fr/risques/installations/donnees/details/0006503573",
       "source_manifest_path": "data/administrative/inbox/georisques-icpe-20260716T164112Z.json",
       "source_manifest_hash": "b09057ec23f9a7ebfbe655ae9008d5af4a2797b157ed3349b653c9a9d0b351d3",
-      "raw_snapshot_path": "/Users/arthursavary/Desktop/Code_AI/france-compute-watch/data/administrative/raw/georisques-icpe/20260716T164112Z/installations.csv",
+      "raw_snapshot_path": "data/administrative/raw/georisques-icpe/20260716T164112Z/installations.csv",
       "raw_snapshot_hash": "ff47c7e9a99865109c0114f8bb4c87a6fcd735c76fee070085fb989ef7767378",
       "provenance_status": "verified",
       "associations": [
@@ -10833,7 +10833,7 @@
       "source_url": "https://www.georisques.gouv.fr/risques/installations/donnees/details/0006506031",
       "source_manifest_path": "data/administrative/inbox/georisques-icpe-20260716T164112Z.json",
       "source_manifest_hash": "b09057ec23f9a7ebfbe655ae9008d5af4a2797b157ed3349b653c9a9d0b351d3",
-      "raw_snapshot_path": "/Users/arthursavary/Desktop/Code_AI/france-compute-watch/data/administrative/raw/georisques-icpe/20260716T164112Z/installations.csv",
+      "raw_snapshot_path": "data/administrative/raw/georisques-icpe/20260716T164112Z/installations.csv",
       "raw_snapshot_hash": "ff47c7e9a99865109c0114f8bb4c87a6fcd735c76fee070085fb989ef7767378",
       "provenance_status": "verified",
       "associations": [
@@ -10873,7 +10873,7 @@
       "source_url": "https://www.georisques.gouv.fr/risques/installations/donnees/details/0006506070",
       "source_manifest_path": "data/administrative/inbox/georisques-icpe-20260716T164112Z.json",
       "source_manifest_hash": "b09057ec23f9a7ebfbe655ae9008d5af4a2797b157ed3349b653c9a9d0b351d3",
-      "raw_snapshot_path": "/Users/arthursavary/Desktop/Code_AI/france-compute-watch/data/administrative/raw/georisques-icpe/20260716T164112Z/installations.csv",
+      "raw_snapshot_path": "data/administrative/raw/georisques-icpe/20260716T164112Z/installations.csv",
       "raw_snapshot_hash": "ff47c7e9a99865109c0114f8bb4c87a6fcd735c76fee070085fb989ef7767378",
       "provenance_status": "verified",
       "associations": [
@@ -10913,7 +10913,7 @@
       "source_url": "https://www.georisques.gouv.fr/risques/installations/donnees/details/0006506334",
       "source_manifest_path": "data/administrative/inbox/georisques-icpe-20260716T164112Z.json",
       "source_manifest_hash": "b09057ec23f9a7ebfbe655ae9008d5af4a2797b157ed3349b653c9a9d0b351d3",
-      "raw_snapshot_path": "/Users/arthursavary/Desktop/Code_AI/france-compute-watch/data/administrative/raw/georisques-icpe/20260716T164112Z/installations.csv",
+      "raw_snapshot_path": "data/administrative/raw/georisques-icpe/20260716T164112Z/installations.csv",
       "raw_snapshot_hash": "ff47c7e9a99865109c0114f8bb4c87a6fcd735c76fee070085fb989ef7767378",
       "provenance_status": "verified",
       "associations": [
@@ -10977,7 +10977,7 @@
       "source_url": "https://www.georisques.gouv.fr/risques/installations/donnees/details/0006506383",
       "source_manifest_path": "data/administrative/inbox/georisques-icpe-20260716T164112Z.json",
       "source_manifest_hash": "b09057ec23f9a7ebfbe655ae9008d5af4a2797b157ed3349b653c9a9d0b351d3",
-      "raw_snapshot_path": "/Users/arthursavary/Desktop/Code_AI/france-compute-watch/data/administrative/raw/georisques-icpe/20260716T164112Z/installations.csv",
+      "raw_snapshot_path": "data/administrative/raw/georisques-icpe/20260716T164112Z/installations.csv",
       "raw_snapshot_hash": "ff47c7e9a99865109c0114f8bb4c87a6fcd735c76fee070085fb989ef7767378",
       "provenance_status": "verified",
       "associations": [
@@ -11031,7 +11031,7 @@
       "source_url": "https://www.georisques.gouv.fr/risques/installations/donnees/details/0006506447",
       "source_manifest_path": "data/administrative/inbox/georisques-icpe-20260716T164112Z.json",
       "source_manifest_hash": "b09057ec23f9a7ebfbe655ae9008d5af4a2797b157ed3349b653c9a9d0b351d3",
-      "raw_snapshot_path": "/Users/arthursavary/Desktop/Code_AI/france-compute-watch/data/administrative/raw/georisques-icpe/20260716T164112Z/installations.csv",
+      "raw_snapshot_path": "data/administrative/raw/georisques-icpe/20260716T164112Z/installations.csv",
       "raw_snapshot_hash": "ff47c7e9a99865109c0114f8bb4c87a6fcd735c76fee070085fb989ef7767378",
       "provenance_status": "verified",
       "associations": [
@@ -11083,7 +11083,7 @@
       "source_url": "https://www.georisques.gouv.fr/risques/installations/donnees/details/0006510410",
       "source_manifest_path": "data/administrative/inbox/georisques-icpe-20260716T164112Z.json",
       "source_manifest_hash": "b09057ec23f9a7ebfbe655ae9008d5af4a2797b157ed3349b653c9a9d0b351d3",
-      "raw_snapshot_path": "/Users/arthursavary/Desktop/Code_AI/france-compute-watch/data/administrative/raw/georisques-icpe/20260716T164112Z/installations.csv",
+      "raw_snapshot_path": "data/administrative/raw/georisques-icpe/20260716T164112Z/installations.csv",
       "raw_snapshot_hash": "ff47c7e9a99865109c0114f8bb4c87a6fcd735c76fee070085fb989ef7767378",
       "provenance_status": "verified",
       "associations": [
@@ -11123,7 +11123,7 @@
       "source_url": "https://www.georisques.gouv.fr/risques/installations/donnees/details/0006513678",
       "source_manifest_path": "data/administrative/inbox/georisques-icpe-20260716T164112Z.json",
       "source_manifest_hash": "b09057ec23f9a7ebfbe655ae9008d5af4a2797b157ed3349b653c9a9d0b351d3",
-      "raw_snapshot_path": "/Users/arthursavary/Desktop/Code_AI/france-compute-watch/data/administrative/raw/georisques-icpe/20260716T164112Z/installations.csv",
+      "raw_snapshot_path": "data/administrative/raw/georisques-icpe/20260716T164112Z/installations.csv",
       "raw_snapshot_hash": "ff47c7e9a99865109c0114f8bb4c87a6fcd735c76fee070085fb989ef7767378",
       "provenance_status": "verified",
       "associations": [
@@ -11188,7 +11188,7 @@
       "source_url": "https://www.georisques.gouv.fr/risques/installations/donnees/details/0006513679",
       "source_manifest_path": "data/administrative/inbox/georisques-icpe-20260716T164112Z.json",
       "source_manifest_hash": "b09057ec23f9a7ebfbe655ae9008d5af4a2797b157ed3349b653c9a9d0b351d3",
-      "raw_snapshot_path": "/Users/arthursavary/Desktop/Code_AI/france-compute-watch/data/administrative/raw/georisques-icpe/20260716T164112Z/installations.csv",
+      "raw_snapshot_path": "data/administrative/raw/georisques-icpe/20260716T164112Z/installations.csv",
       "raw_snapshot_hash": "ff47c7e9a99865109c0114f8bb4c87a6fcd735c76fee070085fb989ef7767378",
       "provenance_status": "verified",
       "associations": [
@@ -11253,7 +11253,7 @@
       "source_url": "https://www.georisques.gouv.fr/risques/installations/donnees/details/0006513680",
       "source_manifest_path": "data/administrative/inbox/georisques-icpe-20260716T164112Z.json",
       "source_manifest_hash": "b09057ec23f9a7ebfbe655ae9008d5af4a2797b157ed3349b653c9a9d0b351d3",
-      "raw_snapshot_path": "/Users/arthursavary/Desktop/Code_AI/france-compute-watch/data/administrative/raw/georisques-icpe/20260716T164112Z/installations.csv",
+      "raw_snapshot_path": "data/administrative/raw/georisques-icpe/20260716T164112Z/installations.csv",
       "raw_snapshot_hash": "ff47c7e9a99865109c0114f8bb4c87a6fcd735c76fee070085fb989ef7767378",
       "provenance_status": "verified",
       "associations": [
@@ -11305,7 +11305,7 @@
       "source_url": "https://www.georisques.gouv.fr/risques/installations/donnees/details/0006513947",
       "source_manifest_path": "data/administrative/inbox/georisques-icpe-20260716T164112Z.json",
       "source_manifest_hash": "b09057ec23f9a7ebfbe655ae9008d5af4a2797b157ed3349b653c9a9d0b351d3",
-      "raw_snapshot_path": "/Users/arthursavary/Desktop/Code_AI/france-compute-watch/data/administrative/raw/georisques-icpe/20260716T164112Z/installations.csv",
+      "raw_snapshot_path": "data/administrative/raw/georisques-icpe/20260716T164112Z/installations.csv",
       "raw_snapshot_hash": "ff47c7e9a99865109c0114f8bb4c87a6fcd735c76fee070085fb989ef7767378",
       "provenance_status": "verified",
       "associations": [
@@ -11357,7 +11357,7 @@
       "source_url": "https://www.georisques.gouv.fr/risques/installations/donnees/details/0006514850",
       "source_manifest_path": "data/administrative/inbox/georisques-icpe-20260716T164112Z.json",
       "source_manifest_hash": "b09057ec23f9a7ebfbe655ae9008d5af4a2797b157ed3349b653c9a9d0b351d3",
-      "raw_snapshot_path": "/Users/arthursavary/Desktop/Code_AI/france-compute-watch/data/administrative/raw/georisques-icpe/20260716T164112Z/installations.csv",
+      "raw_snapshot_path": "data/administrative/raw/georisques-icpe/20260716T164112Z/installations.csv",
       "raw_snapshot_hash": "ff47c7e9a99865109c0114f8bb4c87a6fcd735c76fee070085fb989ef7767378",
       "provenance_status": "verified",
       "associations": [
@@ -11424,7 +11424,7 @@
       "source_url": "https://www.georisques.gouv.fr/risques/installations/donnees/details/0006515231",
       "source_manifest_path": "data/administrative/inbox/georisques-icpe-20260716T164112Z.json",
       "source_manifest_hash": "b09057ec23f9a7ebfbe655ae9008d5af4a2797b157ed3349b653c9a9d0b351d3",
-      "raw_snapshot_path": "/Users/arthursavary/Desktop/Code_AI/france-compute-watch/data/administrative/raw/georisques-icpe/20260716T164112Z/installations.csv",
+      "raw_snapshot_path": "data/administrative/raw/georisques-icpe/20260716T164112Z/installations.csv",
       "raw_snapshot_hash": "ff47c7e9a99865109c0114f8bb4c87a6fcd735c76fee070085fb989ef7767378",
       "provenance_status": "verified",
       "associations": [
@@ -11476,7 +11476,7 @@
       "source_url": "https://www.georisques.gouv.fr/risques/installations/donnees/details/0006515428",
       "source_manifest_path": "data/administrative/inbox/georisques-icpe-20260716T164112Z.json",
       "source_manifest_hash": "b09057ec23f9a7ebfbe655ae9008d5af4a2797b157ed3349b653c9a9d0b351d3",
-      "raw_snapshot_path": "/Users/arthursavary/Desktop/Code_AI/france-compute-watch/data/administrative/raw/georisques-icpe/20260716T164112Z/installations.csv",
+      "raw_snapshot_path": "data/administrative/raw/georisques-icpe/20260716T164112Z/installations.csv",
       "raw_snapshot_hash": "ff47c7e9a99865109c0114f8bb4c87a6fcd735c76fee070085fb989ef7767378",
       "provenance_status": "verified",
       "associations": [
@@ -11517,7 +11517,7 @@
       "source_url": "https://www.georisques.gouv.fr/risques/installations/donnees/details/0006516500",
       "source_manifest_path": "data/administrative/inbox/georisques-icpe-20260716T164112Z.json",
       "source_manifest_hash": "b09057ec23f9a7ebfbe655ae9008d5af4a2797b157ed3349b653c9a9d0b351d3",
-      "raw_snapshot_path": "/Users/arthursavary/Desktop/Code_AI/france-compute-watch/data/administrative/raw/georisques-icpe/20260716T164112Z/installations.csv",
+      "raw_snapshot_path": "data/administrative/raw/georisques-icpe/20260716T164112Z/installations.csv",
       "raw_snapshot_hash": "ff47c7e9a99865109c0114f8bb4c87a6fcd735c76fee070085fb989ef7767378",
       "provenance_status": "verified",
       "associations": [
@@ -11559,7 +11559,7 @@
       "source_url": "https://www.georisques.gouv.fr/risques/installations/donnees/details/0006516761",
       "source_manifest_path": "data/administrative/inbox/georisques-icpe-20260716T164112Z.json",
       "source_manifest_hash": "b09057ec23f9a7ebfbe655ae9008d5af4a2797b157ed3349b653c9a9d0b351d3",
-      "raw_snapshot_path": "/Users/arthursavary/Desktop/Code_AI/france-compute-watch/data/administrative/raw/georisques-icpe/20260716T164112Z/installations.csv",
+      "raw_snapshot_path": "data/administrative/raw/georisques-icpe/20260716T164112Z/installations.csv",
       "raw_snapshot_hash": "ff47c7e9a99865109c0114f8bb4c87a6fcd735c76fee070085fb989ef7767378",
       "provenance_status": "verified",
       "associations": [
@@ -11599,7 +11599,7 @@
       "source_url": "https://www.georisques.gouv.fr/risques/installations/donnees/details/0006521797",
       "source_manifest_path": "data/administrative/inbox/georisques-icpe-20260716T164112Z.json",
       "source_manifest_hash": "b09057ec23f9a7ebfbe655ae9008d5af4a2797b157ed3349b653c9a9d0b351d3",
-      "raw_snapshot_path": "/Users/arthursavary/Desktop/Code_AI/france-compute-watch/data/administrative/raw/georisques-icpe/20260716T164112Z/installations.csv",
+      "raw_snapshot_path": "data/administrative/raw/georisques-icpe/20260716T164112Z/installations.csv",
       "raw_snapshot_hash": "ff47c7e9a99865109c0114f8bb4c87a6fcd735c76fee070085fb989ef7767378",
       "provenance_status": "verified",
       "associations": [
@@ -11639,7 +11639,7 @@
       "source_url": "https://www.georisques.gouv.fr/risques/installations/donnees/details/0006523747",
       "source_manifest_path": "data/administrative/inbox/georisques-icpe-20260716T164112Z.json",
       "source_manifest_hash": "b09057ec23f9a7ebfbe655ae9008d5af4a2797b157ed3349b653c9a9d0b351d3",
-      "raw_snapshot_path": "/Users/arthursavary/Desktop/Code_AI/france-compute-watch/data/administrative/raw/georisques-icpe/20260716T164112Z/installations.csv",
+      "raw_snapshot_path": "data/administrative/raw/georisques-icpe/20260716T164112Z/installations.csv",
       "raw_snapshot_hash": "ff47c7e9a99865109c0114f8bb4c87a6fcd735c76fee070085fb989ef7767378",
       "provenance_status": "verified",
       "associations": [
@@ -11707,7 +11707,7 @@
       "source_url": "https://www.georisques.gouv.fr/risques/installations/donnees/details/0006523801",
       "source_manifest_path": "data/administrative/inbox/georisques-icpe-20260716T164112Z.json",
       "source_manifest_hash": "b09057ec23f9a7ebfbe655ae9008d5af4a2797b157ed3349b653c9a9d0b351d3",
-      "raw_snapshot_path": "/Users/arthursavary/Desktop/Code_AI/france-compute-watch/data/administrative/raw/georisques-icpe/20260716T164112Z/installations.csv",
+      "raw_snapshot_path": "data/administrative/raw/georisques-icpe/20260716T164112Z/installations.csv",
       "raw_snapshot_hash": "ff47c7e9a99865109c0114f8bb4c87a6fcd735c76fee070085fb989ef7767378",
       "provenance_status": "verified",
       "associations": [
@@ -11747,7 +11747,7 @@
       "source_url": "https://www.georisques.gouv.fr/risques/installations/donnees/details/0006523914",
       "source_manifest_path": "data/administrative/inbox/georisques-icpe-20260716T164112Z.json",
       "source_manifest_hash": "b09057ec23f9a7ebfbe655ae9008d5af4a2797b157ed3349b653c9a9d0b351d3",
-      "raw_snapshot_path": "/Users/arthursavary/Desktop/Code_AI/france-compute-watch/data/administrative/raw/georisques-icpe/20260716T164112Z/installations.csv",
+      "raw_snapshot_path": "data/administrative/raw/georisques-icpe/20260716T164112Z/installations.csv",
       "raw_snapshot_hash": "ff47c7e9a99865109c0114f8bb4c87a6fcd735c76fee070085fb989ef7767378",
       "provenance_status": "verified",
       "associations": [
@@ -11813,7 +11813,7 @@
       "source_url": "https://www.georisques.gouv.fr/risques/installations/donnees/details/0007403630",
       "source_manifest_path": "data/administrative/inbox/georisques-icpe-20260716T164112Z.json",
       "source_manifest_hash": "b09057ec23f9a7ebfbe655ae9008d5af4a2797b157ed3349b653c9a9d0b351d3",
-      "raw_snapshot_path": "/Users/arthursavary/Desktop/Code_AI/france-compute-watch/data/administrative/raw/georisques-icpe/20260716T164112Z/installations.csv",
+      "raw_snapshot_path": "data/administrative/raw/georisques-icpe/20260716T164112Z/installations.csv",
       "raw_snapshot_hash": "ff47c7e9a99865109c0114f8bb4c87a6fcd735c76fee070085fb989ef7767378",
       "provenance_status": "verified",
       "associations": [
@@ -11853,7 +11853,7 @@
       "source_url": "https://www.georisques.gouv.fr/risques/installations/donnees/details/0007403996",
       "source_manifest_path": "data/administrative/inbox/georisques-icpe-20260716T164112Z.json",
       "source_manifest_hash": "b09057ec23f9a7ebfbe655ae9008d5af4a2797b157ed3349b653c9a9d0b351d3",
-      "raw_snapshot_path": "/Users/arthursavary/Desktop/Code_AI/france-compute-watch/data/administrative/raw/georisques-icpe/20260716T164112Z/installations.csv",
+      "raw_snapshot_path": "data/administrative/raw/georisques-icpe/20260716T164112Z/installations.csv",
       "raw_snapshot_hash": "ff47c7e9a99865109c0114f8bb4c87a6fcd735c76fee070085fb989ef7767378",
       "provenance_status": "verified",
       "associations": [
@@ -11905,7 +11905,7 @@
       "source_url": "https://www.georisques.gouv.fr/risques/installations/donnees/details/0007404438",
       "source_manifest_path": "data/administrative/inbox/georisques-icpe-20260716T164112Z.json",
       "source_manifest_hash": "b09057ec23f9a7ebfbe655ae9008d5af4a2797b157ed3349b653c9a9d0b351d3",
-      "raw_snapshot_path": "/Users/arthursavary/Desktop/Code_AI/france-compute-watch/data/administrative/raw/georisques-icpe/20260716T164112Z/installations.csv",
+      "raw_snapshot_path": "data/administrative/raw/georisques-icpe/20260716T164112Z/installations.csv",
       "raw_snapshot_hash": "ff47c7e9a99865109c0114f8bb4c87a6fcd735c76fee070085fb989ef7767378",
       "provenance_status": "verified",
       "associations": [
@@ -11957,7 +11957,7 @@
       "source_url": "https://www.georisques.gouv.fr/risques/installations/donnees/details/0007404453",
       "source_manifest_path": "data/administrative/inbox/georisques-icpe-20260716T164112Z.json",
       "source_manifest_hash": "b09057ec23f9a7ebfbe655ae9008d5af4a2797b157ed3349b653c9a9d0b351d3",
-      "raw_snapshot_path": "/Users/arthursavary/Desktop/Code_AI/france-compute-watch/data/administrative/raw/georisques-icpe/20260716T164112Z/installations.csv",
+      "raw_snapshot_path": "data/administrative/raw/georisques-icpe/20260716T164112Z/installations.csv",
       "raw_snapshot_hash": "ff47c7e9a99865109c0114f8bb4c87a6fcd735c76fee070085fb989ef7767378",
       "provenance_status": "verified",
       "associations": [
@@ -11997,7 +11997,7 @@
       "source_url": "https://www.georisques.gouv.fr/risques/installations/donnees/details/0007404508",
       "source_manifest_path": "data/administrative/inbox/georisques-icpe-20260716T164112Z.json",
       "source_manifest_hash": "b09057ec23f9a7ebfbe655ae9008d5af4a2797b157ed3349b653c9a9d0b351d3",
-      "raw_snapshot_path": "/Users/arthursavary/Desktop/Code_AI/france-compute-watch/data/administrative/raw/georisques-icpe/20260716T164112Z/installations.csv",
+      "raw_snapshot_path": "data/administrative/raw/georisques-icpe/20260716T164112Z/installations.csv",
       "raw_snapshot_hash": "ff47c7e9a99865109c0114f8bb4c87a6fcd735c76fee070085fb989ef7767378",
       "provenance_status": "verified",
       "associations": [
@@ -12051,7 +12051,7 @@
       "source_url": "https://www.georisques.gouv.fr/risques/installations/donnees/details/0007404608",
       "source_manifest_path": "data/administrative/inbox/georisques-icpe-20260716T164112Z.json",
       "source_manifest_hash": "b09057ec23f9a7ebfbe655ae9008d5af4a2797b157ed3349b653c9a9d0b351d3",
-      "raw_snapshot_path": "/Users/arthursavary/Desktop/Code_AI/france-compute-watch/data/administrative/raw/georisques-icpe/20260716T164112Z/installations.csv",
+      "raw_snapshot_path": "data/administrative/raw/georisques-icpe/20260716T164112Z/installations.csv",
       "raw_snapshot_hash": "ff47c7e9a99865109c0114f8bb4c87a6fcd735c76fee070085fb989ef7767378",
       "provenance_status": "verified",
       "associations": [
@@ -12121,7 +12121,7 @@
       "source_url": "https://www.georisques.gouv.fr/risques/installations/donnees/details/0007404609",
       "source_manifest_path": "data/administrative/inbox/georisques-icpe-20260716T164112Z.json",
       "source_manifest_hash": "b09057ec23f9a7ebfbe655ae9008d5af4a2797b157ed3349b653c9a9d0b351d3",
-      "raw_snapshot_path": "/Users/arthursavary/Desktop/Code_AI/france-compute-watch/data/administrative/raw/georisques-icpe/20260716T164112Z/installations.csv",
+      "raw_snapshot_path": "data/administrative/raw/georisques-icpe/20260716T164112Z/installations.csv",
       "raw_snapshot_hash": "ff47c7e9a99865109c0114f8bb4c87a6fcd735c76fee070085fb989ef7767378",
       "provenance_status": "verified",
       "associations": [
@@ -12203,7 +12203,7 @@
       "source_url": "https://www.georisques.gouv.fr/risques/installations/donnees/details/0007405589",
       "source_manifest_path": "data/administrative/inbox/georisques-icpe-20260716T164112Z.json",
       "source_manifest_hash": "b09057ec23f9a7ebfbe655ae9008d5af4a2797b157ed3349b653c9a9d0b351d3",
-      "raw_snapshot_path": "/Users/arthursavary/Desktop/Code_AI/france-compute-watch/data/administrative/raw/georisques-icpe/20260716T164112Z/installations.csv",
+      "raw_snapshot_path": "data/administrative/raw/georisques-icpe/20260716T164112Z/installations.csv",
       "raw_snapshot_hash": "ff47c7e9a99865109c0114f8bb4c87a6fcd735c76fee070085fb989ef7767378",
       "provenance_status": "verified",
       "associations": [
@@ -12244,7 +12244,7 @@
       "source_url": "https://www.georisques.gouv.fr/risques/installations/donnees/details/0007407362",
       "source_manifest_path": "data/administrative/inbox/georisques-icpe-20260716T164112Z.json",
       "source_manifest_hash": "b09057ec23f9a7ebfbe655ae9008d5af4a2797b157ed3349b653c9a9d0b351d3",
-      "raw_snapshot_path": "/Users/arthursavary/Desktop/Code_AI/france-compute-watch/data/administrative/raw/georisques-icpe/20260716T164112Z/installations.csv",
+      "raw_snapshot_path": "data/administrative/raw/georisques-icpe/20260716T164112Z/installations.csv",
       "raw_snapshot_hash": "ff47c7e9a99865109c0114f8bb4c87a6fcd735c76fee070085fb989ef7767378",
       "provenance_status": "verified",
       "associations": [
@@ -12300,7 +12300,7 @@
       "source_url": "https://www.georisques.gouv.fr/risques/installations/donnees/details/0007407972",
       "source_manifest_path": "data/administrative/inbox/georisques-icpe-20260716T164112Z.json",
       "source_manifest_hash": "b09057ec23f9a7ebfbe655ae9008d5af4a2797b157ed3349b653c9a9d0b351d3",
-      "raw_snapshot_path": "/Users/arthursavary/Desktop/Code_AI/france-compute-watch/data/administrative/raw/georisques-icpe/20260716T164112Z/installations.csv",
+      "raw_snapshot_path": "data/administrative/raw/georisques-icpe/20260716T164112Z/installations.csv",
       "raw_snapshot_hash": "ff47c7e9a99865109c0114f8bb4c87a6fcd735c76fee070085fb989ef7767378",
       "provenance_status": "verified",
       "associations": [
@@ -12340,7 +12340,7 @@
       "source_url": "https://www.georisques.gouv.fr/risques/installations/donnees/details/0007408056",
       "source_manifest_path": "data/administrative/inbox/georisques-icpe-20260716T164112Z.json",
       "source_manifest_hash": "b09057ec23f9a7ebfbe655ae9008d5af4a2797b157ed3349b653c9a9d0b351d3",
-      "raw_snapshot_path": "/Users/arthursavary/Desktop/Code_AI/france-compute-watch/data/administrative/raw/georisques-icpe/20260716T164112Z/installations.csv",
+      "raw_snapshot_path": "data/administrative/raw/georisques-icpe/20260716T164112Z/installations.csv",
       "raw_snapshot_hash": "ff47c7e9a99865109c0114f8bb4c87a6fcd735c76fee070085fb989ef7767378",
       "provenance_status": "verified",
       "associations": [
@@ -12381,7 +12381,7 @@
       "source_url": "https://www.georisques.gouv.fr/risques/installations/donnees/details/0007408135",
       "source_manifest_path": "data/administrative/inbox/georisques-icpe-20260716T164112Z.json",
       "source_manifest_hash": "b09057ec23f9a7ebfbe655ae9008d5af4a2797b157ed3349b653c9a9d0b351d3",
-      "raw_snapshot_path": "/Users/arthursavary/Desktop/Code_AI/france-compute-watch/data/administrative/raw/georisques-icpe/20260716T164112Z/installations.csv",
+      "raw_snapshot_path": "data/administrative/raw/georisques-icpe/20260716T164112Z/installations.csv",
       "raw_snapshot_hash": "ff47c7e9a99865109c0114f8bb4c87a6fcd735c76fee070085fb989ef7767378",
       "provenance_status": "verified",
       "associations": [
@@ -12448,7 +12448,7 @@
       "source_url": "https://www.georisques.gouv.fr/risques/installations/donnees/details/0007408417",
       "source_manifest_path": "data/administrative/inbox/georisques-icpe-20260716T164112Z.json",
       "source_manifest_hash": "b09057ec23f9a7ebfbe655ae9008d5af4a2797b157ed3349b653c9a9d0b351d3",
-      "raw_snapshot_path": "/Users/arthursavary/Desktop/Code_AI/france-compute-watch/data/administrative/raw/georisques-icpe/20260716T164112Z/installations.csv",
+      "raw_snapshot_path": "data/administrative/raw/georisques-icpe/20260716T164112Z/installations.csv",
       "raw_snapshot_hash": "ff47c7e9a99865109c0114f8bb4c87a6fcd735c76fee070085fb989ef7767378",
       "provenance_status": "verified",
       "associations": [
@@ -12490,7 +12490,7 @@
       "source_url": "https://www.georisques.gouv.fr/risques/installations/donnees/details/0007408555",
       "source_manifest_path": "data/administrative/inbox/georisques-icpe-20260716T164112Z.json",
       "source_manifest_hash": "b09057ec23f9a7ebfbe655ae9008d5af4a2797b157ed3349b653c9a9d0b351d3",
-      "raw_snapshot_path": "/Users/arthursavary/Desktop/Code_AI/france-compute-watch/data/administrative/raw/georisques-icpe/20260716T164112Z/installations.csv",
+      "raw_snapshot_path": "data/administrative/raw/georisques-icpe/20260716T164112Z/installations.csv",
       "raw_snapshot_hash": "ff47c7e9a99865109c0114f8bb4c87a6fcd735c76fee070085fb989ef7767378",
       "provenance_status": "verified",
       "associations": [
@@ -12542,7 +12542,7 @@
       "source_url": "https://www.georisques.gouv.fr/risques/installations/donnees/details/0007408556",
       "source_manifest_path": "data/administrative/inbox/georisques-icpe-20260716T164112Z.json",
       "source_manifest_hash": "b09057ec23f9a7ebfbe655ae9008d5af4a2797b157ed3349b653c9a9d0b351d3",
-      "raw_snapshot_path": "/Users/arthursavary/Desktop/Code_AI/france-compute-watch/data/administrative/raw/georisques-icpe/20260716T164112Z/installations.csv",
+      "raw_snapshot_path": "data/administrative/raw/georisques-icpe/20260716T164112Z/installations.csv",
       "raw_snapshot_hash": "ff47c7e9a99865109c0114f8bb4c87a6fcd735c76fee070085fb989ef7767378",
       "provenance_status": "verified",
       "associations": [
@@ -12594,7 +12594,7 @@
       "source_url": "https://www.georisques.gouv.fr/risques/installations/donnees/details/0007408557",
       "source_manifest_path": "data/administrative/inbox/georisques-icpe-20260716T164112Z.json",
       "source_manifest_hash": "b09057ec23f9a7ebfbe655ae9008d5af4a2797b157ed3349b653c9a9d0b351d3",
-      "raw_snapshot_path": "/Users/arthursavary/Desktop/Code_AI/france-compute-watch/data/administrative/raw/georisques-icpe/20260716T164112Z/installations.csv",
+      "raw_snapshot_path": "data/administrative/raw/georisques-icpe/20260716T164112Z/installations.csv",
       "raw_snapshot_hash": "ff47c7e9a99865109c0114f8bb4c87a6fcd735c76fee070085fb989ef7767378",
       "provenance_status": "verified",
       "associations": [
@@ -12646,7 +12646,7 @@
       "source_url": "https://www.georisques.gouv.fr/risques/installations/donnees/details/0007408791",
       "source_manifest_path": "data/administrative/inbox/georisques-icpe-20260716T164112Z.json",
       "source_manifest_hash": "b09057ec23f9a7ebfbe655ae9008d5af4a2797b157ed3349b653c9a9d0b351d3",
-      "raw_snapshot_path": "/Users/arthursavary/Desktop/Code_AI/france-compute-watch/data/administrative/raw/georisques-icpe/20260716T164112Z/installations.csv",
+      "raw_snapshot_path": "data/administrative/raw/georisques-icpe/20260716T164112Z/installations.csv",
       "raw_snapshot_hash": "ff47c7e9a99865109c0114f8bb4c87a6fcd735c76fee070085fb989ef7767378",
       "provenance_status": "verified",
       "associations": [
@@ -12700,7 +12700,7 @@
       "source_url": "https://www.georisques.gouv.fr/risques/installations/donnees/details/0007408961",
       "source_manifest_path": "data/administrative/inbox/georisques-icpe-20260716T164112Z.json",
       "source_manifest_hash": "b09057ec23f9a7ebfbe655ae9008d5af4a2797b157ed3349b653c9a9d0b351d3",
-      "raw_snapshot_path": "/Users/arthursavary/Desktop/Code_AI/france-compute-watch/data/administrative/raw/georisques-icpe/20260716T164112Z/installations.csv",
+      "raw_snapshot_path": "data/administrative/raw/georisques-icpe/20260716T164112Z/installations.csv",
       "raw_snapshot_hash": "ff47c7e9a99865109c0114f8bb4c87a6fcd735c76fee070085fb989ef7767378",
       "provenance_status": "verified",
       "associations": [
@@ -12740,7 +12740,7 @@
       "source_url": "https://www.georisques.gouv.fr/risques/installations/donnees/details/0007409238",
       "source_manifest_path": "data/administrative/inbox/georisques-icpe-20260716T164112Z.json",
       "source_manifest_hash": "b09057ec23f9a7ebfbe655ae9008d5af4a2797b157ed3349b653c9a9d0b351d3",
-      "raw_snapshot_path": "/Users/arthursavary/Desktop/Code_AI/france-compute-watch/data/administrative/raw/georisques-icpe/20260716T164112Z/installations.csv",
+      "raw_snapshot_path": "data/administrative/raw/georisques-icpe/20260716T164112Z/installations.csv",
       "raw_snapshot_hash": "ff47c7e9a99865109c0114f8bb4c87a6fcd735c76fee070085fb989ef7767378",
       "provenance_status": "verified",
       "associations": [
@@ -12780,7 +12780,7 @@
       "source_url": "https://www.georisques.gouv.fr/risques/installations/donnees/details/0007409488",
       "source_manifest_path": "data/administrative/inbox/georisques-icpe-20260716T164112Z.json",
       "source_manifest_hash": "b09057ec23f9a7ebfbe655ae9008d5af4a2797b157ed3349b653c9a9d0b351d3",
-      "raw_snapshot_path": "/Users/arthursavary/Desktop/Code_AI/france-compute-watch/data/administrative/raw/georisques-icpe/20260716T164112Z/installations.csv",
+      "raw_snapshot_path": "data/administrative/raw/georisques-icpe/20260716T164112Z/installations.csv",
       "raw_snapshot_hash": "ff47c7e9a99865109c0114f8bb4c87a6fcd735c76fee070085fb989ef7767378",
       "provenance_status": "verified",
       "associations": [
@@ -12832,7 +12832,7 @@
       "source_url": "https://www.georisques.gouv.fr/risques/installations/donnees/details/0007409817",
       "source_manifest_path": "data/administrative/inbox/georisques-icpe-20260716T164112Z.json",
       "source_manifest_hash": "b09057ec23f9a7ebfbe655ae9008d5af4a2797b157ed3349b653c9a9d0b351d3",
-      "raw_snapshot_path": "/Users/arthursavary/Desktop/Code_AI/france-compute-watch/data/administrative/raw/georisques-icpe/20260716T164112Z/installations.csv",
+      "raw_snapshot_path": "data/administrative/raw/georisques-icpe/20260716T164112Z/installations.csv",
       "raw_snapshot_hash": "ff47c7e9a99865109c0114f8bb4c87a6fcd735c76fee070085fb989ef7767378",
       "provenance_status": "verified",
       "associations": [
@@ -12874,7 +12874,7 @@
       "source_url": "https://www.georisques.gouv.fr/risques/installations/donnees/details/0010004027",
       "source_manifest_path": "data/administrative/inbox/georisques-icpe-20260716T164112Z.json",
       "source_manifest_hash": "b09057ec23f9a7ebfbe655ae9008d5af4a2797b157ed3349b653c9a9d0b351d3",
-      "raw_snapshot_path": "/Users/arthursavary/Desktop/Code_AI/france-compute-watch/data/administrative/raw/georisques-icpe/20260716T164112Z/installations.csv",
+      "raw_snapshot_path": "data/administrative/raw/georisques-icpe/20260716T164112Z/installations.csv",
       "raw_snapshot_hash": "ff47c7e9a99865109c0114f8bb4c87a6fcd735c76fee070085fb989ef7767378",
       "provenance_status": "verified",
       "associations": [
@@ -12914,7 +12914,7 @@
       "source_url": "https://www.georisques.gouv.fr/risques/installations/donnees/details/0010014731",
       "source_manifest_path": "data/administrative/inbox/georisques-icpe-20260716T164112Z.json",
       "source_manifest_hash": "b09057ec23f9a7ebfbe655ae9008d5af4a2797b157ed3349b653c9a9d0b351d3",
-      "raw_snapshot_path": "/Users/arthursavary/Desktop/Code_AI/france-compute-watch/data/administrative/raw/georisques-icpe/20260716T164112Z/installations.csv",
+      "raw_snapshot_path": "data/administrative/raw/georisques-icpe/20260716T164112Z/installations.csv",
       "raw_snapshot_hash": "ff47c7e9a99865109c0114f8bb4c87a6fcd735c76fee070085fb989ef7767378",
       "provenance_status": "verified",
       "associations": [
@@ -12954,7 +12954,7 @@
       "source_url": "https://www.georisques.gouv.fr/risques/installations/donnees/details/0028400026",
       "source_manifest_path": "data/administrative/inbox/georisques-icpe-20260716T164112Z.json",
       "source_manifest_hash": "b09057ec23f9a7ebfbe655ae9008d5af4a2797b157ed3349b653c9a9d0b351d3",
-      "raw_snapshot_path": "/Users/arthursavary/Desktop/Code_AI/france-compute-watch/data/administrative/raw/georisques-icpe/20260716T164112Z/installations.csv",
+      "raw_snapshot_path": "data/administrative/raw/georisques-icpe/20260716T164112Z/installations.csv",
       "raw_snapshot_hash": "ff47c7e9a99865109c0114f8bb4c87a6fcd735c76fee070085fb989ef7767378",
       "provenance_status": "verified",
       "associations": [
@@ -12994,7 +12994,7 @@
       "source_url": "https://www.georisques.gouv.fr/risques/installations/donnees/details/0100004871",
       "source_manifest_path": "data/administrative/inbox/georisques-icpe-20260716T164112Z.json",
       "source_manifest_hash": "b09057ec23f9a7ebfbe655ae9008d5af4a2797b157ed3349b653c9a9d0b351d3",
-      "raw_snapshot_path": "/Users/arthursavary/Desktop/Code_AI/france-compute-watch/data/administrative/raw/georisques-icpe/20260716T164112Z/installations.csv",
+      "raw_snapshot_path": "data/administrative/raw/georisques-icpe/20260716T164112Z/installations.csv",
       "raw_snapshot_hash": "ff47c7e9a99865109c0114f8bb4c87a6fcd735c76fee070085fb989ef7767378",
       "provenance_status": "verified",
       "associations": [
@@ -13036,7 +13036,7 @@
       "source_url": "https://www.georisques.gouv.fr/risques/installations/donnees/details/0100011509",
       "source_manifest_path": "data/administrative/inbox/georisques-icpe-20260716T164112Z.json",
       "source_manifest_hash": "b09057ec23f9a7ebfbe655ae9008d5af4a2797b157ed3349b653c9a9d0b351d3",
-      "raw_snapshot_path": "/Users/arthursavary/Desktop/Code_AI/france-compute-watch/data/administrative/raw/georisques-icpe/20260716T164112Z/installations.csv",
+      "raw_snapshot_path": "data/administrative/raw/georisques-icpe/20260716T164112Z/installations.csv",
       "raw_snapshot_hash": "ff47c7e9a99865109c0114f8bb4c87a6fcd735c76fee070085fb989ef7767378",
       "provenance_status": "verified",
       "associations": [
@@ -13076,7 +13076,7 @@
       "source_url": "https://www.georisques.gouv.fr/risques/installations/donnees/details/0100012409",
       "source_manifest_path": "data/administrative/inbox/georisques-icpe-20260716T164112Z.json",
       "source_manifest_hash": "b09057ec23f9a7ebfbe655ae9008d5af4a2797b157ed3349b653c9a9d0b351d3",
-      "raw_snapshot_path": "/Users/arthursavary/Desktop/Code_AI/france-compute-watch/data/administrative/raw/georisques-icpe/20260716T164112Z/installations.csv",
+      "raw_snapshot_path": "data/administrative/raw/georisques-icpe/20260716T164112Z/installations.csv",
       "raw_snapshot_hash": "ff47c7e9a99865109c0114f8bb4c87a6fcd735c76fee070085fb989ef7767378",
       "provenance_status": "verified",
       "associations": [
@@ -13116,7 +13116,7 @@
       "source_url": "https://www.georisques.gouv.fr/risques/installations/donnees/details/0100016810",
       "source_manifest_path": "data/administrative/inbox/georisques-icpe-20260716T164112Z.json",
       "source_manifest_hash": "b09057ec23f9a7ebfbe655ae9008d5af4a2797b157ed3349b653c9a9d0b351d3",
-      "raw_snapshot_path": "/Users/arthursavary/Desktop/Code_AI/france-compute-watch/data/administrative/raw/georisques-icpe/20260716T164112Z/installations.csv",
+      "raw_snapshot_path": "data/administrative/raw/georisques-icpe/20260716T164112Z/installations.csv",
       "raw_snapshot_hash": "ff47c7e9a99865109c0114f8bb4c87a6fcd735c76fee070085fb989ef7767378",
       "provenance_status": "verified",
       "associations": [
@@ -13155,7 +13155,7 @@
       "source_url": "https://www.georisques.gouv.fr/risques/installations/donnees/details/0100029253",
       "source_manifest_path": "data/administrative/inbox/georisques-icpe-20260716T164112Z.json",
       "source_manifest_hash": "b09057ec23f9a7ebfbe655ae9008d5af4a2797b157ed3349b653c9a9d0b351d3",
-      "raw_snapshot_path": "/Users/arthursavary/Desktop/Code_AI/france-compute-watch/data/administrative/raw/georisques-icpe/20260716T164112Z/installations.csv",
+      "raw_snapshot_path": "data/administrative/raw/georisques-icpe/20260716T164112Z/installations.csv",
       "raw_snapshot_hash": "ff47c7e9a99865109c0114f8bb4c87a6fcd735c76fee070085fb989ef7767378",
       "provenance_status": "verified",
       "associations": [
@@ -13197,7 +13197,7 @@
       "source_url": "https://www.georisques.gouv.fr/risques/installations/donnees/details/0100029567",
       "source_manifest_path": "data/administrative/inbox/georisques-icpe-20260716T164112Z.json",
       "source_manifest_hash": "b09057ec23f9a7ebfbe655ae9008d5af4a2797b157ed3349b653c9a9d0b351d3",
-      "raw_snapshot_path": "/Users/arthursavary/Desktop/Code_AI/france-compute-watch/data/administrative/raw/georisques-icpe/20260716T164112Z/installations.csv",
+      "raw_snapshot_path": "data/administrative/raw/georisques-icpe/20260716T164112Z/installations.csv",
       "raw_snapshot_hash": "ff47c7e9a99865109c0114f8bb4c87a6fcd735c76fee070085fb989ef7767378",
       "provenance_status": "verified",
       "associations": [
@@ -13237,7 +13237,7 @@
       "source_url": "https://www.georisques.gouv.fr/risques/installations/donnees/details/0100037156",
       "source_manifest_path": "data/administrative/inbox/georisques-icpe-20260716T164112Z.json",
       "source_manifest_hash": "b09057ec23f9a7ebfbe655ae9008d5af4a2797b157ed3349b653c9a9d0b351d3",
-      "raw_snapshot_path": "/Users/arthursavary/Desktop/Code_AI/france-compute-watch/data/administrative/raw/georisques-icpe/20260716T164112Z/installations.csv",
+      "raw_snapshot_path": "data/administrative/raw/georisques-icpe/20260716T164112Z/installations.csv",
       "raw_snapshot_hash": "ff47c7e9a99865109c0114f8bb4c87a6fcd735c76fee070085fb989ef7767378",
       "provenance_status": "verified",
       "associations": [
@@ -13278,7 +13278,7 @@
       "source_url": "https://www.georisques.gouv.fr/risques/installations/donnees/details/0100311630",
       "source_manifest_path": "data/administrative/inbox/georisques-icpe-20260716T164112Z.json",
       "source_manifest_hash": "b09057ec23f9a7ebfbe655ae9008d5af4a2797b157ed3349b653c9a9d0b351d3",
-      "raw_snapshot_path": "/Users/arthursavary/Desktop/Code_AI/france-compute-watch/data/administrative/raw/georisques-icpe/20260716T164112Z/installations.csv",
+      "raw_snapshot_path": "data/administrative/raw/georisques-icpe/20260716T164112Z/installations.csv",
       "raw_snapshot_hash": "ff47c7e9a99865109c0114f8bb4c87a6fcd735c76fee070085fb989ef7767378",
       "provenance_status": "verified",
       "associations": [
@@ -13340,7 +13340,7 @@
       "source_url": "https://data.statistiques.developpement-durable.gouv.fr/dido/api/v1/datafiles/f8f0700f-806c-40a7-83b1-f21cf507e7c4",
       "source_manifest_path": "data/administrative/inbox/sitadel-20260716T164930Z.json",
       "source_manifest_hash": "82eef7af9dfd8d001e815a936f9d1899bfd35080ae0e29c3d795d022aa39d729",
-      "raw_snapshot_path": "/Users/arthursavary/Desktop/Code_AI/france-compute-watch/data/administrative/raw/sitadel/20260716T164930Z/authorizations-filtered.csv",
+      "raw_snapshot_path": "data/administrative/raw/sitadel/20260716T164930Z/authorizations-filtered.csv",
       "raw_snapshot_hash": "595cfab3d28ab1dbc5fe84ebb3dd0f215c02ac3adb916224d0e1ad3bb2732904",
       "provenance_status": "verified",
       "associations": [
@@ -13391,7 +13391,7 @@
       "source_url": "https://data.statistiques.developpement-durable.gouv.fr/dido/api/v1/datafiles/f8f0700f-806c-40a7-83b1-f21cf507e7c4",
       "source_manifest_path": "data/administrative/inbox/sitadel-20260716T164930Z.json",
       "source_manifest_hash": "82eef7af9dfd8d001e815a936f9d1899bfd35080ae0e29c3d795d022aa39d729",
-      "raw_snapshot_path": "/Users/arthursavary/Desktop/Code_AI/france-compute-watch/data/administrative/raw/sitadel/20260716T164930Z/authorizations-filtered.csv",
+      "raw_snapshot_path": "data/administrative/raw/sitadel/20260716T164930Z/authorizations-filtered.csv",
       "raw_snapshot_hash": "595cfab3d28ab1dbc5fe84ebb3dd0f215c02ac3adb916224d0e1ad3bb2732904",
       "provenance_status": "verified",
       "associations": [
@@ -13442,7 +13442,7 @@
       "source_url": "https://data.statistiques.developpement-durable.gouv.fr/dido/api/v1/datafiles/f8f0700f-806c-40a7-83b1-f21cf507e7c4",
       "source_manifest_path": "data/administrative/inbox/sitadel-20260716T164930Z.json",
       "source_manifest_hash": "82eef7af9dfd8d001e815a936f9d1899bfd35080ae0e29c3d795d022aa39d729",
-      "raw_snapshot_path": "/Users/arthursavary/Desktop/Code_AI/france-compute-watch/data/administrative/raw/sitadel/20260716T164930Z/authorizations-filtered.csv",
+      "raw_snapshot_path": "data/administrative/raw/sitadel/20260716T164930Z/authorizations-filtered.csv",
       "raw_snapshot_hash": "595cfab3d28ab1dbc5fe84ebb3dd0f215c02ac3adb916224d0e1ad3bb2732904",
       "provenance_status": "verified",
       "associations": [
@@ -13494,7 +13494,7 @@
       "source_url": "https://data.statistiques.developpement-durable.gouv.fr/dido/api/v1/datafiles/f8f0700f-806c-40a7-83b1-f21cf507e7c4",
       "source_manifest_path": "data/administrative/inbox/sitadel-20260716T164930Z.json",
       "source_manifest_hash": "82eef7af9dfd8d001e815a936f9d1899bfd35080ae0e29c3d795d022aa39d729",
-      "raw_snapshot_path": "/Users/arthursavary/Desktop/Code_AI/france-compute-watch/data/administrative/raw/sitadel/20260716T164930Z/authorizations-filtered.csv",
+      "raw_snapshot_path": "data/administrative/raw/sitadel/20260716T164930Z/authorizations-filtered.csv",
       "raw_snapshot_hash": "595cfab3d28ab1dbc5fe84ebb3dd0f215c02ac3adb916224d0e1ad3bb2732904",
       "provenance_status": "verified",
       "associations": [
@@ -13542,7 +13542,7 @@
       "source_url": "https://data.statistiques.developpement-durable.gouv.fr/dido/api/v1/datafiles/f8f0700f-806c-40a7-83b1-f21cf507e7c4",
       "source_manifest_path": "data/administrative/inbox/sitadel-20260716T164930Z.json",
       "source_manifest_hash": "82eef7af9dfd8d001e815a936f9d1899bfd35080ae0e29c3d795d022aa39d729",
-      "raw_snapshot_path": "/Users/arthursavary/Desktop/Code_AI/france-compute-watch/data/administrative/raw/sitadel/20260716T164930Z/authorizations-filtered.csv",
+      "raw_snapshot_path": "data/administrative/raw/sitadel/20260716T164930Z/authorizations-filtered.csv",
       "raw_snapshot_hash": "595cfab3d28ab1dbc5fe84ebb3dd0f215c02ac3adb916224d0e1ad3bb2732904",
       "provenance_status": "verified",
       "associations": [
@@ -13590,7 +13590,7 @@
       "source_url": "https://data.statistiques.developpement-durable.gouv.fr/dido/api/v1/datafiles/f8f0700f-806c-40a7-83b1-f21cf507e7c4",
       "source_manifest_path": "data/administrative/inbox/sitadel-20260716T164930Z.json",
       "source_manifest_hash": "82eef7af9dfd8d001e815a936f9d1899bfd35080ae0e29c3d795d022aa39d729",
-      "raw_snapshot_path": "/Users/arthursavary/Desktop/Code_AI/france-compute-watch/data/administrative/raw/sitadel/20260716T164930Z/authorizations-filtered.csv",
+      "raw_snapshot_path": "data/administrative/raw/sitadel/20260716T164930Z/authorizations-filtered.csv",
       "raw_snapshot_hash": "595cfab3d28ab1dbc5fe84ebb3dd0f215c02ac3adb916224d0e1ad3bb2732904",
       "provenance_status": "verified",
       "associations": [
@@ -13639,7 +13639,7 @@
       "source_url": "https://data.statistiques.developpement-durable.gouv.fr/dido/api/v1/datafiles/f8f0700f-806c-40a7-83b1-f21cf507e7c4",
       "source_manifest_path": "data/administrative/inbox/sitadel-20260716T164930Z.json",
       "source_manifest_hash": "82eef7af9dfd8d001e815a936f9d1899bfd35080ae0e29c3d795d022aa39d729",
-      "raw_snapshot_path": "/Users/arthursavary/Desktop/Code_AI/france-compute-watch/data/administrative/raw/sitadel/20260716T164930Z/authorizations-filtered.csv",
+      "raw_snapshot_path": "data/administrative/raw/sitadel/20260716T164930Z/authorizations-filtered.csv",
       "raw_snapshot_hash": "595cfab3d28ab1dbc5fe84ebb3dd0f215c02ac3adb916224d0e1ad3bb2732904",
       "provenance_status": "verified",
       "associations": [
@@ -13686,7 +13686,7 @@
       "source_url": "https://data.statistiques.developpement-durable.gouv.fr/dido/api/v1/datafiles/f8f0700f-806c-40a7-83b1-f21cf507e7c4",
       "source_manifest_path": "data/administrative/inbox/sitadel-20260716T164930Z.json",
       "source_manifest_hash": "82eef7af9dfd8d001e815a936f9d1899bfd35080ae0e29c3d795d022aa39d729",
-      "raw_snapshot_path": "/Users/arthursavary/Desktop/Code_AI/france-compute-watch/data/administrative/raw/sitadel/20260716T164930Z/authorizations-filtered.csv",
+      "raw_snapshot_path": "data/administrative/raw/sitadel/20260716T164930Z/authorizations-filtered.csv",
       "raw_snapshot_hash": "595cfab3d28ab1dbc5fe84ebb3dd0f215c02ac3adb916224d0e1ad3bb2732904",
       "provenance_status": "verified",
       "associations": [
@@ -13735,7 +13735,7 @@
       "source_url": "https://data.statistiques.developpement-durable.gouv.fr/dido/api/v1/datafiles/f8f0700f-806c-40a7-83b1-f21cf507e7c4",
       "source_manifest_path": "data/administrative/inbox/sitadel-20260716T164930Z.json",
       "source_manifest_hash": "82eef7af9dfd8d001e815a936f9d1899bfd35080ae0e29c3d795d022aa39d729",
-      "raw_snapshot_path": "/Users/arthursavary/Desktop/Code_AI/france-compute-watch/data/administrative/raw/sitadel/20260716T164930Z/authorizations-filtered.csv",
+      "raw_snapshot_path": "data/administrative/raw/sitadel/20260716T164930Z/authorizations-filtered.csv",
       "raw_snapshot_hash": "595cfab3d28ab1dbc5fe84ebb3dd0f215c02ac3adb916224d0e1ad3bb2732904",
       "provenance_status": "verified",
       "associations": [
@@ -13782,7 +13782,7 @@
       "source_url": "https://data.statistiques.developpement-durable.gouv.fr/dido/api/v1/datafiles/f8f0700f-806c-40a7-83b1-f21cf507e7c4",
       "source_manifest_path": "data/administrative/inbox/sitadel-20260716T164930Z.json",
       "source_manifest_hash": "82eef7af9dfd8d001e815a936f9d1899bfd35080ae0e29c3d795d022aa39d729",
-      "raw_snapshot_path": "/Users/arthursavary/Desktop/Code_AI/france-compute-watch/data/administrative/raw/sitadel/20260716T164930Z/authorizations-filtered.csv",
+      "raw_snapshot_path": "data/administrative/raw/sitadel/20260716T164930Z/authorizations-filtered.csv",
       "raw_snapshot_hash": "595cfab3d28ab1dbc5fe84ebb3dd0f215c02ac3adb916224d0e1ad3bb2732904",
       "provenance_status": "verified",
       "associations": [
@@ -13832,7 +13832,7 @@
       "source_url": "https://data.statistiques.developpement-durable.gouv.fr/dido/api/v1/datafiles/f8f0700f-806c-40a7-83b1-f21cf507e7c4",
       "source_manifest_path": "data/administrative/inbox/sitadel-20260716T164930Z.json",
       "source_manifest_hash": "82eef7af9dfd8d001e815a936f9d1899bfd35080ae0e29c3d795d022aa39d729",
-      "raw_snapshot_path": "/Users/arthursavary/Desktop/Code_AI/france-compute-watch/data/administrative/raw/sitadel/20260716T164930Z/authorizations-filtered.csv",
+      "raw_snapshot_path": "data/administrative/raw/sitadel/20260716T164930Z/authorizations-filtered.csv",
       "raw_snapshot_hash": "595cfab3d28ab1dbc5fe84ebb3dd0f215c02ac3adb916224d0e1ad3bb2732904",
       "provenance_status": "verified",
       "associations": [
@@ -13882,7 +13882,7 @@
       "source_url": "https://data.statistiques.developpement-durable.gouv.fr/dido/api/v1/datafiles/f8f0700f-806c-40a7-83b1-f21cf507e7c4",
       "source_manifest_path": "data/administrative/inbox/sitadel-20260716T164930Z.json",
       "source_manifest_hash": "82eef7af9dfd8d001e815a936f9d1899bfd35080ae0e29c3d795d022aa39d729",
-      "raw_snapshot_path": "/Users/arthursavary/Desktop/Code_AI/france-compute-watch/data/administrative/raw/sitadel/20260716T164930Z/authorizations-filtered.csv",
+      "raw_snapshot_path": "data/administrative/raw/sitadel/20260716T164930Z/authorizations-filtered.csv",
       "raw_snapshot_hash": "595cfab3d28ab1dbc5fe84ebb3dd0f215c02ac3adb916224d0e1ad3bb2732904",
       "provenance_status": "verified",
       "associations": [
@@ -13932,7 +13932,7 @@
       "source_url": "https://data.statistiques.developpement-durable.gouv.fr/dido/api/v1/datafiles/f8f0700f-806c-40a7-83b1-f21cf507e7c4",
       "source_manifest_path": "data/administrative/inbox/sitadel-20260716T164930Z.json",
       "source_manifest_hash": "82eef7af9dfd8d001e815a936f9d1899bfd35080ae0e29c3d795d022aa39d729",
-      "raw_snapshot_path": "/Users/arthursavary/Desktop/Code_AI/france-compute-watch/data/administrative/raw/sitadel/20260716T164930Z/authorizations-filtered.csv",
+      "raw_snapshot_path": "data/administrative/raw/sitadel/20260716T164930Z/authorizations-filtered.csv",
       "raw_snapshot_hash": "595cfab3d28ab1dbc5fe84ebb3dd0f215c02ac3adb916224d0e1ad3bb2732904",
       "provenance_status": "verified",
       "associations": [
@@ -13980,7 +13980,7 @@
       "source_url": "https://data.statistiques.developpement-durable.gouv.fr/dido/api/v1/datafiles/f8f0700f-806c-40a7-83b1-f21cf507e7c4",
       "source_manifest_path": "data/administrative/inbox/sitadel-20260716T164930Z.json",
       "source_manifest_hash": "82eef7af9dfd8d001e815a936f9d1899bfd35080ae0e29c3d795d022aa39d729",
-      "raw_snapshot_path": "/Users/arthursavary/Desktop/Code_AI/france-compute-watch/data/administrative/raw/sitadel/20260716T164930Z/authorizations-filtered.csv",
+      "raw_snapshot_path": "data/administrative/raw/sitadel/20260716T164930Z/authorizations-filtered.csv",
       "raw_snapshot_hash": "595cfab3d28ab1dbc5fe84ebb3dd0f215c02ac3adb916224d0e1ad3bb2732904",
       "provenance_status": "verified",
       "associations": [
@@ -14042,7 +14042,7 @@
       "source_url": "https://data.statistiques.developpement-durable.gouv.fr/dido/api/v1/datafiles/f8f0700f-806c-40a7-83b1-f21cf507e7c4",
       "source_manifest_path": "data/administrative/inbox/sitadel-20260716T164930Z.json",
       "source_manifest_hash": "82eef7af9dfd8d001e815a936f9d1899bfd35080ae0e29c3d795d022aa39d729",
-      "raw_snapshot_path": "/Users/arthursavary/Desktop/Code_AI/france-compute-watch/data/administrative/raw/sitadel/20260716T164930Z/authorizations-filtered.csv",
+      "raw_snapshot_path": "data/administrative/raw/sitadel/20260716T164930Z/authorizations-filtered.csv",
       "raw_snapshot_hash": "595cfab3d28ab1dbc5fe84ebb3dd0f215c02ac3adb916224d0e1ad3bb2732904",
       "provenance_status": "verified",
       "associations": [
@@ -14105,7 +14105,7 @@
       "source_url": "https://data.statistiques.developpement-durable.gouv.fr/dido/api/v1/datafiles/f8f0700f-806c-40a7-83b1-f21cf507e7c4",
       "source_manifest_path": "data/administrative/inbox/sitadel-20260716T164930Z.json",
       "source_manifest_hash": "82eef7af9dfd8d001e815a936f9d1899bfd35080ae0e29c3d795d022aa39d729",
-      "raw_snapshot_path": "/Users/arthursavary/Desktop/Code_AI/france-compute-watch/data/administrative/raw/sitadel/20260716T164930Z/authorizations-filtered.csv",
+      "raw_snapshot_path": "data/administrative/raw/sitadel/20260716T164930Z/authorizations-filtered.csv",
       "raw_snapshot_hash": "595cfab3d28ab1dbc5fe84ebb3dd0f215c02ac3adb916224d0e1ad3bb2732904",
       "provenance_status": "verified",
       "associations": [
@@ -14170,7 +14170,7 @@
       "source_url": "https://data.statistiques.developpement-durable.gouv.fr/dido/api/v1/datafiles/f8f0700f-806c-40a7-83b1-f21cf507e7c4",
       "source_manifest_path": "data/administrative/inbox/sitadel-20260716T164930Z.json",
       "source_manifest_hash": "82eef7af9dfd8d001e815a936f9d1899bfd35080ae0e29c3d795d022aa39d729",
-      "raw_snapshot_path": "/Users/arthursavary/Desktop/Code_AI/france-compute-watch/data/administrative/raw/sitadel/20260716T164930Z/authorizations-filtered.csv",
+      "raw_snapshot_path": "data/administrative/raw/sitadel/20260716T164930Z/authorizations-filtered.csv",
       "raw_snapshot_hash": "595cfab3d28ab1dbc5fe84ebb3dd0f215c02ac3adb916224d0e1ad3bb2732904",
       "provenance_status": "verified",
       "associations": [
@@ -14235,7 +14235,7 @@
       "source_url": "https://data.statistiques.developpement-durable.gouv.fr/dido/api/v1/datafiles/f8f0700f-806c-40a7-83b1-f21cf507e7c4",
       "source_manifest_path": "data/administrative/inbox/sitadel-20260716T164930Z.json",
       "source_manifest_hash": "82eef7af9dfd8d001e815a936f9d1899bfd35080ae0e29c3d795d022aa39d729",
-      "raw_snapshot_path": "/Users/arthursavary/Desktop/Code_AI/france-compute-watch/data/administrative/raw/sitadel/20260716T164930Z/authorizations-filtered.csv",
+      "raw_snapshot_path": "data/administrative/raw/sitadel/20260716T164930Z/authorizations-filtered.csv",
       "raw_snapshot_hash": "595cfab3d28ab1dbc5fe84ebb3dd0f215c02ac3adb916224d0e1ad3bb2732904",
       "provenance_status": "verified",
       "associations": [
@@ -14297,7 +14297,7 @@
       "source_url": "https://data.statistiques.developpement-durable.gouv.fr/dido/api/v1/datafiles/f8f0700f-806c-40a7-83b1-f21cf507e7c4",
       "source_manifest_path": "data/administrative/inbox/sitadel-20260716T164930Z.json",
       "source_manifest_hash": "82eef7af9dfd8d001e815a936f9d1899bfd35080ae0e29c3d795d022aa39d729",
-      "raw_snapshot_path": "/Users/arthursavary/Desktop/Code_AI/france-compute-watch/data/administrative/raw/sitadel/20260716T164930Z/authorizations-filtered.csv",
+      "raw_snapshot_path": "data/administrative/raw/sitadel/20260716T164930Z/authorizations-filtered.csv",
       "raw_snapshot_hash": "595cfab3d28ab1dbc5fe84ebb3dd0f215c02ac3adb916224d0e1ad3bb2732904",
       "provenance_status": "verified",
       "associations": [
@@ -14345,7 +14345,7 @@
       "source_url": "https://data.statistiques.developpement-durable.gouv.fr/dido/api/v1/datafiles/f8f0700f-806c-40a7-83b1-f21cf507e7c4",
       "source_manifest_path": "data/administrative/inbox/sitadel-20260716T164930Z.json",
       "source_manifest_hash": "82eef7af9dfd8d001e815a936f9d1899bfd35080ae0e29c3d795d022aa39d729",
-      "raw_snapshot_path": "/Users/arthursavary/Desktop/Code_AI/france-compute-watch/data/administrative/raw/sitadel/20260716T164930Z/authorizations-filtered.csv",
+      "raw_snapshot_path": "data/administrative/raw/sitadel/20260716T164930Z/authorizations-filtered.csv",
       "raw_snapshot_hash": "595cfab3d28ab1dbc5fe84ebb3dd0f215c02ac3adb916224d0e1ad3bb2732904",
       "provenance_status": "verified",
       "associations": [
@@ -14394,7 +14394,7 @@
       "source_url": "https://data.statistiques.developpement-durable.gouv.fr/dido/api/v1/datafiles/f8f0700f-806c-40a7-83b1-f21cf507e7c4",
       "source_manifest_path": "data/administrative/inbox/sitadel-20260716T164930Z.json",
       "source_manifest_hash": "82eef7af9dfd8d001e815a936f9d1899bfd35080ae0e29c3d795d022aa39d729",
-      "raw_snapshot_path": "/Users/arthursavary/Desktop/Code_AI/france-compute-watch/data/administrative/raw/sitadel/20260716T164930Z/authorizations-filtered.csv",
+      "raw_snapshot_path": "data/administrative/raw/sitadel/20260716T164930Z/authorizations-filtered.csv",
       "raw_snapshot_hash": "595cfab3d28ab1dbc5fe84ebb3dd0f215c02ac3adb916224d0e1ad3bb2732904",
       "provenance_status": "verified",
       "associations": [
@@ -14442,7 +14442,7 @@
       "source_url": "https://data.statistiques.developpement-durable.gouv.fr/dido/api/v1/datafiles/f8f0700f-806c-40a7-83b1-f21cf507e7c4",
       "source_manifest_path": "data/administrative/inbox/sitadel-20260716T164930Z.json",
       "source_manifest_hash": "82eef7af9dfd8d001e815a936f9d1899bfd35080ae0e29c3d795d022aa39d729",
-      "raw_snapshot_path": "/Users/arthursavary/Desktop/Code_AI/france-compute-watch/data/administrative/raw/sitadel/20260716T164930Z/authorizations-filtered.csv",
+      "raw_snapshot_path": "data/administrative/raw/sitadel/20260716T164930Z/authorizations-filtered.csv",
       "raw_snapshot_hash": "595cfab3d28ab1dbc5fe84ebb3dd0f215c02ac3adb916224d0e1ad3bb2732904",
       "provenance_status": "verified",
       "associations": [

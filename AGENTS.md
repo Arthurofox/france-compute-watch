@@ -19,5 +19,5 @@ uv run fcw init
 - Keep tests offline and use explicitly fictional fixtures.
 - Document every schema or resolution-rule change in `docs/DATA_MODEL.md`.
 - Keep code, filenames, comments, CLI text, configuration, and documentation in English.
-- Frontend work, satellite processing, and large-scale scraping are out of scope unless requested.
+- Keep the static dashboard (`dashboard/index.html`) generated solely from canonical exports; do not introduce backend servers, cloud deployment, or automatic satellite/scraping writes to canonical tables unless requested.
 
